@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-16T12:44:51Z",
+  "title": "Design System: Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "role": "primary",
+        "displayName": "Electric Lime",
+        "canonical": "#c6ff3d",
+        "tonalRamp": [
+          "oklch(15% 0.095 125)",
+          "oklch(26% 0.147 125)",
+          "oklch(38% 0.210 125)",
+          "oklch(50% 0.210 125)",
+          "oklch(62% 0.210 125)",
+          "oklch(74% 0.210 125)",
+          "oklch(86% 0.168 125)",
+          "oklch(95% 0.105 125)"
+        ]
+      },
+      "lime-ink": {
+        "role": "neutral",
+        "displayName": "Lime Ink",
+        "canonical": "#10140a",
+        "tonalRamp": [
+          "oklch(15% 0.013 125)",
+          "oklch(26% 0.021 125)",
+          "oklch(38% 0.030 125)",
+          "oklch(50% 0.030 125)",
+          "oklch(62% 0.030 125)",
+          "oklch(74% 0.030 125)",
+          "oklch(86% 0.024 125)",
+          "oklch(95% 0.015 125)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#0a0b0a",
+        "tonalRamp": [
+          "oklch(15% 0.002 145)",
+          "oklch(26% 0.003 145)",
+          "oklch(38% 0.004 145)",
+          "oklch(50% 0.004 145)",
+          "oklch(62% 0.004 145)",
+          "oklch(74% 0.004 145)",
+          "oklch(86% 0.003 145)",
+          "oklch(95% 0.002 145)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#131512",
+        "tonalRamp": [
+          "oklch(15% 0.003 135)",
+          "oklch(26% 0.005 135)",
+          "oklch(38% 0.007 135)",
+          "oklch(50% 0.007 135)",
+          "oklch(62% 0.007 135)",
+          "oklch(74% 0.007 135)",
+          "oklch(86% 0.006 135)",
+          "oklch(95% 0.004 135)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#2b3029",
+        "tonalRamp": [
+          "oklch(15% 0.005 138)",
+          "oklch(26% 0.008 138)",
+          "oklch(38% 0.012 138)",
+          "oklch(50% 0.012 138)",
+          "oklch(62% 0.012 138)",
+          "oklch(74% 0.012 138)",
+          "oklch(86% 0.010 138)",
+          "oklch(95% 0.006 138)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#4a5246",
+        "tonalRamp": [
+          "oklch(15% 0.009 135)",
+          "oklch(26% 0.014 135)",
+          "oklch(38% 0.020 135)",
+          "oklch(50% 0.020 135)",
+          "oklch(62% 0.020 135)",
+          "oklch(74% 0.020 135)",
+          "oklch(86% 0.016 135)",
+          "oklch(95% 0.010 135)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#ecefe8",
+        "tonalRamp": [
+          "oklch(15% 0.005 125)",
+          "oklch(26% 0.007 125)",
+          "oklch(38% 0.010 125)",
+          "oklch(50% 0.010 125)",
+          "oklch(62% 0.010 125)",
+          "oklch(74% 0.010 125)",
+          "oklch(86% 0.008 125)",
+          "oklch(95% 0.005 125)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a3ab9c",
+        "tonalRamp": [
+          "oklch(15% 0.009 130)",
+          "oklch(26% 0.014 130)",
+          "oklch(38% 0.020 130)",
+          "oklch(50% 0.020 130)",
+          "oklch(62% 0.020 130)",
+          "oklch(74% 0.020 130)",
+          "oklch(86% 0.016 130)",
+          "oklch(95% 0.010 130)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The owner's name in the home hero. One per site."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The h1 of every inner page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "Title of a project or post row."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "h3: résumé entries and prose subheads."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Muted paragraph under a page heading, max 40rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Post bodies, max 42rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav links, dates, years, definition terms, footer, text links."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inline code and code blocks only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve, for every transition."
+      },
+      {
+        "name": "duration-color",
+        "value": "0.2s",
+        "purpose": "Colour, border-colour, background and opacity changes on hover and focus."
+      },
+      {
+        "name": "duration-slide",
+        "value": "0.25s",
+        "purpose": "Arrow translations of 0.25rem to 0.375rem."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0.01ms",
+        "purpose": "All transitions collapse under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "marks-wrap",
+        "value": "52rem"
+      },
+      {
+        "name": "single-column",
+        "value": "40rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled lime action in a group; turns off-white on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">View projects</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0 1.25rem; border: 1px solid var(--lime); border-radius: 0.375rem; background: var(--lime); color: var(--lime-ink); font: 600 1rem/1 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { border-color: var(--text); background: var(--text); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside a primary; outline and label turn lime on hover.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Get in touch</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0 1.25rem; border: 1px solid var(--lime); border-radius: 0.375rem; background: var(--lime); color: var(--lime-ink); font: 600 1rem/1 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { border-color: var(--text); background: var(--text); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; } .ds-btn-ghost { border-color: var(--line-strong); background: transparent; color: var(--text); } .ds-btn-ghost:hover { border-color: var(--lime); background: transparent; color: var(--lime); }"
+    },
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Header Contact button; empties to a lime outline when it is the current page.",
+      "html": "<a class=\"ds-btn ds-btn-small\" href=\"#\">Contact</a> <a class=\"ds-btn ds-btn-small\" aria-current=\"page\" href=\"#\">Contact</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.875rem; padding: 0 1.25rem; border: 1px solid var(--lime); border-radius: 0.375rem; background: var(--lime); color: var(--lime-ink); font: 600 1rem/1 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { border-color: var(--text); background: var(--text); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; } .ds-btn-small { min-height: 2.375rem; padding: 0 1rem; font-size: 0.9375rem; } .ds-btn[aria-current=\"page\"] { background: transparent; color: var(--lime); border-color: var(--lime); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky bar: name, four page links, Contact. Current link carries a 2px lime underline.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-top-name\" href=\"#\">Your Name</a><nav><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">Blog</a><a href=\"#\">About</a><a href=\"#\">Résumé</a></nav></header>",
+      "css": ".ds-top { display: flex; align-items: center; gap: 1rem 2.5rem; padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--ground); font-family: var(--font-sans), system-ui, sans-serif; } .ds-top-name { margin-right: auto; color: var(--text); font: 600 1.125rem/1.2 var(--font-display), system-ui, sans-serif; text-decoration: none; } .ds-top nav { display: flex; gap: 2.25rem; } .ds-top nav a { padding: 0.375rem 0; border-bottom: 2px solid transparent; color: var(--muted); font-size: 0.9375rem; text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-top nav a:hover { color: var(--text); } .ds-top nav a[aria-current=\"page\"] { border-bottom-color: var(--lime); color: var(--text); } .ds-top a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
+    },
+    {
+      "name": "Project Row",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "Ruled row for a project or post: meta, title over summary, layer marks. Rule and title turn lime and an arrow slides in on hover and focus.",
+      "html": "<ul class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-meta\">2025</span><span class=\"ds-row-main\"><strong>Sample project A<svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></strong><span>One sentence on what this product is and who uses it.</span></span><ul class=\"ds-marks\"><li class=\"ds-built\">Interface</li><li class=\"ds-built\">API</li><li class=\"ds-built\">Data</li><li>Infra</li></ul></a></li></ul>",
+      "css": ".ds-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-family: var(--font-sans), system-ui, sans-serif; } .ds-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0.5rem 2rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; transition: border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row:hover, .ds-row:focus-visible { border-bottom-color: var(--lime); } .ds-row:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; } .ds-row-meta { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; } .ds-row-main { display: grid; gap: 0.25rem; } .ds-row-main strong { display: inline-flex; align-items: center; gap: 0.625rem; font: 600 1.3125rem/1.25 var(--font-display), system-ui, sans-serif; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row-main strong .ds-arrow { opacity: 0; translate: -0.375rem 0; transition: opacity 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), translate 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row:hover strong, .ds-row:focus-visible strong { color: var(--lime); } .ds-row:hover .ds-arrow, .ds-row:focus-visible .ds-arrow { opacity: 1; translate: 0; } .ds-row-main > span { max-width: 34rem; color: var(--muted); } .ds-marks { display: flex; gap: 1.125rem; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.875rem; font-family: var(--font-sans), system-ui, sans-serif; } .ds-marks li { display: inline-flex; align-items: center; gap: 0.4375rem; } .ds-marks li::before { content: \"\"; width: 0.5rem; height: 0.5rem; border: 1.5px solid var(--line-strong); border-radius: 50%; } .ds-marks .ds-built { color: var(--text); } .ds-marks .ds-built::before { border-color: var(--lime); background: var(--lime); }"
+    },
+    {
+      "name": "Layer Marks",
+      "kind": "chip",
+      "refersTo": "row",
+      "description": "Four stack layers; a filled lime dot for a built layer, a hollow ring for one not built.",
+      "html": "<ul class=\"ds-marks\"><li class=\"ds-built\">Interface</li><li class=\"ds-built\">API</li><li class=\"ds-built\">Data</li><li>Infra</li></ul>",
+      "css": ".ds-marks { display: flex; gap: 1.125rem; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.875rem; font-family: var(--font-sans), system-ui, sans-serif; } .ds-marks li { display: inline-flex; align-items: center; gap: 0.4375rem; } .ds-marks li::before { content: \"\"; width: 0.5rem; height: 0.5rem; border: 1.5px solid var(--line-strong); border-radius: 50%; } .ds-marks .ds-built { color: var(--text); } .ds-marks .ds-built::before { border-color: var(--lime); background: var(--lime); }"
+    },
+    {
+      "name": "Layer List",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "Project page version of the layer marks: one ruled line per layer with what was built.",
+      "html": "<ul class=\"ds-layers\"><li class=\"ds-built\"><strong>Interface</strong><span>What you built at this layer.</span></li><li><strong>Infra</strong><span>Not my part of this project.</span></li></ul>",
+      "css": ".ds-layers { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font-family: var(--font-sans), system-ui, sans-serif; } .ds-layers li { display: grid; grid-template-columns: 0.625rem 7rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--muted); } .ds-layers li::before { content: \"\"; width: 0.625rem; height: 0.625rem; border: 1.5px solid var(--line-strong); border-radius: 50%; } .ds-layers strong { font-weight: 400; } .ds-layers .ds-built { color: var(--text); } .ds-layers .ds-built::before { border-color: var(--lime); background: var(--lime); } .ds-layers .ds-built strong { font-weight: 600; }"
+    },
+    {
+      "name": "More Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Muted text link with an arrow that slides 0.25rem on hover.",
+      "html": "<a class=\"ds-more\" href=\"#\">All projects <svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-more { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.9375rem; text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); font-family: var(--font-sans), system-ui, sans-serif; } .ds-more .ds-arrow { transition: translate 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-more:hover { color: var(--lime); } .ds-more:hover .ds-arrow { translate: 0.25rem 0; } .ds-more:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
+    },
+    {
+      "name": "Definition Pairs",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "Ruled term and value rows for contact details and skills.",
+      "html": "<dl class=\"ds-pairs\"><div><dt>GitHub</dt><dd><a href=\"#\">github.com/yourname</a></dd></div><div><dt>Based in</dt><dd>City, Country</dd></div></dl>",
+      "css": ".ds-pairs { margin: 0; max-width: 46rem; border-top: 1px solid var(--line); color: var(--text); font-family: var(--font-sans), system-ui, sans-serif; } .ds-pairs div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 0.9375rem 0; border-bottom: 1px solid var(--line); } .ds-pairs dt { color: var(--muted); font-size: 0.9375rem; } .ds-pairs dd { margin: 0; } .ds-pairs a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-pairs a:hover { color: var(--lime); } .ds-pairs a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "card",
+      "refersTo": "code-block",
+      "description": "The only raised surface: Martian Mono on a hairline-bordered panel, for code in posts.",
+      "html": "<pre class=\"ds-pre\"><code>const built = project.built[layer.id] !== null;</code></pre>",
+      "css": ".ds-pre { margin: 0; padding: 1.125rem 1.25rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--raised); color: var(--text); font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.914rem; line-height: 1.65; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lit Stack",
+    "overview": "A conventional professional engineering portfolio, played straight. The page is a green-black ground with off-white type and hairline rules; a single electric lime marks what can be acted on and what was built. Nothing else is coloured. The one owned idea is the layer mark: every project states which of four stack layers (Interface, API, Data, Infra) the owner built, as a filled lime dot, against a hollow ring for a layer that was not theirs.\n\nDensity is calm and list-like. Work and writing are ruled rows in a single 68rem column, not cards; inner pages are a heading, a muted lede, and ruled lists of pairs. The system is flat: no shadows, no gradients, no imagery, and one raised surface reserved for code. Motion is colour changes and translations of a quarter rem, eased out; nothing animates on scroll or on load.",
+    "keyCharacteristics": [
+      "Green-black ground, off-white text, gray-green hairlines.",
+      "One accent, electric lime, spent on actions, current location, hover and built-layer marks.",
+      "Ruled rows with a fixed meta column instead of cards.",
+      "Filled dot for built, hollow ring for not built, always paired with a text label.",
+      "Funnel Display for headings at weight 600, Funnel Sans for everything read, Martian Mono only inside code.",
+      "Flat surfaces; state is shown by colour and a short slide of the arrow."
+    ],
+    "rules": [
+      {
+        "name": "The One Colour Rule",
+        "body": "Lime is the only hue. It is spent on an action, the current location, a hover or focus state, or a built layer, and on nothing decorative.",
+        "section": "colors"
+      },
+      {
+        "name": "The Print Inversion Rule",
+        "body": "In print the same tokens are remapped to black on white (text #111, muted #444, rules #ccc) and the lime becomes ink black; header, footer and action rows are hidden.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Code Rule",
+        "body": "Martian Mono appears inside `code` and `pre` and nowhere else. Dates, years, labels and metadata are Funnel Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Heading Rule",
+        "body": "Headings wrap balanced, with tight negative tracking only at headline size and above (-0.01em), easing to 0 by h3.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Structure is a 1px line in the line colour. A surface never lifts; a rule turns lime when its row is hovered or focused, and that is the whole depth vocabulary.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep lime (#c6ff3d) as the only hue, and spend it only on an action, the current location, a hover or focus state, or a built layer.",
+      "Do list work and writing as ruled rows: a 7.5rem meta column, a display-face title, a muted summary, 1px rules in the line colour.",
+      "Do show a layer's status with the filled dot or hollow ring and a text label together, with the hidden \"Built:\" / \"Not built:\" prefix.",
+      "Do build hierarchy from size and the text/muted pair; headings are Funnel Display at 600, everything else Funnel Sans.",
+      "Do keep motion to colour changes (0.2s) and translations of at most 0.375rem (0.25s) on the cubic-bezier(0.16, 1, 0.3, 1) curve, and honour reduced motion.",
+      "Do collapse every two-column grid to one column below 40rem and keep touch targets at 2.75rem there.",
+      "Do keep the global focus outline: 2px lime, 3px offset."
+    ],
+    "donts": [
+      "Don't introduce a second accent colour, a gradient, or a tinted panel.",
+      "Don't put projects or posts in a card grid.",
+      "Don't add shadows, blur or translucent layers; depth is a hairline.",
+      "Don't use Martian Mono outside `code` and `pre`.",
+      "Don't use the raised surface for anything but code.",
+      "Don't animate on scroll or on page load.",
+      "Don't rely on the dot's colour alone to say whether a layer was built."
+    ]
+  }
+}

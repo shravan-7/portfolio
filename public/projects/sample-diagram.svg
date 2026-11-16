@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-label="Placeholder for a project diagram">
+  <rect width="1600" height="640" fill="#131512"/>
+  <g fill="none" stroke="#4a5246" stroke-width="2">
+    <path d="M400 320h100M800 320h100M1200 320h100"/>
+  </g>
+  <g fill="#161815" stroke="#2b3029" stroke-width="2">
+    <rect x="100" y="230" width="300" height="180" rx="12"/><rect x="500" y="230" width="300" height="180" rx="12"/><rect x="900" y="230" width="300" height="180" rx="12"/><rect x="1300" y="230" width="200" height="180" rx="12"/>
+  </g>
+  <g fill="#2b3029">
+    <rect x="140" y="278" width="160" height="16" rx="8"/><rect x="140" y="318" width="220" height="12" rx="6"/><rect x="140" y="346" width="180" height="12" rx="6"/>
+    <rect x="540" y="278" width="160" height="16" rx="8"/><rect x="540" y="318" width="220" height="12" rx="6"/><rect x="540" y="346" width="180" height="12" rx="6"/>
+    <rect x="940" y="278" width="160" height="16" rx="8"/><rect x="940" y="318" width="220" height="12" rx="6"/><rect x="940" y="346" width="180" height="12" rx="6"/>
+    <rect x="1340" y="278" width="100" height="16" rx="8"/><rect x="1340" y="318" width="120" height="12" rx="6"/>
+  </g>
+</svg>

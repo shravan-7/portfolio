@@ -1,0 +1,50 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import { Funnel_Display, Funnel_Sans, Martian_Mono } from "next/font/google";
+import { site } from "@/content/site";
+import { Nav } from "@/components/Nav";
+import { LitStack } from "@/components/LitStack";
+import { ContactLinks } from "@/components/ContactLinks";
+import "./globals.css";
+
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
+const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-mono" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  openGraph: { type: "website", siteName: site.name },
+  twitter: { card: "summary_large_image" },
+  title: { default: `${site.name}, ${site.role.toLowerCase()}`, template: `%s | ${site.name}` },
+  description: `${site.name} is a ${site.role.toLowerCase()}. ${site.pitch}`,
+};
+
+export const viewport: Viewport = { themeColor: "#0a0b0a", colorScheme: "dark" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <header className="top">
+          <Link className="top-name" href="/">
+            {site.name}
+          </Link>
+          <Nav />
+        </header>
+
+        <main id="main">{children}</main>
+
+        <footer className="foot">
+          <span>
+            {site.name}, {site.role.toLowerCase()}
+          </span>
+          <ContactLinks />
+        </footer>
+        <LitStack />
+      </body>
+    </html>
+  );
+}

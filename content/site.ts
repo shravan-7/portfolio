@@ -1,6 +1,5 @@
 // Everything a visitor reads about you lives in this file, in
-// content/projects/ and in content/posts/. All of it is sample text: replace
-// every value before you share the site.
+// content/projects/ and in content/posts/.
 
 export const LAYERS = [
   { id: "interface", label: "Interface" },
@@ -21,51 +20,54 @@ export type Job = {
 export const site = {
   // The address the site is published at. Used for the sitemap and RSS feed.
   url: "https://example.com",
-  name: "Your Name",
-  role: "Full-stack engineer",
+  name: "C S Shravan Kumar",
+  role: "Full-stack developer",
   pitch:
-    "I build products end to end, from the interface people touch to the infrastructure it runs on.",
-  location: "City, Country",
+    "I build web products end to end, from Vue and React interfaces to the Python and Go APIs and the databases behind them.",
+  location: "Udupi, Karnataka, India",
   availability: "Open to full-stack and product engineering roles",
-  email: "you@example.com",
-  github: "https://github.com/your-username",
-  linkedin: "https://www.linkedin.com/in/your-username",
+  email: "shravank120@gmail.com",
+  github: "https://github.com/shravan-7",
+  linkedin: "https://www.linkedin.com/in/csshravankumar",
   // Put a PDF in public/ and set this to its path, for example "/resume.pdf".
-  resumePdf: null as string | null,
+  resumePdf: "/resume.pdf" as string | null,
 
   about: [
-    "A first paragraph about you goes here: what you build, how long you have been doing it, and what kind of problems you like most.",
-    "A second paragraph goes here: how you work with a team, what you care about in a codebase, and the kind of role you want next.",
+    "I am a computer science graduate from St Joseph Engineering College, Mangaluru. Since September 2024 I have been an intern at Ardelis Technologies, where I build Arthead, a web platform that helps record labels and independent artists manage releases, artist profiles, contracts and industry contacts.",
+    "Most of my work is in Python and JavaScript: Flask, Django and FastAPI on the server, Vue.js and React in the browser, and PostgreSQL underneath. My latest project, Vaultly, is written in Go and Next.js. I am looking for a full-stack or product engineering role where I can own a feature from the database to the screen.",
   ],
 
   // The tools you actually use in each layer.
   tools: {
-    interface: ["Tool one", "Tool two", "Tool three"],
-    api: ["Tool one", "Tool two", "Tool three"],
-    data: ["Tool one", "Tool two"],
-    infra: ["Tool one", "Tool two"],
+    interface: ["Vue.js", "Nuxt", "React", "Next.js", "TypeScript", "TailwindCSS"],
+    api: ["Python", "Flask", "Django", "FastAPI", "Go"],
+    data: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+    infra: ["Docker", "GitHub Actions", "Linux", "Git"],
   } as Record<LayerId, string[]>,
 
   experience: [
     {
-      company: "Company name",
-      title: "Job title",
-      period: "2024 to present",
+      company: "Ardelis Technologies",
+      title: "Intern",
+      period: "Sep 2024 to present",
       points: [
-        "One line on something you owned and shipped.",
-        "One line on a result, with a number if you have a real one.",
-      ],
-    },
-    {
-      company: "Previous company",
-      title: "Job title",
-      period: "2021 to 2024",
-      points: [
-        "One line on something you owned and shipped.",
-        "One line on how you worked across the stack.",
+        "Developed Arthead, a web platform built with Flask, Vue.js and PostgreSQL that centralizes music releases, artist profiles and industry contacts for record labels and independent artists.",
+        "Built contract generation and secure file upload, so artists and managers can handle legal documents and release materials in one place.",
+        "Built a RESTful API for managing and tracking artist and release details.",
       ],
     },
   ] as Job[],
 
-  education: [{ school: "School name", degree: "Degree, field of study", period: "2017 to 2021" }],
+  education: [
+    {
+      school: "St Joseph Engineering College, Mangaluru",
+      degree: "B.E. in Computer Science, CGPA 7.93",
+      period: "Dec 2020 to Mar 2024",
+    },
+    {
+      school: "Govinda Dasa PU College, Surathkal",
+      degree: "12th grade, Computer Science, 93.33%",
+      period: "Jun 2018 to Mar 2020",
+    },
+  ],
 };

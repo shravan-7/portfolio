@@ -69,10 +69,12 @@ export default async function ProjectPage({ params }: Props) {
 
         <aside className="side" aria-label="Project details">
           <dl>
-            <div>
-              <dt>Year</dt>
-              <dd>{project.year}</dd>
-            </div>
+            {project.year && (
+              <div>
+                <dt>Year</dt>
+                <dd>{project.year}</dd>
+              </div>
+            )}
             <div>
               <dt>Role</dt>
               <dd>{project.role}</dd>

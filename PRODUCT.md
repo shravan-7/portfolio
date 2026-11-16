@@ -29,18 +29,17 @@ Visitors typically arrive from a résumé, application, or profile link while sc
 ## Capabilities and Constraints
 
 - Pages: home, projects index and one page per project, blog index and posts, about, résumé, contact.
-- Sample content appears unmarked at the owner's request; every value in `content/site.ts`, `content/projects/` and `content/posts/` must be replaced before the site is shared.
-- Undecided: the owner's display name and title as they should appear on the site.
-- Undecided: which projects are featured and in what depth.
-- Contact is an email link plus GitHub and LinkedIn profile links. The address and both URLs are not yet supplied.
+- Profile, experience and education are filled from the owner's résumé (`public/resume.pdf`). Six projects are filled from the résumé and the owner's GitHub repositories. The blog still holds one sample post, which must be replaced or removed before the site is shared.
+- Display name is "C S Shravan Kumar" and title "Full-stack developer", taken from the résumé; the owner has not confirmed the wording.
+- Projects, in order: Vaultly (private repository, in development; its page states what works today and what is only designed), Arthead (internship work), Kantrix, Exercise Tracker, Tourist Places Recommendation System, Dynamic Form Generator (built with a teammate). Years come from repository dates.
+- Contact is an email link plus GitHub and LinkedIn profile links, all from the résumé. The phone number appears only inside the downloadable PDF, not on any page.
 - Undecided: deploy target and domain.
-- Undecided: résumé PDF (the résumé page exists; the download link appears once a file is supplied).
 
 ## Evidence on Hand
 
-None gathered yet. No résumé, project list, repository links, case studies, metrics, testimonials, or photos have been provided.
+The owner's one-page résumé: a summary, skills, one internship (Ardelis Technologies, Sep 2024 to present), three personal projects with two live links, and education. The owner's GitHub account (`shravan-7`) supplies READMEs, code and dates for Vaultly, Kantrix, Exercise Tracker, the recommendation system and the form generator. No screenshots, metrics, testimonials, or photos have been provided.
 
-Future work must not fabricate any of these. Until real content arrives, stand-ins are unmarked but obviously generic ("Sample project A", "Tool one", "Company name"), as the owner chose; never a plausible-looking invented project, employer, number, or quote.
+Future work must not fabricate any of these. Project pages say only what the résumé and repositories support; anything missing (screenshots, outcomes, years) stays absent until the owner supplies it. Never add a plausible-looking invented project, employer, number, or quote.
 
 ## Product Principles
 

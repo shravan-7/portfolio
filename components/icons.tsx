@@ -10,8 +10,10 @@ export {
   FileText,
   Mail,
   MapPin,
+  Menu,
   Rss,
   Tag,
+  X,
 } from "lucide-react";
 
 // Every icon on the site is drawn at this size and weight.

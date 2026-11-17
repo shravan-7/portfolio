@@ -16,6 +16,9 @@ for (const path of PAGES) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
+    // On phones the links sit behind the menu button.
+    const menu = page.getByRole("button", { name: "Menu" });
+    if (await menu.isVisible()) await menu.click();
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveText([
       "Projects",
       "Blog",
@@ -95,4 +98,35 @@ test("following a project keeps working across pages", async ({ page }) => {
   await page.locator("a.back").click();
   await expect(page).toHaveURL(/\/projects$/);
   expect(errors).toEqual([]);
+});
+
+test("the phone menu opens, closes and navigates", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the menu button only shows on phones");
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menu" });
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav).toBeHidden();
+
+  await menu.click();
+  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await expect(nav).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await expect(menu).toBeFocused();
+
+  await menu.click();
+  await nav.getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(nav).toBeHidden();
+  const header = await page.locator("header").boundingBox();
+  expect(header!.height, "header stays one line").toBeLessThan(90);
+});
+
+test("without scripts the links stay visible", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveCount(4);
+  await expect(page.locator(".menu-toggle")).toBeHidden();
+  await context.close();
 });

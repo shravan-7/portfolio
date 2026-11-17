@@ -300,7 +300,7 @@ Vertical rhythm is fluid and tied to viewport height: home sections open with cl
 Responsive behaviour, four breakpoints:
 - **60rem and below:** the rail drops under the main column, stops being sticky, takes a top hairline and a 46rem cap. On project pages (facts first) it moves above the write-up instead, directly under the lede, with no rule.
 - **52rem and below:** the layer marks leave a project row's right column and drop under its summary, aligned to the content column.
-- **40rem and below:** every two-column grid (rows, pairs, résumé entries) collapses to one column and layer lines put their sentence under the name; marks wrap. The header stops being sticky and wraps: name and Contact button on the first line, page links spread across the second.
+- **40rem and below:** the header becomes one line with a menu button (see Navigation); every two-column grid (rows, pairs, résumé entries) collapses to one column and layer lines put their sentence under the name; marks wrap. Without scripts the header stops being sticky and wraps: name and Contact button on the first line, page links spread across the second.
 - **22.5rem and below:** inner-page h1 is a fixed 2rem.
 
 **The Tap Height Rule.** At 40rem and below every text control is at least 2.75rem tall: nav links, the header name, the small button, More and Back links, icon links and the Copy button. Stacked icon links tighten their gap to 0.125rem so the taller targets do not spread the list. Full buttons are already 2.875rem at every size.
@@ -339,7 +339,7 @@ Solid and plain; the lime button is the loudest object on any page.
 - **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face, the page links, then the small Contact button. The Blog link always shows; the blog index says when nothing is published yet.
 - **Links:** muted, 0.9375rem, no underline; text colour on hover. The current section's link is the text colour.
 - **Sliding underline:** one 2px lime line sits under the current link and slides to the new one on navigation (0.45s on the system ease-out), fading in over 0.2s; it is positioned a frame before it is shown so it never slides in from the edge, and it follows resizes. Without scripts each current link carries its own 2px lime bottom border instead.
-- **Mobile:** not sticky; links wrap to a full-width second line, spread evenly, 2.75rem tall.
+- **Mobile (40rem and below):** one sticky line: the name (it may wrap to two lines on the narrowest phones), the small Contact button, and a 2.75rem square menu button with a strong-line border (lime border and icon while open; the icon turns from three lines to a cross). The menu drops the page links over the content as full-width ruled rows, 3.25rem tall at 1.0625rem, muted with the current page in the text colour and led by a lime dot; it fades down 0.5rem over 0.25s (fade only with reduced motion). It closes on navigation, on Escape (focus returns to the button) and on a tap outside the header. Without scripts the header is not sticky and the links wrap to a full-width second line, spread evenly, 2.75rem tall.
 - **Footer:** a hairline, then the owner's name and role at left and the Email, GitHub and LinkedIn icon links in a row at right, all muted at 0.9375rem.
 - **Skip link:** a lime chip that drops in at the top left on focus.
 

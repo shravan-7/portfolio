@@ -292,6 +292,11 @@ button.button {
   border-bottom-color: transparent;
 }
 
+/* The menu button only appears on phones, once scripts are running. */
+.menu-toggle {
+  display: none;
+}
+
 .top nav[data-mark="on"]::after {
   opacity: 1;
   transition:
@@ -1237,6 +1242,97 @@ button.button {
     min-height: 2.75rem;
   }
 
+  /* With scripts the header is one line: name, Contact and a menu button
+     that drops the page links down over the content as ruled rows. Without
+     scripts the links wrap to a second line above instead. */
+  :root[data-js] .top {
+    position: sticky;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  :root[data-js] .top-name {
+    min-width: 0;
+  }
+
+  :root[data-js] .menu-toggle {
+    display: inline-flex;
+    flex: none;
+    order: 1;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition:
+      border-color 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+
+  :root[data-js] .menu-toggle[aria-expanded="true"] {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+
+  :root[data-js] .top nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    width: auto;
+    padding: 0.25rem var(--gutter) 0.75rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--ground);
+  }
+
+  :root[data-js] .top nav[data-open] {
+    display: grid;
+    animation: menu-in 0.25s var(--ease) both;
+  }
+
+  :root[data-js] .top nav::after {
+    display: none;
+  }
+
+  :root[data-js] .top nav a {
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+
+  :root[data-js] .top nav a:last-child {
+    border-bottom-color: transparent;
+  }
+
+  :root[data-js] .top nav a::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+  }
+
+  :root[data-js] .top nav a[aria-current="page"] {
+    color: var(--text);
+  }
+
+  :root[data-js] .top nav a[aria-current="page"]::before {
+    background: var(--lime);
+  }
+
+  :root[data-js] .top nav a:not(:last-child)[aria-current="page"] {
+    border-bottom-color: var(--line);
+  }
+
   .button.small {
     min-height: 2.75rem;
   }
@@ -1339,6 +1435,13 @@ button.button {
   animation-name: morph-blur;
 }
 
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
 @keyframes page-out {
   to {
     opacity: 0;
@@ -1367,6 +1470,7 @@ button.button {
   }
 
   /* Keep the fades, drop the movement. */
+  :root[data-js] .top nav[data-open],
   .hero > *,
   .hero > :nth-child(n) {
     animation-name: arrive;

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ICON, Menu, X } from "@/components/icons";
 
 const LINKS = [
   { href: "/projects", label: "Projects" },
@@ -14,6 +15,8 @@ const LINKS = [
 export function Nav() {
   const pathname = usePathname();
   const nav = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
 
   // One underline that slides to the current section. Without scripts each
   // link keeps its own underline instead.
@@ -35,9 +38,43 @@ export function Nav() {
     return () => resize.disconnect();
   }, [pathname]);
 
+  // On phones the links sit behind a menu button. It closes on navigation,
+  // on Escape (returning focus to the button), and on a tap outside the header.
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    const onPointer = (event: PointerEvent) => {
+      if (!toggle.current?.closest("header")?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
   return (
     <>
-      <nav aria-label="Main" ref={nav}>
+      {/* Before the links, so Tab moves from the button into the open menu. */}
+      <button
+        ref={toggle}
+        type="button"
+        className="menu-toggle"
+        aria-expanded={open}
+        aria-controls="main-nav"
+        onClick={() => setOpen((value) => !value)}
+      >
+        {open ? <X {...ICON} size={20} /> : <Menu {...ICON} size={20} />}
+        <span className="visually-hidden">Menu</span>
+      </button>
+      <nav aria-label="Main" id="main-nav" ref={nav} data-open={open ? "" : undefined}>
         {LINKS.map((link) => (
           <Link
             key={link.href}

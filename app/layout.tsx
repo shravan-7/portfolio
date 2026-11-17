@@ -25,7 +25,17 @@ export const viewport: Viewport = { themeColor: "#0a0b0a", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      // The script below marks <html> before React loads.
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Marks that scripts run, before the first paint, so the phone
+            header can fold its links into a menu without a jump. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.js=""' }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content

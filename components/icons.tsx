@@ -9,6 +9,7 @@ export {
   Mail,
   MapPin,
   Rss,
+  Tag,
 } from "lucide-react";
 
 // Every icon on the site is drawn at this size and weight.

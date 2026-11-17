@@ -1,12 +1,12 @@
 import { ogContentType, ogImage, ogSize } from "@/lib/og";
-import { formatDate, getPost, getPosts } from "@/lib/posts";
+import { formatDate, getPost, postParams } from "@/lib/posts";
 
 export const alt = "Post title and date";
 export const size = ogSize;
 export const contentType = ogContentType;
 
 export function generateStaticParams() {
-  return getPosts().map((post) => ({ slug: post.slug }));
+  return postParams();
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

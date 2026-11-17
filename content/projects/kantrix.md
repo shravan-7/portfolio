@@ -5,18 +5,18 @@ year: 2025
 role: Solo developer
 # Lower numbers come first. The first three appear on the home page.
 order: 3
-stack: [Nuxt 3, Vue.js, TypeScript, FastAPI, PostgreSQL, Redis, Docker]
+stack: [Nuxt 3, Vue.js, TypeScript, Python, FastAPI, PostgreSQL, Redis, Docker]
 # What you built in each layer. Leave a layer empty if it was not your part.
 built:
   interface: A Nuxt 3 and TypeScript board with drag and drop, keyboard shortcuts, Pinia state and live updates over Socket.IO.
   api: A FastAPI service with endpoints for authentication, workspaces, lanes, tasks, categories and activity, plus a WebSocket layer.
   data: PostgreSQL models for users, workspaces, lanes, tasks, categories and activity, with Alembic migrations.
   infra: Dockerfiles for the frontend and backend, and a Docker Compose setup for PostgreSQL and Redis.
-# To add a main screenshot, put the file in public/projects/ and add:
-# image:
-#   src: /projects/file-name.png
-#   alt: What the screenshot shows.
-#   caption: An optional caption.
+# The main screenshot. This one is a placeholder: put the real file in
+# public/projects/, point src at it and describe it in alt.
+image:
+  src: /projects/kantrix.svg
+  alt: Placeholder for a screenshot of Kantrix.
 liveUrl:
 repoUrl: https://github.com/shravan-7/Kantrix
 ---

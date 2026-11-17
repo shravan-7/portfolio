@@ -5,18 +5,18 @@ year: 2024
 role: Intern, Ardelis Technologies
 # Lower numbers come first. The first three appear on the home page.
 order: 2
-stack: [Flask, Vue.js, PostgreSQL]
+stack: [Python, Flask, Vue.js, PostgreSQL]
 # What you built in each layer. Leave a layer empty if it was not your part.
 built:
   interface: Vue.js screens for music releases, artist profiles and industry contacts.
   api: A RESTful Flask API for artist and release data, with contract generation and secure file upload.
   data: PostgreSQL storage for releases, artists and contacts.
-  infra:
-# To add a main screenshot, put the file in public/projects/ and add:
-# image:
-#   src: /projects/file-name.png
-#   alt: What the screenshot shows.
-#   caption: An optional caption.
+  infra: Deployment and environment setup for the platform.
+# The main screenshot. This one is a placeholder: put the real file in
+# public/projects/, point src at it and describe it in alt.
+image:
+  src: /projects/arthead.svg
+  alt: Placeholder for a screenshot of Arthead.
 liveUrl:
 repoUrl:
 ---

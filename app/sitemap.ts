@@ -3,6 +3,8 @@ import { site } from "@/content/site";
 import { getPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   if (site.url.includes("example.com")) {
     console.warn(
@@ -14,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "",
     "/projects",
-    ...(posts.length > 0 ? ["/blog"] : []),
+    "/blog",
     "/about",
     "/resume",
     "/contact",

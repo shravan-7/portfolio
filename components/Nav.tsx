@@ -11,8 +11,7 @@ const LINKS = [
   { href: "/resume", label: "Résumé" },
 ];
 
-// The Blog link only shows once something is published.
-export function Nav({ blog }: { blog: boolean }) {
+export function Nav() {
   const pathname = usePathname();
   const nav = useRef<HTMLElement>(null);
 
@@ -39,7 +38,7 @@ export function Nav({ blog }: { blog: boolean }) {
   return (
     <>
       <nav aria-label="Main" ref={nav}>
-        {LINKS.filter((link) => blog || link.href !== "/blog").map((link) => (
+        {LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}

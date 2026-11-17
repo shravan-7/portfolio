@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers. The link preview images are written
+# without a file extension, so name their type here.
+/opengraph-image
+  Content-Type: image/png
+/projects/*/opengraph-image
+  Content-Type: image/png
+/blog/*/opengraph-image
+  Content-Type: image/png

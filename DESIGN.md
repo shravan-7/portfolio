@@ -238,7 +238,7 @@ A near-black with a faint green cast, a ramp of gray-greens that share its hue, 
 
 ### Neutral
 - **Ground** (`ground`): the page, the header bar, the browser theme colour, the link preview card.
-- **Raised** (`raised`): the background of code blocks, inline code and the Copy button, and the bed behind a project screenshot or prose figure while it loads. No panel, row or section uses it.
+- **Raised** (`raised`): the background of code blocks, inline code and the Copy button, the bed behind a project screenshot or prose figure while it loads, and the frame of the placeholder screenshots. No panel, row or section uses it.
 - **Line** (`line`): every hairline rule: header and footer borders, row and pair dividers, the rail's top rule on narrow screens, code and image borders.
 - **Line Strong** (`line-strong`): the ghost button border, the hollow ring of an unbuilt layer, the blockquote rule, résumé list markers, the scrollbar thumb.
 - **Text** (`text`): headings, body copy, row titles, built-layer labels, values in the rail and in pairs, the availability line.
@@ -335,7 +335,7 @@ Solid and plain; the lime button is the loudest object on any page.
 - **Copy:** see Code.
 
 ### Navigation
-- **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face, the page links, then the small Contact button. The Blog link appears only when a post is published.
+- **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face, the page links, then the small Contact button. The Blog link always shows; the blog index says when nothing is published yet.
 - **Links:** muted, 0.9375rem, no underline; text colour on hover. The current section's link is the text colour.
 - **Sliding underline:** one 2px lime line sits under the current link and slides to the new one on navigation (0.45s on the system ease-out), fading in over 0.2s; it is positioned a frame before it is shown so it never slides in from the edge, and it follows resizes. Without scripts each current link carries its own 2px lime bottom border instead.
 - **Mobile:** not sticky; links wrap to a full-width second line, spread evenly, 2.75rem tall.
@@ -347,6 +347,7 @@ The site's unit of content, used for projects and posts. The whole row is one li
 - **Structure:** a list opened by a top hairline; each row closes with a bottom hairline. A muted meta cell (year or date) in a 7.5rem column, then a display-face title over a muted one-sentence summary (max 34rem). Post rows add a muted reading-time note in the label size.
 - **Hover / Focus:** the row's bottom rule and its title turn lime, and an arrow beside the title fades in while sliding 0.375rem into place. Colour over 0.2s, the slide over 0.25s.
 - **Empty:** a single muted sentence between two hairlines.
+- **Filter:** above the project rows (and the post rows, once posts use two or more topics), a wrapping row of toggle buttons, "All" first and then each technology used by two or more projects, most common first. Each toggle is 2.375rem tall (2.75rem at 40rem and below), 0.875rem side padding, 0.375rem corners, a 1px line border, muted 500-weight label at 0.9375rem; hover lifts the border to line-strong and the label to text; the pressed toggle takes a lime border and label. A muted "N of M projects" count with tabular numerals sits at the right and is announced politely. Filtered-out rows are hidden; rows that return fade in over 0.35s. The choice is kept in the address (`?stack=`, `?tag=`). Without scripts every row shows.
 
 ### Layer marks (signature)
 - **In a row:** four labels in a line (Interface, API, Data, Infra) at 0.9375rem, each led by a 0.5rem dot. Built: lime dot, text-colour label. Not built: hollow ring, muted label. Each carries a hidden "Built:" or "Not built:" prefix for assistive tech.
@@ -359,7 +360,8 @@ The site's unit of content, used for projects and posts. The whole row is one li
 - **Résumé entry:** a muted period in an 11rem column, then an h3 and a muted bulleted list or line, opened by a top hairline.
 - **Side rail:** stacked groups 1.5rem apart, left-aligned: an optional button, a definition list with a muted term over a text-colour value (1.125rem between pairs), a location line with a map pin, and icon links. On the contact page the same groups sit under the email button in a single column opened by a hairline.
 - **Icon links:** a 16px icon and a label, stacked in a column with 0.75rem between them (in a row with 1.5rem in the footer). The icon is muted and the label inherits; both turn lime on hover. Used for Email, GitHub, LinkedIn, Résumé, "Visit the product" (arrow up-right) and "Read the code" (GitHub).
-- **Meta lines:** the hero's location and availability line and a post's date and reading time are wrapping lines of muted label text, each item optionally led by an icon; availability is the text colour.
+- **On this page:** a table of contents at the foot of the side rail on project pages, and under the meta line on posts (max 42rem). Shown when there are three or more sections. A muted "On this page" label over an ordered list opened by a 1px line on its left; each link is muted, 0.3125rem vertical padding (a 2.75rem tap height on phones), 1rem in from the line. Hover turns the label text colour; the section being read takes a 1px lime segment over the line and a text-colour label. Headings it links to are kept 6.5rem below the sticky header.
+- **Meta lines:** the hero's location and availability line and a post's date, reading time and topics (led by a tag icon) are wrapping lines of muted label text, each item optionally led by an icon; availability is the text colour.
 
 ### Text links
 - **More / Back:** muted 0.9375rem label with an arrow; on hover the label turns lime and the arrow slides 0.25rem in its direction of travel. Back uses the same arrow rotated. The RSS link on the blog index is a More link led by the RSS icon.

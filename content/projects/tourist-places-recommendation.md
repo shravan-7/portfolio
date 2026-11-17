@@ -12,11 +12,11 @@ built:
   api: A Django application with a hybrid recommender written with scikit-learn and pandas.
   data: MySQL for application data, with place and rating datasets feeding the recommender.
   infra: Deployed on Render.
-# To add a main screenshot, put the file in public/projects/ and add:
-# image:
-#   src: /projects/file-name.png
-#   alt: What the screenshot shows.
-#   caption: An optional caption.
+# The main screenshot. This one is a placeholder: put the real file in
+# public/projects/, point src at it and describe it in alt.
+image:
+  src: /projects/tourist-places-recommendation.svg
+  alt: Placeholder for a screenshot of the Tourist Places Recommendation System.
 liveUrl: https://tpr-flub.onrender.com
 repoUrl: https://github.com/shravan-7/TPR
 ---

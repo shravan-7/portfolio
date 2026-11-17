@@ -789,6 +789,106 @@ pre {
   margin-top: 1.25rem;
 }
 
+/* Filter: one tag at a time narrows the rows below it. */
+
+.page > .filtered {
+  margin-top: 3rem;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-tags button {
+  min-height: 2.375rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--muted);
+  font: 500 0.9375rem/1 var(--font-sans), system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.filter-tags button:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.filter-tags button[aria-pressed="true"] {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.filter-count {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rows that return after a filter change fade back in. */
+.filtered[data-touched] .rows > li:not([hidden]) {
+  animation: arrive 0.35s var(--ease) both;
+}
+
+/* On this page */
+
+.toc {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.toc ol {
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
+.toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.3125rem 0 0.3125rem 1rem;
+  border-left: 1px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.toc a:hover {
+  color: var(--text);
+}
+
+.toc a[aria-current] {
+  border-left-color: var(--lime);
+  color: var(--text);
+}
+
+.post .toc {
+  max-width: 42rem;
+  margin-top: 2.5rem;
+}
+
+.prose [id],
+.part > h2 {
+  scroll-margin-top: 6.5rem;
+}
+
 .layers {
   border-top: 1px solid var(--line);
 }
@@ -1142,8 +1242,13 @@ pre {
   .more,
   .back,
   .links a,
-  .copy {
+  .copy,
+  .filter-tags button {
     min-height: 2.75rem;
+  }
+
+  .toc a {
+    padding-block: 0.6875rem;
   }
 
   .top-name {

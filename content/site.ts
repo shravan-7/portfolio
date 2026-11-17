@@ -19,7 +19,8 @@ export type Job = {
 
 export const site = {
   // The address the site is published at. Used for the sitemap and RSS feed.
-  url: "https://example.com",
+  // Change it when a custom domain is added in Cloudflare Pages.
+  url: "https://csshravankumar.pages.dev",
   name: "C S Shravan Kumar",
   role: "Full-stack developer",
   pitch:

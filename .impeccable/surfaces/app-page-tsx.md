@@ -9,11 +9,11 @@ related_targets: ["app/layout.tsx"]
 
 Scope: `app/page.tsx` and the shared shell in `app/layout.tsx`; inner pages (`/projects`, `/projects/[slug]`, `/blog`, `/blog/[slug]`, `/about`, `/resume`, `/contact`) inherit this world. Visitor mode: Persuade on the home page; Read on blog posts, project pages, about and résumé.
 
-Audience and job: hiring managers screening for a full-stack / product role. Action: contact the owner. Proof: project pages that state which layers of the stack the owner built. Constraints: profile and project content is real, taken from the owner's résumé and GitHub repositories (`content/site.ts`, `content/projects/`); nothing may be invented. The one sample post in `content/posts/` is a draft and is not published; the Blog link and the home page's writing section appear only once a post is published.
+Audience and job: hiring managers screening for a full-stack / product role. Action: contact the owner. Proof: project pages that state which layers of the stack the owner built. Constraints: profile and project content is real, taken from the owner's résumé and GitHub repositories (`content/site.ts`, `content/projects/`); nothing may be invented. The one sample post in `content/posts/` is a draft and is not published; the Blog link always shows (the owner's call), and the home page's writing section and the RSS link appear only once a post is published.
 
 History: an earlier interactive "live request" opening was built and then removed at the owner's request ("Remove it": "Replace it with a clean, standard professional hero") in favour of a multi-page professional portfolio.
 
-Unresolved: deploy target and domain (`site.url` is still a placeholder), project screenshots, a first real post, and the owner's confirmation of which layers were theirs on Arthead and the Dynamic Form Generator.
+Unresolved: a custom domain (the site is at `csshravankumar.pages.dev`), real project screenshots (placeholders ship until the owner replaces them), a first real post, and the wording of Arthead's infra line, which the owner confirmed but did not describe.
 
 ## Direction contract
 

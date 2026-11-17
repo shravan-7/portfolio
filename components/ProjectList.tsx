@@ -8,7 +8,7 @@ export function ProjectList({ projects, lit = false }: { projects: Project[]; li
   return (
     <ul className="rows">
       {projects.map((project, row) => (
-        <li key={project.slug}>
+        <li key={project.slug} data-tags={project.stack.join("|")}>
           <Link className="row project-row" href={`/projects/${project.slug}`}>
             <span className="row-meta">{project.year}</span>
             <span className="row-main">

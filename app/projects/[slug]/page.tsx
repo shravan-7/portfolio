@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LAYERS } from "@/content/site";
-import { renderMarkdown } from "@/lib/markdown";
+import { outline, renderMarkdown } from "@/lib/markdown";
 import { getProjects } from "@/lib/projects";
 import { Arrow } from "@/components/Arrow";
 import { ArrowUpRight, GithubIcon, ICON } from "@/components/icons";
 import { NextLink } from "@/components/NextLink";
 import { Prose } from "@/components/Prose";
+import { Toc } from "@/components/Toc";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,6 +31,7 @@ export default async function ProjectPage({ params }: Props) {
   if (index === -1) notFound();
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const sections = [{ id: "what-i-built", text: "What I built" }, ...outline(project.markdown)];
 
   return (
     <article className="page">
@@ -43,7 +45,7 @@ export default async function ProjectPage({ params }: Props) {
       {project.image && (
         <figure className="shot">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={project.image.src} alt={project.image.alt} width={1600} height={1000} />
+          <img src={project.image.src} alt={project.image.alt} width={1600} height={1000} loading="lazy" />
           {project.image.caption && <figcaption>{project.image.caption}</figcaption>}
         </figure>
       )}
@@ -51,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="split facts-first">
         <div>
           <section className="part">
-            <h2>What I built</h2>
+            <h2 id="what-i-built">What I built</h2>
             <ul className="layers" data-lit="" style={{ "--lit-base": "0.4s" } as React.CSSProperties}>
               {LAYERS.map((layer) => {
                 const built = project.built[layer.id];
@@ -105,6 +107,7 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </ul>
           )}
+          {sections.length >= 3 && <Toc entries={sections} />}
         </aside>
       </div>
 

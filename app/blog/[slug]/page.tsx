@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatDate, getPost, getPosts } from "@/lib/posts";
-import { renderMarkdown } from "@/lib/markdown";
+import { formatDate, getPost, getPosts, postParams } from "@/lib/posts";
+import { outline, renderMarkdown } from "@/lib/markdown";
 import { Arrow } from "@/components/Arrow";
-import { Clock, ICON } from "@/components/icons";
+import { Clock, ICON, Tag } from "@/components/icons";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
 import { NextLink } from "@/components/NextLink";
 import { Prose } from "@/components/Prose";
+import { Toc } from "@/components/Toc";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getPosts().map((post) => ({ slug: post.slug }));
+  return postParams();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -31,6 +32,7 @@ export default async function PostPage({ params }: Props) {
   if (index === -1) notFound();
   const post = posts[index];
   const older = posts[index + 1];
+  const sections = outline(post.markdown);
 
   return (
     <article className="page post">
@@ -45,7 +47,14 @@ export default async function PostPage({ params }: Props) {
           <Clock {...ICON} />
           {post.minutes} min read
         </span>
+        {post.tags.length > 0 && (
+          <span>
+            <Tag {...ICON} />
+            {post.tags.join(", ")}
+          </span>
+        )}
       </p>
+      {sections.length >= 3 && <Toc entries={sections} />}
       <Prose html={await renderMarkdown(post.markdown)} />
       <JsonLd
         data={{

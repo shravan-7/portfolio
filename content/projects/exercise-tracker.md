@@ -5,18 +5,18 @@ year: 2024
 role: Solo developer
 # Lower numbers come first. The first three appear on the home page.
 order: 4
-stack: [React, TailwindCSS, Django, Django REST Framework, PostgreSQL, Celery]
+stack: [React, TailwindCSS, Python, Django, Django REST Framework, PostgreSQL, Celery]
 # What you built in each layer. Leave a layer empty if it was not your part.
 built:
   interface: A responsive React and TailwindCSS interface with a personal dashboard, an exercise library and progress charts, for mobile and desktop.
   api: A Django REST Framework API with user authentication, workout routines and workout tracking.
   data: PostgreSQL storage for users, routines, exercises and completed workouts.
   infra: Frontend and backend deployed on Render.
-# To add a main screenshot, put the file in public/projects/ and add:
-# image:
-#   src: /projects/file-name.png
-#   alt: What the screenshot shows.
-#   caption: An optional caption.
+# The main screenshot. This one is a placeholder: put the real file in
+# public/projects/, point src at it and describe it in alt.
+image:
+  src: /projects/exercise-tracker.svg
+  alt: Placeholder for a screenshot of Exercise Tracker.
 liveUrl: https://exercise-tracker-frontend-ke24.onrender.com
 repoUrl: https://github.com/shravan-7/exercise_tracker
 ---

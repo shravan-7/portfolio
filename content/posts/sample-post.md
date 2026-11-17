@@ -2,6 +2,8 @@
 title: Sample post title
 date: 2026-11-01
 summary: One sentence that tells a reader what this post covers and why it is worth their time.
+# Optional topics. Once posts use two or more, the blog page can filter by them.
+tags: [Writing]
 # A draft is not published anywhere. Remove this line when the post is ready.
 draft: true
 ---
@@ -29,4 +31,4 @@ export function greet(name: string) {
 
 ## Front matter
 
-Each post starts with three fields: `title`, `date` in `YYYY-MM-DD` form, and a one-sentence `summary`. Posts are listed newest first. Add `draft: true` to keep a post off the site while you work on it.
+Each post starts with three fields: `title`, `date` in `YYYY-MM-DD` form, and a one-sentence `summary`. Optional `tags` name its topics. Posts are listed newest first. Add `draft: true` to keep a post off the site while you work on it.

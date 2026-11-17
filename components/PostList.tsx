@@ -9,7 +9,7 @@ export function PostList({ posts }: { posts: Post[] }) {
   return (
     <ul className="rows">
       {posts.map((post) => (
-        <li key={post.slug}>
+        <li key={post.slug} data-tags={post.tags.join("|")}>
           <Link className="row" href={`/blog/${post.slug}`}>
             <time className="row-meta" dateTime={post.date}>
               {formatDate(post.date)}

@@ -11,6 +11,7 @@ export type Post = {
   date: string;
   summary: string;
   minutes: number;
+  tags: string[];
   draft: boolean;
   markdown: string;
 };
@@ -27,6 +28,7 @@ function readPost(file: string): Post {
     date: new Date(data.date).toISOString().slice(0, 10),
     summary: String(data.summary ?? ""),
     minutes: readingMinutes(content),
+    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     draft: data.draft === true,
     markdown: content,
   };
@@ -40,6 +42,13 @@ export function getPosts(): Post[] {
     .map(readPost)
     .filter((post) => !post.draft)
     .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// Addresses to build for /blog/[slug]. A static export must build at least
+// one, so with nothing published it builds a single "not found" page.
+export function postParams() {
+  const posts = getPosts();
+  return posts.length > 0 ? posts.map((post) => ({ slug: post.slug })) : [{ slug: "none" }];
 }
 
 export function getPost(slug: string): Post | undefined {

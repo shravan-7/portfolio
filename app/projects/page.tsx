@@ -12,21 +12,21 @@ export const metadata: Metadata = {
 
 export default function Projects() {
   const projects = getProjects();
+  // Technologies shared by two or more projects; with fewer, there is nothing to filter.
+  const tags = countTags(projects.map((project) => project.stack), 2);
   return (
     <section className="page">
       <h1>Projects</h1>
       <p className="lede">
         Each project lists the four layers of the stack. The lit ones are the layers I built.
       </p>
-      <Filter
-        label="Filter by technology"
-        tags={countTags(projects.map((project) => project.stack), 2)}
-        total={projects.length}
-        plural="projects"
-        param="stack"
-      >
+      {tags.length > 0 ? (
+        <Filter label="Filter by technology" tags={tags} total={projects.length} plural="projects" param="stack">
+          <ProjectList projects={projects} lit />
+        </Filter>
+      ) : (
         <ProjectList projects={projects} lit />
-      </Filter>
+      )}
     </section>
   );
 }

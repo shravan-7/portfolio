@@ -13,7 +13,7 @@ Audience and job: hiring managers screening for a full-stack / product role. Act
 
 History: an earlier interactive "live request" opening was built and then removed at the owner's request ("Remove it": "Replace it with a clean, standard professional hero") in favour of a multi-page professional portfolio.
 
-Unresolved: a custom domain (the site is at `csshravankumar.pages.dev`), real project screenshots (placeholders ship until the owner replaces them), a first real post, and the wording of Arthead's infra line, which the owner confirmed but did not describe.
+Unresolved: a custom domain (the site is at `csshravankumar.pages.dev`), real project screenshots (placeholders ship until the owner replaces them), and a first real post. The site shows a single project, Vaultly, at the owner's request.
 
 ## Direction contract
 

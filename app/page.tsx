@@ -9,6 +9,7 @@ import { ProjectList } from "@/components/ProjectList";
 import { PostList } from "@/components/PostList";
 
 export default function Home() {
+  const projects = getProjects();
   const posts = getPosts().slice(0, 3);
 
   return (
@@ -37,12 +38,14 @@ export default function Home() {
 
       <section className="block">
         <div className="block-head">
-          <h2>Selected projects</h2>
-          <Link className="more" href="/projects">
-            All projects <Arrow />
-          </Link>
+          <h2>{projects.length === 1 ? "Featured project" : "Selected projects"}</h2>
+          {projects.length > 3 && (
+            <Link className="more" href="/projects">
+              All projects <Arrow />
+            </Link>
+          )}
         </div>
-        <ProjectList projects={getProjects().slice(0, 3)} lit />
+        <ProjectList projects={projects.slice(0, 3)} lit />
       </section>
 
       <section className="block">

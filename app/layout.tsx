@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Funnel_Display, Funnel_Sans, Martian_Mono } from "next/font/google";
 import { site } from "@/content/site";
+import { getPosts } from "@/lib/posts";
 import { Nav } from "@/components/Nav";
 import { LitStack } from "@/components/LitStack";
+import { JsonLd } from "@/components/JsonLd";
 import { ContactLinks } from "@/components/ContactLinks";
 import "./globals.css";
 
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   openGraph: { type: "website", siteName: site.name },
   twitter: { card: "summary_large_image" },
+  alternates: { canonical: "./", types: { "application/rss+xml": "/feed.xml" } },
   title: { default: `${site.name}, ${site.role.toLowerCase()}`, template: `%s | ${site.name}` },
   description: `${site.name} is a ${site.role.toLowerCase()}. ${site.pitch}`,
 };
@@ -32,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link className="top-name" href="/">
             {site.name}
           </Link>
-          <Nav />
+          <Nav blog={getPosts().length > 0} />
         </header>
 
         <main id="main">{children}</main>
@@ -44,6 +47,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ContactLinks />
         </footer>
         <LitStack />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: site.name,
+            jobTitle: site.role,
+            description: site.pitch,
+            url: site.url,
+            email: `mailto:${site.email}`,
+            sameAs: [site.github, site.linkedin],
+          }}
+        />
       </body>
     </html>
   );

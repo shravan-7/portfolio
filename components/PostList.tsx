@@ -4,7 +4,7 @@ import { Arrow } from "@/components/Arrow";
 
 export function PostList({ posts }: { posts: Post[] }) {
   if (posts.length === 0) {
-    return <p className="empty">No posts yet. Add a Markdown file to content/posts/ to publish one.</p>;
+    return <p className="empty">Nothing published yet.</p>;
   }
   return (
     <ul className="rows">

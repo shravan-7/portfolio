@@ -41,7 +41,7 @@ export default function Home() {
             All projects <Arrow />
           </Link>
         </div>
-        <ProjectList projects={getProjects().slice(0, 3)} />
+        <ProjectList projects={getProjects().slice(0, 3)} lit />
       </section>
 
       <section className="block">
@@ -61,15 +61,17 @@ export default function Home() {
         </dl>
       </section>
 
-      <section className="block">
-        <div className="block-head">
-          <h2>Recent writing</h2>
-          <Link className="more" href="/blog">
-            All posts <Arrow />
-          </Link>
-        </div>
-        <PostList posts={posts} />
-      </section>
+      {posts.length > 0 && (
+        <section className="block">
+          <div className="block-head">
+            <h2>Recent writing</h2>
+            <Link className="more" href="/blog">
+              All posts <Arrow />
+            </Link>
+          </div>
+          <PostList posts={posts} />
+        </section>
+      )}
 
       <section className="block close">
         <h2>Hiring for a full-stack role?</h2>

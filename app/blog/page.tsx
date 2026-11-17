@@ -7,19 +7,21 @@ import { ICON, Rss } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Blog",
   description: `Writing by ${site.name} on building software.`,
-  alternates: { types: { "application/rss+xml": "/feed.xml" } },
 };
 
 export default function Blog() {
+  const posts = getPosts();
   return (
     <section className="page">
       <h1>Blog</h1>
       <p className="lede">Notes on building software, newest first.</p>
-      <a className="more feed" href="/feed.xml">
-        <Rss {...ICON} />
-        RSS feed
-      </a>
-      <PostList posts={getPosts()} />
+      {posts.length > 0 && (
+        <a className="more feed" href="/feed.xml">
+          <Rss {...ICON} />
+          RSS feed
+        </a>
+      )}
+      <PostList posts={posts} />
     </section>
   );
 }

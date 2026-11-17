@@ -2,6 +2,8 @@
 title: Sample post title
 date: 2026-11-01
 summary: One sentence that tells a reader what this post covers and why it is worth their time.
+# A draft is not published anywhere. Remove this line when the post is ready.
+draft: true
 ---
 
 This is a sample post. Replace this file, or add more `.md` files beside it in `content/posts/`. The file name becomes the address, so `my-first-post.md` appears at `/blog/my-first-post`.
@@ -27,4 +29,4 @@ export function greet(name: string) {
 
 ## Front matter
 
-Each post starts with three fields: `title`, `date` in `YYYY-MM-DD` form, and a one-sentence `summary`. Posts are listed newest first.
+Each post starts with three fields: `title`, `date` in `YYYY-MM-DD` form, and a one-sentence `summary`. Posts are listed newest first. Add `draft: true` to keep a post off the site while you work on it.

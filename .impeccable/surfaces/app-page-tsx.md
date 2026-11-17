@@ -9,11 +9,11 @@ related_targets: ["app/layout.tsx"]
 
 Scope: `app/page.tsx` and the shared shell in `app/layout.tsx`; inner pages (`/projects`, `/projects/[slug]`, `/blog`, `/blog/[slug]`, `/about`, `/resume`, `/contact`) inherit this world. Visitor mode: Persuade on the home page; Read on blog posts, project pages, about and résumé.
 
-Audience and job: hiring managers screening for a full-stack / product role. Action: contact the owner. Proof: project pages that state which layers of the stack the owner built. Constraints: all content in `content/site.ts` and `content/posts/` is sample text the owner will replace; the owner asked for it to appear unmarked, with no banner.
+Audience and job: hiring managers screening for a full-stack / product role. Action: contact the owner. Proof: project pages that state which layers of the stack the owner built. Constraints: profile and project content is real, taken from the owner's résumé and GitHub repositories (`content/site.ts`, `content/projects/`); nothing may be invented. The one sample post in `content/posts/` is a draft and is not published; the Blog link and the home page's writing section appear only once a post is published.
 
 History: an earlier interactive "live request" opening was built and then removed at the owner's request ("Remove it": "Replace it with a clean, standard professional hero") in favour of a multi-page professional portfolio.
 
-Unresolved: owner name, real projects, posts, email, GitHub and LinkedIn URLs, résumé PDF, deploy target.
+Unresolved: deploy target and domain (`site.url` is still a placeholder), project screenshots, a first real post, and the owner's confirmation of which layers were theirs on Arthead and the Dynamic Form Generator.
 
 ## Direction contract
 
@@ -27,6 +27,6 @@ FIRST VIEWPORT: Sticky header with name, four page links and a Contact button. T
 
 FORM: seed: none (pinned). "Remove it" / "Replace it with a clean, standard professional hero"; "it should be professional software engineer portfolio website"; "separate dedicated page ... like blogs and other pages"; "Darker, sleeker mood"; "One vivid accent" / "Electric lime".
 
-Signature interaction: a row's rule turns lime and its title gains an arrow on hover and focus. Motion grammar: colour and short translations only, ease-out, nothing on scroll.
+Signature interaction: a row's rule turns lime and its title gains an arrow on hover and focus. Motion grammar (amended with the owner's approval): colour and short translations, ease-out. The layer dots light in stack order, on arrival for the first list and on scroll for lists below; the nav underline slides between sections; pages fade in; the home hero settles line by line. Reduced motion keeps fades only.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

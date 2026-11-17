@@ -3,10 +3,11 @@ import type { Project } from "@/lib/projects";
 import { Arrow } from "@/components/Arrow";
 import { LayerMarks } from "@/components/LayerMarks";
 
-export function ProjectList({ projects }: { projects: Project[] }) {
+// `lit` lights the layer marks row by row as the page arrives.
+export function ProjectList({ projects, lit = false }: { projects: Project[]; lit?: boolean }) {
   return (
     <ul className="rows">
-      {projects.map((project) => (
+      {projects.map((project, row) => (
         <li key={project.slug}>
           <Link className="row project-row" href={`/projects/${project.slug}`}>
             <span className="row-meta">{project.year}</span>
@@ -17,7 +18,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               </strong>
               <span>{project.summary}</span>
             </span>
-            <LayerMarks project={project} />
+            <LayerMarks project={project} litAfter={lit ? 0.4 + row * 0.08 : undefined} />
           </Link>
         </li>
       ))}

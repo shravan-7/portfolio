@@ -2,9 +2,14 @@ import { LAYERS } from "@/content/site";
 import type { Project } from "@/lib/projects";
 
 // The four layers of the stack, with the ones built on this project lit.
-export function LayerMarks({ project }: { project: Project }) {
+// `litAfter` plays the lighting sequence on arrival, after that many seconds.
+export function LayerMarks({ project, litAfter }: { project: Project; litAfter?: number }) {
+  const arrival =
+    litAfter === undefined
+      ? {}
+      : { "data-lit": "", style: { "--lit-base": `${litAfter}s` } as React.CSSProperties };
   return (
-    <ul className="marks">
+    <ul className="marks" {...arrival}>
       {LAYERS.map((layer) => {
         const built = project.built[layer.id] !== null;
         return (

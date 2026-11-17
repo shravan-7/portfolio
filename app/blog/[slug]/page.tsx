@@ -5,6 +5,9 @@ import { formatDate, getPost, getPosts } from "@/lib/posts";
 import { renderMarkdown } from "@/lib/markdown";
 import { Arrow } from "@/components/Arrow";
 import { Clock, ICON } from "@/components/icons";
+import { site } from "@/content/site";
+import { JsonLd } from "@/components/JsonLd";
+import { NextLink } from "@/components/NextLink";
 import { Prose } from "@/components/Prose";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -44,12 +47,19 @@ export default async function PostPage({ params }: Props) {
         </span>
       </p>
       <Prose html={await renderMarkdown(post.markdown)} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.summary,
+          datePublished: post.date,
+          url: `${site.url}/blog/${post.slug}`,
+          author: { "@type": "Person", name: site.name, url: site.url },
+        }}
+      />
       {older && (
-        <Link className="next" href={`/blog/${older.slug}`}>
-          <span>Next:</span>
-          {older.title}
-          <Arrow />
-        </Link>
+        <NextLink href={`/blog/${older.slug}`} title={older.title} />
       )}
     </article>
   );

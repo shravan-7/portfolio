@@ -15,7 +15,7 @@ export default function Projects() {
       <p className="lede">
         Each project lists the four layers of the stack. The lit ones are the layers I built.
       </p>
-      <ProjectList projects={getProjects()} />
+      <ProjectList projects={getProjects()} lit />
     </section>
   );
 }

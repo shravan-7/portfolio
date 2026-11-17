@@ -64,6 +64,7 @@ h3 {
   letter-spacing: -0.01em;
   line-height: 1.05;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 h1 {
@@ -87,6 +88,12 @@ ol,
 dl,
 dd {
   margin: 0;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 ul,
@@ -392,7 +399,7 @@ pre {
 [data-lit] .built::before,
 .pairs[data-lit] dt,
 .pairs[data-lit] dt::before {
-  animation: 0.6s var(--ease) calc(var(--i, 0) * 0.11s) backwards;
+  animation: 0.6s var(--ease) calc(var(--lit-base, 0s) + var(--i, 0) * 0.11s) backwards;
 }
 
 [data-lit] .built,
@@ -608,7 +615,8 @@ pre {
 }
 
 .page > .rows,
-.page > .pairs {
+.page > .pairs,
+.page > .empty {
   margin-top: 3rem;
 }
 
@@ -661,8 +669,6 @@ pre {
   gap: 1.5rem;
   justify-items: start;
   margin-top: clamp(3rem, 7vh, 4.5rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9375rem;
 }
@@ -841,9 +847,16 @@ pre {
     border-color 0.2s var(--ease);
 }
 
-.next span {
+.next > span:first-child {
   color: var(--muted);
   font-weight: 400;
+}
+
+.next-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
 }
 
 .next:hover,
@@ -865,10 +878,17 @@ pre {
 
 .entry {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 11rem minmax(0, 1fr);
   gap: 0.25rem 1.5rem;
   padding: 1.25rem 0;
   border-top: 1px solid var(--line);
+}
+
+/* On the résumé the skills share the entries' first column. */
+@media (min-width: 40.0625rem) {
+  .resume .pairs div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
 }
 
 .entry-when {
@@ -971,6 +991,11 @@ pre {
 .prose pre {
   margin: 0;
   padding: 1.125rem 1.25rem;
+}
+
+/* The copy button sits in its own strip above the first line. */
+.prose .code pre {
+  padding-top: 3rem;
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
@@ -1065,6 +1090,16 @@ pre {
     position: static;
     width: 100%;
     max-width: 46rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* On a project page the facts and links come before the write-up. */
+  .facts-first .side {
+    order: -1;
+    margin-top: 2.5rem;
+    padding-top: 0;
+    border-top: 0;
   }
 }
 
@@ -1102,6 +1137,28 @@ pre {
     min-height: 2.75rem;
   }
 
+  /* Text links get a full-height tap target on phones. */
+  .top-name,
+  .more,
+  .back,
+  .links a,
+  .copy {
+    min-height: 2.75rem;
+  }
+
+  .top-name {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .back {
+    margin-bottom: 0.5rem;
+  }
+
+  .links {
+    gap: 0.125rem;
+  }
+
   .row,
   .project-row,
   .pairs div,
@@ -1122,10 +1179,12 @@ pre {
   .layers li span {
     grid-column: 2;
   }
+}
 
-  /* Keep the copy button clear of the first line of code. */
-  .code pre {
-    padding-top: 3rem;
+/* The smallest phones: keep a long word in a page title on one line. */
+@media (max-width: 22.5rem) {
+  h1 {
+    font-size: 2rem;
   }
 }
 
@@ -1137,7 +1196,8 @@ pre {
   }
 
   /* Keep the fades, drop the movement. */
-  .hero > * {
+  .hero > *,
+  .hero > :nth-child(n) {
     animation-name: arrive;
     animation-delay: 0s;
   }

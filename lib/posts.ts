@@ -11,6 +11,7 @@ export type Post = {
   date: string;
   summary: string;
   minutes: number;
+  draft: boolean;
   markdown: string;
 };
 
@@ -26,15 +27,18 @@ function readPost(file: string): Post {
     date: new Date(data.date).toISOString().slice(0, 10),
     summary: String(data.summary ?? ""),
     minutes: readingMinutes(content),
+    draft: data.draft === true,
     markdown: content,
   };
 }
 
+// Published posts, newest first. A post with `draft: true` is left out everywhere.
 export function getPosts(): Post[] {
   return fs
     .readdirSync(POSTS_DIR)
     .filter((file) => file.endsWith(".md"))
     .map(readPost)
+    .filter((post) => !post.draft)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 

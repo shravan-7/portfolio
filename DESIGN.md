@@ -1,6 +1,6 @@
 ---
 name: Portfolio
-description: A dark, ruled-row engineering portfolio with one electric lime accent.
+description: A dark, ruled-row engineering portfolio with one electric lime accent and layer dots that light in stack order.
 colors:
   lime: "#c6ff3d"
   lime-ink: "#10140a"
@@ -10,6 +10,9 @@ colors:
   line-strong: "#4a5246"
   text: "#ecefe8"
   muted: "#a3ab9c"
+  code-string: "#d9ee9c"
+  code-parameter: "#c8cfc0"
+  code-comment: "#8b9385"
 typography:
   display:
     fontFamily: "Funnel Display, system-ui, sans-serif"
@@ -23,12 +26,29 @@ typography:
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.01em"
+  headline-narrow:
+    fontFamily: "Funnel Display, system-ui, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "-0.01em"
+  closing-title:
+    fontFamily: "Funnel Display, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.5vw, 3rem)"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "-0.005em"
   title:
     fontFamily: "Funnel Display, system-ui, sans-serif"
     fontSize: "clamp(1.5rem, 2.6vw, 2rem)"
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.005em"
+  next:
+    fontFamily: "Funnel Display, system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1.2
   row-title:
     fontFamily: "Funnel Display, system-ui, sans-serif"
     fontSize: "1.3125rem"
@@ -40,24 +60,29 @@ typography:
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "0em"
+  wordmark:
+    fontFamily: "Funnel Display, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1.2
+  hero-pitch:
+    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontSize: "clamp(1.1875rem, 2vw, 1.3125rem)"
+    fontWeight: 400
+    lineHeight: 1.45
   lede:
     fontFamily: "Funnel Sans, system-ui, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 400
     lineHeight: 1.5
-  body:
-    fontFamily: "Funnel Sans, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
   prose:
     fontFamily: "Funnel Sans, system-ui, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.7
-  label:
+  body:
     fontFamily: "Funnel Sans, system-ui, sans-serif"
-    fontSize: "0.9375rem"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   button:
@@ -65,6 +90,11 @@ typography:
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1
+  label:
+    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.6
   code:
     fontFamily: "Martian Mono, ui-monospace, monospace"
     fontSize: "0.8125em"
@@ -78,10 +108,15 @@ rounded:
 spacing:
   gutter: "clamp(1.25rem, 5vw, 4rem)"
   page: "68rem"
+  measure: "46rem"
   control-gap: "0.75rem"
   row-y: "1.5rem"
   row-gap: "2rem"
+  pair-y: "0.9375rem"
   section: "clamp(3.5rem, 9vh, 5.5rem)"
+  part: "clamp(3rem, 7vh, 4.5rem)"
+  rail-gap: "clamp(2.5rem, 6vw, 5rem)"
+  tap: "2.75rem"
 components:
   button-primary:
     backgroundColor: "{colors.lime}"
@@ -130,12 +165,46 @@ components:
     typography: "{typography.label}"
   text-link-hover:
     textColor: "{colors.lime}"
+  icon-link:
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    height: "1.75rem"
+  icon-link-hover:
+    textColor: "{colors.lime}"
+  next-link:
+    textColor: "{colors.text}"
+    typography: "{typography.next}"
+    padding: "1.5rem 0"
+  next-link-hover:
+    textColor: "{colors.lime}"
+  layered-pair:
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    padding: "0.9375rem 0"
   code-block:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.text}"
     typography: "{typography.code}"
     rounded: "{rounded.block}"
-    padding: "1.125rem 1.25rem"
+    padding: "3rem 1.25rem 1.125rem"
+  code-inline:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.text}"
+    typography: "{typography.code}"
+    rounded: "{rounded.code}"
+    padding: "0.15em 0.4em"
+  copy-button:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.muted}"
+    typography: "{typography.label}"
+    rounded: "{rounded.code}"
+    padding: "0 0.75rem"
+    height: "2rem"
+  copy-button-hover:
+    textColor: "{colors.lime}"
+  figure-image:
+    backgroundColor: "{colors.raised}"
+    rounded: "{rounded.block}"
 ---
 
 # Design System: Portfolio
@@ -144,16 +213,19 @@ components:
 
 **Creative North Star: "The Lit Stack"**
 
-A conventional professional engineering portfolio, played straight. The page is a green-black ground with off-white type and hairline rules; a single electric lime marks what can be acted on and what was built. Nothing else is coloured. The one owned idea is the layer mark: every project states which of four stack layers (Interface, API, Data, Infra) the owner built, as a filled lime dot, against a hollow ring for a layer that was not theirs.
+A conventional professional engineering portfolio, played straight. The page is a green-black ground with off-white type and hairline rules; a single electric lime marks what can be acted on and what was built. Nothing else is coloured. The one owned idea is the layer mark: every project states which of four stack layers (Interface, API, Data, Infra) the owner built, as a filled lime dot, against a hollow ring for a layer that was not theirs. The same lit dot leads the tool lists on the home, about and résumé pages, and the link preview cards.
 
-Density is calm and list-like. Work and writing are ruled rows in a single 68rem column, not cards; inner pages are a heading, a muted lede, and ruled lists of pairs. The system is flat: no shadows, no gradients, no imagery, and one raised surface reserved for code. Motion is colour changes and translations of a quarter rem, eased out; nothing animates on scroll or on load.
+Density is calm and list-like. Work and writing are ruled rows in a single 68rem column, not cards. Reading pages (a project, about, the résumé) put a 46rem main column beside a quiet rail of facts and icon links. The system is flat: no shadows, no gradients, one raised surface reserved for code and for the bed behind an image. Icons are 16px line drawings in the muted colour, always beside a text label.
+
+Motion is small and tells the same story as the marks. Pages fade in, the home hero settles line by line, and the layer dots light one after another in stack order, once on arrival for the first list and once as each later list scrolls into view. The current-page underline in the header slides between sections. Everything else is a colour change or a quarter-rem slide of an arrow. With reduced motion the fades stay and all movement and scaling go.
 
 **Key Characteristics:**
 - Green-black ground, off-white text, gray-green hairlines.
-- One accent, electric lime, spent on actions, current location, hover and built-layer marks.
-- Ruled rows with a fixed meta column instead of cards.
-- Filled dot for built, hollow ring for not built, always paired with a text label.
+- One accent, electric lime, spent on actions, current location, hover and focus, built-layer dots, prose links and code keywords.
+- Ruled rows with a fixed meta column instead of cards; a side rail of facts beside long reading.
+- Filled dot for built, hollow ring for not built, always paired with a text label; the dots light in stack order.
 - Funnel Display for headings at weight 600, Funnel Sans for everything read, Martian Mono only inside code.
+- 16px line icons at 1.75 stroke, muted, never without a label.
 - Flat surfaces; state is shown by colour and a short slide of the arrow.
 
 ## Colors
@@ -161,21 +233,27 @@ Density is calm and list-like. Work and writing are ruled rows in a single 68rem
 A near-black with a faint green cast, a ramp of gray-greens that share its hue, and one saturated lime.
 
 ### Primary
-- **Electric Lime** (#c6ff3d): the fill of the primary button and the Contact button; the underline of the current nav item; the hover and focus colour of row titles, row rules, text links and ghost buttons; the fill of built-layer dots; links inside post prose; the focus outline; text selection.
-- **Lime Ink** (#10140a): text on a lime fill, and on the off-white fill the primary button takes on hover.
+- **Electric Lime** (`lime`): the fill of the primary button and the header's Contact button; the underline of the current nav item; the hover and focus colour of row titles, row rules, text links, icon links, the Next link, the Copy button and ghost buttons; the fill of built-layer dots; links inside prose; keywords in code; the focus outline; text selection; the skip link; the dot beside the name on link preview cards.
+- **Lime Ink** (`lime-ink`): text on a lime fill, and on the off-white fill the primary button takes on hover.
 
 ### Neutral
-- **Ground** (#0a0b0a): the page, the header bar, the browser theme colour.
-- **Raised** (#131512): the background of code blocks and inline code. No other surface uses it.
-- **Line** (#2b3029): every hairline rule: header and footer borders, row dividers, definition-list dividers, code borders.
-- **Line Strong** (#4a5246): the ghost button border, the hollow ring of an unbuilt layer, blockquote rule, list markers on the résumé, scrollbar thumb.
-- **Text** (#ecefe8): headings, body copy, row titles, built-layer labels, the availability line.
-- **Muted** (#a3ab9c): ledes, row summaries, dates and years, nav links at rest, footer, definition terms, section paragraphs.
+- **Ground** (`ground`): the page, the header bar, the browser theme colour, the link preview card.
+- **Raised** (`raised`): the background of code blocks, inline code and the Copy button, and the bed behind a project screenshot or prose figure while it loads. No panel, row or section uses it.
+- **Line** (`line`): every hairline rule: header and footer borders, row and pair dividers, the rail's top rule on narrow screens, code and image borders.
+- **Line Strong** (`line-strong`): the ghost button border, the hollow ring of an unbuilt layer, the blockquote rule, résumé list markers, the scrollbar thumb.
+- **Text** (`text`): headings, body copy, row titles, built-layer labels, values in the rail and in pairs, the availability line.
+- **Muted** (`muted`): ledes, row summaries, dates and years, nav links at rest, footer, definition terms, icons at rest, captions, punctuation in code.
+
+### Code tints
+Syntax colours stay inside the palette. Keywords and links are lime; functions and constants are the text colour; punctuation is muted. Three extra tints exist only inside highlighted code:
+- **Pale Lime** (`code-string`): strings and string expressions.
+- **Soft Text** (`code-parameter`): parameters.
+- **Dim Sage** (`code-comment`): comments.
 
 ### Named Rules
-**The One Colour Rule.** Lime is the only hue. It is spent on an action, the current location, a hover or focus state, or a built layer, and on nothing decorative.
+**The One Colour Rule.** Lime is the only hue. It is spent on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword, and on nothing decorative. Code highlighting adds tints of the text colour and of lime, never a second hue.
 
-**The Print Inversion Rule.** In print the same tokens are remapped to black on white (text #111, muted #444, rules #ccc) and the lime becomes ink black; header, footer and action rows are hidden.
+**The Print Inversion Rule.** In print the same tokens are remapped to black on white (text #111, muted #444, rules #ccc, strong rules #999) and the lime becomes ink black; the header, footer, skip link, Copy buttons and the résumé's download button are hidden.
 
 ## Typography
 
@@ -187,104 +265,157 @@ A near-black with a faint green cast, a ramp of gray-greens that share its hue, 
 
 ### Hierarchy
 - **Display** (600, clamp(3rem, 9.5vw, 6rem), 0.98): the owner's name in the home hero. One per site.
-- **Headline** (600, clamp(2.5rem, 6vw, 4rem), 1.05): the h1 of every inner page. Post titles are capped at 20ch.
-- **Title** (600, clamp(1.5rem, 2.6vw, 2rem), 1.05): section headings. The home page's closing call scales this up to clamp(2rem, 4.5vw, 3rem).
+- **Headline** (600, clamp(2.5rem, 6vw, 4rem), 1.05): the h1 of every inner page. Post titles are capped at 20ch. At viewports of 22.5rem and below it steps down to a fixed 2rem (`headline-narrow`) so a long word in a title stays on one line; the home hero keeps its own size.
+- **Closing Title** (600, clamp(2rem, 4.5vw, 3rem), 1.05): the heading of the home page's closing call. One per site.
+- **Title** (600, clamp(1.5rem, 2.6vw, 2rem), 1.05, -0.005em): section headings, in pages and in prose.
+- **Next** (600, 1.75rem, 1.2): the Next link's title; its "Next:" prefix is the same size at 400 in muted.
 - **Row Title** (600, 1.3125rem, 1.25): the title of a project or post row, in the display face.
-- **Subtitle** (600, 1.1875rem, 1.3): h3, used for résumé entries and prose subheads.
-- **Lede** (400, 1.1875rem, 1.5): the muted paragraph under a page heading, max 40rem. The hero pitch is the same role at clamp(1.1875rem, 2vw, 1.4375rem), line-height 1.45.
-- **Body** (400, 1.0625rem, 1.6): default text.
-- **Prose** (400, 1.125rem, 1.7): post bodies, max 42rem.
-- **Label** (400, 0.9375rem): nav links, dates, years, definition terms, footer, text links. Sentence case, no tracking; dates use tabular numerals. Layer marks in rows step down to 0.875rem.
+- **Subtitle** (600, 1.1875rem, 1.3, no tracking): h3, used for résumé entries and prose subheads.
+- **Wordmark** (600, 1.125rem, 1.2): the owner's name in the header, display face.
+- **Hero Pitch** (400, clamp(1.1875rem, 2vw, 1.3125rem), 1.45): the muted role-and-pitch paragraph under the name, max 40rem.
+- **Lede** (400, 1.1875rem, 1.5): the muted paragraph under a page heading, max 40rem.
+- **Prose** (400, 1.125rem, 1.7): Markdown bodies of posts and projects and the about text, max 42rem. Blocks are spaced 1.25em apart; headings get 2.25em above and 0.75em below.
+- **Body** (400, 1.0625rem, 1.6): default text, including row summaries, pair values, and values in the rail.
+- **Button** (600, 1rem, 1): button labels.
+- **Label** (400, 0.9375rem): nav links, dates, years, definition terms, layer marks in rows, the rail, icon links, footer, captions, text links, the small button and the Copy button. Sentence case, no tracking; dates use tabular numerals.
 - **Code** (Martian Mono, 0.8125em of its context, 1.65 in blocks): inline code and code blocks only.
+
+The complete set of sizes in the build is: 0.9375rem, 1rem, 1.0625rem, 1.125rem, 1.1875rem, 1.3125rem, 1.75rem, 2rem, the four clamps above, and 0.8125em for code. Nothing is set smaller than 0.9375rem outside code.
 
 ### Named Rules
 **The Mono Is Code Rule.** Martian Mono appears inside `code` and `pre` and nowhere else. Dates, years, labels and metadata are Funnel Sans.
 
-**The Balanced Heading Rule.** Headings wrap balanced, with tight negative tracking only at headline size and above (-0.01em), easing to 0 by h3.
+**The Balanced Heading Rule.** Headings wrap balanced and may break inside a long word; paragraphs, list items and definitions wrap pretty. Negative tracking is used only at headline size and above (-0.01em), easing to -0.005em at title size and 0 at h3.
 
 ## Layout
 
-A single centred column, 68rem wide, with a fluid gutter of clamp(1.25rem, 5vw, 4rem). The header and footer rules run the full width of the viewport while their content aligns to the column. Content is left-aligned throughout; reading blocks narrow inside the column (ledes 40rem, prose 42rem, page sections and definition lists 46rem).
+A single centred column, 68rem wide, with a fluid gutter of clamp(1.25rem, 5vw, 4rem). The header and footer rules run the full width of the viewport while their content aligns to the column. Content is left-aligned throughout; reading blocks narrow inside the column (ledes and the hero pitch 40rem, prose 42rem, page parts, pairs, the Next link and the rail when stacked 46rem, row summaries 34rem).
 
-The recurring structure is a ruled list with a fixed left column: 7.5rem for a row's year or date, 9rem for a résumé period or a definition term, the content in the remaining space. Project rows add a third, auto-width column on the right for the layer marks. Rows have 1.5rem of vertical padding; definition pairs 0.9375rem.
+The recurring structure is a ruled list with a fixed left column: 7.5rem for a row's year or date, 9rem for a definition term, 11rem for a résumé period (on the résumé the skills pairs take 11rem too, so both lists share a column). Project rows add a third, auto-width column on the right for the layer marks. Rows have 1.5rem of vertical padding, résumé entries 1.25rem, layer lines 1rem, pairs 0.9375rem.
 
-Vertical rhythm is fluid and tied to viewport height: sections open with clamp(3.5rem, 9vh, 5.5rem), inner pages with clamp(3rem, 9vh, 5.5rem), page parts with clamp(3rem, 7vh, 4.5rem), the hero with clamp(4rem, 14vh, 8.5rem) above and clamp(3.5rem, 10vh, 6rem) below. A section head sets its heading and a muted "all" link on one baseline, 1.25rem above the first rule. Action rows sit 2rem below their text with a 0.75rem gap.
+**Main column and side rail.** Project, about and résumé pages split into a main column (up to 46rem) and a rail filling the rest, separated by clamp(2.5rem, 6vw, 5rem). The rail is sticky 6.5rem from the top, set in the label size and muted colour, with its values and links in the text colour; it holds a short definition list (Year, Role, Stack), a location line with an icon, icon links, and on the résumé the Download PDF button. It starts level with the first part of the main column.
 
-Responsive behaviour, two breakpoints:
-- **Below 52rem:** the layer marks leave the right column and drop under the row's summary, aligned to the content column.
-- **Below 40rem:** every two-column grid (rows, definition pairs, résumé entries) collapses to one column; the header stops being sticky and wraps, with the name and Contact button on the first line and the four links spread across the second; nav links and the small button grow to a 2.75rem touch height.
+Vertical rhythm is fluid and tied to viewport height: home sections open with clamp(3.5rem, 9vh, 5.5rem), inner pages with clamp(3rem, 9vh, 5.5rem), page parts and the rail with clamp(3rem, 7vh, 4.5rem), the hero with clamp(4rem, 14vh, 8.5rem) above and clamp(3.5rem, 10vh, 6rem) below, the Next link with clamp(3.5rem, 8vh, 5rem), the footer with clamp(4rem, 10vh, 7rem). A section head sets its heading and a muted "all" link on one baseline, 1.25rem above the first rule. Action rows sit 2rem below their text with a 0.75rem gap. A list directly under a page lede sits 3rem below it.
+
+Responsive behaviour, four breakpoints:
+- **60rem and below:** the rail drops under the main column, stops being sticky, takes a top hairline and a 46rem cap. On project pages (facts first) it moves above the write-up instead, directly under the lede, with no rule.
+- **52rem and below:** the layer marks leave a project row's right column and drop under its summary, aligned to the content column.
+- **40rem and below:** every two-column grid (rows, pairs, résumé entries) collapses to one column and layer lines put their sentence under the name; marks wrap. The header stops being sticky and wraps: name and Contact button on the first line, page links spread across the second.
+- **22.5rem and below:** inner-page h1 is a fixed 2rem.
+
+**The Tap Height Rule.** At 40rem and below every text control is at least 2.75rem tall: nav links, the header name, the small button, More and Back links, icon links and the Copy button. Stacked icon links tighten their gap to 0.125rem so the taller targets do not spread the list. Full buttons are already 2.875rem at every size.
 
 ## Elevation & Depth
 
-Flat. There are no shadows, gradients, blurs or overlays anywhere in the build. The sticky header is opaque ground with a hairline beneath it, not a translucent layer. Separation is done with 1px rules; the only tonal step is the raised surface behind code, which also carries a hairline border.
+Flat. There are no shadows, gradients, blurs or overlays anywhere in the build. The sticky header is opaque ground with a hairline beneath it, not a translucent layer. Separation is done with 1px rules; the only tonal step is the raised surface behind code and images, which also carries a hairline border.
 
 ### Named Rules
-**The Hairline Rule.** Structure is a 1px line in the line colour. A surface never lifts; a rule turns lime when its row is hovered or focused, and that is the whole depth vocabulary.
+**The Hairline Rule.** Structure is a 1px line in the line colour. A surface never lifts; a rule turns lime when its row or Next link is hovered or focused, and that is the whole depth vocabulary.
 
 ## Shapes
 
-Mostly square. Rows, lists and page regions have no corners at all, only horizontal rules. Radius appears on small objects and stays small: controls are gently eased (0.375rem), inline code slightly (0.25rem), code blocks and prose images a little more (0.5rem), the focus outline barely (0.125rem). Borders are 1px; the layer mark is the exception at 1.5px.
+Mostly square. Rows, lists and page regions have no corners at all, only horizontal rules. Radius appears on small objects and stays small: buttons and the skip link are gently eased (0.375rem), inline code and the Copy button slightly (0.25rem), code blocks and images a little more (0.5rem), the focus outline barely (0.125rem). Borders are 1px; the hollow layer ring is the exception at 1.5px.
 
-The one recurring figure is the circle: a 0.5rem dot in rows and a 0.625rem dot on project pages, filled lime when the layer was built and a hollow ring in the strong line colour when it was not. The arrow is a 16px stroked chevron-arrow (1.75 stroke, round caps), drawn inline in the current text colour.
+The one recurring figure is the circle: a 0.5rem dot in rows and layered pairs and a 0.625rem dot on project pages, filled lime when the layer was built and a hollow ring in the strong line colour when it was not.
+
+**Icons.** One set, Lucide, drawn at 16px with a 1.75 stroke, round caps and joins, no fill, hidden from assistive tech: arrow right, arrow up-right, clock, download, file, mail, map pin, RSS. Lucide ships no brand marks, so GitHub and LinkedIn are two hand-drawn outlines on the same 24-unit grid at the same size and stroke. An icon always sits to the left of a text label (0.5rem to 0.625rem gap) and never stands alone; it is muted at rest and turns lime with its link, and inside a button it takes the button's label colour. The arrow is the same set's arrow right, rotated 180 degrees for Back.
+
+The favicon is a rounded ground square with a lime stepped line descending from a lime dot.
 
 ## Components
 
 ### Buttons
 Solid and plain; the lime button is the loudest object on any page.
-- **Shape:** gently eased corners (0.375rem), 1px border, 2.875rem tall, 1.25rem side padding, label at 600 / 1rem in Funnel Sans.
+- **Shape:** gently eased corners (0.375rem), 1px border, 2.875rem tall, 1.25rem side padding, label at 600 / 1rem in Funnel Sans. May lead with one icon at a 0.625rem gap (mail on the email button, download on the résumé PDF).
 - **Primary:** lime fill and border, lime-ink label. One per action group, always first.
 - **Hover / Focus:** the fill and border turn to the text colour over 0.2s; active nudges down 1px. Focus is the global 2px lime outline at 3px offset.
 - **Ghost:** transparent with a strong-line border and text-colour label; on hover the border and label turn lime. Sits second, beside a primary.
-- **Small:** 2.375rem tall, 1rem padding, 0.9375rem label; used for Contact in the header. Grows to 2.75rem on narrow screens.
+- **Small:** 2.375rem tall, 1rem padding, 0.9375rem label; used for Contact in the header. Grows to 2.75rem at 40rem and below.
 - **Current:** when a button links to the current page it empties to a lime outline with a lime label.
+- **Copy:** see Code.
 
 ### Navigation
-- **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face (600, 1.125rem), four page links, then the small Contact button.
-- **Links:** muted, 0.9375rem, no underline; text colour on hover. The current page's link is text colour with a 2px lime bottom border.
+- **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face, the page links, then the small Contact button. The Blog link appears only when a post is published.
+- **Links:** muted, 0.9375rem, no underline; text colour on hover. The current section's link is the text colour.
+- **Sliding underline:** one 2px lime line sits under the current link and slides to the new one on navigation (0.45s on the system ease-out), fading in over 0.2s; it is positioned a frame before it is shown so it never slides in from the edge, and it follows resizes. Without scripts each current link carries its own 2px lime bottom border instead.
 - **Mobile:** not sticky; links wrap to a full-width second line, spread evenly, 2.75rem tall.
-- **Footer:** a hairline, then the owner's name and role at left and Email, GitHub, LinkedIn at right, all muted at 0.9375rem; links turn lime on hover.
+- **Footer:** a hairline, then the owner's name and role at left and the Email, GitHub and LinkedIn icon links in a row at right, all muted at 0.9375rem.
+- **Skip link:** a lime chip that drops in at the top left on focus.
 
 ### Rows (signature)
 The site's unit of content, used for projects and posts. The whole row is one link.
-- **Structure:** a list opened by a top hairline; each row closes with a bottom hairline. A muted meta cell (year or date) in a 7.5rem column, then a display-face title over a muted one-sentence summary (max 34rem).
+- **Structure:** a list opened by a top hairline; each row closes with a bottom hairline. A muted meta cell (year or date) in a 7.5rem column, then a display-face title over a muted one-sentence summary (max 34rem). Post rows add a muted reading-time note in the label size.
 - **Hover / Focus:** the row's bottom rule and its title turn lime, and an arrow beside the title fades in while sliding 0.375rem into place. Colour over 0.2s, the slide over 0.25s.
 - **Empty:** a single muted sentence between two hairlines.
 
 ### Layer marks (signature)
-- **In a row:** four labels in a line (Interface, API, Data, Infra) at 0.875rem, each led by a 0.5rem dot. Built: lime dot, text-colour label. Not built: hollow ring, dimmed label. Each carries a hidden "Built:" or "Not built:" prefix for assistive tech.
+- **In a row:** four labels in a line (Interface, API, Data, Infra) at 0.9375rem, each led by a 0.5rem dot. Built: lime dot, text-colour label. Not built: hollow ring, muted label. Each carries a hidden "Built:" or "Not built:" prefix for assistive tech.
 - **On a project page:** a ruled list, one layer per line: a 0.625rem dot, the layer name in a 7rem column, then a sentence on what was built. Built lines are text colour with the name at 600; unbuilt lines are muted at 400.
+- **Layered pairs:** the tool lists on the home, about and résumé pages are ruled pairs whose term is a layer name in the text colour led by a 0.5rem lime dot. All four are lit, since these list tools, not a project's coverage. The home version runs the full column width; the others cap at 46rem.
+- **Lighting in stack order:** built dots and their labels light one after another, Interface first. Each dot grows from 0.4 scale and from a hollow ring to solid lime while its label rises from muted to text, over 0.6s, 0.11s apart. The first list on a page lights on arrival after 0.4s (in a project list each row starts 0.08s after the one above); every other list lights once when half of it has scrolled into view. A list marked for arrival but off screen waits until it is seen. Unbuilt layers do not animate.
+
+### Pairs and the side rail
+- **Pairs:** ruled rows with a muted term in a 9rem column and the value beside it. Used for work history on the about page and, in layered form, for tools.
+- **Résumé entry:** a muted period in an 11rem column, then an h3 and a muted bulleted list or line, opened by a top hairline.
+- **Side rail:** stacked groups 1.5rem apart, left-aligned: an optional button, a definition list with a muted term over a text-colour value (1.125rem between pairs), a location line with a map pin, and icon links. On the contact page the same groups sit under the email button in a single column opened by a hairline.
+- **Icon links:** a 16px icon and a label, stacked in a column with 0.75rem between them (in a row with 1.5rem in the footer). The icon is muted and the label inherits; both turn lime on hover. Used for Email, GitHub, LinkedIn, Résumé, "Visit the product" (arrow up-right) and "Read the code" (GitHub).
+- **Meta lines:** the hero's location and availability line and a post's date and reading time are wrapping lines of muted label text, each item optionally led by an icon; availability is the text colour.
 
 ### Text links
-- **More / Back:** muted 0.9375rem label with an arrow; on hover the label turns lime and the arrow slides 0.25rem in its direction of travel. Back uses the same arrow rotated.
-- **Next:** a full-width link between two hairlines in the display face (600, 1.75rem) with a muted "Next:" prefix; hover turns the text and bottom rule lime.
-- **Inline:** links inside prose are lime with a 1px underline; links inside definition lists are text colour, underlined, lime on hover.
+- **More / Back:** muted 0.9375rem label with an arrow; on hover the label turns lime and the arrow slides 0.25rem in its direction of travel. Back uses the same arrow rotated. The RSS link on the blog index is a More link led by the RSS icon.
+- **Next:** closes a project or post whenever there is another to go to. A link between two hairlines, max 46rem, in the display face at 1.75rem: a muted, regular-weight "Next:" then the title, with the arrow kept on the same line as the title's last word. On hover and focus the text and bottom rule turn lime and the arrow slides 0.25rem.
+- **Inline:** links inside prose are lime with a 1px underline offset 0.2em.
 
-### Definition lists
-- **Pairs:** ruled rows with a muted term in a 9rem column and the value beside it. Used for contact details and résumé skills.
-- **Meta strip:** a wrapping line of term-over-value groups between two hairlines, under a project's lede.
-- **Résumé entry:** a muted period in a 9rem column, then an h3 and a muted bulleted list, opened by a top hairline.
+### Prose
+Rendered Markdown, used for post bodies, project write-ups and the about text.
+- **Text:** 1.125rem at 1.7, max 42rem, in the text colour. Disc and decimal lists with muted markers, indented 1.25rem.
+- **Blockquote:** a 1px strong-line rule on the left, 1.25rem of padding, muted text.
+- **Figure:** an image on its own line becomes a figure at full prose width with a hairline border, 0.5rem corners and the raised colour behind it; its Markdown title becomes a muted caption in the label size, 0.75rem below.
+
+### Project screenshot
+One optional figure between a project's lede and its write-up, the full column width: a 16:10 image, cropped to cover, with a hairline border, 0.5rem corners and the raised colour behind it, and an optional muted caption in the label size. Alt text is required. No project supplies an image yet, so the slot is built but has not been seen with real content.
 
 ### Code
-- **Inline:** Martian Mono on the raised surface with a hairline border, 0.25rem corners.
-- **Block:** the same surface and border, 0.5rem corners, 1.125rem by 1.25rem padding, horizontal scroll.
-- **Blockquote:** a 1px strong-line rule on the left, muted text.
+- **Inline:** Martian Mono on the raised surface with a hairline border, 0.25rem corners, 0.15em by 0.4em padding; the box is cloned across line breaks.
+- **Block:** the same surface and border, 0.5rem corners, 1.25rem side and 1.125rem bottom padding, line-height 1.65, horizontal scroll with an in-palette scrollbar.
+- **Copy strip:** the top 3rem of every block is kept clear of code, and a Copy button sits in its right corner, 0.5rem from the edges: 2rem tall, hairline border, raised fill, muted label in Funnel Sans at 0.9375rem, 0.25rem corners. It turns lime (border and label) on hover and nudges 1px when pressed. On success the label reads "Copied" for 1.6s; without clipboard access it selects the code and reads "Selected". It is hidden in print.
+- **Syntax:** see Code tints under Colors. No italics or bold in highlighted code.
+
+### Link preview cards
+Generated 1200 by 630 images, one per page type, on the ground colour with 64px by 72px padding and three stacked bands:
+- **Top:** a 16px lime dot, the owner's name in Funnel Display 600 and the role in muted Funnel Sans, all at 30px.
+- **Middle:** the page title in Funnel Display 600 at 92px (68px when longer than 48 characters), line-height 1.04, text colour.
+- **Bottom:** above a hairline, at 28px: on a project, the four layer marks (14px dots, lit or hollow, with labels); on the home page, the availability line in muted; on a post, the date and reading time in muted.
+
+### Arrival
+- **Page:** every page fades in over 0.3s on each navigation.
+- **Home hero:** its four lines (name, pitch, actions, facts) rise 0.875rem while fading in over 0.7s, 0.07s apart.
+- **Easing:** everything uses one curve, cubic-bezier(0.16, 1, 0.3, 1). State changes take 0.2s; arrow slides 0.25s.
+- **Reduced motion:** transitions are instant; the hero lines fade together without rising or staggering; layer dots appear lit without scaling while their labels still fade to the text colour; the page fade stays.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep lime (#c6ff3d) as the only hue, and spend it only on an action, the current location, a hover or focus state, or a built layer.
+- **Do** keep lime as the only hue, and spend it only on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword.
 - **Do** list work and writing as ruled rows: a 7.5rem meta column, a display-face title, a muted summary, 1px rules in the line colour.
 - **Do** show a layer's status with the filled dot or hollow ring and a text label together, with the hidden "Built:" / "Not built:" prefix.
+- **Do** light layer dots in stack order, once per list, on arrival for the first list and on scroll for the rest.
+- **Do** put facts and links about a page in the side rail, and on a project page move them above the write-up at 60rem and below.
 - **Do** build hierarchy from size and the text/muted pair; headings are Funnel Display at 600, everything else Funnel Sans.
-- **Do** keep motion to colour changes (0.2s) and translations of at most 0.375rem (0.25s) on the cubic-bezier(0.16, 1, 0.3, 1) curve, and honour reduced motion.
-- **Do** collapse every two-column grid to one column below 40rem and keep touch targets at 2.75rem there.
+- **Do** draw every icon from the one set at 16px and 1.75 stroke, muted, to the left of a text label.
+- **Do** keep highlighted code inside the palette: lime keywords, text-colour tints for the rest.
+- **Do** keep motion to fades, colour changes (0.2s) and translations of at most 0.875rem on the one ease-out curve, and under reduced motion keep the fades and drop the movement.
+- **Do** collapse every two-column grid to one column at 40rem and below and keep every text control at least 2.75rem tall there.
 - **Do** keep the global focus outline: 2px lime, 3px offset.
+- **Do** end a project or post with the Next link whenever there is another to go to.
 
 ### Don't:
 - **Don't** introduce a second accent colour, a gradient, or a tinted panel.
 - **Don't** put projects or posts in a card grid.
 - **Don't** add shadows, blur or translucent layers; depth is a hairline.
 - **Don't** use Martian Mono outside `code` and `pre`.
-- **Don't** use the raised surface for anything but code.
-- **Don't** animate on scroll or on page load.
+- **Don't** use the raised surface for anything but code and the bed behind an image.
+- **Don't** use an icon without a label, mix in a second icon set, or fill an icon.
+- **Don't** animate anything on scroll except the layer dots, or replay an arrival that has already played.
+- **Don't** set text smaller than 0.9375rem outside code.
 - **Don't** rely on the dot's colour alone to say whether a layer was built.

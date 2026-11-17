@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-// Lights the layer dots one after another as a list scrolls into view.
-// Lists already on screen when the page opens stay as they are.
+// Lights the layer dots one after another. Lists marked in the HTML light as
+// the page arrives; every other list lights when it scrolls into view.
 export function LitStack() {
   const pathname = usePathname();
 
@@ -13,9 +13,17 @@ export function LitStack() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          if (!opening) entry.target.setAttribute("data-lit", "");
-          observer.unobserve(entry.target);
+          const list = entry.target as HTMLElement;
+          if (!entry.isIntersecting) {
+            // Marked for arrival but off screen: hold it until it is seen.
+            if (opening && list.hasAttribute("data-lit")) {
+              list.removeAttribute("data-lit");
+              list.style.removeProperty("--lit-base");
+            }
+            continue;
+          }
+          if (!opening) list.setAttribute("data-lit", "");
+          observer.unobserve(list);
         }
         opening = false;
       },

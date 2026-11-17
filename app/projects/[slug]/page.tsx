@@ -6,6 +6,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { getProjects } from "@/lib/projects";
 import { Arrow } from "@/components/Arrow";
 import { ArrowUpRight, GithubIcon, ICON } from "@/components/icons";
+import { NextLink } from "@/components/NextLink";
 import { Prose } from "@/components/Prose";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -47,11 +48,11 @@ export default async function ProjectPage({ params }: Props) {
         </figure>
       )}
 
-      <div className="split">
+      <div className="split facts-first">
         <div>
           <section className="part">
             <h2>What I built</h2>
-            <ul className="layers">
+            <ul className="layers" data-lit="" style={{ "--lit-base": "0.4s" } as React.CSSProperties}>
               {LAYERS.map((layer) => {
                 const built = project.built[layer.id];
                 return (
@@ -108,11 +109,7 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       {next.slug !== project.slug && (
-        <Link className="next" href={`/projects/${next.slug}`}>
-          <span>Next:</span>
-          {next.title}
-          <Arrow />
-        </Link>
+        <NextLink href={`/projects/${next.slug}`} title={next.title} />
       )}
     </article>
   );

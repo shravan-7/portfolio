@@ -8,6 +8,7 @@ import { Clock, ICON, Tag } from "@/components/icons";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/JsonLd";
 import { NextLink } from "@/components/NextLink";
+import { Shared } from "@/components/Shared";
 import { Prose } from "@/components/Prose";
 import { Toc } from "@/components/Toc";
 
@@ -36,11 +37,13 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article className="page post">
-      <Link className="back" href="/blog">
+      <Link className="back" href="/blog" transitionTypes={[`post-${post.slug}`]}>
         <Arrow />
         Blog
       </Link>
-      <h1>{post.title}</h1>
+      <h1>
+        <Shared name={`post-${post.slug}`}>{post.title}</Shared>
+      </h1>
       <p className="post-meta">
         <time dateTime={post.date}>{formatDate(post.date)}</time>
         <span>
@@ -68,7 +71,7 @@ export default async function PostPage({ params }: Props) {
         }}
       />
       {older && (
-        <NextLink href={`/blog/${older.slug}`} title={older.title} />
+        <NextLink href={`/blog/${older.slug}`} title={older.title} name={`post-${older.slug}`} />
       )}
     </article>
   );

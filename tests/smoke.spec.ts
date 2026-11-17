@@ -1,0 +1,98 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const PAGES = ["/", "/projects", "/projects/vaultly", "/blog", "/about", "/resume", "/contact"];
+
+// Fails the test on any console error or uncaught exception.
+function watchErrors(page: Page) {
+  const errors: string[] = [];
+  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  page.on("pageerror", (error) => errors.push(error.message));
+  return errors;
+}
+
+for (const path of PAGES) {
+  test(`${path} loads cleanly and fits the screen`, async ({ page }) => {
+    const errors = watchErrors(page);
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveText([
+      "Projects",
+      "Blog",
+      "About",
+      "Résumé",
+    ]);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, "page scrolls sideways").toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("every project page loads from the list", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/projects");
+  const links = await page.locator(".rows a").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  expect(links.length).toBeGreaterThan(0);
+  for (const href of links) {
+    const response = await page.goto(href);
+    expect(response?.status(), href).toBe(200);
+    await expect(page.getByRole("heading", { level: 2, name: "What I built" })).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});
+
+test("an unknown address shows the 404 page", async ({ page }) => {
+  const response = await page.goto("/no-such-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText("Page not found");
+});
+
+test("the technology filter narrows the project list", async ({ page }) => {
+  await page.goto("/projects");
+  const rows = page.locator(".rows > li");
+  const total = await rows.count();
+  const filter = page.getByRole("group", { name: "Filter by technology" });
+
+  await filter.getByRole("button", { name: "Vue.js" }).click();
+  await expect(filter.getByRole("button", { name: "Vue.js" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/stack=Vue\.js/);
+  const shown = await page.locator(".rows > li:not([hidden])").count();
+  expect(shown).toBeGreaterThan(0);
+  expect(shown).toBeLessThan(total);
+  await expect(page.locator(".filter-count")).toHaveText(`${shown} of ${total} projects`);
+
+  await filter.getByRole("button", { name: "All" }).click();
+  await expect(page.locator(".rows > li:not([hidden])")).toHaveCount(total);
+});
+
+test("the contents list links to sections on the page", async ({ page }) => {
+  await page.goto("/projects/vaultly");
+  const toc = page.getByRole("navigation", { name: "On this page" });
+  const hrefs = await toc.getByRole("link").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
+  expect(hrefs.length).toBeGreaterThanOrEqual(3);
+  for (const href of hrefs) await expect(page.locator(href)).toHaveCount(1);
+});
+
+test("the copy button copies the email address", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium only");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/contact");
+  const email = (await page.locator('.actions a[href^="mailto:"]').getAttribute("href"))!.slice(7);
+  await page.getByRole("button", { name: "Copy address" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
+});
+
+test("following a project keeps working across pages", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/projects");
+  const first = page.locator(".rows a").first();
+  const title = (await first.locator("strong").textContent())!.trim();
+  await first.click();
+  await expect(page.locator("h1")).toHaveText(title);
+  await page.locator("a.next").click();
+  await expect(page.locator("h1")).not.toHaveText(title);
+  await page.locator("a.back").click();
+  await expect(page).toHaveURL(/\/projects$/);
+  expect(errors).toEqual([]);
+});

@@ -217,7 +217,7 @@ A conventional professional engineering portfolio, played straight. The page is 
 
 Density is calm and list-like. Work and writing are ruled rows in a single 68rem column, not cards. Reading pages (a project, about, the résumé) put a 46rem main column beside a quiet rail of facts and icon links. The system is flat: no shadows, no gradients, one raised surface reserved for code and for the bed behind an image. Icons are 16px line drawings in the muted colour, always beside a text label.
 
-Motion is small and tells the same story as the marks. Pages fade in, the home hero settles line by line, and the layer dots light one after another in stack order, once on arrival for the first list and once as each later list scrolls into view. The current-page underline in the header slides between sections. Everything else is a colour change or a quarter-rem slide of an arrow. With reduced motion the fades stay and all movement and scaling go.
+Motion is small and tells the same story as the marks. Pages fade in, the home hero settles line by line, and the layer dots light one after another in stack order, once on arrival for the first list and once as each later list scrolls into view. The current-page underline in the header slides between sections. Following a project or post (from a row, the Next link or Back) morphs that one title into its new place over 0.45s with a brief blur, while the header holds still and the old page fades out in 0.15s; browsers without view transitions simply change page. Everything else is a colour change or a quarter-rem slide of an arrow. With reduced motion the fades stay and all movement and scaling go, including the title morph.
 
 **Key Characteristics:**
 - Green-black ground, off-white text, gray-green hairlines.
@@ -333,6 +333,7 @@ Solid and plain; the lime button is the loudest object on any page.
 - **Small:** 2.375rem tall, 1rem padding, 0.9375rem label; used for Contact in the header. Grows to 2.75rem at 40rem and below.
 - **Current:** when a button links to the current page it empties to a lime outline with a lime label.
 - **Copy:** see Code.
+- **Copy address:** a ghost button with a copy icon beside every email button (contact page and the home page's closing call). It copies the address and reads "Copied" with a check icon for 2s, or "Copy failed" if the clipboard is refused; the change is announced politely.
 
 ### Navigation
 - **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face, the page links, then the small Contact button. The Blog link always shows; the blog index says when nothing is published yet.

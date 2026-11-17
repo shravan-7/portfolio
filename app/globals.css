@@ -170,6 +170,10 @@ pre {
   translate: 0 1px;
 }
 
+button.button {
+  cursor: pointer;
+}
+
 .button.ghost {
   border-color: var(--line-strong);
   background: transparent;
@@ -1293,7 +1297,69 @@ pre {
   }
 }
 
+/* Page changes: the header holds still, the old page fades out quickly, and
+   a project or post title morphs from where it was clicked into the new
+   page's heading. The new page then arrives with its usual fade. */
+
+.shared {
+  display: inline-block;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.15s var(--ease) both;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: morph-blur;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes morph-blur {
+  30% {
+    filter: blur(2px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
   *,
   *::before,
   *::after {

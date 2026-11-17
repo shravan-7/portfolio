@@ -4,6 +4,7 @@ import { getPosts } from "@/lib/posts";
 import { getProjects } from "@/lib/projects";
 import { Arrow } from "@/components/Arrow";
 import { ICON, Mail, MapPin } from "@/components/icons";
+import { CopyEmail } from "@/components/CopyEmail";
 import { ProjectList } from "@/components/ProjectList";
 import { PostList } from "@/components/PostList";
 
@@ -81,6 +82,7 @@ export default function Home() {
             <Mail {...ICON} />
             {site.email}
           </a>
+          <CopyEmail />
           <Link className="button ghost" href="/resume">
             Read my résumé
           </Link>

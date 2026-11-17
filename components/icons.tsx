@@ -3,7 +3,9 @@ import type { SVGProps } from "react";
 export {
   ArrowRight,
   ArrowUpRight,
+  Check,
   Clock,
+  Copy,
   Download,
   FileText,
   Mail,

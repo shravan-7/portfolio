@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "build": "next build && node scripts/check-site.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "playwright test"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -17,6 +18,7 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

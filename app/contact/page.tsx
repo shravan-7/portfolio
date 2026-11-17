@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { ContactLinks } from "@/components/ContactLinks";
+import { CopyEmail } from "@/components/CopyEmail";
 import { ICON, Mail, MapPin } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function Contact() {
           <Mail {...ICON} />
           {site.email}
         </a>
+        <CopyEmail />
       </div>
       <div className="contact-more">
         <ContactLinks full email={false} />

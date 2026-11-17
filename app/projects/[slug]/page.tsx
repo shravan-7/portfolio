@@ -7,6 +7,7 @@ import { getProjects } from "@/lib/projects";
 import { Arrow } from "@/components/Arrow";
 import { ArrowUpRight, GithubIcon, ICON } from "@/components/icons";
 import { NextLink } from "@/components/NextLink";
+import { Shared } from "@/components/Shared";
 import { Prose } from "@/components/Prose";
 import { Toc } from "@/components/Toc";
 
@@ -35,11 +36,13 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="page">
-      <Link className="back" href="/projects">
+      <Link className="back" href="/projects" transitionTypes={[`project-${project.slug}`]}>
         <Arrow />
         Projects
       </Link>
-      <h1>{project.title}</h1>
+      <h1>
+        <Shared name={`project-${project.slug}`}>{project.title}</Shared>
+      </h1>
       <p className="lede">{project.summary}</p>
 
       {project.image && (
@@ -112,7 +115,7 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       {next.slug !== project.slug && (
-        <NextLink href={`/projects/${next.slug}`} title={next.title} />
+        <NextLink href={`/projects/${next.slug}`} title={next.title} name={`project-${next.slug}`} />
       )}
     </article>
   );

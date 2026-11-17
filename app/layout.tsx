@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <header className="top">
+        <header className="top" style={{ viewTransitionName: "site-header" }}>
           <Link className="top-name" href="/">
             {site.name}
           </Link>

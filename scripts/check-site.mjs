@@ -1,0 +1,104 @@
+// Checks the built site in out/ before it is deployed. Runs as part of
+// `npm run build`, so a failure stops the Cloudflare Pages deploy.
+//
+// - every internal link and asset points at a file that exists
+// - every in-page link (#section) points at an id on that page
+// - every image has alt text
+// - every page has one h1, a title and a description
+// - the published address is not a placeholder
+// - the JavaScript each page loads stays inside a budget
+
+import fs from "node:fs";
+import path from "node:path";
+import zlib from "node:zlib";
+
+const OUT = path.resolve("out");
+// Compressed JavaScript per page, in kilobytes. Raise it on purpose, not by accident.
+const JS_BUDGET_KB = 200;
+
+const problems = [];
+const fail = (page, message) => problems.push(`${page}: ${message}`);
+
+function htmlFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return entry.name === "_next" ? [] : htmlFiles(full);
+    return entry.name.endsWith(".html") ? [full] : [];
+  });
+}
+
+// Mirrors how Cloudflare Pages resolves a clean address.
+function exists(urlPath) {
+  const file = path.join(OUT, decodeURIComponent(urlPath));
+  return [file, `${file}.html`, path.join(file, "index.html")].some(
+    (candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile(),
+  );
+}
+
+const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+const tags = (html, name) => html.match(new RegExp(`<${name}\\b[^>]*>`, "g")) ?? [];
+const gzipped = new Map();
+const gzipSize = (file) => {
+  if (!gzipped.has(file)) gzipped.set(file, zlib.gzipSync(fs.readFileSync(file)).length);
+  return gzipped.get(file);
+};
+
+if (!fs.existsSync(OUT)) {
+  console.error("check-site: out/ is missing. Run `next build` first.");
+  process.exit(1);
+}
+
+let largest = { page: "", kb: 0 };
+const pages = htmlFiles(OUT);
+
+for (const file of pages) {
+  const page = "/" + path.relative(OUT, file);
+  const html = fs.readFileSync(file, "utf8");
+  // The 404 page, the stand-in for an empty blog and search engine
+  // verification files are not real pages.
+  const special =
+    page === "/404.html" ||
+    page.startsWith("/_not-found") ||
+    page === "/blog/none.html" ||
+    /^\/google[0-9a-f]+\.html$/.test(page);
+
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const tag of [...tags(html, "a"), ...tags(html, "link"), ...tags(html, "img"), ...tags(html, "script")]) {
+    const url = attr(tag, "href") ?? attr(tag, "src");
+    if (!url || url.startsWith("//") || /^[a-z]+:/i.test(url)) continue;
+    if (url.startsWith("#")) {
+      if (url.length > 1 && !ids.has(decodeURIComponent(url.slice(1)))) fail(page, `link to missing section ${url}`);
+      continue;
+    }
+    const target = url.split(/[?#]/)[0];
+    if (target.startsWith("/") && !exists(target)) fail(page, `broken link or asset ${url}`);
+  }
+
+  for (const img of tags(html, "img")) {
+    if (!attr(img, "alt")?.trim()) fail(page, `image without alt text: ${attr(img, "src")}`);
+  }
+
+  if (!special) {
+    const h1s = tags(html, "h1").length;
+    if (h1s !== 1) fail(page, `has ${h1s} h1 headings, expected 1`);
+    if (!/<title>[^<]+<\/title>/.test(html)) fail(page, "has no title");
+    if (!/<meta name="description" content="[^"]+"/.test(html)) fail(page, "has no description");
+    if (html.includes("example.com")) fail(page, "still mentions example.com; set site.url in content/site.ts");
+  }
+
+  const scripts = new Set(tags(html, "script").map((tag) => attr(tag, "src")).filter((src) => src?.startsWith("/_next/")));
+  const kb = [...scripts].reduce((sum, src) => sum + gzipSize(path.join(OUT, src.split("?")[0])), 0) / 1024;
+  if (kb > largest.kb) largest = { page, kb };
+  if (kb > JS_BUDGET_KB) fail(page, `loads ${kb.toFixed(0)} kB of compressed JavaScript; the budget is ${JS_BUDGET_KB} kB`);
+}
+
+if (problems.length > 0) {
+  console.error(`\ncheck-site: ${problems.length} problem${problems.length === 1 ? "" : "s"} in out/\n`);
+  for (const problem of problems) console.error(`  ${problem}`);
+  console.error("");
+  process.exit(1);
+}
+
+console.log(
+  `check-site: ${pages.length} pages OK. Heaviest JavaScript: ${largest.page} at ${largest.kb.toFixed(0)} of ${JS_BUDGET_KB} kB.`,
+);

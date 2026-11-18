@@ -1,6 +1,6 @@
 ---
 name: Portfolio
-description: A ruled-row engineering portfolio in matching dark and light themes, with one lime accent and layer dots that light in stack order.
+description: A ruled-row engineering portfolio in a lime-on-black dark theme and a white-and-cobalt light theme, with layer dots that light in stack order.
 colors:
   lime: "#c6ff3d"
   lime-ink: "#10140a"
@@ -13,17 +13,16 @@ colors:
   code-string: "#d9ee9c"
   code-parameter: "#c8cfc0"
   code-comment: "#8b9385"
-  light-ground: "#f7f8f3"
-  light-raised: "#eceee5"
-  light-line: "#d8dccf"
-  light-line-strong: "#858e7c"
-  light-text: "#141712"
-  light-muted: "#566050"
-  light-accent: "#476500"
-  light-lime-edge: "#a3d62a"
-  light-code-string: "#5c5a00"
-  light-code-parameter: "#3a4136"
-  light-code-comment: "#5f6959"
+  light-ground: "#ffffff"
+  light-raised: "#f4f4f5"
+  light-line: "#e4e4e7"
+  light-line-strong: "#8c8c96"
+  light-text: "#18181b"
+  light-muted: "#52525b"
+  light-accent: "#1d4ed8"
+  light-code-string: "#0a3d91"
+  light-code-parameter: "#3f3f46"
+  light-code-comment: "#62626b"
 typography:
   display:
     fontFamily: "Funnel Display, system-ui, sans-serif"
@@ -231,7 +230,7 @@ Density is calm and list-like. Work and writing are ruled rows in a single 68rem
 Motion is small and tells the same story as the marks. Pages fade in, the home hero settles line by line, and the layer dots light one after another in stack order, once on arrival for the first list and once as each later list scrolls into view. The current-page underline in the header slides between sections. Following a project or post (from a row, the Next link or Back) morphs that one title into its new place over 0.45s with a brief blur, while the header holds still and the old page fades out in 0.15s; browsers without view transitions simply change page. Everything else is a colour change or a quarter-rem slide of an arrow. With reduced motion the fades stay and all movement and scaling go, including the title morph.
 
 **Key Characteristics:**
-- Green-black ground with off-white text, or a pale green-white ground with near-black text, both with gray-green hairlines; the theme follows the system.
+- Green-black ground with off-white text, or a white ground with near-black text, cool gray hairlines and a cobalt accent; the theme follows the system.
 - One accent, electric lime, spent on actions, current location, hover and focus, built-layer dots, prose links and code keywords.
 - Ruled rows with a fixed meta column instead of cards; a side rail of facts beside long reading.
 - Filled dot for built, hollow ring for not built, always paired with a text label; the dots light in stack order.
@@ -262,12 +261,12 @@ Syntax colours stay inside the palette. Keywords and links are lime; functions a
 - **Dim Sage** (`code-comment`): comments.
 
 ### Light theme
-The site follows the visitor's system setting. The sun or moon button in the header (a labelled row in the phone menu) overrides it; the choice is stored, and choosing what the system already asks for returns to following the system. Dark remains the fallback for browsers without `light-dark()`. Link preview cards and the favicon stay dark.
+The site follows the visitor's system setting. The sun or moon button in the header (a labelled row in the phone menu) overrides it; the choice is stored, and choosing what the system already asks for returns to following the system. Dark remains the fallback for browsers without `light-dark()`. Link preview cards stay dark.
 
-The light theme uses the same hue on a pale ground: Ground `#f7f8f3`, Raised `#eceee5`, Line `#d8dccf`, Line Strong `#858e7c`, Text `#141712`, Muted `#566050`. Bright lime stays as the button, skip link and selection fill with Lime Ink on it, edged by `#a3d62a`. It cannot carry text or thin marks on a pale ground, so every other use (`accent`: links, hover, focus, current location, built-layer dots, code keywords) deepens to `#476500`. In the dark theme `accent` is the same electric lime. Code tints become `#5c5a00` (strings), `#3a4136` (parameters) and `#5f6959` (comments). Placeholder screenshots follow the theme. Switching crossfades through a view transition where supported.
+The light theme is its own palette and uses no lime. Ground is white `#ffffff`, Raised `#f4f4f5`, Line `#e4e4e7`, Line Strong `#8c8c96`, Text `#18181b`, Muted `#52525b`. Primary buttons, the skip link and text selection are an ink-black `#18181b` fill with white text. One cobalt accent, `#1d4ed8`, does everything lime's accent role does in the dark theme: links, hover, focus, current location, built-layer dots and code keywords, and it is also the primary button's hover fill. Code tints are `#0a3d91` (strings), `#3f3f46` (parameters) and `#62626b` (comments). Placeholder screenshots and the favicon follow the system or chosen theme as far as the browser allows. Switching crossfades through a view transition where supported. In the CSS the fill roles are `--fill`, `--fill-edge`, `--fill-ink` and `--fill-hover`; `--accent` is the accent role.
 
 ### Named Rules
-**The One Colour Rule.** Lime is the only hue. It is spent on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword, and on nothing decorative. Code highlighting adds tints of the text colour and of lime, never a second hue.
+**The One Colour Rule.** Each theme has one hue: lime in dark, cobalt in light. In the dark theme lime is the only hue. It is spent on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword, and on nothing decorative. Code highlighting adds tints of the text colour and of lime, never a second hue.
 
 **The Print Inversion Rule.** In print the same tokens are remapped to black on white (text #111, muted #444, rules #ccc, strong rules #999) and the lime becomes ink black; the header, footer, skip link, Copy buttons and the résumé's download button are hidden.
 

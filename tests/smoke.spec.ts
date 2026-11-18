@@ -128,7 +128,7 @@ test("the phone menu opens, closes and navigates", async ({ page, isMobile }) =>
 
 test.describe("colour theme", () => {
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  const LIGHT = "rgb(247, 248, 243)";
+  const LIGHT = "rgb(255, 255, 255)";
   const DARK = "rgb(10, 11, 10)";
 
   async function switchTheme(page: Page) {

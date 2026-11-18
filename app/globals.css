@@ -6,9 +6,10 @@
   --text: #ecefe8;
   --muted: #a3ab9c;
   --accent: #c6ff3d;
-  --lime: #c6ff3d;
-  --lime-edge: #c6ff3d;
-  --lime-ink: #10140a;
+  --fill: #c6ff3d;
+  --fill-edge: #c6ff3d;
+  --fill-ink: #10140a;
+  --fill-hover: #ecefe8;
   --code-string: #d9ee9c;
   --code-parameter: #c8cfc0;
   --code-comment: #8b9385;
@@ -21,23 +22,26 @@
 }
 
 /* Light and dark follow the system. A choice made with the header button is
-   stored and set as data-theme on <html>. Bright lime stays as a fill in both
-   themes; on a pale ground it cannot carry text or thin marks, so --accent
-   deepens there. Browsers without light-dark() stay dark. */
+   stored and set as data-theme on <html>. Dark is the green-black and lime
+   world; light is its own palette of white, cool grays, ink-black buttons and
+   one cobalt accent. Browsers without light-dark() stay dark. */
 @supports (color: light-dark(#000, #fff)) {
   :root {
     color-scheme: light dark;
-    --ground: light-dark(#f7f8f3, #0a0b0a);
-    --raised: light-dark(#eceee5, #131512);
-    --line: light-dark(#d8dccf, #2b3029);
-    --line-strong: light-dark(#858e7c, #4a5246);
-    --text: light-dark(#141712, #ecefe8);
-    --muted: light-dark(#566050, #a3ab9c);
-    --accent: light-dark(#476500, #c6ff3d);
-    --lime-edge: light-dark(#a3d62a, #c6ff3d);
-    --code-string: light-dark(#5c5a00, #d9ee9c);
-    --code-parameter: light-dark(#3a4136, #c8cfc0);
-    --code-comment: light-dark(#5f6959, #8b9385);
+    --ground: light-dark(#ffffff, #0a0b0a);
+    --raised: light-dark(#f4f4f5, #131512);
+    --line: light-dark(#e4e4e7, #2b3029);
+    --line-strong: light-dark(#8c8c96, #4a5246);
+    --text: light-dark(#18181b, #ecefe8);
+    --muted: light-dark(#52525b, #a3ab9c);
+    --accent: light-dark(#1d4ed8, #c6ff3d);
+    --fill: light-dark(#18181b, #c6ff3d);
+    --fill-edge: light-dark(#18181b, #c6ff3d);
+    --fill-ink: light-dark(#ffffff, #10140a);
+    --fill-hover: light-dark(#1d4ed8, #ecefe8);
+    --code-string: light-dark(#0a3d91, #d9ee9c);
+    --code-parameter: light-dark(#3f3f46, #c8cfc0);
+    --code-comment: light-dark(#62626b, #8b9385);
   }
 
   :root[data-theme="light"] {
@@ -81,8 +85,8 @@ main {
 }
 
 ::selection {
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--fill);
+  color: var(--fill-ink);
 }
 
 :focus-visible {
@@ -166,8 +170,8 @@ pre {
   z-index: 3;
   padding: 0.5rem 0.875rem;
   border-radius: 0.375rem;
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--fill);
+  color: var(--fill-ink);
   font-weight: 600;
   text-decoration: none;
   translate: 0 -200%;
@@ -185,10 +189,10 @@ pre {
   gap: 0.625rem;
   min-height: 2.875rem;
   padding: 0 1.25rem;
-  border: 1px solid var(--lime-edge);
+  border: 1px solid var(--fill-edge);
   border-radius: 0.375rem;
-  background: var(--lime);
-  color: var(--lime-ink);
+  background: var(--fill);
+  color: var(--fill-ink);
   font: 600 1rem/1 var(--font-sans), system-ui, sans-serif;
   text-decoration: none;
   transition:
@@ -198,8 +202,8 @@ pre {
 }
 
 .button:hover {
-  border-color: var(--text);
-  background: var(--text);
+  border-color: var(--fill-hover);
+  background: var(--fill-hover);
   color: var(--ground);
 }
 
@@ -1205,7 +1209,7 @@ button.button {
   scrollbar-color: var(--line-strong) var(--raised);
 }
 
-/* Syntax colours stay inside the palette: lime for keywords, tints of the
+/* Syntax colours stay inside the palette: the accent for keywords, tints of the
    text colour for everything else. */
 .prose .shiki {
   --code-background: var(--raised);
@@ -1598,9 +1602,10 @@ button.button {
     --line: #ccc;
     --line-strong: #999;
     --accent: #111;
-    --lime: #111;
-    --lime-edge: #111;
-    --lime-ink: #fff;
+    --fill: #111;
+    --fill-edge: #111;
+    --fill-ink: #fff;
+    --fill-hover: #111;
     --code-string: #111;
     --code-parameter: #111;
     --code-comment: #444;

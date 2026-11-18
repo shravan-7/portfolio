@@ -2,13 +2,13 @@
 <!-- Placeholder screenshot. Replace this file with a real one. -->
 <style>
 @media (prefers-color-scheme: light) {
-  [fill="#131512"] { fill: #eceee5; }
-  [fill="#0a0b0a"] { fill: #f7f8f3; }
-  [fill="#2b3029"] { fill: #d8dccf; }
-  [fill="#4a5246"] { fill: #aeb5a5; }
-  [fill="#c6ff3d"] { fill: #476500; }
-  [stroke="#2b3029"] { stroke: #d8dccf; }
-  [stroke="#4a5246"] { stroke: #858e7c; }
+  [fill="#131512"] { fill: #f4f4f5; }
+  [fill="#0a0b0a"] { fill: #ffffff; }
+  [fill="#2b3029"] { fill: #e4e4e7; }
+  [fill="#4a5246"] { fill: #c4c4cc; }
+  [fill="#c6ff3d"] { fill: #1d4ed8; }
+  [stroke="#2b3029"] { stroke: #e4e4e7; }
+  [stroke="#4a5246"] { stroke: #8c8c96; }
 }
 </style>
 <rect width="1600" height="1000" fill="#131512"/>

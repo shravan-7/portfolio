@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { ICON, Moon, Sun } from "@/components/icons";
 
-const BAR_COLOURS = { dark: "#0a0b0a", light: "#f7f8f3" };
+const BAR_COLOURS = { dark: "#0a0b0a", light: "#ffffff" };
 type Theme = keyof typeof BAR_COLOURS;
 
 const systemTheme = (): Theme => (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");

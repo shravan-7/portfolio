@@ -128,18 +128,10 @@ test("the phone menu opens, closes and navigates", async ({ page, isMobile }) =>
 
 test.describe("colour theme", () => {
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  const LIGHT = "rgb(255, 255, 255)";
+  const LIGHT = "rgb(248, 246, 242)";
   const DARK = "rgb(10, 11, 10)";
 
-  async function switchTheme(page: Page) {
-    const menu = page.getByRole("button", { name: "Menu" });
-    if (await menu.isVisible()) {
-      await menu.click();
-      await page.getByRole("navigation", { name: "Main" }).locator(".theme-row").click();
-    } else {
-      await page.getByRole("button", { name: "Switch between light and dark" }).click();
-    }
-  }
+  const choose = (page: Page, name: string) => page.getByRole("radio", { name, exact: true }).check();
 
   for (const [scheme, colour] of [["light", LIGHT], ["dark", DARK]] as const) {
     test(`follows a ${scheme} system by default`, async ({ page }) => {
@@ -150,17 +142,30 @@ test.describe("colour theme", () => {
     });
   }
 
+  test("defaults to System in the footer", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("group", { name: "Colour theme" }).getByRole("radio")).toHaveCount(3);
+    await expect(page.getByRole("radio", { name: "System", exact: true })).toBeChecked();
+    await expect(page.locator("header .theme-switch")).toHaveCount(0);
+  });
+
   test("a choice survives a reload and can return to the system", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
-    await switchTheme(page);
+    await choose(page, "Dark");
     await expect.poll(() => ground(page)).toBe(DARK);
     await page.reload();
     expect(await ground(page)).toBe(DARK);
+    await expect(page.getByRole("radio", { name: "Dark", exact: true })).toBeChecked();
 
-    await switchTheme(page);
+    await choose(page, "Light");
     await expect.poll(() => ground(page)).toBe(LIGHT);
-    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
+
+    await choose(page, "System");
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect.poll(() => ground(page)).toBe(DARK);
   });
 });
 

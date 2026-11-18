@@ -11,6 +11,7 @@ export {
   Mail,
   MapPin,
   Menu,
+  Monitor,
   Moon,
   Rss,
   Sun,

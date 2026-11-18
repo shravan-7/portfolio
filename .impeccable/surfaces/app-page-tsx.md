@@ -19,7 +19,7 @@ Unresolved: a custom domain (the site is at `csshravankumar.pages.dev`), real pr
 
 THESIS: A conventional professional engineering portfolio, played straight at high craft; its one owned idea is that every project states which of the four stack layers the owner built. It refuses the card grid: work and writing are ruled rows.
 
-OWN-WORLD (dark theme; a light theme of white, cool grays, ink-black buttons and a cobalt accent, with no lime, was added at the owner's request, and the site follows the system setting, see DESIGN.md): Green-black ground (#0A0B0A), hairline rules in dim gray-green, electric lime (#C6FF3D) as the only colour, spent on actions, the current nav item, hover, and built-layer marks. Funnel Display headings, Funnel Sans text, Martian Mono only for code. Filled lime dot for a built layer, hollow ring for one not built.
+OWN-WORLD (dark theme; a flat light theme of soft warm white, deep ink and one teal, with no lime, was settled with the owner over several rounds; the site follows the system setting by default, with a Light, Dark and System switch in the footer, see DESIGN.md): Green-black ground (#0A0B0A), hairline rules in dim gray-green, electric lime (#C6FF3D) as the only colour, spent on actions, the current nav item, hover, and built-layer marks. Funnel Display headings, Funnel Sans text, Martian Mono only for code. Filled lime dot for a built layer, hollow ring for one not built.
 
 STORY: The visitor learns who this is and what they do, scans projects and sees range from the layer marks, reads a project or post, and gets in touch.
 

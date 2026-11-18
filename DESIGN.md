@@ -1,6 +1,6 @@
 ---
 name: Portfolio
-description: A ruled-row engineering portfolio in a lime-on-black dark theme and a white-and-cobalt light theme, with layer dots that light in stack order.
+description: A ruled-row engineering portfolio in a lime-on-black dark theme and a soft white and teal light theme, with layer dots that light in stack order.
 colors:
   lime: "#c6ff3d"
   lime-ink: "#10140a"
@@ -13,16 +13,16 @@ colors:
   code-string: "#d9ee9c"
   code-parameter: "#c8cfc0"
   code-comment: "#8b9385"
-  light-ground: "#ffffff"
-  light-raised: "#f4f4f5"
-  light-line: "#e4e4e7"
-  light-line-strong: "#8c8c96"
-  light-text: "#18181b"
-  light-muted: "#52525b"
-  light-accent: "#1d4ed8"
-  light-code-string: "#0a3d91"
-  light-code-parameter: "#3f3f46"
-  light-code-comment: "#62626b"
+  light-ground: "#f8f6f2"
+  light-raised: "#f0ede7"
+  light-line: "#e2dfd8"
+  light-line-strong: "#807e77"
+  light-text: "#1a2422"
+  light-muted: "#525a56"
+  light-accent: "#0b665b"
+  light-code-string: "#0b5771"
+  light-code-parameter: "#374240"
+  light-code-comment: "#5c625d"
 typography:
   display:
     fontFamily: "Funnel Display, system-ui, sans-serif"
@@ -230,7 +230,7 @@ Density is calm and list-like. Work and writing are ruled rows in a single 68rem
 Motion is small and tells the same story as the marks. Pages fade in, the home hero settles line by line, and the layer dots light one after another in stack order, once on arrival for the first list and once as each later list scrolls into view. The current-page underline in the header slides between sections. Following a project or post (from a row, the Next link or Back) morphs that one title into its new place over 0.45s with a brief blur, while the header holds still and the old page fades out in 0.15s; browsers without view transitions simply change page. Everything else is a colour change or a quarter-rem slide of an arrow. With reduced motion the fades stay and all movement and scaling go, including the title morph.
 
 **Key Characteristics:**
-- Green-black ground with off-white text, or a white ground with near-black text, cool gray hairlines and a cobalt accent; the theme follows the system.
+- Green-black ground with off-white text, or a softly warm white ground with deep ink text, warm gray hairlines and a teal accent; the theme follows the system by default.
 - One accent, electric lime, spent on actions, current location, hover and focus, built-layer dots, prose links and code keywords.
 - Ruled rows with a fixed meta column instead of cards; a side rail of facts beside long reading.
 - Filled dot for built, hollow ring for not built, always paired with a text label; the dots light in stack order.
@@ -261,12 +261,12 @@ Syntax colours stay inside the palette. Keywords and links are lime; functions a
 - **Dim Sage** (`code-comment`): comments.
 
 ### Light theme
-The site follows the visitor's system setting. The sun or moon button in the header (a labelled row in the phone menu) overrides it; the choice is stored, and choosing what the system already asks for returns to following the system. Dark remains the fallback for browsers without `light-dark()`. Link preview cards stay dark.
+The site follows the visitor's system setting by default. A three-way switch in the footer offers Light, Dark and System; a Light or Dark choice is stored, and System clears it. Dark remains the fallback for browsers without `light-dark()`. Link preview cards stay dark.
 
-The light theme is its own palette and uses no lime. Ground is white `#ffffff`, Raised `#f4f4f5`, Line `#e4e4e7`, Line Strong `#8c8c96`, Text `#18181b`, Muted `#52525b`. Primary buttons, the skip link and text selection are an ink-black `#18181b` fill with white text. One cobalt accent, `#1d4ed8`, does everything lime's accent role does in the dark theme: links, hover, focus, current location, built-layer dots and code keywords, and it is also the primary button's hover fill. Code tints are `#0a3d91` (strings), `#3f3f46` (parameters) and `#62626b` (comments). Placeholder screenshots and the favicon follow the system or chosen theme as far as the browser allows. Switching crossfades through a view transition where supported. In the CSS the fill roles are `--fill`, `--fill-edge`, `--fill-ink` and `--fill-hover`; `--accent` is the accent role.
+The light theme is flat and uses no lime, gradients or colour bands. Ground is a softly warm white `#f8f6f2`, Raised `#f0ede7`, Line `#e2dfd8`, Line Strong `#807e77`, Text a deep ink `#1a2422`, Muted `#525a56`. One deep teal, `#0b665b`, is both the primary button fill (with white text) and the accent: links, hover, focus, current location, built-layer dots and code keywords. Primary buttons turn to the ink colour on hover. Code tints are `#0b5771` (strings), `#374240` (parameters) and `#5c625d` (comments). Placeholder screenshots and the favicon follow the theme as far as the browser allows. Changing theme crossfades through a view transition where supported. In the CSS the fill roles are `--fill`, `--fill-edge`, `--fill-ink` and `--fill-hover`; `--accent` is the accent role.
 
 ### Named Rules
-**The One Colour Rule.** Each theme has one hue: lime in dark, cobalt in light. In the dark theme lime is the only hue. It is spent on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword, and on nothing decorative. Code highlighting adds tints of the text colour and of lime, never a second hue.
+**The One Colour Rule.** Each theme has one hue: lime in dark, teal in light. In the dark theme lime is the only hue. It is spent on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword, and on nothing decorative. Code highlighting adds tints of the text colour and of lime, never a second hue.
 
 **The Print Inversion Rule.** In print the same tokens are remapped to black on white (text #111, muted #444, rules #ccc, strong rules #999) and the lime becomes ink black; the header, footer, skip link, Copy buttons and the résumé's download button are hidden.
 
@@ -354,9 +354,9 @@ Solid and plain; the lime button is the loudest object on any page.
 - **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face, the page links, then the small Contact button. The Blog link always shows; the blog index says when nothing is published yet.
 - **Links:** muted, 0.9375rem, no underline; text colour on hover. The current section's link is the text colour.
 - **Sliding underline:** one 2px lime line sits under the current link and slides to the new one on navigation (0.45s on the system ease-out), fading in over 0.2s; it is positioned a frame before it is shown so it never slides in from the edge, and it follows resizes. Without scripts each current link carries its own 2px lime bottom border instead.
-- **Theme switch:** a muted 16px sun or moon icon in a 2.375rem square between the page links and Contact, showing the theme it switches to; text colour on hover. It appears only when scripts run.
-- **Mobile (40rem and below):** one sticky line: the name (it may wrap to two lines on the narrowest phones), the small Contact button, and a 2.75rem square menu button with a strong-line border (lime border and icon while open; the icon turns from three lines to a cross). The menu drops the page links over the content as full-width ruled rows, 3.25rem tall at 1.0625rem, muted with the current page in the text colour and led by a lime dot; it fades down 0.5rem over 0.25s (fade only with reduced motion). Its last row is the theme switch, labelled Light mode or Dark mode. It closes on navigation, on Escape (focus returns to the button) and on a tap outside the header. Without scripts the header is not sticky and the links wrap to a full-width second line, spread evenly, 2.75rem tall.
+- **Mobile (40rem and below):** one sticky line: the name (it may wrap to two lines on the narrowest phones), the small Contact button, and a 2.75rem square menu button with a strong-line border (lime border and icon while open; the icon turns from three lines to a cross). The menu drops the page links over the content as full-width ruled rows, 3.25rem tall at 1.0625rem, muted with the current page in the text colour and led by a lime dot; it fades down 0.5rem over 0.25s (fade only with reduced motion). It closes on navigation, on Escape (focus returns to the button) and on a tap outside the header. Without scripts the header is not sticky and the links wrap to a full-width second line, spread evenly, 2.75rem tall.
 - **Footer:** a hairline, then the owner's name and role at left and the Email, GitHub and LinkedIn icon links in a row at right, all muted at 0.9375rem.
+- **Theme switch:** at the right end of the footer, a segmented control of three 16px icons (sun, moon, monitor) for Light, Dark and System, in 2rem squares (2.75rem at 40rem and below) inside a hairline frame with 0.5rem corners. Options are muted; hover turns them the text colour; the active one sits on Raised in the text colour. They are native radio buttons, so arrow keys work, and each names itself on hover. It appears only when scripts run.
 - **Skip link:** a lime chip that drops in at the top left on focus.
 
 ### Rows (signature)

@@ -172,7 +172,7 @@
       "light-ground": {
         "role": "neutral",
         "displayName": "Light Ground",
-        "canonical": "#ffffff",
+        "canonical": "#f8f6f2",
         "tonalRamp": [
           "oklch(15% 0.002 145)",
           "oklch(26% 0.003 145)",
@@ -187,7 +187,7 @@
       "light-raised": {
         "role": "neutral",
         "displayName": "Light Raised",
-        "canonical": "#f4f4f5",
+        "canonical": "#f0ede7",
         "tonalRamp": [
           "oklch(15% 0.003 135)",
           "oklch(26% 0.005 135)",
@@ -202,7 +202,7 @@
       "light-line": {
         "role": "neutral",
         "displayName": "Light Line",
-        "canonical": "#e4e4e7",
+        "canonical": "#e2dfd8",
         "tonalRamp": [
           "oklch(15% 0.005 138)",
           "oklch(26% 0.008 138)",
@@ -217,7 +217,7 @@
       "light-line-strong": {
         "role": "neutral",
         "displayName": "Light Line Strong",
-        "canonical": "#8c8c96",
+        "canonical": "#807e77",
         "tonalRamp": [
           "oklch(15% 0.009 135)",
           "oklch(26% 0.014 135)",
@@ -232,7 +232,7 @@
       "light-text": {
         "role": "neutral",
         "displayName": "Light Text",
-        "canonical": "#18181b",
+        "canonical": "#1a2422",
         "tonalRamp": [
           "oklch(15% 0.005 125)",
           "oklch(26% 0.007 125)",
@@ -247,7 +247,7 @@
       "light-muted": {
         "role": "neutral",
         "displayName": "Light Muted",
-        "canonical": "#52525b",
+        "canonical": "#525a56",
         "tonalRamp": [
           "oklch(15% 0.009 130)",
           "oklch(26% 0.014 130)",
@@ -262,7 +262,7 @@
       "light-accent": {
         "role": "primary",
         "displayName": "Light Accent",
-        "canonical": "#1d4ed8",
+        "canonical": "#0b665b",
         "tonalRamp": [
           "oklch(15% 0.095 125)",
           "oklch(26% 0.147 125)",
@@ -277,7 +277,7 @@
       "light-code-string": {
         "role": "tertiary",
         "displayName": "Light Code String",
-        "canonical": "#0a3d91",
+        "canonical": "#0b5771",
         "tonalRamp": [
           "oklch(15% 0.050 122)",
           "oklch(26% 0.077 122)",
@@ -292,7 +292,7 @@
       "light-code-parameter": {
         "role": "neutral",
         "displayName": "Light Code Parameter",
-        "canonical": "#3f3f46",
+        "canonical": "#374240",
         "tonalRamp": [
           "oklch(15% 0.008 128)",
           "oklch(26% 0.013 128)",
@@ -307,7 +307,7 @@
       "light-code-comment": {
         "role": "neutral",
         "displayName": "Light Code Comment",
-        "canonical": "#62626b",
+        "canonical": "#5c625d",
         "tonalRamp": [
           "oklch(15% 0.008 130)",
           "oklch(26% 0.013 130)",

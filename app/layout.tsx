@@ -6,6 +6,7 @@ import { Nav } from "@/components/Nav";
 import { LitStack } from "@/components/LitStack";
 import { JsonLd } from "@/components/JsonLd";
 import { ContactLinks } from "@/components/ContactLinks";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import "./globals.css";
 
 const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f6f2" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0b0a" },
   ],
   colorScheme: "light dark",
@@ -60,7 +61,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <span>
             {site.name}, {site.role.toLowerCase()}
           </span>
-          <ContactLinks />
+          <div className="foot-end">
+            <ContactLinks />
+            <ThemeSwitch />
+          </div>
         </footer>
         <LitStack />
         <JsonLd

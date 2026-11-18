@@ -23,25 +23,24 @@
 
 /* Light and dark follow the system. A choice made with the header button is
    stored and set as data-theme on <html>. Dark is the green-black and lime
-   world; light is its own palette of white, cool grays, ink-black buttons and
-   one cobalt accent. Browsers without light-dark() stay dark. */
+   world; light is a flat, softly warm white with deep ink text and one rich teal. Browsers without light-dark() stay dark. */
 @supports (color: light-dark(#000, #fff)) {
   :root {
     color-scheme: light dark;
-    --ground: light-dark(#ffffff, #0a0b0a);
-    --raised: light-dark(#f4f4f5, #131512);
-    --line: light-dark(#e4e4e7, #2b3029);
-    --line-strong: light-dark(#8c8c96, #4a5246);
-    --text: light-dark(#18181b, #ecefe8);
-    --muted: light-dark(#52525b, #a3ab9c);
-    --accent: light-dark(#1d4ed8, #c6ff3d);
-    --fill: light-dark(#18181b, #c6ff3d);
-    --fill-edge: light-dark(#18181b, #c6ff3d);
+    --ground: light-dark(#f8f6f2, #0a0b0a);
+    --raised: light-dark(#f0ede7, #131512);
+    --line: light-dark(#e2dfd8, #2b3029);
+    --line-strong: light-dark(#807e77, #4a5246);
+    --text: light-dark(#1a2422, #ecefe8);
+    --muted: light-dark(#525a56, #a3ab9c);
+    --accent: light-dark(#0b665b, #c6ff3d);
+    --fill: light-dark(#0b665b, #c6ff3d);
+    --fill-edge: light-dark(#0b665b, #c6ff3d);
     --fill-ink: light-dark(#ffffff, #10140a);
-    --fill-hover: light-dark(#1d4ed8, #ecefe8);
-    --code-string: light-dark(#0a3d91, #d9ee9c);
-    --code-parameter: light-dark(#3f3f46, #c8cfc0);
-    --code-comment: light-dark(#62626b, #8b9385);
+    --fill-hover: light-dark(#1a2422, #ecefe8);
+    --code-string: light-dark(#0b5771, #d9ee9c);
+    --code-parameter: light-dark(#374240, #c8cfc0);
+    --code-comment: light-dark(#5c625d, #8b9385);
   }
 
   :root[data-theme="light"] {
@@ -339,60 +338,6 @@ button.button {
   display: none;
 }
 
-/* Theme switch: an icon in the bar, a labelled row in the phone menu. The icon
-   shows the theme it switches to. */
-.theme-toggle {
-  display: none;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s var(--ease);
-}
-
-.theme-toggle:hover {
-  color: var(--text);
-}
-
-.theme-toggle span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.theme-toggle .to-dark {
-  display: none;
-}
-
-:root[data-theme="light"] .theme-toggle .to-light {
-  display: none;
-}
-
-:root[data-theme="light"] .theme-toggle .to-dark {
-  display: inline-flex;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .theme-toggle .to-light {
-    display: none;
-  }
-
-  :root:not([data-theme="dark"]) .theme-toggle .to-dark {
-    display: inline-flex;
-  }
-}
-
-@supports (color: light-dark(#000, #fff)) {
-  :root[data-js] .theme-bar {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 2.375rem;
-    height: 2.375rem;
-  }
-}
-
 .top nav[data-mark="on"]::after {
   opacity: 1;
   transition:
@@ -403,6 +348,7 @@ button.button {
 .foot {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
   margin-top: clamp(4rem, 10vh, 7rem);
@@ -415,6 +361,68 @@ button.button {
 .foot .links {
   flex-direction: row;
   gap: 1.5rem;
+}
+
+.foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* Light, dark or system. It needs scripts, and a browser that can theme. */
+.theme-switch {
+  display: none;
+  gap: 0.125rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.125rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :root[data-js] .theme-switch {
+    display: inline-flex;
+  }
+}
+
+.theme-switch label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.3125rem;
+  color: var(--muted);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.theme-switch label:hover {
+  color: var(--text);
+}
+
+.theme-switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-switch label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+:root:not([data-theme]) .theme-switch [data-option="system"],
+:root[data-theme="light"] .theme-switch [data-option="light"],
+:root[data-theme="dark"] .theme-switch [data-option="dark"] {
+  background: var(--raised);
+  color: var(--text);
 }
 
 /* Icon links: contact channels and project links. */
@@ -1406,23 +1414,6 @@ button.button {
     font-size: 1.0625rem;
   }
 
-  /* On phones the theme switch moves into the menu, as its last row. */
-  :root[data-js] .theme-bar {
-    display: none;
-  }
-
-  @supports (color: light-dark(#000, #fff)) {
-    :root[data-js] .top nav .theme-row {
-      display: flex;
-      align-items: center;
-      width: 100%;
-      min-height: 3.25rem;
-      padding: 0;
-      font: 400 1.0625rem/1.6 var(--font-sans), system-ui, sans-serif;
-      text-align: left;
-    }
-  }
-
   :root[data-js] .top nav a::before {
     content: "";
     width: 0.5rem;
@@ -1454,6 +1445,11 @@ button.button {
   .copy,
   .filter-tags button {
     min-height: 2.75rem;
+  }
+
+  .theme-switch label {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .toc a {

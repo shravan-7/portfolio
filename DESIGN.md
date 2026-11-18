@@ -289,7 +289,7 @@ The light theme is flat and uses no lime, gradients or colour bands. Ground is a
 - **Wordmark** (600, 1.125rem, 1.2): the owner's name in the header, display face.
 - **Hero Pitch** (400, clamp(1.1875rem, 2vw, 1.3125rem), 1.45): the muted role-and-pitch paragraph under the name, max 40rem.
 - **Lede** (400, 1.1875rem, 1.5): the muted paragraph under a page heading, max 40rem.
-- **Prose** (400, 1.125rem, 1.7): Markdown bodies of posts and projects and the about text, max 42rem. Blocks are spaced 1.25em apart; headings get 2.25em above and 0.75em below.
+- **Prose** (400, 1.125rem, 1.7): Markdown bodies of posts and projects and the about text, max 42rem, with running text capped at 38rem. Blocks are spaced 1.25em apart; headings get 2.25em above and 0.75em below.
 - **Body** (400, 1.0625rem, 1.6): default text, including row summaries, pair values, and values in the rail.
 - **Button** (600, 1rem, 1): button labels.
 - **Label** (400, 0.9375rem): nav links, dates, years, definition terms, layer marks in rows, the rail, icon links, footer, captions, text links, the small button and the Copy button. Sentence case, no tracking; dates use tabular numerals.
@@ -348,19 +348,20 @@ Solid and plain; the lime button is the loudest object on any page.
 - **Small:** 2.375rem tall, 1rem padding, 0.9375rem label; used for Contact in the header. Grows to 2.75rem at 40rem and below.
 - **Current:** when a button links to the current page it empties to a lime outline with a lime label.
 - **Copy:** see Code.
-- **Copy address:** a ghost button with a copy icon beside every email button (contact page and the home page's closing call). It copies the address and reads "Copied" with a check icon for 2s, or "Copy failed" if the clipboard is refused; the change is announced politely.
+- **Copy address:** a ghost button with a copy icon beside every email button (contact page and the home page's closing call). It copies the address and reads "Copied" with a check icon for 2s, or "Copy failed" if the clipboard is refused. It keeps the width of its longest label, so nothing beside it moves, and a separate status message announces the result.
 
 ### Navigation
 - **Header:** sticky bar on the ground colour with a hairline below; the owner's name at left in the display face, the page links, then the small Contact button. The Blog link always shows; the blog index says when nothing is published yet.
 - **Links:** muted, 0.9375rem, no underline; text colour on hover. The current section's link is the text colour.
 - **Sliding underline:** one 2px lime line sits under the current link and slides to the new one on navigation (0.45s on the system ease-out), fading in over 0.2s; it is positioned a frame before it is shown so it never slides in from the edge, and it follows resizes. Without scripts each current link carries its own 2px lime bottom border instead.
-- **Mobile (40rem and below):** one sticky line: the name (it may wrap to two lines on the narrowest phones), the small Contact button, and a 2.75rem square menu button with a strong-line border (lime border and icon while open; the icon turns from three lines to a cross). The menu drops the page links over the content as full-width ruled rows, 3.25rem tall at 1.0625rem, muted with the current page in the text colour and led by a lime dot; it fades down 0.5rem over 0.25s (fade only with reduced motion). It closes on navigation, on Escape (focus returns to the button) and on a tap outside the header. Without scripts the header is not sticky and the links wrap to a full-width second line, spread evenly, 2.75rem tall.
+- **Mobile (40rem and below):** one sticky line: the name (it may wrap to two lines on the narrowest phones), the small Contact button, and a 2.75rem square menu button with a strong-line border (lime border and icon while open; the icon turns from three lines to a cross). The menu drops the page links over the content as full-width ruled rows, 3.25rem tall at 1.0625rem, muted with the current page in the text colour and led by a lime dot; it fades down 0.5rem over 0.25s (fade only with reduced motion). It closes on navigation, on Escape (focus returns to the button), and on a tap or keyboard focus outside the header. With very large browser text the name takes its own line and the header stops being sticky. Without scripts the header is not sticky and the links wrap to a full-width second line, spread evenly, 2.75rem tall.
 - **Footer:** a hairline, then the owner's name and role at left and the Email, GitHub and LinkedIn icon links in a row at right, all muted at 0.9375rem.
-- **Theme switch:** at the right end of the footer, a segmented control of three 16px icons (sun, moon, monitor) for Light, Dark and System, in 2rem squares (2.75rem at 40rem and below) inside a hairline frame with 0.5rem corners. Options are muted; hover turns them the text colour; the active one sits on Raised in the text colour. They are native radio buttons, so arrow keys work, and each names itself on hover. It appears only when scripts run.
+- **Theme switch:** at the right end of the footer, a segmented control of three 16px icons (sun, moon, monitor) for Light, Dark and System, in 2rem squares (2.75rem at 40rem and below) inside a hairline frame with 0.5rem corners. Options are muted; hover turns them the text colour; the active one sits on Raised with an accent border and icon. They are native radio buttons, so arrow keys work, and each names itself on hover. A choice reaches other open tabs and the browser's toolbar colour. It appears only when scripts run.
 - **Skip link:** a lime chip that drops in at the top left on focus.
+- **High contrast:** in forced-colours mode the current page, selected theme, pressed filter, current contents entry and built layers are restated in system colours, because backgrounds and transparent borders do not survive it.
 
 ### Rows (signature)
-The site's unit of content, used for projects and posts. The whole row is one link.
+The site's unit of content, used for projects and posts. The whole row is one target: the title is the link and it stretches over the row, so assistive tech hears only the title as the link name.
 - **Structure:** a list opened by a top hairline; each row closes with a bottom hairline. A muted meta cell (year or date) in a 7.5rem column, then a display-face title over a muted one-sentence summary (max 34rem). Post rows add a muted reading-time note in the label size.
 - **Hover / Focus:** the row's bottom rule and its title turn lime, and an arrow beside the title fades in while sliding 0.375rem into place. Colour over 0.2s, the slide over 0.25s.
 - **Empty:** a single muted sentence between two hairlines.
@@ -375,9 +376,9 @@ The site's unit of content, used for projects and posts. The whole row is one li
 ### Pairs and the side rail
 - **Pairs:** ruled rows with a muted term in a 9rem column and the value beside it. Used for work history on the about page and, in layered form, for tools.
 - **Résumé entry:** a muted period in an 11rem column, then an h3 and a muted bulleted list or line, opened by a top hairline.
-- **Side rail:** stacked groups 1.5rem apart, left-aligned: an optional button, a definition list with a muted term over a text-colour value (1.125rem between pairs), a location line with a map pin, and icon links. On the contact page the same groups sit under the email button in a single column opened by a hairline.
+- **Side rail:** at least 16rem wide, so a full web address fits, with the main column giving way on narrower screens. Stacked groups 1.5rem apart, left-aligned: an optional button, a definition list with a muted term over a text-colour value (1.125rem between pairs), a location line with a map pin, and icon links. On the contact page the same groups sit under the email button in a single column opened by a hairline.
 - **Icon links:** a 16px icon and a label, stacked in a column with 0.75rem between them (in a row with 1.5rem in the footer). The icon is muted and the label inherits; both turn lime on hover. Used for Email, GitHub, LinkedIn, Résumé, "Visit the product" (arrow up-right) and "Read the code" (GitHub).
-- **On this page:** a table of contents at the foot of the side rail on project pages, and under the meta line on posts (max 42rem). Shown when there are three or more sections. A muted "On this page" label over an ordered list opened by a 1px line on its left; each link is muted, 0.3125rem vertical padding (a 2.75rem tap height on phones), 1rem in from the line. Hover turns the label text colour; the section being read takes a 1px lime segment over the line and a text-colour label. Headings it links to are kept 6.5rem below the sticky header.
+- **On this page:** a table of contents at the foot of the side rail on project pages, and under the meta line on posts (max 42rem). Shown when there are three or more sections. A muted "On this page" label over an ordered list opened by a 1px line on its left; each link is muted, 0.3125rem vertical padding (a 2.75rem tap height on phones), 1rem in from the line. Hover turns the label text colour; the section being read takes a 1px lime segment over the line and a text-colour label, and the end of the page counts as reaching the last section. Headings it links to are kept 6.5rem below the sticky header.
 - **Meta lines:** the hero's location and availability line and a post's date, reading time and topics (led by a tag icon) are wrapping lines of muted label text, each item optionally led by an icon; availability is the text colour.
 
 ### Text links
@@ -387,7 +388,7 @@ The site's unit of content, used for projects and posts. The whole row is one li
 
 ### Prose
 Rendered Markdown, used for post bodies, project write-ups and the about text.
-- **Text:** 1.125rem at 1.7, max 42rem, in the text colour. Disc and decimal lists with muted markers, indented 1.25rem.
+- **Text:** 1.125rem at 1.7, max 38rem (code and images run to 42rem), in the text colour. Disc and decimal lists with muted markers, indented 1.25rem.
 - **Blockquote:** a 1px strong-line rule on the left, 1.25rem of padding, muted text.
 - **Figure:** an image on its own line becomes a figure at full prose width with a hairline border, 0.5rem corners and the raised colour behind it; its Markdown title becomes a muted caption in the label size, 0.75rem below.
 

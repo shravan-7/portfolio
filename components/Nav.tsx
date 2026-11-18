@@ -39,7 +39,8 @@ export function Nav() {
   }, [pathname]);
 
   // On phones the links sit behind a menu button. It closes on navigation,
-  // on Escape (returning focus to the button), and on a tap outside the header.
+  // on Escape (returning focus to the button), and on a tap or keyboard focus
+  // outside the header, so it never covers what is focused.
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
@@ -49,14 +50,16 @@ export function Nav() {
       setOpen(false);
       toggle.current?.focus();
     };
-    const onPointer = (event: PointerEvent) => {
+    const onOutside = (event: Event) => {
       if (!toggle.current?.closest("header")?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
     };
   }, [open]);
 

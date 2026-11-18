@@ -50,7 +50,7 @@ const marked = new Marked({
     },
     code(token) {
       const pre = (token as CodeToken).highlighted ?? `<pre><code>${escape(token.text)}</code></pre>`;
-      return `<div class="code"><button type="button" class="copy" aria-live="polite">Copy</button>${pre}</div>\n`;
+      return `<div class="code"><button type="button" class="copy">Copy</button>${pre}</div>\n`;
     },
     // An image on its own line becomes a figure; its "title" is the caption.
     paragraph({ tokens }) {

@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
       {project.image && (
         <figure className="shot">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={project.image.src} alt={project.image.alt} width={1600} height={1000} loading="lazy" />
+          <img src={project.image.src} alt={project.image.alt} width={1600} height={1000} fetchPriority="high" />
           {project.image.caption && <figcaption>{project.image.caption}</figcaption>}
         </figure>
       )}

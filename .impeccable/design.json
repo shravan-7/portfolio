@@ -367,7 +367,7 @@
       },
       "prose": {
         "displayName": "Prose",
-        "purpose": "Markdown bodies and the about text, max 42rem."
+        "purpose": "Markdown bodies and the about text, max 42rem, with running text capped at 38rem."
       },
       "body": {
         "displayName": "Body",

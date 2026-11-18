@@ -87,11 +87,56 @@ test("the copy button copies the email address", async ({ page, context, browser
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
 });
 
+test("the copy button keeps its width and announces the result", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium only");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/contact");
+  const button = page.getByRole("button", { name: "Copy address" });
+  const before = (await button.boundingBox())!.width;
+  await button.click();
+  const copied = page.getByRole("button", { name: "Copied" });
+  await expect(copied).toBeVisible();
+  expect((await copied.boundingBox())!.width).toBe(before);
+  await expect(page.locator("main").getByRole("status")).toHaveText("Email address copied");
+});
+
+test("a project row is one target with a short link name", async ({ page }) => {
+  await page.goto("/projects");
+  const row = page.locator(".rows > li").first();
+  const link = row.getByRole("link");
+  await expect(link).toHaveCount(1);
+  await expect(link).toHaveAccessibleName("Vaultly");
+  // The link covers the row, so click the summary's position, not the element.
+  const summary = (await row.locator(".row-main > span").first().boundingBox())!;
+  await page.mouse.click(summary.x + 10, summary.y + 10);
+  await expect(page).toHaveURL(/\/projects\/vaultly$/);
+});
+
+test("the contents list reaches its last section at the end of the page", async ({ page, isMobile }) => {
+  test.skip(isMobile, "checked at a tall desktop size");
+  await page.goto("/projects/vaultly");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const toc = page.getByRole("navigation", { name: "On this page" });
+  await expect(toc.getByRole("link").last()).toHaveAttribute("aria-current", "location");
+});
+
+for (const width of [961, 1024, 1100]) {
+  test(`the side rail fits at ${width}px`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "a desktop width");
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ["/resume", "/about", "/projects/vaultly"]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, `${path} scrolls sideways`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
 test("following a project keeps working across pages", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/projects");
   const first = page.locator(".rows a").first();
-  const title = (await first.locator("strong").textContent())!.trim();
+  const title = (await first.textContent())!.trim();
   await first.click();
   await expect(page.locator("h1")).toHaveText(title);
   // A Next link only appears when there is another project.
@@ -124,6 +169,17 @@ test("the phone menu opens, closes and navigates", async ({ page, isMobile }) =>
   await expect(nav).toBeHidden();
   const header = await page.locator("header").boundingBox();
   expect(header!.height, "header stays one line").toBeLessThan(90);
+});
+
+test("the phone menu closes when focus moves past the header", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the menu button only shows on phones");
+  await page.goto("/projects/vaultly");
+  const menu = page.getByRole("button", { name: "Menu" });
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await menu.click();
+  await expect(nav).toBeVisible();
+  await page.getByRole("link", { name: "Projects" }).last().focus();
+  await expect(nav).toBeHidden();
 });
 
 test.describe("colour theme", () => {
@@ -166,6 +222,39 @@ test.describe("colour theme", () => {
     await expect.poll(() => page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
     await page.emulateMedia({ colorScheme: "dark" });
     await expect.poll(() => ground(page)).toBe(DARK);
+  });
+
+  test("the browser bar keeps a chosen theme across pages", async ({ page }) => {
+    const bar = () => page.evaluate(() => document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content);
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await choose(page, "Dark");
+    await expect.poll(bar).toBe(DARK);
+    await page.getByRole("link", { name: "Contact" }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect.poll(bar).toBe(DARK);
+    await choose(page, "System");
+    await expect.poll(() => page.locator("meta[data-chosen-theme]").count()).toBe(0);
+  });
+
+  test("a choice reaches other open tabs", async ({ page, context }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    const other = await context.newPage();
+    await other.emulateMedia({ colorScheme: "light" });
+    await other.goto("/");
+    await expect(other.getByRole("radio", { name: "System", exact: true })).toBeChecked();
+    await choose(page, "Dark");
+    await expect.poll(() => ground(other)).toBe(DARK);
+    await expect(other.getByRole("radio", { name: "Dark", exact: true })).toBeChecked();
+  });
+
+  test("the selected option stays marked in high contrast mode", async ({ page }) => {
+    await page.emulateMedia({ forcedColors: "active" });
+    await page.goto("/");
+    const background = (option: string) =>
+      page.locator(`[data-option="${option}"]`).evaluate((el) => getComputedStyle(el).backgroundColor);
+    await expect.poll(() => background("system")).not.toBe(await background("light"));
   });
 });
 

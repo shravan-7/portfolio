@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { ICON, Monitor, Moon, Sun } from "@/components/icons";
 
-const BAR_COLOURS = { dark: "#0a0b0a", light: "#f8f6f2" };
 const OPTIONS = [
   { value: "light", label: "Light", Icon: Sun },
   { value: "dark", label: "Dark", Icon: Moon },
@@ -12,19 +11,30 @@ const OPTIONS = [
 
 type Choice = (typeof OPTIONS)[number]["value"];
 
-// The browser's own toolbar follows the chosen theme too.
+// The browser's own toolbar follows a chosen theme. This tag goes first in the
+// head, ahead of the two that follow the system, which the framework rewrites
+// on every page change.
 function syncBrowserBar(choice: Choice) {
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-    const own = meta.media.includes("light") ? "light" : "dark";
-    meta.content = BAR_COLOURS[choice === "system" ? own : choice];
-  });
+  const existing = document.head.querySelector<HTMLMetaElement>("meta[data-chosen-theme]");
+  if (choice === "system") {
+    existing?.remove();
+    return;
+  }
+  const meta = existing ?? document.createElement("meta");
+  meta.name = "theme-color";
+  meta.dataset.chosenTheme = "";
+  meta.content = getComputedStyle(document.documentElement).backgroundColor;
+  document.head.prepend(meta);
 }
 
-function applyChoice(choice: Choice) {
+function showChoice(choice: Choice) {
   const root = document.documentElement;
   if (choice === "system") delete root.dataset.theme;
   else root.dataset.theme = choice;
   syncBrowserBar(choice);
+}
+
+function storeChoice(choice: Choice) {
   try {
     if (choice === "system") localStorage.removeItem("theme");
     else localStorage.setItem("theme", choice);
@@ -42,12 +52,23 @@ export function ThemeSwitch() {
     const saved = (document.documentElement.dataset.theme as Choice | undefined) ?? "system";
     setChoice(saved);
     syncBrowserBar(saved);
+
+    // A choice made in another tab applies here too.
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== "theme" && event.key !== null) return;
+      const next = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "system";
+      setChoice(next);
+      showChoice(next);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const choose = (next: Choice) => {
     setChoice(next);
-    if (document.startViewTransition) document.startViewTransition(() => applyChoice(next));
-    else applyChoice(next);
+    storeChoice(next);
+    if (document.startViewTransition) document.startViewTransition(() => showChoice(next));
+    else showChoice(next);
   };
 
   return (

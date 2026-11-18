@@ -1,25 +1,31 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
-// Makes the Copy button on every code block work.
+// Makes the Copy button on every code block work, and announces the result.
 export function CopyCode() {
+  const status = useRef<HTMLParagraphElement>(null);
+
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button.copy");
       const code = button?.parentElement?.querySelector("pre");
       if (!button || !code) return;
 
-      const done = (label: string) => {
+      const done = (label: string, announcement: string) => {
         button.textContent = label;
-        window.setTimeout(() => (button.textContent = "Copy"), 1600);
+        if (status.current) status.current.textContent = announcement;
+        window.setTimeout(() => {
+          button.textContent = "Copy";
+          if (status.current) status.current.textContent = "";
+        }, 1600);
       };
       navigator.clipboard.writeText(code.textContent ?? "").then(
-        () => done("Copied"),
+        () => done("Copied", "Code copied"),
         () => {
           // No clipboard access: select the code so it can be copied by hand.
           window.getSelection()?.selectAllChildren(code);
-          done("Selected");
+          done("Selected", "Could not copy, so the code is selected instead");
         },
       );
     }
@@ -27,5 +33,5 @@ export function CopyCode() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  return null;
+  return <p className="visually-hidden" role="status" ref={status} />;
 }

@@ -4,16 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { Check, Copy, ICON } from "@/components/icons";
 
+const STATES = {
+  idle: { label: "Copy address", announcement: "" },
+  copied: { label: "Copied", announcement: "Email address copied" },
+  failed: { label: "Copy failed", announcement: "Could not copy the email address" },
+};
+
+type State = keyof typeof STATES;
+
 // For visitors whose email opens in a browser tab, where a mailto link does
-// nothing: copies the address instead.
+// nothing: copies the address instead. All three labels share one grid cell,
+// so the button keeps the width of the longest.
 export function CopyEmail() {
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const [state, setState] = useState<State>("idle");
   const timer = useRef<number>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copy = () => {
-    const show = (next: typeof state) => {
+    const show = (next: State) => {
       setState(next);
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setState("idle"), 2000);
@@ -25,9 +34,20 @@ export function CopyEmail() {
   };
 
   return (
-    <button type="button" className="button ghost copy-email" onClick={copy} aria-live="polite">
-      {state === "copied" ? <Check {...ICON} /> : <Copy {...ICON} />}
-      {state === "copied" ? "Copied" : state === "failed" ? "Copy failed" : "Copy address"}
-    </button>
+    <>
+      <button type="button" className="button ghost" onClick={copy}>
+        {state === "copied" ? <Check {...ICON} /> : <Copy {...ICON} />}
+        <span className="swap">
+          {(Object.keys(STATES) as State[]).map((key) => (
+            <span key={key} data-on={key === state ? "" : undefined}>
+              {STATES[key].label}
+            </span>
+          ))}
+        </span>
+      </button>
+      <span className="visually-hidden" role="status">
+        {STATES[state].announcement}
+      </span>
+    </>
   );
 }

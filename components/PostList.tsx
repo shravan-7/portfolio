@@ -11,19 +11,21 @@ export function PostList({ posts }: { posts: Post[] }) {
     <ul className="rows">
       {posts.map((post) => (
         <li key={post.slug} data-tags={post.tags.join("|")}>
-          <Link className="row" href={`/blog/${post.slug}`} transitionTypes={[`post-${post.slug}`]}>
+          <div className="row">
             <time className="row-meta" dateTime={post.date}>
               {formatDate(post.date)}
             </time>
             <span className="row-main">
               <strong>
-                <Shared name={`post-${post.slug}`}>{post.title}</Shared>
-                <Arrow />
+                <Link className="row-link" href={`/blog/${post.slug}`} transitionTypes={[`post-${post.slug}`]}>
+                  <Shared name={`post-${post.slug}`}>{post.title}</Shared>
+                  <Arrow />
+                </Link>
               </strong>
               <span>{post.summary}</span>
               <span className="row-note">{post.minutes} min read</span>
             </span>
-          </Link>
+          </div>
         </li>
       ))}
     </ul>

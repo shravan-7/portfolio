@@ -11,7 +11,8 @@ import "./globals.css";
 
 const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
 const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans" });
-const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-mono" });
+// Only code uses this face, so pages without code never download it.
+const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

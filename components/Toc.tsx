@@ -13,12 +13,16 @@ export function Toc({ entries }: { entries: Entry[] }) {
       .map((entry) => document.getElementById(entry.id))
       .filter((el): el is HTMLElement => el !== null);
     // The current section is the last heading above the top fifth of the screen.
+    // A short last section may never get that high, so the end of the page
+    // counts as reaching it.
     const update = () => {
       const line = window.innerHeight * 0.2;
       let id: string | null = null;
       for (const heading of headings) {
         if (heading.getBoundingClientRect().top <= line) id = heading.id;
       }
+      const end = document.documentElement.scrollHeight - window.innerHeight - 2;
+      if (window.scrollY > 0 && window.scrollY >= end) id = headings.at(-1)?.id ?? id;
       setCurrent(id);
     };
     update();

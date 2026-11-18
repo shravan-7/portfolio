@@ -21,9 +21,10 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Light and dark follow the system. A choice made with the header button is
+/* Light and dark follow the system. A choice made with the footer switch is
    stored and set as data-theme on <html>. Dark is the green-black and lime
-   world; light is a flat, softly warm white with deep ink text and one rich teal. Browsers without light-dark() stay dark. */
+   world; light is a flat, softly warm white with deep ink text and one rich
+   teal. Browsers without light-dark() stay dark. */
 @supports (color: light-dark(#000, #fff)) {
   :root {
     color-scheme: light dark;
@@ -186,13 +187,14 @@ pre {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+  max-width: 100%;
   min-height: 2.875rem;
-  padding: 0 1.25rem;
+  padding: 0.375rem 1.25rem;
   border: 1px solid var(--fill-edge);
   border-radius: 0.375rem;
   background: var(--fill);
   color: var(--fill-ink);
-  font: 600 1rem/1 var(--font-sans), system-ui, sans-serif;
+  font: 600 1rem/1.2 var(--font-sans), system-ui, sans-serif;
   text-decoration: none;
   transition:
     background-color 0.2s var(--ease),
@@ -214,6 +216,24 @@ button.button {
   cursor: pointer;
 }
 
+.button svg {
+  flex: none;
+}
+
+/* Labels that change share one cell, which keeps the width of the longest. */
+.swap {
+  display: inline-grid;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.swap > [data-on] {
+  visibility: visible;
+}
+
 .button.ghost {
   border-color: var(--line-strong);
   background: transparent;
@@ -233,7 +253,7 @@ button.button {
 
 .button.small {
   min-height: 2.375rem;
-  padding: 0 1rem;
+  padding: 0.25rem 1rem;
   font-size: 0.9375rem;
 }
 
@@ -242,6 +262,11 @@ button.button {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 2rem;
+}
+
+/* An email address may break rather than push past the screen. */
+.actions .button {
+  overflow-wrap: anywhere;
 }
 
 .arrow {
@@ -360,7 +385,8 @@ button.button {
 
 .foot .links {
   flex-direction: row;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
 }
 
 .foot-end {
@@ -368,6 +394,7 @@ button.button {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.5rem;
+  min-width: 0;
 }
 
 /* Light, dark or system. It needs scripts, and a browser that can theme. */
@@ -394,10 +421,12 @@ button.button {
   justify-content: center;
   width: 2rem;
   height: 2rem;
+  border: 1px solid transparent;
   border-radius: 0.3125rem;
   color: var(--muted);
   transition:
     background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
     color 0.2s var(--ease);
 }
 
@@ -421,8 +450,9 @@ button.button {
 :root:not([data-theme]) .theme-switch [data-option="system"],
 :root[data-theme="light"] .theme-switch [data-option="light"],
 :root[data-theme="dark"] .theme-switch [data-option="dark"] {
+  border-color: var(--accent);
   background: var(--raised);
-  color: var(--text);
+  color: var(--accent);
 }
 
 /* Icon links: contact channels and project links. */
@@ -437,7 +467,9 @@ button.button {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
+  max-width: 100%;
   min-height: 1.75rem;
+  overflow-wrap: anywhere;
   text-decoration: none;
   transition: color 0.2s var(--ease);
 }
@@ -583,6 +615,7 @@ button.button {
 
 .block-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
@@ -610,13 +643,13 @@ button.button {
 }
 
 .row {
+  position: relative;
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 0.5rem 2rem;
   align-items: baseline;
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--line);
-  text-decoration: none;
   transition: border-color 0.2s var(--ease);
 }
 
@@ -625,8 +658,33 @@ button.button {
 }
 
 .row:hover,
-.row:focus-visible {
+.row:has(.row-link:focus-visible) {
   border-bottom-color: var(--accent);
+}
+
+/* The title's link stretches over the whole row. */
+.row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: 100%;
+  text-decoration: none;
+}
+
+.row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row-link:focus-visible {
+  outline: none;
+}
+
+.row-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.125rem;
 }
 
 .row-meta {
@@ -637,13 +695,11 @@ button.button {
 
 .row-main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
 }
 
 .row-main strong {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
   font: 600 1.3125rem/1.25 var(--font-display), system-ui, sans-serif;
   transition: color 0.2s var(--ease);
 }
@@ -657,12 +713,12 @@ button.button {
 }
 
 .row:hover .row-main strong,
-.row:focus-visible .row-main strong {
+.row:has(.row-link:focus-visible) .row-main strong {
   color: var(--accent);
 }
 
 .row:hover .arrow,
-.row:focus-visible .arrow {
+.row:has(.row-link:focus-visible) .arrow {
   opacity: 1;
   translate: 0;
 }
@@ -765,7 +821,8 @@ button.button {
 
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+  /* The rail keeps room for a full web address; the main column gives way. */
+  grid-template-columns: minmax(0, 46rem) minmax(16rem, 1fr);
   gap: 0 clamp(2.5rem, 6vw, 5rem);
   align-items: start;
 }
@@ -779,6 +836,7 @@ button.button {
   position: sticky;
   top: 6.5rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   justify-items: start;
   margin-top: clamp(3rem, 7vh, 4.5rem);
@@ -1157,6 +1215,11 @@ button.button {
   margin-top: 1.25em;
 }
 
+/* Running text keeps a comfortable line; code and images use the full width. */
+.prose > :is(p, ul, ol, blockquote) {
+  max-width: 38rem;
+}
+
 .prose h2,
 .prose h3 {
   margin-top: 2.25em;
@@ -1199,6 +1262,7 @@ button.button {
   border: 1px solid var(--line);
   border-radius: 0.25rem;
   background: var(--raised);
+  overflow-wrap: anywhere;
 }
 
 .prose pre {
@@ -1498,12 +1562,41 @@ button.button {
   }
 }
 
+/* Very large browser text on a phone: the name takes its own line, and the
+   header scrolls away instead of filling the screen. */
+@media (max-width: 18rem) {
+  .top,
+  :root[data-js] .top {
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .top-name {
+    flex-basis: 100%;
+  }
+
+  .top .button.small {
+    margin-right: auto;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .top nav {
+    flex-wrap: wrap;
+  }
+}
+
 /* Page changes: the header holds still, the old page fades out quickly, and
    a project or post title morphs from where it was clicked into the new
    page's heading. The new page then arrives with its usual fade. */
 
 .shared {
   display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 ::view-transition {
@@ -1586,6 +1679,51 @@ button.button {
   .pairs[data-lit] dt::before {
     scale: 1;
     animation-name: lit-label;
+  }
+}
+
+/* High contrast modes drop backgrounds and paint transparent borders, so every
+   state marked that way is restated in system colours. */
+@media (forced-colors: active) {
+  .top nav::after {
+    display: none;
+  }
+
+  .top nav a,
+  .theme-switch label {
+    border-color: Canvas;
+  }
+
+  .toc a {
+    border-left-color: Canvas;
+  }
+
+  .top nav a[aria-current="page"],
+  .top nav[data-mark] a[aria-current="page"] {
+    border-bottom-color: Highlight;
+  }
+
+  .toc a[aria-current] {
+    border-left-color: Highlight;
+  }
+
+  :root:not([data-theme]) .theme-switch [data-option="system"],
+  :root[data-theme="light"] .theme-switch [data-option="light"],
+  :root[data-theme="dark"] .theme-switch [data-option="dark"],
+  .filter-tags button[aria-pressed="true"],
+  .button[aria-current="page"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .marks .built::before,
+  .layers .built::before,
+  .pairs.layered dt::before,
+  :root[data-js] .top nav a[aria-current="page"]::before {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
 }
 

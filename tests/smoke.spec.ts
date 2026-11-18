@@ -112,6 +112,19 @@ test("a project row is one target with a short link name", async ({ page }) => {
   await expect(page).toHaveURL(/\/projects\/vaultly$/);
 });
 
+test("the project screenshot shows whole", async ({ page }) => {
+  await page.goto("/projects/vaultly");
+  const image = page.locator(".shot img");
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const ratios = await image.evaluate((img: HTMLImageElement) => ({
+    file: img.naturalWidth / img.naturalHeight,
+    shown: img.clientWidth / img.clientHeight,
+    fit: getComputedStyle(img).objectFit,
+  }));
+  expect(ratios.fit).toBe("fill");
+  expect(Math.abs(ratios.file - ratios.shown)).toBeLessThan(0.02);
+});
+
 test("the contents list reaches its last section at the end of the page", async ({ page, isMobile }) => {
   test.skip(isMobile, "checked at a tall desktop size");
   await page.goto("/projects/vaultly");
@@ -235,6 +248,24 @@ test.describe("colour theme", () => {
     await expect.poll(bar).toBe(DARK);
     await choose(page, "System");
     await expect.poll(() => page.locator("meta[data-chosen-theme]").count()).toBe(0);
+  });
+
+  test("changing theme fades the whole page and then cleans up", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const fade = await page.evaluate(async () => {
+      document.querySelector<HTMLInputElement>('input[value="dark"]')!.click();
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      return document.getAnimations().map((animation) => ({
+        pseudo: (animation.effect as KeyframeEffect).pseudoElement,
+        duration: animation.effect!.getComputedTiming().duration,
+      }));
+    });
+    expect(fade).toContainEqual({ pseudo: "::view-transition-new(root)", duration: 450 });
+    expect(fade.some(({ pseudo }) => pseudo?.includes("site-header"))).toBe(false);
+    await expect.poll(() => page.evaluate(() => "themeChanging" in document.documentElement.dataset)).toBe(false);
+    expect(await ground(page)).toBe(DARK);
   });
 
   test("a choice reaches other open tabs", async ({ page, context }) => {

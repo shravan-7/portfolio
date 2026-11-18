@@ -14,7 +14,7 @@ export type Project = {
   stack: string[];
   // What you built in each layer; null for a layer you did not work on.
   built: Record<LayerId, string | null>;
-  image: { src: string; alt: string; caption: string | null } | null;
+  image: { src: string; alt: string; caption: string | null; width: number; height: number } | null;
   liveUrl: string | null;
   repoUrl: string | null;
   order: number;
@@ -43,7 +43,14 @@ function readProject(file: string): Project {
       LAYERS.map((layer) => [layer.id, text(data.built?.[layer.id])]),
     ) as Project["built"],
     image: data.image?.src
-      ? { src: String(data.image.src), alt: String(data.image.alt), caption: text(data.image.caption) }
+      ? {
+          src: String(data.image.src),
+          alt: String(data.image.alt),
+          caption: text(data.image.caption),
+          // Reserves the right space while the image loads.
+          width: Number(data.image.width ?? 1600),
+          height: Number(data.image.height ?? 1000),
+        }
       : null,
     liveUrl: text(data.liveUrl),
     repoUrl: text(data.repoUrl),

@@ -887,8 +887,6 @@ button.button {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: var(--raised);
@@ -1633,6 +1631,32 @@ button.button {
   animation-name: morph-blur;
 }
 
+/* Changing theme: the whole page, header included, is one picture, and the new
+   theme fades in over the old. Blending is off so the midpoint never brightens,
+   and element transitions wait so nothing changes twice. */
+:root[data-theme-changing] .top {
+  view-transition-name: none !important;
+}
+
+:root[data-theme-changing] *,
+:root[data-theme-changing] *::before,
+:root[data-theme-changing] *::after {
+  transition: none !important;
+}
+
+:root[data-theme-changing]::view-transition-old(root),
+:root[data-theme-changing]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-changing]::view-transition-old(root) {
+  animation: none;
+}
+
+:root[data-theme-changing]::view-transition-new(root) {
+  animation: arrive 0.45s ease-in-out both;
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
@@ -1668,6 +1692,10 @@ button.button {
   }
 
   /* Keep the fades, drop the movement. */
+  :root[data-theme-changing]::view-transition-new(root) {
+    animation-duration: 0.45s !important;
+  }
+
   :root[data-js] .top nav[data-open],
   .hero > *,
   .hero > :nth-child(n) {

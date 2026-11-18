@@ -43,6 +43,26 @@ function storeChoice(choice: Choice) {
   }
 }
 
+let fade: ViewTransition | undefined;
+
+// The new theme fades in over the old one. data-theme-changing switches on the
+// matching styles, and stays until the latest fade has finished.
+function fadeTo(choice: Choice) {
+  if (!document.startViewTransition) {
+    showChoice(choice);
+    return;
+  }
+  const root = document.documentElement;
+  root.dataset.themeChanging = "";
+  const transition = document.startViewTransition(() => showChoice(choice));
+  fade = transition;
+  // A quick second choice skips this fade, which is fine.
+  transition.ready.catch(() => {});
+  transition.finished.finally(() => {
+    if (fade === transition) delete root.dataset.themeChanging;
+  });
+}
+
 // Light, dark or system, in the footer. System is the default. The highlight
 // comes from CSS reading data-theme, so it is right before scripts load.
 export function ThemeSwitch() {
@@ -67,8 +87,7 @@ export function ThemeSwitch() {
   const choose = (next: Choice) => {
     setChoice(next);
     storeChoice(next);
-    if (document.startViewTransition) document.startViewTransition(() => showChoice(next));
-    else showChoice(next);
+    fadeTo(next);
   };
 
   return (

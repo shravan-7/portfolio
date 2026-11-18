@@ -5,12 +5,48 @@
   --line-strong: #4a5246;
   --text: #ecefe8;
   --muted: #a3ab9c;
+  --accent: #c6ff3d;
   --lime: #c6ff3d;
+  --lime-edge: #c6ff3d;
   --lime-ink: #10140a;
+  --code-string: #d9ee9c;
+  --code-parameter: #c8cfc0;
+  --code-comment: #8b9385;
+
+  color-scheme: dark;
 
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --page: 68rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light and dark follow the system. A choice made with the header button is
+   stored and set as data-theme on <html>. Bright lime stays as a fill in both
+   themes; on a pale ground it cannot carry text or thin marks, so --accent
+   deepens there. Browsers without light-dark() stay dark. */
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
+    --ground: light-dark(#f7f8f3, #0a0b0a);
+    --raised: light-dark(#eceee5, #131512);
+    --line: light-dark(#d8dccf, #2b3029);
+    --line-strong: light-dark(#858e7c, #4a5246);
+    --text: light-dark(#141712, #ecefe8);
+    --muted: light-dark(#566050, #a3ab9c);
+    --accent: light-dark(#476500, #c6ff3d);
+    --lime-edge: light-dark(#a3d62a, #c6ff3d);
+    --code-string: light-dark(#5c5a00, #d9ee9c);
+    --code-parameter: light-dark(#3a4136, #c8cfc0);
+    --code-comment: light-dark(#5f6959, #8b9385);
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
 }
 
 *,
@@ -50,7 +86,7 @@ main {
 }
 
 :focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 0.125rem;
 }
@@ -149,7 +185,7 @@ pre {
   gap: 0.625rem;
   min-height: 2.875rem;
   padding: 0 1.25rem;
-  border: 1px solid var(--lime);
+  border: 1px solid var(--lime-edge);
   border-radius: 0.375rem;
   background: var(--lime);
   color: var(--lime-ink);
@@ -164,6 +200,7 @@ pre {
 .button:hover {
   border-color: var(--text);
   background: var(--text);
+  color: var(--ground);
 }
 
 .button:active {
@@ -181,13 +218,14 @@ button.button {
 }
 
 .button.ghost:hover {
-  border-color: var(--lime);
-  color: var(--lime);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .button[aria-current="page"] {
+  border-color: var(--accent);
   background: transparent;
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .button.small {
@@ -219,7 +257,7 @@ button.button {
 }
 
 .more:hover {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .more:hover .arrow {
@@ -265,7 +303,7 @@ button.button {
 }
 
 .top nav a[aria-current="page"] {
-  border-bottom-color: var(--lime);
+  border-bottom-color: var(--accent);
   color: var(--text);
 }
 
@@ -281,7 +319,7 @@ button.button {
   left: 0;
   width: 1px;
   height: 2px;
-  background: var(--lime);
+  background: var(--accent);
   opacity: 0;
   transform: translateX(var(--mark-x, 0)) scaleX(var(--mark-w, 0));
   transform-origin: left;
@@ -295,6 +333,60 @@ button.button {
 /* The menu button only appears on phones, once scripts are running. */
 .menu-toggle {
   display: none;
+}
+
+/* Theme switch: an icon in the bar, a labelled row in the phone menu. The icon
+   shows the theme it switches to. */
+.theme-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+}
+
+.theme-toggle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.theme-toggle .to-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .to-light {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .to-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-toggle .to-light {
+    display: none;
+  }
+
+  :root:not([data-theme="dark"]) .theme-toggle .to-dark {
+    display: inline-flex;
+  }
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  :root[data-js] .theme-bar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.375rem;
+    height: 2.375rem;
+  }
 }
 
 .top nav[data-mark="on"]::after {
@@ -339,7 +431,7 @@ button.button {
 }
 
 .links a:hover {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .links svg,
@@ -352,7 +444,7 @@ button.button {
 }
 
 .links a:hover svg {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 /* Arrival: every page fades in, and the home hero settles line by line. */
@@ -522,7 +614,7 @@ button.button {
 
 .row:hover,
 .row:focus-visible {
-  border-bottom-color: var(--lime);
+  border-bottom-color: var(--accent);
 }
 
 .row-meta {
@@ -554,7 +646,7 @@ button.button {
 
 .row:hover .row-main strong,
 .row:focus-visible .row-main strong {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .row:hover .arrow,
@@ -599,8 +691,8 @@ button.button {
 }
 
 .marks .built::before {
-  border-color: var(--lime);
-  background: var(--lime);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .empty {
@@ -649,7 +741,7 @@ button.button {
 }
 
 .back:hover {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .part {
@@ -787,11 +879,11 @@ button.button {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--accent);
 }
 
 .prose a:hover {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .feed {
@@ -839,8 +931,8 @@ button.button {
 }
 
 .filter-tags button[aria-pressed="true"] {
-  border-color: var(--lime);
-  color: var(--lime);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .filter-count {
@@ -884,7 +976,7 @@ button.button {
 }
 
 .toc a[aria-current] {
-  border-left-color: var(--lime);
+  border-left-color: var(--accent);
   color: var(--text);
 }
 
@@ -929,8 +1021,8 @@ button.button {
 }
 
 .layers .built::before {
-  border-color: var(--lime);
-  background: var(--lime);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .layers .built strong {
@@ -970,12 +1062,12 @@ button.button {
 
 .next:hover,
 .next:focus-visible {
-  border-bottom-color: var(--lime);
+  border-bottom-color: var(--accent);
 }
 
 .next:hover,
 .next:focus-visible {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .next:hover .arrow,
@@ -1085,7 +1177,7 @@ button.button {
 }
 
 .prose a {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 .prose :not(pre) > code {
@@ -1118,15 +1210,15 @@ button.button {
 .prose .shiki {
   --code-background: var(--raised);
   --code-foreground: var(--text);
-  --code-token-keyword: var(--lime);
-  --code-token-string: #d9ee9c;
-  --code-token-string-expression: #d9ee9c;
+  --code-token-keyword: var(--accent);
+  --code-token-string: var(--code-string);
+  --code-token-string-expression: var(--code-string);
   --code-token-constant: var(--text);
   --code-token-function: var(--text);
-  --code-token-parameter: #c8cfc0;
+  --code-token-parameter: var(--code-parameter);
   --code-token-punctuation: var(--muted);
-  --code-token-comment: #8b9385;
-  --code-token-link: var(--lime);
+  --code-token-comment: var(--code-comment);
+  --code-token-link: var(--accent);
 }
 
 .code {
@@ -1151,8 +1243,8 @@ button.button {
 }
 
 .copy:hover {
-  border-color: var(--lime);
-  color: var(--lime);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .copy:active {
@@ -1274,8 +1366,8 @@ button.button {
   }
 
   :root[data-js] .menu-toggle[aria-expanded="true"] {
-    border-color: var(--lime);
-    color: var(--lime);
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   :root[data-js] .top nav {
@@ -1310,8 +1402,21 @@ button.button {
     font-size: 1.0625rem;
   }
 
-  :root[data-js] .top nav a:last-child {
-    border-bottom-color: transparent;
+  /* On phones the theme switch moves into the menu, as its last row. */
+  :root[data-js] .theme-bar {
+    display: none;
+  }
+
+  @supports (color: light-dark(#000, #fff)) {
+    :root[data-js] .top nav .theme-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 3.25rem;
+      padding: 0;
+      font: 400 1.0625rem/1.6 var(--font-sans), system-ui, sans-serif;
+      text-align: left;
+    }
   }
 
   :root[data-js] .top nav a::before {
@@ -1326,10 +1431,10 @@ button.button {
   }
 
   :root[data-js] .top nav a[aria-current="page"]::before {
-    background: var(--lime);
+    background: var(--accent);
   }
 
-  :root[data-js] .top nav a:not(:last-child)[aria-current="page"] {
+  :root[data-js] .top nav a[aria-current="page"] {
     border-bottom-color: var(--line);
   }
 
@@ -1492,8 +1597,15 @@ button.button {
     --muted: #444;
     --line: #ccc;
     --line-strong: #999;
+    --accent: #111;
     --lime: #111;
+    --lime-edge: #111;
     --lime-ink: #fff;
+    --code-string: #111;
+    --code-parameter: #111;
+    --code-comment: #444;
+
+    color-scheme: light;
   }
 
   .top,

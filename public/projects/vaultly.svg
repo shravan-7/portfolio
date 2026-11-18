@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
 <!-- Placeholder screenshot. Replace this file with a real one. -->
+<style>
+@media (prefers-color-scheme: light) {
+  [fill="#131512"] { fill: #eceee5; }
+  [fill="#0a0b0a"] { fill: #f7f8f3; }
+  [fill="#2b3029"] { fill: #d8dccf; }
+  [fill="#4a5246"] { fill: #aeb5a5; }
+  [fill="#c6ff3d"] { fill: #476500; }
+  [stroke="#2b3029"] { stroke: #d8dccf; }
+  [stroke="#4a5246"] { stroke: #858e7c; }
+}
+</style>
 <rect width="1600" height="1000" fill="#131512"/>
 <rect x="60" y="60" width="1480" height="880" rx="18" fill="#0a0b0a" stroke="#2b3029" stroke-width="2"/>
 <line x1="60" y1="132" x2="1540" y2="132" stroke="#2b3029" stroke-width="2"/>

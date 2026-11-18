@@ -126,6 +126,44 @@ test("the phone menu opens, closes and navigates", async ({ page, isMobile }) =>
   expect(header!.height, "header stays one line").toBeLessThan(90);
 });
 
+test.describe("colour theme", () => {
+  const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const LIGHT = "rgb(247, 248, 243)";
+  const DARK = "rgb(10, 11, 10)";
+
+  async function switchTheme(page: Page) {
+    const menu = page.getByRole("button", { name: "Menu" });
+    if (await menu.isVisible()) {
+      await menu.click();
+      await page.getByRole("navigation", { name: "Main" }).locator(".theme-row").click();
+    } else {
+      await page.getByRole("button", { name: "Switch between light and dark" }).click();
+    }
+  }
+
+  for (const [scheme, colour] of [["light", LIGHT], ["dark", DARK]] as const) {
+    test(`follows a ${scheme} system by default`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto("/");
+      expect(await ground(page)).toBe(colour);
+      expect(await page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+    });
+  }
+
+  test("a choice survives a reload and can return to the system", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await switchTheme(page);
+    await expect.poll(() => ground(page)).toBe(DARK);
+    await page.reload();
+    expect(await ground(page)).toBe(DARK);
+
+    await switchTheme(page);
+    await expect.poll(() => ground(page)).toBe(LIGHT);
+    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+  });
+});
+
 test("without scripts the links stay visible", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();

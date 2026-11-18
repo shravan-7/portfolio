@@ -168,6 +168,171 @@
           "oklch(86% 0.014 130)",
           "oklch(95% 0.009 130)"
         ]
+      },
+      "light-ground": {
+        "role": "neutral",
+        "displayName": "Light Ground",
+        "canonical": "#f7f8f3",
+        "tonalRamp": [
+          "oklch(15% 0.002 145)",
+          "oklch(26% 0.003 145)",
+          "oklch(38% 0.004 145)",
+          "oklch(50% 0.004 145)",
+          "oklch(62% 0.004 145)",
+          "oklch(74% 0.004 145)",
+          "oklch(86% 0.003 145)",
+          "oklch(95% 0.002 145)"
+        ]
+      },
+      "light-raised": {
+        "role": "neutral",
+        "displayName": "Light Raised",
+        "canonical": "#eceee5",
+        "tonalRamp": [
+          "oklch(15% 0.003 135)",
+          "oklch(26% 0.005 135)",
+          "oklch(38% 0.007 135)",
+          "oklch(50% 0.007 135)",
+          "oklch(62% 0.007 135)",
+          "oklch(74% 0.007 135)",
+          "oklch(86% 0.006 135)",
+          "oklch(95% 0.004 135)"
+        ]
+      },
+      "light-line": {
+        "role": "neutral",
+        "displayName": "Light Line",
+        "canonical": "#d8dccf",
+        "tonalRamp": [
+          "oklch(15% 0.005 138)",
+          "oklch(26% 0.008 138)",
+          "oklch(38% 0.012 138)",
+          "oklch(50% 0.012 138)",
+          "oklch(62% 0.012 138)",
+          "oklch(74% 0.012 138)",
+          "oklch(86% 0.010 138)",
+          "oklch(95% 0.006 138)"
+        ]
+      },
+      "light-line-strong": {
+        "role": "neutral",
+        "displayName": "Light Line Strong",
+        "canonical": "#858e7c",
+        "tonalRamp": [
+          "oklch(15% 0.009 135)",
+          "oklch(26% 0.014 135)",
+          "oklch(38% 0.020 135)",
+          "oklch(50% 0.020 135)",
+          "oklch(62% 0.020 135)",
+          "oklch(74% 0.020 135)",
+          "oklch(86% 0.016 135)",
+          "oklch(95% 0.010 135)"
+        ]
+      },
+      "light-text": {
+        "role": "neutral",
+        "displayName": "Light Text",
+        "canonical": "#141712",
+        "tonalRamp": [
+          "oklch(15% 0.005 125)",
+          "oklch(26% 0.007 125)",
+          "oklch(38% 0.010 125)",
+          "oklch(50% 0.010 125)",
+          "oklch(62% 0.010 125)",
+          "oklch(74% 0.010 125)",
+          "oklch(86% 0.008 125)",
+          "oklch(95% 0.005 125)"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Light Muted",
+        "canonical": "#566050",
+        "tonalRamp": [
+          "oklch(15% 0.009 130)",
+          "oklch(26% 0.014 130)",
+          "oklch(38% 0.020 130)",
+          "oklch(50% 0.020 130)",
+          "oklch(62% 0.020 130)",
+          "oklch(74% 0.020 130)",
+          "oklch(86% 0.016 130)",
+          "oklch(95% 0.010 130)"
+        ]
+      },
+      "light-accent": {
+        "role": "primary",
+        "displayName": "Light Accent",
+        "canonical": "#476500",
+        "tonalRamp": [
+          "oklch(15% 0.095 125)",
+          "oklch(26% 0.147 125)",
+          "oklch(38% 0.210 125)",
+          "oklch(50% 0.210 125)",
+          "oklch(62% 0.210 125)",
+          "oklch(74% 0.210 125)",
+          "oklch(86% 0.168 125)",
+          "oklch(95% 0.105 125)"
+        ]
+      },
+      "light-lime-edge": {
+        "role": "primary",
+        "displayName": "Light Lime Edge",
+        "canonical": "#a3d62a",
+        "tonalRamp": [
+          "oklch(15% 0.095 125)",
+          "oklch(26% 0.147 125)",
+          "oklch(38% 0.210 125)",
+          "oklch(50% 0.210 125)",
+          "oklch(62% 0.210 125)",
+          "oklch(74% 0.210 125)",
+          "oklch(86% 0.168 125)",
+          "oklch(95% 0.105 125)"
+        ]
+      },
+      "light-code-string": {
+        "role": "tertiary",
+        "displayName": "Light Code String",
+        "canonical": "#5c5a00",
+        "tonalRamp": [
+          "oklch(15% 0.050 122)",
+          "oklch(26% 0.077 122)",
+          "oklch(38% 0.110 122)",
+          "oklch(50% 0.110 122)",
+          "oklch(62% 0.110 122)",
+          "oklch(74% 0.110 122)",
+          "oklch(86% 0.088 122)",
+          "oklch(95% 0.055 122)"
+        ]
+      },
+      "light-code-parameter": {
+        "role": "neutral",
+        "displayName": "Light Code Parameter",
+        "canonical": "#3a4136",
+        "tonalRamp": [
+          "oklch(15% 0.008 128)",
+          "oklch(26% 0.013 128)",
+          "oklch(38% 0.018 128)",
+          "oklch(50% 0.018 128)",
+          "oklch(62% 0.018 128)",
+          "oklch(74% 0.018 128)",
+          "oklch(86% 0.014 128)",
+          "oklch(95% 0.009 128)"
+        ]
+      },
+      "light-code-comment": {
+        "role": "neutral",
+        "displayName": "Light Code Comment",
+        "canonical": "#5f6959",
+        "tonalRamp": [
+          "oklch(15% 0.008 130)",
+          "oklch(26% 0.013 130)",
+          "oklch(38% 0.018 130)",
+          "oklch(50% 0.018 130)",
+          "oklch(62% 0.018 130)",
+          "oklch(74% 0.018 130)",
+          "oklch(86% 0.014 130)",
+          "oklch(95% 0.009 130)"
+        ]
       }
     },
     "typographyMeta": {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ICON, Menu, X } from "@/components/icons";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const LINKS = [
   { href: "/projects", label: "Projects" },
@@ -84,7 +85,9 @@ export function Nav() {
             {link.label}
           </Link>
         ))}
+        <ThemeToggle row />
       </nav>
+      <ThemeToggle />
       <Link
         className="button small"
         href="/contact"

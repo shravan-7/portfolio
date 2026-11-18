@@ -21,7 +21,16 @@ export const metadata: Metadata = {
   description: `${site.name} is a ${site.role.toLowerCase()}. ${site.pitch}`,
 };
 
-export const viewport: Viewport = { themeColor: "#0a0b0a", colorScheme: "dark" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0b0a" },
+  ],
+  colorScheme: "light dark",
+};
+
+// Runs before the first paint, so neither the theme nor the phone header jumps.
+const BEFORE_PAINT = `(function(){var r=document.documentElement;r.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -32,9 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* Marks that scripts run, before the first paint, so the phone
-            header can fold its links into a menu without a jump. */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.js=""' }} />
+        <script dangerouslySetInnerHTML={{ __html: BEFORE_PAINT }} />
       </head>
       <body>
         <a className="skip" href="#main">

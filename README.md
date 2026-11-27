@@ -87,6 +87,9 @@ tests.
   Cloudflare Web Analytics, so analytics can be switched on in the Pages
   dashboard without changing the code.
 - `public/_redirects` keeps the addresses of the old site working.
+- Dependabot (`.github/dependabot.yml`) opens a pull request each Monday:
+  minor and patch updates grouped into one, majors one at a time, and the
+  workflow actions grouped together. Merge when the check is green.
 
 ## Design
 

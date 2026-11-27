@@ -1,0 +1,37 @@
+# Dependabot opens pull requests for dependency updates. The GitHub check
+# runs lint, the build and the browser tests on each one, so a green check
+# means the update is safe to merge.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # Minor and patch updates arrive together, as one pull request a week.
+      # Major updates come one per pull request, to be read before merging.
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # eslint-config-next's plugins (import, jsx-a11y, react) support ESLint
+      # up to 9. Remove this once they support 10.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      # typescript is an alias for the TypeScript 6 API, which
+      # typescript-eslint needs; @typescript/native is TypeScript 7. See the
+      # README. Change these by hand.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      - dependency-name: "@typescript/native"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]

@@ -32,6 +32,9 @@ export type Work = {
   order: number;
   // The story in three lines, shown at the top of its page.
   inShort: { what: string; did: string; result: string } | null;
+  // What came of it, in one short line under the entry's row on the home
+  // page.
+  outcome: string | null;
   // The full story, when the entry has one. Entries without a body appear
   // only in the timeline.
   markdown: string | null;
@@ -84,6 +87,7 @@ function readWork(file: string): Work {
     inShort: data.inShort
       ? { what: String(data.inShort.what), did: String(data.inShort.did), result: String(data.inShort.result) }
       : null,
+    outcome: text(data.outcome),
     markdown: content.trim() ? content : null,
   };
 }

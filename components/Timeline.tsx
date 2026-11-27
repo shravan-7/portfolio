@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Work } from "@/lib/work";
 import { Arrow } from "@/components/Arrow";
+import { Sketch } from "@/components/Sketch";
 
 // Every entry on the Work page, newest first, with its role and stack. An
-// entry with a story keeps its points for the story and links to it; the
-// others list their points here.
+// entry with a story keeps its points for the story and links to it, and
+// shows its drawing, on every screen; the others list their points here.
 export function Timeline({ work }: { work: Work[] }) {
   return (
     <ol className="work-list">
@@ -19,6 +20,7 @@ export function Timeline({ work }: { work: Work[] }) {
             <p className="work-meta">
               {entry.place} · {entry.when} · {entry.role}
             </p>
+            {entry.sketch && <Sketch name={entry.sketch} />}
             <p>{entry.summary}</p>
             {!href && entry.points.length > 0 && (
               <ul className="points">

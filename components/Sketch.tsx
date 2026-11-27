@@ -1,8 +1,9 @@
 import type { Sketch as SketchName } from "@/lib/work";
 
-// Small drawings beside a story on the home page, in the same ink as the
-// margin notes. They decorate a note that already says it in words, so they
-// are hidden from screen readers.
+// Small drawings of each story, in the same ink as the margin notes: in its
+// entry on the Work page, and following the pointer along its row on the
+// home page. They decorate words that already say it, so they are hidden
+// from screen readers.
 export function Sketch({ name }: { name: SketchName }) {
   return (
     <svg className="sketch" viewBox="0 0 200 64" aria-hidden="true" data-ink>

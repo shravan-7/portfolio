@@ -14,6 +14,8 @@ stack: [Go, Chi, Next.js, TypeScript, PostgreSQL, Redis, Docker]
 # A small drawing beside the entry on the home page, and its note.
 sketch: vault
 margin: built from scratch, to understand every layer.
+# What came of it, in one line under the row on the home page.
+outcome: "Built alone, from scratch: sign-in, token rotation and deploys work today."
 inShort:
   what: A secrets manager for teams, with project vaults, access that expires, and an audit log.
   did: All of it, alone and from scratch; a Go API and worker, a Next.js web app, PostgreSQL and Redis.

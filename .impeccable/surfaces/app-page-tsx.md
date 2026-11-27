@@ -25,4 +25,4 @@ STORY: A founder reads the one-sentence headline and intro, sees the status and 
 
 FIRST VIEWPORT: The name and Work, Notes, About, "Write to me" across the top of the column; the headline, intro, status with "Write to me", and the time in Udupi; the start of the work list.
 
-FORM: canon, pinned by the owner: Lee Robinson's and Rauno Freiberg's sites as the craft bar, "it should have its personal touch and it should be unique." Signature moments: the headline's last words come apart under the pointer; the clock ticks; a story's drawing follows the pointer along its row; the rest of a list steps back while one row is pointed at. All optional, all off with reduced motion.
+FORM: canon, pinned by the owner: Lee Robinson's and Rauno Freiberg's sites as the craft bar, "it should have its personal touch and it should be unique." Signature moments: the headline's last words come apart under the pointer, or under a tap on touch screens; the clock ticks; a story's drawing follows the pointer along its row (and sits in its Work entry on every screen); the rest of a list steps back while one row is pointed at. All optional, all off with reduced motion.

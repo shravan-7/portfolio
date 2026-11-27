@@ -138,7 +138,7 @@ components:
 
 **Creative North Star: "Quiet Until You Touch It"**
 
-The site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline and they come apart. The time in Udupi ticks beside the status line. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
+The site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. The time in Udupi ticks beside the status line. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
 
 Colour is almost absent. Print is near-black on near-white by day and near-white on near-black by night, in two strengths. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.
 
@@ -209,11 +209,11 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and buttons, 0.5rem on the 
 
 ## Components
 
-- **Row:** a link the width of the column plus its hit padding: title, hairline, date. Hover fills deep paper; the rest of the list fades to 45%. A story row carries a pill "story" tag.
+- **Row:** a link the width of the column plus its hit padding: title, hairline, date, with a long title wrapping inside its own column. Hover fills deep paper; the rest of the list fades to 45%. A story row carries a pill "story" tag and, under it, one line in soft meta type saying what came of the story.
 - **Peek:** a story row's sketch in a small floating card that follows the pointer, only where there is a fine pointer that can hover. Off with reduced motion.
-- **Comes apart:** the last two words of the home headline, one span per letter, each with a fixed drift; on hover they separate over 0.6s and settle back. Off with reduced motion.
+- **Comes apart:** the last two words of the home headline, one span per letter, each with a fixed drift; on hover they separate over 0.6s and settle back; on a touch screen a tap separates them and they settle back after 1.5s. Off with reduced motion.
 - **Local time:** the time in Udupi, to the minute, filled in after load.
-- **Work entry:** title and year on one line, a meta line, the summary, points with ruled strokes, the stack in meta type, and a read link for stories. An entry reached from a link gets a deep-paper wash that fades.
+- **Work entry:** title and year on one line, a meta line, a story's drawing (on every screen, so phones see it too), the summary, points with ruled strokes, the stack in meta type, and a read link for stories. An entry reached from a link gets a deep-paper wash that fades.
 - **Story head:** a back link, the title, a facts line (place · when · role · read time) that breaks only between whole facts, each line ending on its separator, and the in-short summary on deep paper.
 - **Closing:** a rule, a bold small heading, one line, the address and its copy button, at the end of every story and note.
 - **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a Menu button opens a full-screen list.

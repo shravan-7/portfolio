@@ -137,6 +137,39 @@ test("About puts the work first and life off the clock last", async ({ page }) =
   ]);
 });
 
+test("each story says what came of it under its row, and shows its drawing on the Work page", async ({ page }) => {
+  await page.goto("/");
+  const stories = page.locator(".rows .row:has(.tag)");
+  await expect(stories.locator(".row-note")).toHaveCount(3);
+  // The title, hairline and year still share the first line.
+  for (const row of await stories.all()) {
+    const title = (await row.locator(".row-title").boundingBox())!;
+    const year = (await row.locator(".row-end").boundingBox())!;
+    expect(Math.abs(title.y + title.height - (year.y + year.height))).toBeLessThan(6);
+  }
+  await page.goto("/work");
+  await expect(page.locator(".work-item > .sketch:visible")).toHaveCount(3);
+});
+
+test("on a touch screen a tap takes the headline apart, and it settles back", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "a mouse has hover for this");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const apart = page.locator(".apart");
+  await apart.tap();
+  await expect(apart).toHaveAttribute("data-apart", "");
+  await expect.poll(() => apart.locator("span").nth(1).evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+  await expect(apart).not.toHaveAttribute("data-apart", "", { timeout: 3000 });
+  const transform = () => apart.locator("span").nth(1).evaluate((el) => getComputedStyle(el).transform);
+  await expect.poll(transform).toBe("none");
+
+  // With reduced motion a tap leaves the letters where they are.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await apart.tap();
+  await expect(apart).toHaveAttribute("data-apart", "");
+  expect(await transform()).toBe("none");
+});
+
 test("the home page lists notes once there are a few, and repeats no links", async ({ page }) => {
   await page.goto("/notes");
   const notes = await page.locator(".note-list > li").count();

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T14:22:02+00:00",
+  "generatedAt": "2026-11-27T14:43:59+00:00",
   "title": "Design System: Shravan Kumar",
   "extensions": {
     "colorMeta": {
@@ -401,7 +401,7 @@
       "name": "Row",
       "kind": "custom",
       "refersTo": "row",
-      "description": "One line: title, a hairline that fills the gap, the date. Hover fills deep paper; the rest of the list steps back.",
+      "description": "One line: title, a hairline that fills the gap, the date. A story row adds one soft line saying what came of it. Hover fills deep paper; the rest of the list steps back.",
       "html": "<ol class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\"><span>AI agent governance platform <span class=\"ds-tag\">story</span></span><span class=\"ds-rule\"></span><span class=\"ds-end\">2026</span></a></li><li><a class=\"ds-row\" href=\"#\"><span>Shelf-layout renderer</span><span class=\"ds-rule\"></span><span class=\"ds-end\">2025</span></a></li></ol>",
       "css": ".ds-rows{list-style:none;margin:0;padding:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.9375rem;line-height:1.65;width:32rem} .ds-row{display:flex;align-items:baseline;gap:.75rem;padding:.4375rem .625rem;border-radius:.375rem;color:#161616;text-decoration:none;transition:background-color .15s,opacity .2s} .ds-row:hover{background:#f3f3f1} .ds-rows:has(.ds-row:hover) .ds-row:not(:hover){opacity:.45} .ds-rule{flex:1;border-bottom:1px solid #e9e9e6;translate:0 -.3em} .ds-end{color:#6b6b6b;font-size:.8125rem} .ds-tag{margin-left:.5rem;padding:.0625rem .375rem;border:1px solid #e9e9e6;border-radius:999px;color:#6b6b6b;font-size:.75rem}"
     },
@@ -441,14 +441,14 @@
       "name": "Comes Apart",
       "kind": "custom",
       "refersTo": "comes-apart",
-      "description": "The last words of the home headline: one span per letter, each drifting a fixed little way on hover and settling back. Off with reduced motion.",
+      "description": "The last words of the home headline: one span per letter, each drifting a fixed little way on hover, or on a tap on touch screens, and settling back. Off with reduced motion.",
       "html": "<h1 class=\"ds-head\">Curious how it all works, down to the <span class=\"ds-apart\"><span style=\"--dx:-2px;--dy:-4px;--r:-3deg\">l</span><span style=\"--dx:3px;--dy:2px;--r:4deg\">a</span><span style=\"--dx:-1px;--dy:5px;--r:-6deg\">s</span><span style=\"--dx:4px;--dy:-3px;--r:2deg\">t</span> <span style=\"--dx:-3px;--dy:3px;--r:5deg\">p</span><span style=\"--dx:2px;--dy:-5px;--r:-2deg\">a</span><span style=\"--dx:-4px;--dy:1px;--r:7deg\">r</span><span style=\"--dx:1px;--dy:4px;--r:-5deg\">t</span></span>.</h1>",
       "css": ".ds-head{margin:0;font-family:Piazzolla,Georgia,serif;font-size:1.625rem;font-weight:500;line-height:1.2;word-spacing:.04em;color:#161616} .ds-apart{display:inline-block;white-space:nowrap} .ds-apart>span{display:inline-block;transition:transform .6s cubic-bezier(.16,1,.3,1)} @media (hover:hover) and (prefers-reduced-motion:no-preference){.ds-apart:hover>span{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}"
     }
   ],
   "narrative": {
     "northStar": "Quiet Until You Touch It",
-    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline and they come apart. The time in Udupi ticks beside the status line. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nColour is almost absent. Print is near-black on near-white by day and near-white on near-black by night, in two strengths. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.",
+    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. The time in Udupi ticks beside the status line. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nColour is almost absent. Print is near-black on near-white by day and near-white on near-black by night, in two strengths. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.",
     "keyCharacteristics": [
       "One 38rem column for the header, every page and the footer; drawings may widen to 52rem.",
       "Small type: 1rem reading text, 0.9375rem lists, quiet grey section headings.",

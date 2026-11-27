@@ -53,6 +53,7 @@ export default function Home() {
                   </span>
                   <span className="row-rule" aria-hidden="true" />
                   <span className="row-end">{entry.year}</span>
+                  {entry.outcome && <span className="row-note">{entry.outcome}</span>}
                 </Link>
                 {entry.sketch && (
                   <span className="peek" aria-hidden="true">

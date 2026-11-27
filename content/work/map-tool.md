@@ -16,6 +16,8 @@ points:
 stack: [Angular 19, TypeScript, RxJS, PrimeNG, AG Grid, Mapbox GL, D3, Java, JAX-RS, Hibernate, PostgreSQL, Docker, GitHub Actions]
 margin: the most dangerous bugs are the ones that look like success.
 sketch: tree
+# What came of it, in one line under the row on the home page.
+outcome: "Six levels of regions to twenty, without changing any existing data."
 inShort:
   what: A tool analysts use all day to build nested regions out of thousands of small areas, on a map and in very large tables.
   did: Main frontend contributor, with about 490 commits; the map, the trees, file import and background jobs, plus Java APIs for the admin screens.

@@ -22,6 +22,8 @@ margin: the audit trail survives someone who owns the database.
 # A small drawing beside the entry on the home page.
 sketch: chain
 # The story in three lines, at the top of its page.
+# What came of it, in one line under the row on the home page.
+outcome: "A rewritten audit event is caught, even by the database's owner."
 inShort:
   what: A control plane that deploys AI agents on AWS, decides which tools each one may call, and records what they did.
   did: Built the tamper-proof audit trail, the signed commands for agents on machines we don't own, and almost all of the deployment setup.

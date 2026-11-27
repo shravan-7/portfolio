@@ -1,6 +1,5 @@
 import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
-import { CopyEmail } from "@/components/CopyEmail";
 
 // What I take on alongside my job, and how to start. On the home page and on
 // About.
@@ -32,7 +31,6 @@ export function Offer({
           <a className="email" href={`mailto:${site.email}`}>
             {site.email} <Arrow />
           </a>
-          <CopyEmail />
         </p>
       </div>
     </section>

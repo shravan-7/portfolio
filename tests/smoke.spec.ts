@@ -207,16 +207,16 @@ test("stories and notes end with a way to get in touch", async ({ page }) => {
     const closing = page.locator(".closing");
     await expect(closing, path).toBeVisible();
     await expect(closing.getByRole("link", { name: /shravank120@gmail\.com/ }), path).toHaveAttribute("href", /^mailto:/);
-    await expect(closing.getByRole("button", { name: /copy/i }), path).toBeVisible();
   }
 });
 
-test("Write to me in the header leads to the address and its copy button", async ({ page, isMobile }) => {
+test("Write to me in the header leads to the address", async ({ page, isMobile }) => {
   await page.goto("/");
   await openMenu(page, isMobile);
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Write to me" }).click();
   await expect(page).toHaveURL(/\/about#work-with-me$/);
-  await expect(page.locator("#work-with-me").getByRole("button", { name: /copy/i })).toBeVisible();
+  await expect(page.locator("#work-with-me").getByRole("link", { name: /shravank120@gmail\.com/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /copy/i })).toHaveCount(0);
 });
 
 test("an entry reached from the home page is marked, and the rows are easy to tap", async ({ page, isMobile }) => {
@@ -402,26 +402,6 @@ test("the notes feed lists the published note", async ({ request }) => {
   const feed = await (await request.get("/feed.xml")).text();
   expect(feed).toContain("<title>umask 077 and the file nobody could read</title>");
   expect(feed).toContain("/notes/umask-077");
-});
-
-test("the copy button copies the address, keeps its width and announces it", async ({ page, context, browserName }) => {
-  test.skip(browserName !== "chromium", "clipboard permissions are Chromium only");
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/about");
-  const button = page.getByRole("button", { name: "Copy address" });
-  await button.scrollIntoViewIfNeeded();
-  // A small pill on the address's line, not a box of its own.
-  const pill = (await button.boundingBox())!;
-  const address = (await page.locator("#work-with-me .email").boundingBox())!;
-  expect(pill.height).toBeLessThanOrEqual(30);
-  expect(Math.abs(pill.y + pill.height / 2 - (address.y + address.height / 2))).toBeLessThan(6);
-  const before = pill.width;
-  await button.click();
-  const copied = page.getByRole("button", { name: "Copied" });
-  await expect(copied).toBeVisible();
-  expect((await copied.boundingBox())!.width).toBe(before);
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("shravank120@gmail.com");
-  await expect(page.locator("main").getByRole("status")).toHaveText("Email address copied");
 });
 
 for (const width of [320, 768, 1024, 1280]) {

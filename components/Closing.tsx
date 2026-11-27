@@ -1,6 +1,5 @@
 import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
-import { CopyEmail } from "@/components/CopyEmail";
 
 // The way to get in touch, where a reader finishes a story or a note, so
 // nobody has to scroll back up to find it.
@@ -13,7 +12,6 @@ export function Closing({ heading, text }: { heading: string; text: string }) {
         <a className="email" href={`mailto:${site.email}`}>
           {site.email} <Arrow />
         </a>
-        <CopyEmail />
       </p>
     </section>
   );

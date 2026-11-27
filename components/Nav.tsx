@@ -83,7 +83,7 @@ export function Nav() {
             {link.label}
           </Link>
         ))}
-        {/* To the section with the address and a copy button, rather than
+        {/* To the section with the address, where it can be read and copied, rather than
             a mailto link, which does nothing where no mail app is set up. */}
         <Link className="nav-write" href="/about#work-with-me" onClick={() => setOpenOn(null)}>
           Write to me <Arrow />

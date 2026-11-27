@@ -4,7 +4,6 @@ import { formatDate, getNotes } from "@/lib/notes";
 import { getWork } from "@/lib/work";
 import { Arrow } from "@/components/Arrow";
 import { ComesApart } from "@/components/ComesApart";
-import { CopyEmail } from "@/components/CopyEmail";
 import { Follow } from "@/components/Follow";
 import { LocalTime } from "@/components/LocalTime";
 import { Sketch } from "@/components/Sketch";
@@ -99,9 +98,8 @@ export default function Home() {
         </p>
         <p className="offer-actions">
           <a className="email" href={`mailto:${site.email}`}>
-            {site.email}
+            {site.email} <Arrow />
           </a>
-          <CopyEmail />
         </p>
       </section>
     </div>

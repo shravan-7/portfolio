@@ -3,9 +3,7 @@ import type { SVGProps } from "react";
 export {
   ArrowLeft,
   ArrowRight,
-  Check,
   ChevronDown,
-  Copy,
   Download,
   Mail,
   Monitor,

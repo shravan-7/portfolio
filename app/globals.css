@@ -24,13 +24,19 @@
   --t2: 3.5rem;
   --margin: 14.5rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Type steps between body and headline (DESIGN.md, typography). */
+  --fs-lead: 1.125rem;
+  --fs-subtitle: 1.25rem;
+  --fs-subhead: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+  --fs-code: 0.875rem;
 }
 
 /* Light and dark follow the system. A choice made with the footer switch is
    stored and set as data-theme on <html>. Dark is the same notebook at night:
    blue-black paper, paper-white print and a lighter ink. Browsers without
    light-dark() stay light. */
-@supports (color: light-dark(#000, #fff)) {
+@supports (color: light-dark(white, black)) {
   :root {
     color-scheme: light dark;
     --paper: light-dark(#f5f7fa, #0f131b);
@@ -116,7 +122,8 @@ figure {
 
 p,
 li,
-dd {
+dd,
+figcaption {
   text-wrap: pretty;
 }
 
@@ -196,7 +203,7 @@ svg {
 .top-name {
   color: var(--print);
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
   font-weight: 500;
   text-decoration: none;
 }
@@ -309,7 +316,7 @@ svg {
     padding-block: 0.75rem;
     border-bottom: 1px solid var(--rule);
     font-family: var(--font-serif), Georgia, serif;
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     line-height: 1.25;
   }
 
@@ -504,7 +511,7 @@ svg {
 .opening-intro {
   max-width: 38rem;
   margin-top: 0.75rem;
-  font-size: 1.125rem;
+  font-size: var(--fs-lead);
   line-height: 1.55;
 }
 
@@ -534,7 +541,7 @@ svg {
 
 .write.big {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(1.375rem, 1rem + 1.2vw, 1.75rem);
+  font-size: var(--fs-subhead);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
@@ -574,7 +581,9 @@ svg {
 .part-more a,
 .back a,
 .next a,
-.write:not(.big),
+.write,
+.top-name,
+.resume-pdf a,
 .foot-links a {
   position: relative;
 }
@@ -583,7 +592,9 @@ svg {
 .part-more a::after,
 .back a::after,
 .next a::after,
-.write:not(.big)::after,
+.write::after,
+.top-name::after,
+.resume-pdf a::after,
 .foot-links a::after {
   content: "";
   position: absolute;
@@ -619,7 +630,7 @@ svg {
 .feature-title {
   grid-column: 1;
   grid-row: 1;
-  font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+  font-size: var(--fs-subhead);
   line-height: 1.2;
   letter-spacing: -0.005em;
 }
@@ -734,7 +745,7 @@ svg {
 .brief-heading {
   margin-top: 2.25rem;
   margin-bottom: 0.5rem;
-  font-size: 1.25rem;
+  font-size: var(--fs-subtitle);
   line-height: 1.25;
 }
 
@@ -773,7 +784,7 @@ svg {
 
 .brief-title {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.125rem;
+  font-size: var(--fs-lead);
   line-height: 1.3;
   text-decoration: underline 1px var(--rule-strong);
   text-underline-offset: 0.2em;
@@ -822,7 +833,7 @@ svg {
   border-left: 1px solid var(--ink);
   color: var(--ink);
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.125rem;
+  font-size: var(--fs-lead);
   font-style: italic;
   line-height: 1.4;
 }
@@ -944,7 +955,7 @@ svg {
 }
 
 .entries.full .entry-title {
-  font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
+  font-size: var(--fs-subhead);
   line-height: 1.15;
 }
 
@@ -1281,7 +1292,7 @@ svg {
 
 .prose h2 {
   margin-top: 3.25rem;
-  font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.75rem);
+  font-size: var(--fs-subhead);
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -1292,7 +1303,7 @@ svg {
 
 .prose h3 {
   margin-top: 2.25rem;
-  font-size: 1.25rem;
+  font-size: var(--fs-subtitle);
 }
 
 .prose ul,
@@ -1369,7 +1380,7 @@ svg {
 .prose pre code {
   padding: 0;
   background: none;
-  font-size: 0.875rem;
+  font-size: var(--fs-code);
   overflow-wrap: normal;
 }
 
@@ -1634,7 +1645,7 @@ svg {
 
 .next a {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+  font-size: var(--fs-subhead);
   font-weight: 500;
   line-height: 1.2;
 }
@@ -1803,14 +1814,14 @@ svg {
 
 .resume-name {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: 500;
 }
 
 .resume-name span {
   color: var(--print-soft);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 400;
 }
 
@@ -1835,7 +1846,7 @@ svg {
 }
 
 .resume .entry-title {
-  font-size: 1.25rem;
+  font-size: var(--fs-subtitle);
 }
 
 .skills .entry-date {
@@ -1909,7 +1920,7 @@ svg {
   border-radius: 0.375rem;
 }
 
-@supports (color: light-dark(#000, #fff)) {
+@supports (color: light-dark(white, black)) {
   :root[data-js] .theme-switch {
     display: inline-flex;
   }
@@ -1934,10 +1945,21 @@ svg {
   color: var(--print);
 }
 
+/* On touch screens the buttons grow to a thumb's size, and wrapped footer
+   rows sit far enough apart that their hit areas don't overlap. */
 @media (pointer: coarse) {
   .theme-switch label {
     width: 2.75rem;
     height: 2.75rem;
+  }
+
+  .button,
+  .copy {
+    min-height: 2.75rem;
+  }
+
+  .foot-links {
+    row-gap: 1.25rem;
   }
 }
 

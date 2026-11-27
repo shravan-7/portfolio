@@ -23,9 +23,9 @@ colors:
 typography:
   display:
     fontFamily: "Piazzolla, Georgia, serif"
-    fontSize: "clamp(2.375rem, 1rem + 4.4vw, 5rem)"
+    fontSize: "clamp(2.375rem, 1rem + 3.2vw, 3.75rem)"
     fontWeight: 500
-    lineHeight: 1.02
+    lineHeight: 1.05
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "Piazzolla, Georgia, serif"
@@ -39,15 +39,31 @@ typography:
     fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-0.01em"
+  subhead:
+    fontFamily: "Piazzolla, Georgia, serif"
+    fontSize: "clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem)"
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: "-0.005em"
   entry-title:
     fontFamily: "Piazzolla, Georgia, serif"
     fontSize: "1.375rem"
     fontWeight: 500
     lineHeight: 1.25
     letterSpacing: "-0.005em"
+  subtitle:
+    fontFamily: "Piazzolla, Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 500
+    lineHeight: 1.25
   lede:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "1.1875rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  lead:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.55
   body:
@@ -64,6 +80,11 @@ typography:
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.4
+  code:
+    fontFamily: "Fragment Mono, ui-monospace, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.6
   label:
     fontFamily: "Fragment Mono, ui-monospace, monospace"
     fontSize: "0.8125rem"
@@ -181,13 +202,17 @@ Cool paper, blue-black print in two strengths, two greys of ruling, and one blue
 **Character:** A characterful optical-size serif for headings and for the hand in the margin, a clean grotesque for reading, and a quiet mono for the notebook's machine marks.
 
 ### Hierarchy
-- **Display** (Piazzolla 500, clamp(2.375rem, 1rem + 4.4vw, 5rem), 1.02, -0.02em): the home headline only, max 17em.
+- **Display** (Piazzolla 500, clamp(2.375rem, 1rem + 3.2vw, 3.75rem), 1.05, -0.02em): the home headline only, one line per half, shrinking on narrow phones so each half fits.
 - **Headline** (Piazzolla 500, clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem), 1.05): inner page titles.
-- **Title** (Piazzolla 500, clamp(1.625rem, 1.2rem + 1.2vw, 2.125rem), 1.15): section headings, hung at the left edge. Prose h2 runs slightly smaller (clamp(1.5rem, 1.25rem + 0.7vw, 1.75rem)); the next-story link and the big email action share this serif scale.
-- **Entry Title** (Piazzolla 500, 1.375rem, 1.25): timeline entries; larger on the Work page.
-- **Lede / Body** (Schibsted Grotesk 400, 1.1875rem / 1.0625rem, 1.55 / 1.6): reading text, held to a 38rem measure. Strong is 600.
+- **Title** (Piazzolla 500, clamp(1.625rem, 1.2rem + 1.2vw, 2.125rem), 1.15): section headings.
+- **Subhead** (Piazzolla 500, clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem), `--fs-subhead`): prose h2, home story titles, Work entry titles, the next-story link and the big address link. One fluid step for all of them.
+- **Entry Title** (Piazzolla 500, 1.375rem, 1.25): the header name, the phone menu's links and the résumé name.
+- **Subtitle** (Piazzolla 500, 1.25rem, `--fs-subtitle`): prose h3, "Other work" and the résumé's job titles.
+- **Lede / Lead / Body** (Schibsted Grotesk 400, 1.1875rem / 1.125rem / 1.0625rem, 1.55 / 1.55 / 1.6): page ledes; the home intro, one-line row titles and ink lines (`--fs-lead`, the latter two in Piazzolla); reading text, held to a 38rem measure. Strong is 600.
 - **Margin Note** (Piazzolla italic 400, 1.0625rem, 1.4, ink): margin notes and figure captions.
+- **Code** (Fragment Mono 400, 0.875rem, `--fs-code`): code blocks.
 - **Label** (Fragment Mono 400, 0.8125rem, tabular numerals): dates, stacks, read time, note facts.
+- **Diagram labels** are set in px on purpose (15px text, 14px soft labels, 17px ink notes, 12.5px hashes): they are drawn into fixed boxes, and in rem they would grow with the reader's text size and spill out.
 
 ### Named Rules
 **The Machine Marks Rule.** Mono is for what a machine would write: dates, hashes, permission bits, stacks, read time and code. Never for headings, labels of UI or decoration.

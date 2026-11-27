@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T14:43:59+00:00",
+  "generatedAt": "2026-11-27T15:06:13+00:00",
   "title": "Design System: Shravan Kumar",
   "extensions": {
     "colorMeta": {
@@ -326,6 +326,11 @@
         "name": "peek",
         "value": "0 8px 24px rgb(0 0 0 / 0.08)",
         "purpose": "The drawing card that follows the pointer over the work list; the only lifted surface."
+      },
+      {
+        "name": "menu",
+        "value": "0 12px 32px rgb(0 0 0 / 0.1)",
+        "purpose": "The phone menu card, which floats over the page while the page steps back to 35%."
       }
     ],
     "motion": [
@@ -361,8 +366,8 @@
       },
       {
         "name": "menu-open",
-        "value": "opacity and a 0.5rem rise, 0.3s",
-        "purpose": "The phone menu opening."
+        "value": "opacity and scale from 0.96, 0.2s, from the top right",
+        "purpose": "The phone menu card opening under its button."
       },
       {
         "name": "found",

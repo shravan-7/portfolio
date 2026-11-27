@@ -8,12 +8,10 @@ export {
   Copy,
   Download,
   Mail,
-  Menu,
   Monitor,
   Moon,
   Rss,
   Sun,
-  X,
 } from "lucide-react";
 
 // Every icon on the site is drawn at this size and weight.

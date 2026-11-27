@@ -201,7 +201,7 @@ On stories and notes, drawings break out to min(52rem, the viewport less its pad
 
 ## Elevation & Depth
 
-Flat, with one exception: the drawing that follows the pointer is a small floating card with a soft shadow (0 8px 24px at 8% black), because it really does float over the list. Everything else is separated by space, hairlines or the one tonal step.
+Flat, with two exceptions, both things that really do float over the page: the drawing that follows the pointer, a small card with a soft shadow (0 8px 24px at 8% black), and the phone menu card (0 12px 32px at 10% black), behind which the page steps back to 35%. Everything else is separated by space, hairlines or the one tonal step.
 
 ## Shapes
 
@@ -216,7 +216,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and buttons, 0.5rem on the 
 - **Work entry:** title and year on one line, a meta line, a story's drawing (on every screen, so phones see it too), the summary, points with ruled strokes, the stack in meta type, and a read link for stories. An entry reached from a link gets a deep-paper wash that fades.
 - **Story head:** a back link, the title, a facts line (place · when · role · read time) that breaks only between whole facts, each line ending on its separator, and the in-short summary on deep paper.
 - **Closing:** a rule, a bold small heading, one line, the address and its copy button, at the end of every story and note.
-- **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a Menu button opens a full-screen list.
+- **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a small pill button reading Menu (Close while open, the two words sharing one width) opens a card under it: 15rem wide, 0.75rem radius, the pages as padded rows with the current one on deep paper, then a rule, "Write to me" and the address. The button is a thumb's height though the pill is smaller.
 - **Theme switch:** three icon options in a pill tray; the active one fills deep paper.
 - **Code block:** deep paper, 0.5rem radius, quiet syntax in print and soft print, a Copy button that appears on hover.
 - **Diagram:** inline SVG in print and the one blue; its blue strokes draw in once as it scrolls into view.

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
-import { ICON, Menu, X } from "@/components/icons";
 
 const LINKS = [
   { href: "/work", label: "Work" },
@@ -14,8 +13,8 @@ const LINKS = [
 ];
 
 // Three pages and the one action. On a wide screen they sit in a row. On a
-// phone they fold behind a Menu button, so the header stays one line; without
-// scripts they show in a row there too.
+// phone they fold into a small card under a Menu button, so the header stays
+// one line; without scripts they show in a row there too.
 export function Nav() {
   const pathname = usePathname();
   // The menu is open on the page it was opened on, so moving to another page
@@ -63,10 +62,15 @@ export function Nav() {
         className="nav-toggle"
         aria-expanded={open}
         aria-controls="nav-links"
-        aria-label="Menu"
         onClick={() => setOpenOn(open ? null : pathname)}
       >
-        {open ? <X {...ICON} size={22} /> : <Menu {...ICON} size={22} />}
+        {/* Both words share one cell, so the pill keeps its width. */}
+        <span className="nav-pill">
+          <span className="swap">
+            <span data-on={open ? undefined : ""}>Menu</span>
+            <span data-on={open ? "" : undefined}>Close</span>
+          </span>
+        </span>
       </button>
       <div id="nav-links" className="nav-links">
         {LINKS.map((link) => (

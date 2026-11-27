@@ -56,8 +56,10 @@ test("the current page is marked in the header", async ({ page, isMobile }) => {
 test("on a phone the header is one line, and the menu opens, closes and leads on", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the menu is for phones");
   await page.goto("/");
-  const menu = page.getByRole("button", { name: "Menu" });
+  // The same button reads Menu, then Close.
+  const menu = page.locator(".nav-toggle");
   const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeVisible();
   const name = await page.locator(".top-name").boundingBox();
   const button = await menu.boundingBox();
   expect(Math.abs(name!.y + name!.height / 2 - (button!.y + button!.height / 2))).toBeLessThan(8);
@@ -66,6 +68,12 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
 
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: "Close", exact: true })).toBeVisible();
+  // A card under the button, not a page of its own; the page steps back.
+  const card = (await page.locator("#nav-links").boundingBox())!;
+  expect(card.width).toBeLessThanOrEqual(15 * 16 + 1);
+  expect(card.height).toBeLessThan(400);
+  await expect.poll(() => page.locator("main").evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.5);
   // Tab stays in the menu rather than reaching the page it covers.
   await nav.getByRole("link", { name: "Write to me" }).focus();
   await page.keyboard.press("Tab");

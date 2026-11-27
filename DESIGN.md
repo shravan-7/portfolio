@@ -210,7 +210,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and buttons, 0.5rem on the 
 ## Components
 
 - **Row:** a link the width of the column plus its hit padding: title, hairline, date. Hover fills deep paper; the rest of the list fades to 45%. A story row carries a pill "story" tag.
-- **Peek:** a story row's sketch in a small floating card that follows the pointer, only where there is a fine pointer that can hover.
+- **Peek:** a story row's sketch in a small floating card that follows the pointer, only where there is a fine pointer that can hover. Off with reduced motion.
 - **Comes apart:** the last two words of the home headline, one span per letter, each with a fixed drift; on hover they separate over 0.6s and settle back. Off with reduced motion.
 - **Local time:** the time in Udupi, to the minute, filled in after load.
 - **Work entry:** title and year on one line, a meta line, the summary, points with ruled strokes, the stack in meta type, and a read link for stories. An entry reached from a link gets a deep-paper wash that fades.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T13:12:10+00:00",
+  "generatedAt": "2026-11-27T13:38:18+00:00",
   "title": "Design System: Shravan Kumar",
   "extensions": {
     "colorMeta": {
@@ -310,11 +310,15 @@
       },
       "note": {
         "displayName": "Note",
-        "purpose": "Margin notes, Piazzolla italic in soft print."
+        "purpose": "Margin notes, Piazzolla italic in soft print; the About page's quoted line at 1.0625rem in print."
       },
       "code": {
         "displayName": "Code",
         "purpose": "Code blocks and inline code."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "The \"story\" tag and the code Copy button."
       }
     },
     "shadows": [
@@ -349,6 +353,26 @@
         "name": "ink-in",
         "value": "clip-path 1.2s, 0.15s delay",
         "purpose": "A drawing's blue strokes draw in once on scroll."
+      },
+      {
+        "name": "follow",
+        "value": "opacity and scale 0.2s; position at most once a frame",
+        "purpose": "A story's drawing follows the pointer along its row, only with a fine pointer that can hover and no request for reduced motion."
+      },
+      {
+        "name": "menu-open",
+        "value": "opacity and a 0.5rem rise, 0.3s",
+        "purpose": "The phone menu opening."
+      },
+      {
+        "name": "found",
+        "value": "opacity 2.5s after 0.6s",
+        "purpose": "The deep-paper wash on a Work entry reached from a link fades away."
+      },
+      {
+        "name": "reduced",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Comes apart, the follow drawing, the ink draw-in and the menu rise are off; state changes still happen, instantly."
       }
     ],
     "breakpoints": [
@@ -412,18 +436,26 @@
       "description": "Three icon options in a pill tray; the active one fills deep paper.",
       "html": "<div class=\"ds-switch\"><span class=\"on\">Light</span><span>Dark</span><span>System</span></div>",
       "css": ".ds-switch{display:inline-flex;gap:.125rem;padding:.125rem;border:1px solid #e9e9e6;border-radius:999px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.75rem} .ds-switch span{padding:.375rem .625rem;border-radius:999px;color:#6b6b6b} .ds-switch .on{background:#f3f3f1;color:#161616}"
+    },
+    {
+      "name": "Comes Apart",
+      "kind": "custom",
+      "refersTo": "comes-apart",
+      "description": "The last words of the home headline: one span per letter, each drifting a fixed little way on hover and settling back. Off with reduced motion.",
+      "html": "<h1 class=\"ds-head\">Curious how it all works, down to the <span class=\"ds-apart\"><span style=\"--dx:-2px;--dy:-4px;--r:-3deg\">l</span><span style=\"--dx:3px;--dy:2px;--r:4deg\">a</span><span style=\"--dx:-1px;--dy:5px;--r:-6deg\">s</span><span style=\"--dx:4px;--dy:-3px;--r:2deg\">t</span> <span style=\"--dx:-3px;--dy:3px;--r:5deg\">p</span><span style=\"--dx:2px;--dy:-5px;--r:-2deg\">a</span><span style=\"--dx:-4px;--dy:1px;--r:7deg\">r</span><span style=\"--dx:1px;--dy:4px;--r:-5deg\">t</span></span>.</h1>",
+      "css": ".ds-head{margin:0;font-family:Piazzolla,Georgia,serif;font-size:1.625rem;font-weight:500;line-height:1.2;letter-spacing:-.012em;color:#161616} .ds-apart{display:inline-block;white-space:nowrap} .ds-apart>span{display:inline-block;transition:transform .6s cubic-bezier(.16,1,.3,1)} @media (hover:hover) and (prefers-reduced-motion:no-preference){.ds-apart:hover>span{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}"
     }
   ],
   "narrative": {
     "northStar": "Quiet Until You Touch It",
-    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nOne narrow column of small, clear type, black on near-white, with nothing that isn't needed. Its character is in how it behaves: the headline's last words come apart under the pointer, the time in Udupi ticks, a story's drawing follows the pointer down the list. Colour is almost absent; one quiet blue lives only inside drawings. Chosen by the owner from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft.",
+    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline and they come apart. The time in Udupi ticks beside the status line. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nColour is almost absent. Print is near-black on near-white by day and near-white on near-black by night, in two strengths. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.",
     "keyCharacteristics": [
-      "One 38rem column for header, pages and footer; drawings may widen to 52rem.",
-      "Small type: 1rem reading, 0.9375rem lists, soft-print section headings.",
-      "One-line rows (title, hairline, date) instead of cards.",
-      "Piazzolla only for page titles and margin notes; Schibsted Grotesk for everything else.",
-      "Behaviour as the signature: the headline comes apart, the clock ticks, drawings follow the pointer.",
-      "From 80rem, a story's sections sit in the left gutter and its margin notes in the right."
+      "One 38rem column for the header, every page and the footer; drawings may widen to 52rem.",
+      "Small type: 1rem reading text, 0.9375rem lists, quiet grey section headings.",
+      "Lists of one-line rows (title, hairline, date) instead of cards.",
+      "A serif (Piazzolla) only for page titles and margin notes; everything else in Schibsted Grotesk.",
+      "Behaviour as the signature: the headline comes apart, the clock ticks, drawings follow the pointer, the rest of a list steps back while one row is pointed at.",
+      "On a wide screen, a story's sections sit in the left gutter and its margin notes in the right, beside the text."
     ],
     "rules": [
       {
@@ -433,7 +465,7 @@
       },
       {
         "name": "The Grey Means Quieter Rule",
-        "body": "Soft print supports the text (ledes, dates, labels), never something the reader must act on.",
+        "body": "Soft print is for things that support the text (ledes, dates, labels), never for something the reader must act on.",
         "section": "colors"
       },
       {
@@ -449,7 +481,7 @@
     ],
     "dos": [
       "Do keep every page in the one 38rem column, with only drawings breaking out.",
-      "Do put personality into behaviour, and keep each behaviour small and optional.",
+      "Do put personality into behaviour (hover, pointer, time), and keep each behaviour small and optional.",
       "Do list things as one-line rows before reaching for anything larger.",
       "Do keep everything readable and complete without scripts and with reduced motion."
     ],

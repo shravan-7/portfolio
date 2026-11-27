@@ -12,42 +12,40 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const { about, resume } = site;
   return (
-    <div className="sheet plain about">
+    <div className="page about">
       <header className="page-head">
         <h1>About</h1>
-        {about.intro.map((paragraph, i) => (
-          <p key={paragraph} className={i === 0 ? "lede" : undefined}>
-            {paragraph}
-          </p>
+        {about.intro.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
         ))}
-        <p className="ink-line">{about.margin}</p>
+        <p className="quote-line">{about.margin}</p>
       </header>
 
-      <section className="part" aria-labelledby="off-the-clock">
-        <h2 id="off-the-clock">Off the clock</h2>
-        <div className="part-body">
-          <ul className="plain-list">
-            {about.offClock.map((item) => (
-              <li key={item.thing}>
-                <strong>{item.thing}</strong> {item.rest}
-              </li>
-            ))}
-          </ul>
-          <p>{about.offClockClose}</p>
-        </div>
+      <section className="section" aria-labelledby="off-the-clock">
+        <h2 id="off-the-clock" className="section-title">
+          Off the clock
+        </h2>
+        <ul className="plain-list">
+          {about.offClock.map((item) => (
+            <li key={item.thing}>
+              <strong>{item.thing}</strong> {item.rest}
+            </li>
+          ))}
+        </ul>
+        <p>{about.offClockClose}</p>
       </section>
 
-      <section className="part" aria-labelledby="how-i-work">
-        <h2 id="how-i-work">How I work</h2>
-        <div className="part-body">
-          <ul className="plain-list">
-            {about.principles.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong> {item.text}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="section" aria-labelledby="how-i-work">
+        <h2 id="how-i-work" className="section-title">
+          How I work
+        </h2>
+        <ul className="plain-list">
+          {about.principles.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}</strong> {item.text}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <Offer
@@ -56,9 +54,11 @@ export default function AboutPage() {
         intro="I'm employed at Interas Labs and open to the right full-time role, remote or somewhere new. Alongside that, I take on a few freelance projects:"
       />
 
-      <section className="part resume" id="resume" aria-labelledby="resume-heading">
-        <h2 id="resume-heading">Résumé</h2>
-        <p className="part-body resume-pdf">
+      <section className="section resume" id="resume" aria-labelledby="resume-heading">
+        <h2 id="resume-heading" className="section-title">
+          Résumé
+        </h2>
+        <p className="resume-pdf">
           <a href={site.resumePdf} download="Shravan-Kumar-resume.pdf">
             <Download {...ICON} />
             Download it as a PDF
@@ -97,7 +97,7 @@ export default function AboutPage() {
                     {job.company}
                     <span>, {job.title}</span>
                   </h4>
-                  <ul className="entry-points">
+                  <ul className="points">
                     {job.points.map((point) => (
                       <li key={point}>{point}</li>
                     ))}

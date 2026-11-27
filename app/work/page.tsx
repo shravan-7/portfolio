@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="sheet plain">
+    <div className="page">
       <header className="page-head">
         <h1>Work</h1>
         <p className="lede">

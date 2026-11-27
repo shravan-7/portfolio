@@ -1,22 +1,22 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-23T18:42:49+00:00",
+  "generatedAt": "2026-11-27T13:12:10+00:00",
   "title": "Design System: Shravan Kumar",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Cool Paper",
-        "canonical": "#f5f7fa",
+        "displayName": "Paper",
+        "canonical": "#fcfcfb",
         "tonalRamp": [
-          "#1f252e",
-          "#313d4f",
-          "#415472",
-          "#5372a2",
-          "#7b93b7",
-          "#a6b4c9",
-          "#ced5de",
-          "#f0f2f4"
+          "#262626",
+          "#4c4c4b",
+          "#7e7e7e",
+          "#bdbdbc",
+          "#fdfdfc",
+          "#fefefd",
+          "#fefefe",
+          "#ffffff"
         ],
         "source": "light-dark() light value of --paper (app/globals.css)",
         "pairedWith": "night-paper"
@@ -24,33 +24,33 @@
       "paper-deep": {
         "role": "neutral",
         "displayName": "Deep Paper",
-        "canonical": "#eaeef4",
+        "canonical": "#f3f3f1",
         "tonalRamp": [
-          "#1f252d",
-          "#323d4e",
-          "#425570",
-          "#5573a0",
-          "#7d93b5",
-          "#a7b4c8",
-          "#cfd5de",
-          "#f0f2f4"
+          "#242424",
+          "#494948",
+          "#7a7a78",
+          "#b6b6b5",
+          "#f7f7f5",
+          "#fafaf9",
+          "#fcfcfc",
+          "#fefefe"
         ],
         "source": "light-dark() light value of --paper-deep (app/globals.css)",
         "pairedWith": "night-paper-deep"
       },
       "print": {
         "role": "neutral",
-        "displayName": "Blue-Black Print",
-        "canonical": "#151b2b",
+        "displayName": "Print",
+        "canonical": "#161616",
         "tonalRamp": [
-          "#1f232e",
-          "#30394f",
-          "#404e72",
-          "#5168a3",
-          "#7a8bb8",
-          "#a6afca",
-          "#ced2df",
-          "#f0f1f4"
+          "#030303",
+          "#070707",
+          "#0b0b0b",
+          "#101010",
+          "#5c5c5c",
+          "#969696",
+          "#cccccc",
+          "#f1f1f1"
         ],
         "source": "light-dark() light value of --print (app/globals.css)",
         "pairedWith": "night-print"
@@ -58,16 +58,16 @@
       "print-soft": {
         "role": "neutral",
         "displayName": "Soft Print",
-        "canonical": "#4c5566",
+        "canonical": "#6b6b6b",
         "tonalRamp": [
-          "#232529",
-          "#393e46",
-          "#4f5664",
-          "#69758c",
-          "#8c95a6",
-          "#b0b5bf",
-          "#d3d5da",
-          "#f1f2f3"
+          "#101010",
+          "#202020",
+          "#363636",
+          "#505050",
+          "#979797",
+          "#bcbcbc",
+          "#dedede",
+          "#f6f6f6"
         ],
         "source": "light-dark() light value of --print-soft (app/globals.css)",
         "pairedWith": "night-print-soft"
@@ -75,16 +75,16 @@
       "rule": {
         "role": "neutral",
         "displayName": "Rule",
-        "canonical": "#d5dae3",
+        "canonical": "#e9e9e6",
         "tonalRamp": [
-          "#22252b",
-          "#373d49",
-          "#4b5568",
-          "#637492",
-          "#8794ab",
-          "#adb5c2",
-          "#d1d5db",
-          "#f1f2f3"
+          "#232323",
+          "#464645",
+          "#747473",
+          "#afafac",
+          "#f0f0ee",
+          "#f5f5f4",
+          "#fafafa",
+          "#fefefe"
         ],
         "source": "light-dark() light value of --rule (app/globals.css)",
         "pairedWith": "night-rule"
@@ -92,448 +92,372 @@
       "rule-strong": {
         "role": "neutral",
         "displayName": "Strong Rule",
-        "canonical": "#7f8899",
+        "canonical": "#b8b8b4",
         "tonalRamp": [
-          "#242529",
-          "#3b3e45",
-          "#515762",
-          "#6d7688",
-          "#8f96a3",
-          "#b2b6be",
-          "#d3d5d9",
-          "#f2f2f3"
+          "#1c1c1b",
+          "#373736",
+          "#5c5c5a",
+          "#8a8a87",
+          "#cdcdca",
+          "#dfdfdd",
+          "#efefee",
+          "#fbfbfa"
         ],
         "source": "light-dark() light value of --rule-strong (app/globals.css)",
         "pairedWith": "night-rule-strong"
       },
       "ink": {
         "role": "primary",
-        "displayName": "Fountain-Pen Ink",
-        "canonical": "#2342a8",
+        "displayName": "Drawing Blue",
+        "canonical": "#3451c6",
         "tonalRamp": [
-          "#181e35",
-          "#23305d",
-          "#294089",
-          "#2c51c9",
-          "#5e7ad4",
-          "#95a5da",
-          "#c6cee6",
-          "#eef0f6"
+          "#080c1e",
+          "#10183b",
+          "#1a2863",
+          "#273d94",
+          "#7185d7",
+          "#a4b1e5",
+          "#d2d9f2",
+          "#f3f5fc"
         ],
         "source": "light-dark() light value of --ink (app/globals.css)",
         "pairedWith": "night-ink"
       },
-      "ink-wash": {
-        "role": "primary",
-        "displayName": "Ink Wash",
-        "canonical": "rgb(35 66 168 / 0.08)",
-        "tonalRamp": [
-          "#181e35",
-          "#23305d",
-          "#294089",
-          "#2c51c9",
-          "#5e7ad4",
-          "#95a5da",
-          "#c6cee6",
-          "#eef0f6"
-        ],
-        "source": "light-dark() light value of --ink-wash (app/globals.css)",
-        "pairedWith": "night-ink-wash"
-      },
-      "ink-select": {
-        "role": "primary",
-        "displayName": "Ink Selection",
-        "canonical": "rgb(35 66 168 / 0.18)",
-        "tonalRamp": [
-          "#181e35",
-          "#23305d",
-          "#294089",
-          "#2c51c9",
-          "#5e7ad4",
-          "#95a5da",
-          "#c6cee6",
-          "#eef0f6"
-        ],
-        "source": "light-dark() light value of --ink-select (app/globals.css)",
-        "pairedWith": "night-ink-select"
-      },
       "night-paper": {
         "role": "neutral",
         "displayName": "Night Paper",
-        "canonical": "#0f131b",
+        "canonical": "#0e0e0e",
         "tonalRamp": [
-          "#20242d",
-          "#333b4c",
-          "#44526e",
-          "#586f9d",
-          "#7f90b3",
-          "#a9b3c7",
-          "#cfd4dd",
-          "#f1f2f4"
+          "#020202",
+          "#040404",
+          "#070707",
+          "#0a0a0a",
+          "#565656",
+          "#939393",
+          "#cacaca",
+          "#f1f1f1"
         ],
-        "source": "light-dark() dark value of --paper",
+        "source": "light-dark() dark value of --paper (app/globals.css)",
         "pairedWith": "paper"
       },
       "night-paper-deep": {
         "role": "neutral",
         "displayName": "Night Deep Paper",
-        "canonical": "#171c27",
+        "canonical": "#181818",
         "tonalRamp": [
-          "#21242c",
-          "#343b4b",
-          "#46526c",
-          "#5c6f99",
-          "#8290b0",
-          "#aab3c5",
-          "#d0d4dc",
-          "#f1f2f4"
+          "#040404",
+          "#070707",
+          "#0c0c0c",
+          "#121212",
+          "#5d5d5d",
+          "#979797",
+          "#cccccc",
+          "#f1f1f1"
         ],
-        "source": "light-dark() dark value of --paper-deep",
+        "source": "light-dark() dark value of --paper-deep (app/globals.css)",
         "pairedWith": "paper-deep"
       },
       "night-print": {
         "role": "neutral",
         "displayName": "Night Print",
-        "canonical": "#e6e9ef",
+        "canonical": "#ededed",
         "tonalRamp": [
-          "#21252b",
-          "#363c4a",
-          "#495469",
-          "#607295",
-          "#8592ad",
-          "#acb4c3",
-          "#d1d4dc",
-          "#f1f2f4"
+          "#242424",
+          "#474747",
+          "#767676",
+          "#b2b2b2",
+          "#f2f2f2",
+          "#f7f7f7",
+          "#fbfbfb",
+          "#fefefe"
         ],
-        "source": "light-dark() dark value of --print",
+        "source": "light-dark() dark value of --print (app/globals.css)",
         "pairedWith": "print"
       },
       "night-print-soft": {
         "role": "neutral",
         "displayName": "Night Soft Print",
-        "canonical": "#a2abba",
+        "canonical": "#8f8f8f",
         "tonalRamp": [
-          "#23252a",
-          "#393e46",
-          "#4e5764",
-          "#69768c",
-          "#8c96a6",
-          "#b0b6bf",
-          "#d3d5da",
-          "#f1f2f3"
+          "#151515",
+          "#2b2b2b",
+          "#484848",
+          "#6b6b6b",
+          "#b1b1b1",
+          "#cdcdcd",
+          "#e6e6e6",
+          "#f8f8f8"
         ],
-        "source": "light-dark() dark value of --print-soft",
+        "source": "light-dark() dark value of --print-soft (app/globals.css)",
         "pairedWith": "print-soft"
       },
       "night-rule": {
         "role": "neutral",
         "displayName": "Night Rule",
-        "canonical": "#262d3a",
+        "canonical": "#222222",
         "tonalRamp": [
-          "#22252b",
-          "#363d49",
-          "#4a5568",
-          "#627393",
-          "#8693ac",
-          "#adb4c3",
-          "#d1d5db",
-          "#f1f2f3"
+          "#050505",
+          "#0a0a0a",
+          "#111111",
+          "#1a1a1a",
+          "#646464",
+          "#9c9c9c",
+          "#cecece",
+          "#f2f2f2"
         ],
-        "source": "light-dark() dark value of --rule",
+        "source": "light-dark() dark value of --rule (app/globals.css)",
         "pairedWith": "rule"
       },
       "night-rule-strong": {
         "role": "neutral",
         "displayName": "Night Strong Rule",
-        "canonical": "#5d6779",
+        "canonical": "#4a4a4a",
         "tonalRamp": [
-          "#232529",
-          "#3a3e46",
-          "#505763",
-          "#6b768a",
-          "#8d96a5",
-          "#b1b6be",
-          "#d3d5d9",
-          "#f1f2f3"
+          "#0b0b0b",
+          "#161616",
+          "#252525",
+          "#383838",
+          "#808080",
+          "#aeaeae",
+          "#d7d7d7",
+          "#f4f4f4"
         ],
-        "source": "light-dark() dark value of --rule-strong",
+        "source": "light-dark() dark value of --rule-strong (app/globals.css)",
         "pairedWith": "rule-strong"
       },
       "night-ink": {
         "role": "primary",
-        "displayName": "Night Ink",
-        "canonical": "#92abff",
+        "displayName": "Night Drawing Blue",
+        "canonical": "#93a8ff",
         "tonalRamp": [
-          "#101a3c",
-          "#13286c",
-          "#1032a2",
-          "#033af2",
-          "#3f68f3",
-          "#839bec",
-          "#bec9ee",
-          "#eceff8"
+          "#161926",
+          "#2c324d",
+          "#4a5480",
+          "#6e7ebf",
+          "#b3c2ff",
+          "#ced8ff",
+          "#e7ecff",
+          "#f9faff"
         ],
-        "source": "light-dark() dark value of --ink",
+        "source": "light-dark() dark value of --ink (app/globals.css)",
         "pairedWith": "ink"
       },
-      "night-ink-wash": {
+      "ink-wash": {
         "role": "primary",
-        "displayName": "Night Ink Wash",
-        "canonical": "rgb(146 171 255 / 0.12)",
+        "displayName": "Drawing Wash",
+        "canonical": "rgb(52 81 198 / 0.08)",
         "tonalRamp": [
-          "#101a3c",
-          "#13286c",
-          "#1032a2",
-          "#033af2",
-          "#3f68f3",
-          "#839bec",
-          "#bec9ee",
-          "#eceff8"
+          "#080c1e",
+          "#10183b",
+          "#1a2863",
+          "#273d94",
+          "#7185d7",
+          "#a4b1e5",
+          "#d2d9f2",
+          "#f3f5fc"
         ],
-        "source": "light-dark() dark value of --ink-wash",
-        "pairedWith": "ink-wash"
+        "source": "light-dark() light value of --ink-wash (app/globals.css)"
       },
-      "night-ink-select": {
-        "role": "primary",
-        "displayName": "Night Ink Selection",
-        "canonical": "rgb(146 171 255 / 0.3)",
+      "ink-select": {
+        "role": "neutral",
+        "displayName": "Selection",
+        "canonical": "rgb(22 22 22 / 0.12)",
         "tonalRamp": [
-          "#101a3c",
-          "#13286c",
-          "#1032a2",
-          "#033af2",
-          "#3f68f3",
-          "#839bec",
-          "#bec9ee",
-          "#eceff8"
+          "#030303",
+          "#070707",
+          "#0b0b0b",
+          "#101010",
+          "#5c5c5c",
+          "#969696",
+          "#cccccc",
+          "#f1f1f1"
         ],
-        "source": "light-dark() dark value of --ink-select",
-        "pairedWith": "ink-select"
+        "source": "light-dark() light value of --ink-select (app/globals.css)"
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The home headline only, max 17em."
-      },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Inner page titles."
+        "purpose": "Inner page titles, in Piazzolla."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Section headings hung at the left edge; the big email action and next-story link share the serif scale."
+      "home-headline": {
+        "displayName": "Home Headline",
+        "purpose": "The home page headline, whose last two words come apart on hover."
       },
-      "entry-title": {
-        "displayName": "Entry Title",
-        "purpose": "Timeline entry titles; the subhead step, clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem), on the Work page."
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Prose h2 in stories and notes."
       },
-      "lede": {
-        "displayName": "Lede",
-        "purpose": "Page ledes and the home intro (1.125rem), 38rem measure."
+      "item-title": {
+        "displayName": "Item Title",
+        "purpose": "Work entries and note titles."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text at a 38rem measure; strong is 600."
+        "purpose": "Reading text at the 38rem measure."
+      },
+      "list": {
+        "displayName": "List",
+        "purpose": "Rows, section headings (soft print) and the header."
       },
       "small": {
         "displayName": "Small",
-        "purpose": "Meta lines, facts, footer, buttons."
+        "purpose": "Back links, facts lines, buttons."
       },
-      "margin-note": {
-        "displayName": "Margin Note",
-        "purpose": "The owner's hand: Piazzolla italic in ink for margin notes and figure captions."
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, stacks, the footer; tabular numerals."
       },
-      "label": {
-        "displayName": "Machine Marks",
-        "purpose": "Fragment Mono only for dates, hashes, permission bits, stacks, read time and code."
+      "note": {
+        "displayName": "Note",
+        "purpose": "Margin notes, Piazzolla italic in soft print."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks and inline code."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "peek",
+        "value": "0 8px 24px rgb(0 0 0 / 0.08)",
+        "purpose": "The drawing card that follows the pointer over the work list; the only lifted surface."
+      }
+    ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The one ease-out curve for every transition."
+        "purpose": "The ease-out curve for transitions."
       },
       {
         "name": "state",
-        "value": "0.2s",
-        "purpose": "Color, border and underline changes on hover."
+        "value": "0.15s–0.2s",
+        "purpose": "Hover fills, colour and underline changes."
       },
       {
-        "name": "arrow-nudge",
-        "value": "translate 0.25s, 0.1875rem",
-        "purpose": "Action arrows nudge forward (back arrows backward) on hover."
+        "name": "comes-apart",
+        "value": "transform 0.6s",
+        "purpose": "The headline letters drifting apart and back."
       },
       {
         "name": "arrive",
-        "value": "opacity 0 to 1, 0.3s",
-        "purpose": "Every page fades in."
+        "value": "opacity 0.3s",
+        "purpose": "A page reached by a link fades in."
       },
       {
-        "name": "page-out",
-        "value": "opacity to 0, 0.15s",
-        "purpose": "View transition: the old page fades while the header stays put."
-      },
-      {
-        "name": "theme-crossfade",
-        "value": "0.45s ease-in-out, blending off",
-        "purpose": "Theme change: the whole page crossfades; element transitions are paused. Kept with reduced motion."
-      },
-      {
-        "name": "ink-draw-in",
-        "value": "clip-path inset(0 100% 0 0) to none, 1.2s, 0.15s delay",
-        "purpose": "A drawing's ink layer wipes in left to right once it is 12% into view. Static with reduced motion or without scripts."
+        "name": "ink-in",
+        "value": "clip-path 1.2s, 0.15s delay",
+        "purpose": "A drawing's blue strokes draw in once on scroll."
       }
     ],
     "breakpoints": [
       {
-        "name": "narrow-diagram",
+        "name": "menu",
         "value": "40rem",
-        "purpose": "Below this, diagrams with a narrow version swap to it."
+        "purpose": "Below this the header folds its links behind a Menu button, and diagrams with a narrow version swap to it."
       },
       {
-        "name": "notebook",
-        "value": "64rem",
-        "purpose": "From here, the five-column notebook grid with the margin hairline."
+        "name": "gutters",
+        "value": "80rem",
+        "purpose": "From here, story contents sit in the left gutter and margin notes in the right."
       }
     ]
   },
   "components": [
     {
-      "name": "Ink Link",
+      "name": "Link",
       "kind": "custom",
       "refersTo": "link",
-      "description": "Every link: ink with a 45% ink underline that goes full ink on hover.",
-      "html": "<p class=\"ds-body\">Read <a class=\"ds-link\" href=\"#\">how the relay signs requests</a> in the notes.</p>",
-      "css": ".ds-body{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--print,#151b2b)} .ds-link{color:var(--ink,#2342a8);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;text-decoration-color:color-mix(in srgb,var(--ink,#2342a8) 45%,transparent);transition:text-decoration-color .2s cubic-bezier(0.16,1,0.3,1)} .ds-link:hover{text-decoration-color:var(--ink,#2342a8)} .ds-link:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px;border-radius:0.125rem}"
+      "description": "Print with a strong-rule underline that darkens to print on hover.",
+      "html": "<p class=\"ds-body\">Read <a class=\"ds-link\" href=\"#\">how the audit trail is signed</a>.</p>",
+      "css": ".ds-body{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1rem;line-height:1.65;color:#161616} .ds-link{color:#161616;text-decoration:underline 1px #b8b8b4;text-underline-offset:.25em;transition:text-decoration-color .2s} .ds-link:hover{text-decoration-color:#161616}"
     },
     {
-      "name": "Write to Me",
-      "kind": "button",
-      "refersTo": "write-big",
-      "description": "The one action: the email in ink, serif title scale, with an SVG arrow that nudges on hover.",
-      "html": "<a class=\"ds-write\" href=\"#\">hello@example.com <svg class=\"ds-arrow\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-write{display:inline-flex;align-items:baseline;gap:0.375rem;font-family:Piazzolla,Georgia,serif;font-size:clamp(1.375rem,1.15rem + 0.7vw,1.75rem);font-weight:500;color:var(--ink,#2342a8);text-decoration:underline 1px;text-underline-offset:0.2em;text-decoration-color:color-mix(in srgb,var(--ink,#2342a8) 45%,transparent)} .ds-write:hover{text-decoration-color:var(--ink,#2342a8)} .ds-arrow{flex:none;vertical-align:-0.15em;transition:translate .25s cubic-bezier(0.16,1,0.3,1)} .ds-write:hover .ds-arrow{translate:0.1875rem 0} .ds-write:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px;border-radius:0.125rem}"
+      "name": "Row",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "One line: title, a hairline that fills the gap, the date. Hover fills deep paper; the rest of the list steps back.",
+      "html": "<ol class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\"><span>AI agent governance platform <span class=\"ds-tag\">story</span></span><span class=\"ds-rule\"></span><span class=\"ds-end\">2026</span></a></li><li><a class=\"ds-row\" href=\"#\"><span>Shelf-layout renderer</span><span class=\"ds-rule\"></span><span class=\"ds-end\">2025</span></a></li></ol>",
+      "css": ".ds-rows{list-style:none;margin:0;padding:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.9375rem;line-height:1.65;width:32rem} .ds-row{display:flex;align-items:baseline;gap:.75rem;padding:.4375rem .625rem;border-radius:.375rem;color:#161616;text-decoration:none;transition:background-color .15s,opacity .2s} .ds-row:hover{background:#f3f3f1} .ds-rows:has(.ds-row:hover) .ds-row:not(:hover){opacity:.45} .ds-rule{flex:1;border-bottom:1px solid #e9e9e6;translate:0 -.3em} .ds-end{color:#6b6b6b;font-size:.8125rem} .ds-tag{margin-left:.5rem;padding:.0625rem .375rem;border:1px solid #e9e9e6;border-radius:999px;color:#6b6b6b;font-size:.75rem}"
     },
     {
-      "name": "Outlined Button",
+      "name": "Button",
       "kind": "button",
       "refersTo": "button",
-      "description": "The quiet copy button beside the address: strong-rule outline that turns ink on hover.",
-      "html": "<button class=\"ds-btn\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>Copy address</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:0.5rem;min-height:2.25rem;padding:0.25rem 0.875rem;border:1px solid var(--rule-strong,#7f8899);border-radius:0.25rem;background:transparent;color:var(--print-soft,#4c5566);font:400 0.9375rem/1.2 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer;transition:color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1)} .ds-btn:hover{border-color:var(--ink,#2342a8);color:var(--ink,#2342a8)} .ds-btn:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px}"
+      "description": "Quiet outlined button, soft print text that turns print on hover.",
+      "html": "<button class=\"ds-button\" type=\"button\">Copy address</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;min-height:2.25rem;padding:.25rem .875rem;border:1px solid #e9e9e6;border-radius:.375rem;background:transparent;color:#6b6b6b;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.875rem;cursor:pointer;transition:color .2s,border-color .2s} .ds-button:hover{border-color:#b8b8b4;color:#161616}"
     },
     {
-      "name": "Header Navigation",
-      "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Name in serif at left; pages in print with hidden underlines; current page underlined 2px in ink; Write to me in ink.",
-      "html": "<header class=\"ds-top\"><a class=\"ds-name\" href=\"#\">Shravan Kumar</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Notes</a><a href=\"#\">About</a><a class=\"ds-nav-write\" href=\"#\">Write to me</a></nav></header>",
-      "css": ".ds-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem 2rem;padding:1.75rem 0 1.25rem;border-bottom:1px solid var(--rule,#d5dae3);background:var(--paper,#f5f7fa)} .ds-name{color:var(--print,#151b2b);font-family:Piazzolla,Georgia,serif;font-size:1.375rem;font-weight:500;text-decoration:none} .ds-nav{display:flex;flex-wrap:wrap;gap:0.25rem 1.5rem;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1.0625rem} .ds-nav a{padding-block:0.25rem;color:var(--print,#151b2b);text-decoration:underline 1px transparent;text-underline-offset:0.2em;transition:text-decoration-color .2s} .ds-nav a:hover,.ds-nav a[aria-current=page]{text-decoration-color:var(--ink,#2342a8)} .ds-nav a[aria-current=page]{text-decoration-thickness:2px} .ds-nav .ds-nav-write{color:var(--ink,#2342a8);text-decoration-color:color-mix(in srgb,var(--ink,#2342a8) 45%,transparent)} .ds-nav a:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px}"
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "section-title",
+      "description": "A quiet heading in soft print that leads each section.",
+      "html": "<h2 class=\"ds-section\">Writing</h2>",
+      "css": ".ds-section{margin:0;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.9375rem;font-weight:400;color:#6b6b6b}"
+    },
+    {
+      "name": "Story Summary",
+      "kind": "card",
+      "refersTo": "in-short",
+      "description": "The three-line summary at the top of a story, on deep paper.",
+      "html": "<dl class=\"ds-short\"><dt>What it is</dt><dd>A control plane that decides which tools an AI agent may call.</dd><dt>What came of it</dt><dd>A rewritten audit event is caught even by the database owner.</dd></dl>",
+      "css": ".ds-short{display:grid;gap:.25rem;margin:0;padding:1.25rem 1.375rem;border-radius:.5rem;background:#f3f3f1;font-family:'Schibsted Grotesk',system-ui,sans-serif;width:30rem} .ds-short dt{color:#6b6b6b;font-size:.8125rem} .ds-short dd{margin:0 0 .5rem;font-size:.9375rem;color:#161616}"
     },
     {
       "name": "Theme Switch",
-      "kind": "chip",
+      "kind": "custom",
       "refersTo": "theme-switch-option",
-      "description": "Light, dark or system in a ruled tray; the active option is ink on ink wash.",
-      "html": "<fieldset class=\"ds-switch\"><legend class=\"ds-vh\">Theme</legend><label class=\"ds-opt\" data-on><input type=\"radio\" name=\"t\" checked aria-label=\"System\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg></label><label class=\"ds-opt\"><input type=\"radio\" name=\"t\" aria-label=\"Light\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2\"/></svg></label><label class=\"ds-opt\"><input type=\"radio\" name=\"t\" aria-label=\"Dark\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></label></fieldset>",
-      "css": ".ds-switch{display:inline-flex;gap:0.125rem;margin:0;padding:0.125rem;border:1px solid var(--rule,#d5dae3);border-radius:0.375rem} .ds-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .ds-opt{position:relative;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid transparent;border-radius:0.25rem;color:var(--print-soft,#4c5566);transition:color .2s,border-color .2s} .ds-opt:hover{color:var(--print,#151b2b)} .ds-opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer} .ds-opt:has(input:focus-visible){outline:2px solid var(--ink,#2342a8);outline-offset:1px} .ds-opt:has(input:checked){border-color:var(--ink,#2342a8);background:var(--ink-wash,rgb(35 66 168 / 0.08));color:var(--ink,#2342a8)}"
-    },
-    {
-      "name": "Timeline Entry",
-      "kind": "card",
-      "refersTo": "entry-date",
-      "description": "A ruled row: mono date, serif title and text with ruled-stroke points, an ink margin note.",
-      "html": "<article class=\"ds-entry\"><p class=\"ds-date\">2025 – now</p><div class=\"ds-main\"><h3 class=\"ds-title\"><a href=\"#\">AI agent governance platform</a></h3><p>Signed every request an agent makes, so a log can prove who asked for what.</p><ul class=\"ds-points\"><li>Hash-chained audit log</li><li>Keys held in KMS</li></ul><p class=\"ds-stack\">Go · Postgres · AWS KMS</p></div><aside class=\"ds-note\"><p>The part that broke was the clock, not the crypto.</p></aside></article>",
-      "css": ".ds-entry{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 14.5rem;column-gap:2.5rem;padding-block:1.5rem 1.625rem;border-block:1px solid var(--rule,#d5dae3);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--print,#151b2b);background:var(--paper,#f5f7fa)} .ds-entry p,.ds-entry ul,.ds-entry h3{margin:0} .ds-date{padding-top:0.4rem;color:var(--print-soft,#4c5566);font-family:'Fragment Mono',ui-monospace,monospace;font-size:0.8125rem;line-height:1.4;font-variant-numeric:tabular-nums} .ds-main>*+*{margin-top:0.5rem} .ds-title{font-family:Piazzolla,Georgia,serif;font-weight:500;font-size:1.375rem;line-height:1.25} .ds-title a{color:var(--print,#151b2b);text-decoration:underline 1px var(--rule-strong,#7f8899);text-underline-offset:0.2em} .ds-title a:hover{text-decoration-color:var(--ink,#2342a8)} .ds-points{padding:0;list-style:none} .ds-points li{position:relative;padding-left:1.375rem} .ds-points li::before{content:'';position:absolute;top:0.8em;left:0.125rem;width:0.625rem;height:1px;background:var(--rule-strong,#7f8899)} .ds-stack{color:var(--print-soft,#4c5566);font-family:'Fragment Mono',ui-monospace,monospace;font-size:0.8125rem} .ds-note{padding-top:0.25rem} .ds-note p{font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:1.0625rem;line-height:1.4;color:var(--ink,#2342a8)}"
-    },
-    {
-      "name": "Margin Note",
-      "kind": "custom",
-      "refersTo": "margin-note",
-      "description": "The owner's hand: Piazzolla italic in ink; inline with a 1px ink rule on narrow screens.",
-      "html": "<aside class=\"ds-margin\"><p>Currently: building a signing relay, and losing at chess.</p></aside>",
-      "css": ".ds-margin{max-width:14.5rem;padding-left:1rem;border-left:1px solid var(--ink,#2342a8)} .ds-margin p{margin:0;font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:1.0625rem;line-height:1.4;color:var(--ink,#2342a8)}"
-    },
-    {
-      "name": "Line Diagram",
-      "kind": "custom",
-      "refersTo": "margin-note",
-      "description": "A drawing in two hands: print strokes and labels, ink strokes and a handwritten ink note, paper fills.",
-      "html": "<figure class=\"ds-fig\"><svg viewBox=\"0 0 360 90\" width=\"360\" height=\"90\"><g><rect class=\"p f\" x=\"10\" y=\"30\" width=\"70\" height=\"40\" rx=\"2\"/><text x=\"45\" y=\"55\" text-anchor=\"middle\">block</text><path class=\"p\" d=\"M80 50 H120\"/><rect class=\"p f\" x=\"120\" y=\"30\" width=\"70\" height=\"40\" rx=\"2\"/><text class=\"m\" x=\"155\" y=\"55\" text-anchor=\"middle\">a1f3</text></g><g><path class=\"i\" d=\"M190 50 H240\"/><circle class=\"i f\" cx=\"262\" cy=\"50\" r=\"16\"/><path class=\"i\" d=\"M255 50 l5 5 l9 -10\"/><text class=\"note\" x=\"290\" y=\"30\">signed</text></g></svg><figcaption>Each block carries the hash of the one before it.</figcaption></figure>",
-      "css": ".ds-fig{margin:0} .ds-fig svg{overflow:visible} .ds-fig text{fill:var(--print,#151b2b);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px} .ds-fig text.m{fill:var(--print-soft,#4c5566);font-family:'Fragment Mono',ui-monospace,monospace;font-size:12.5px} .ds-fig text.note{fill:var(--ink,#2342a8);font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:17px} .ds-fig .p,.ds-fig .i{fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round} .ds-fig .p{stroke:var(--print,#151b2b)} .ds-fig .i{stroke:var(--ink,#2342a8);stroke-width:1.5} .ds-fig .f{fill:var(--paper,#f5f7fa)} .ds-fig figcaption{margin-top:0.875rem;color:var(--ink,#2342a8);font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:1.0625rem;line-height:1.4}"
+      "description": "Three icon options in a pill tray; the active one fills deep paper.",
+      "html": "<div class=\"ds-switch\"><span class=\"on\">Light</span><span>Dark</span><span>System</span></div>",
+      "css": ".ds-switch{display:inline-flex;gap:.125rem;padding:.125rem;border:1px solid #e9e9e6;border-radius:999px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.75rem} .ds-switch span{padding:.375rem .625rem;border-radius:999px;color:#6b6b6b} .ds-switch .on{background:#f3f3f1;color:#161616}"
     }
   ],
   "narrative": {
-    "northStar": "The Annotated Notebook",
-    "overview": "Creative North Star: \"The Annotated Notebook\"\n\nEvery page is a sheet from a product engineer's working notebook, set in clean modern type rather than faked handwriting. Two hands share the sheet. Print, blue-black on cool paper, carries what is stated: headings, entries, reading text. Ink, one deep fountain-pen blue, carries what is written by hand: margin notes, links, the one action, and the strokes of every drawing. The reader's eye learns the split within a screen: blue means the owner leaning in.\n\nThe page is a grid with a margin. Dates and headings hang to the left of the text, the text runs in one main column at a reading measure, and a single hairline separates a margin column where notes sit beside the thing they comment on. Ruled entry lines cross the whole sheet, margin included, like printed notebook rules. Depth is absent; this is paper. Drawings are line diagrams in the same two hands, and the ink layer arrives last: it draws in once as each drawing scrolls into view. Everything else is still.\n\nNight is the same notebook, not a terminal costume: blue-black paper, paper-white print, a lighter ink. The world rejects cream paper, the hero-plus-cards portfolio, and dark terminal styling.",
+    "northStar": "Quiet Until You Touch It",
+    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nOne narrow column of small, clear type, black on near-white, with nothing that isn't needed. Its character is in how it behaves: the headline's last words come apart under the pointer, the time in Udupi ticks, a story's drawing follows the pointer down the list. Colour is almost absent; one quiet blue lives only inside drawings. Chosen by the owner from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft.",
     "keyCharacteristics": [
-      "Two hands: print for what is stated, ink for what is written by hand.",
-      "A notebook grid from 64rem: date, gutter, main text, gutter, margin, with a hairline at the margin.",
-      "Hanging headings and dates; body text in one main column at 38rem.",
-      "Margin notes in Piazzolla italic ink; inline with a 1px ink rule on narrow screens.",
-      "Flat paper: hairline rules only, no shadows.",
-      "Line drawings whose ink strokes draw in once on scroll; static with reduced motion or no scripts."
+      "One 38rem column for header, pages and footer; drawings may widen to 52rem.",
+      "Small type: 1rem reading, 0.9375rem lists, soft-print section headings.",
+      "One-line rows (title, hairline, date) instead of cards.",
+      "Piazzolla only for page titles and margin notes; Schibsted Grotesk for everything else.",
+      "Behaviour as the signature: the headline comes apart, the clock ticks, drawings follow the pointer.",
+      "From 80rem, a story's sections sit in the left gutter and its margin notes in the right."
     ],
     "rules": [
       {
-        "name": "The Two Hands Rule",
-        "body": "Ink is for what the owner writes by hand: notes, links, actions and drawing strokes. Never set stated content (headings, body, entry titles) in ink, and never introduce a second accent; syntax highlighting stays inside ink and shades of print.",
+        "name": "The Blue Stays In The Drawing Rule",
+        "body": "The blue is for drawings only. Links, actions, headings and states stay in print.",
         "section": "colors"
       },
       {
-        "name": "The Cool Paper Rule",
-        "body": "Paper is cool (#f5f7fa), never cream or warm.",
+        "name": "The Grey Means Quieter Rule",
+        "body": "Soft print supports the text (ledes, dates, labels), never something the reader must act on.",
         "section": "colors"
       },
       {
-        "name": "The Machine Marks Rule",
-        "body": "Mono is for what a machine would write: dates, hashes, permission bits, stacks, read time and code. Never for headings, labels of UI or decoration.",
+        "name": "The Small Type Rule",
+        "body": "Hierarchy comes from weight and grey, not size. Nothing on an index page is larger than the page title.",
         "section": "typography"
       },
       {
-        "name": "The Hand Is Italic Rule",
-        "body": "Anything in the owner's handwriting voice (margin notes, captions, notes inside drawings) is Piazzolla italic in ink. Italic serif is not used for stated content.",
-        "section": "typography"
-      },
-      {
-        "name": "The Hanging Rule",
-        "body": "Headings and dates hang left of the text; body never starts at the date column on a wide screen.",
+        "name": "The One Column Rule",
+        "body": "No page is wider than the column except drawings. Nothing sits side by side in the column.",
         "section": "layout"
-      },
-      {
-        "name": "The One Hairline Rule",
-        "body": "One vertical hairline marks the margin. Ruled entry lines run across the whole sheet, margin included.",
-        "section": "layout"
-      },
-      {
-        "name": "The Flat Paper Rule",
-        "body": "Nothing casts a shadow. If something needs separating, rule it.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Ink Arrives Last Rule",
-        "body": "Only the ink layer of a drawing animates, once, on scroll into view. Print strokes, text and layout never animate in.",
-        "section": "elevation"
       }
     ],
     "dos": [
-      "Do put everything written by hand (notes, captions, links, actions, drawing strokes) in ink, and everything stated in print.",
-      "Do hang headings and dates left of the 38rem main column, and put asides in the 14.5rem margin beside what they comment on.",
-      "Do draw diagrams as line drawings in the two hands, with a narrow version for screens under 40rem when the shape doesn't fit.",
-      "Do separate with 1px rules; let entry rules cross the margin.",
-      "Do keep motion to fades and the one ink draw-in, and keep everything static with reduced motion or without scripts.",
-      "Do restate every color-carried state in system colors under forced colors."
+      "Do keep every page in the one 38rem column, with only drawings breaking out.",
+      "Do put personality into behaviour, and keep each behaviour small and optional.",
+      "Do list things as one-line rows before reaching for anything larger.",
+      "Do keep everything readable and complete without scripts and with reduced motion."
     ],
     "donts": [
-      "Don't add a second accent color, or use ink for headings or body text.",
-      "Don't use cream or warm paper, or turn night into a terminal theme.",
-      "Don't use Fragment Mono for anything a machine wouldn't write.",
-      "Don't add shadows, cards or lifted surfaces.",
-      "Don't use bullet glyphs; list marks are short ruled strokes.",
-      "Don't animate print, text or layout into view."
+      "Don't add cards, hero images, gradients or a second colour.",
+      "Don't use the blue outside drawings.",
+      "Don't make type larger to make it important; use weight and grey.",
+      "Don't animate text or layout into view on load."
     ]
   }
 }

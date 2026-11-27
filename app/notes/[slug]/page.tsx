@@ -34,7 +34,7 @@ export default async function NotePage({ params }: Props) {
   if (!note) notFound();
 
   return (
-    <article className="sheet">
+    <article className="page">
       <header className="page-head">
         <p className="back">
           <Link href="/notes">
@@ -43,7 +43,7 @@ export default async function NotePage({ params }: Props) {
           </Link>
         </p>
         <h1>{note.title}</h1>
-        <p className="facts note-facts">
+        <p className="facts-line">
           <time dateTime={note.date}>{formatDate(note.date)}</time>
           <span>{note.minutes} min read</span>
         </p>

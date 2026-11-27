@@ -33,7 +33,21 @@ export default async function StoryPage({ params }: Props) {
   const contents = sections(markdown);
 
   return (
-    <article className="sheet">
+    <article className="page story">
+      {contents.length > 2 && (
+        <div className="contents-rail">
+          <nav className="contents" aria-label="On this page">
+            <p className="contents-label">On this page</p>
+            <ol>
+              {contents.map((section) => (
+                <li key={section.id}>
+                  <a href={`#${section.id}`}>{section.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </div>
+      )}
       <header className="page-head">
         <p className="back">
           <Link href={`/work#${story.slug}`}>
@@ -42,43 +56,12 @@ export default async function StoryPage({ params }: Props) {
           </Link>
         </p>
         <h1>{story.headline}</h1>
-        {/* The margin beside the heading on a wide screen: the facts, then
-            the sections to jump to. On a phone the facts are one line under
-            the heading, and the sections are left out. */}
-        <div className="head-margin">
-          <aside className="facts story-facts" aria-label="About this work">
-            <dl>
-              <div>
-                <dt>Where</dt>
-                <dd>{story.place}</dd>
-              </div>
-              <div>
-                <dt>When</dt>
-                <dd>{story.when}</dd>
-              </div>
-              <div>
-                <dt>Role</dt>
-                <dd>{story.role}</dd>
-              </div>
-              <div>
-                <dt>Length</dt>
-                <dd>{readingMinutes(markdown)} min read</dd>
-              </div>
-            </dl>
-          </aside>
-          {contents.length > 2 && (
-            <nav className="contents" aria-label="On this page">
-              <p className="contents-label">On this page</p>
-              <ol>
-                {contents.map((section) => (
-                  <li key={section.id}>
-                    <a href={`#${section.id}`}>{section.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          )}
-        </div>
+        <p className="facts-line" aria-label="About this work">
+          <span>{story.place}</span>
+          <span>{story.when}</span>
+          <span>{story.role}</span>
+          <span>{readingMinutes(markdown)} min read</span>
+        </p>
         {story.inShort ? (
           <dl className="in-short">
             <div>
@@ -109,9 +92,9 @@ export default async function StoryPage({ params }: Props) {
                 ? `${story.image.small.src} ${story.image.small.width}w, ${story.image.src} ${story.image.width}w`
                 : undefined
             }
-            // The main column: about 58rem wide on a wide screen, the full
-            // width less the page edges on a phone.
-            sizes={story.image.small ? "(min-width: 64rem) 58rem, calc(100vw - 2.5rem)" : undefined}
+            // The reading column: 38rem at most, the full width less the
+            // page edges on a phone.
+            sizes={story.image.small ? "(min-width: 44rem) 38rem, calc(100vw - 2.5rem)" : undefined}
             alt={story.image.alt}
             width={story.image.width}
             height={story.image.height}

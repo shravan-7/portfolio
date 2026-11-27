@@ -8,15 +8,13 @@ export const ogContentType = "image/png";
 
 const font = (file: string) => fs.readFile(path.join(process.cwd(), "assets", "fonts", file));
 
-// The light theme's paper, print and ink, as hex for the image renderer.
-const PAPER = "#f5f7fa";
-const PRINT = "#151b2b";
-const PRINT_SOFT = "#4c5566";
-const RULE = "#d5dae3";
-const INK = "#2342a8";
+// The light theme's colours, as hex for the image renderer.
+const PAPER = "#fcfcfb";
+const PRINT = "#161616";
+const PRINT_SOFT = "#6b6b6b";
 
-// The link preview card: a notebook page with the title in print and a note
-// in ink in the margin.
+// The link preview card: the page's title in one quiet column, the name
+// above it, and the note and address below.
 export async function ogImage({ title, note }: { title: string; note?: string }) {
   const [serif, italic, sans] = await Promise.all([
     font("Piazzolla-Medium.ttf"),
@@ -29,55 +27,35 @@ export async function ogImage({ title, note }: { title: string; note?: string })
       <div
         style={{
           display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
           width: "100%",
           height: "100%",
+          padding: "72px 96px",
           background: PAPER,
           color: PRINT,
           fontFamily: "Schibsted Grotesk",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-            width: 860,
-            padding: "64px 56px 60px 72px",
-          }}
-        >
-          <div style={{ display: "flex", gap: 16, fontSize: 28, color: PRINT_SOFT }}>
-            <div style={{ fontFamily: "Piazzolla", color: PRINT }}>{site.name}</div>
-            <div>{site.role}</div>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              fontFamily: "Piazzolla",
-              fontSize: title.length > 60 ? 60 : title.length > 36 ? 72 : 88,
-              lineHeight: 1.04,
-              letterSpacing: -1,
-            }}
-          >
-            {title}
-          </div>
-          <div style={{ display: "flex", fontSize: 24, color: PRINT_SOFT }}>
-            {site.url.replace(/^https?:\/\//, "")}
-          </div>
+        <div style={{ display: "flex", gap: 14, fontSize: 28 }}>
+          <div>{site.name}</div>
+          <div style={{ color: PRINT_SOFT }}>{site.role}</div>
         </div>
         <div
           style={{
             display: "flex",
-            alignItems: "flex-end",
-            width: 340,
-            padding: "64px 56px 60px 36px",
-            borderLeft: `1px solid ${RULE}`,
-            fontFamily: "Piazzolla Italic",
-            fontSize: 30,
-            lineHeight: 1.25,
-            color: INK,
+            maxWidth: 940,
+            fontFamily: "Piazzolla",
+            fontSize: title.length > 60 ? 60 : title.length > 36 ? 72 : 84,
+            lineHeight: 1.08,
+            letterSpacing: -1,
           }}
         >
-          {note}
+          {title}
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: PRINT_SOFT }}>
+          <div style={{ fontFamily: "Piazzolla Italic" }}>{note}</div>
+          <div>{site.url.replace(/^https?:\/\//, "")}</div>
         </div>
       </div>
     ),

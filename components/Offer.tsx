@@ -14,11 +14,13 @@ export function Offer({
   intro?: string;
 }) {
   return (
-    <section className="part offer" aria-labelledby={id}>
-      <h2 id={id}>{heading}</h2>
+    <section className="section offer" id={id} aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="section-title">
+        {heading}
+      </h2>
       <div className="offer-body">
         <p>{intro}</p>
-        <ul className="offer-list">
+        <ul className="plain-list">
           {site.offer.map((item) => (
             <li key={item.title}>
               <strong>{item.title}</strong> {item.text}
@@ -27,7 +29,7 @@ export function Offer({
         </ul>
         <p>{site.offerClose}</p>
         <p className="offer-actions">
-          <a className="write big" href={`mailto:${site.email}`}>
+          <a className="email" href={`mailto:${site.email}`}>
             {site.email} <Arrow />
           </a>
           <CopyEmail />

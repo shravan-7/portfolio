@@ -9,16 +9,16 @@ import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { GithubIcon, ICON, LinkedinIcon, Mail, Rss } from "@/components/icons";
 import "./globals.css";
 
-// Headlines and everything written in the margin.
+// Page headings and margin notes.
 const serif = Piazzolla({
   subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
   variable: "--font-serif",
 });
-// Reading text.
+// Everything else.
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
-// Dates, stacks and code.
+// Code.
 const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono" });
 
 export const metadata: Metadata = {
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f131b" },
+    { media: "(prefers-color-scheme: light)", color: "#fcfcfb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0e" },
   ],
   colorScheme: "light dark",
 };

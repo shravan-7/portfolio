@@ -76,18 +76,15 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
   await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
 });
 
-test("a story's facts are one line on a phone, with its length", async ({ page, isMobile }) => {
+test("a story's facts sit under its heading, ending with its length", async ({ page }) => {
   await page.goto("/work/vaultly");
-  const facts = page.locator(".story-facts dd");
+  const facts = page.locator(".page-head .facts-line span");
+  await expect(facts).toHaveCount(4);
   await expect(facts.last()).toHaveText(/^\d+ min read$/);
-  if (isMobile) {
-    const tops = await facts.evaluateAll((dds) => dds.map((dd) => Math.round(dd.getBoundingClientRect().top)));
-    expect(new Set(tops).size, "the facts wrap onto several lines").toBe(1);
-  }
 });
 
-test("a long story lists its sections in the margin, and each jumps to its heading", async ({ page, isMobile }) => {
-  test.skip(isMobile, "phones leave the list out");
+test("a long story lists its sections beside the text, and each jumps to its heading", async ({ page, isMobile }) => {
+  test.skip(isMobile, "narrow screens leave the list out");
   await page.goto("/work/agent-governance");
   const contents = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
   await expect(contents).toHaveCount(7);
@@ -113,16 +110,16 @@ test("Write to me in the header leads to the address and its copy button", async
   await openMenu(page, isMobile);
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Write to me" }).click();
   await expect(page).toHaveURL(/\/about#work-with-me$/);
-  await expect(page.locator("#work-with-me").locator("..").getByRole("button", { name: /copy/i })).toBeVisible();
+  await expect(page.locator("#work-with-me").getByRole("button", { name: /copy/i })).toBeVisible();
 });
 
-test("an entry reached from the home page is marked, and the one-line rows are easy to tap", async ({ page }) => {
+test("an entry reached from the home page is marked, and the rows are easy to tap", async ({ page, isMobile }) => {
   await page.goto("/");
-  const row = page.locator(".brief-row").first();
-  expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const row = page.locator('.row[href^="/work#"]').first();
+  if (isMobile) expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await row.click();
   await expect(page).toHaveURL(/\/work#/);
-  const target = page.locator(".entry:is(:target, [data-arrived])");
+  const target = page.locator(".work-item:is(:target, [data-arrived])");
   await expect(target).toHaveCount(1);
   expect(await target.evaluate((el) => getComputedStyle(el, "::before").content)).not.toBe("none");
 });
@@ -143,28 +140,24 @@ test("every story opens from the Work page and links to the next", async ({ page
   expect(errors).toEqual([]);
 });
 
-test("the home page leads with the stories, then the rest of the work in brief", async ({ page }) => {
+test("the home page lists all the work in one line each, the stories marked", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Curious how it all works, down to the last part.");
-  await expect(page.locator(".feature")).toHaveCount(3);
-  await expect(page.getByRole("link", { name: /^Read the story: / })).toHaveCount(3);
-  // The other entries are one line each, and lead to their place on the Work page.
-  const brief = page.locator(".brief").first().getByRole("link");
-  await expect(brief).toHaveCount(5);
-  await expect(brief.first()).toHaveAttribute("href", /^\/work#/);
-  await expect(page.getByRole("link", { name: "umask 077 and the file nobody could read" })).toBeVisible();
+  const work = page.getByRole("region", { name: "Work", exact: true }).getByRole("link");
+  await expect(work).toHaveCount(8);
+  await expect(page.locator(".rows .tag")).toHaveCount(3);
+  // Stories open their page; the rest lead to their place on the Work page.
+  await expect(work.filter({ hasText: "story" }).first()).toHaveAttribute("href", /^\/work\/[a-z-]+$/);
+  await expect(work.filter({ hasNotText: "story" }).first()).toHaveAttribute("href", /^\/work#/);
+  await expect(page.getByRole("link", { name: /umask 077 and the file nobody could read/ })).toBeVisible();
 });
 
-test("only stories and notes have the margin; the index pages use the width", async ({ page, isMobile }) => {
-  test.skip(isMobile, "phones have no margin column");
-  const hairline = () => page.locator(".sheet").evaluate((el) => getComputedStyle(el, "::before").display);
-  for (const path of ["/", "/work", "/notes", "/about", "/nothing-here"]) {
+test("every page reads in one narrow column", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a phone is narrower than the column");
+  for (const path of ["/", "/work", "/work/agent-governance", "/notes", "/notes/umask-077", "/about", "/nothing-here"]) {
     await page.goto(path);
-    expect(await hairline(), path).toBe("none");
-  }
-  for (const path of ["/work/agent-governance", "/notes/umask-077"]) {
-    await page.goto(path);
-    expect(await hairline(), path).not.toBe("none");
+    const width = await page.locator(".page").evaluate((el) => el.getBoundingClientRect().width);
+    expect(width, path).toBeLessThanOrEqual(38 * 16);
   }
 });
 
@@ -227,7 +220,7 @@ test("with reduced motion the ink is there from the start", async ({ page }) => 
   expect(await ink.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
 });
 
-test("every story is drawn, not photographed, and each has its sketch on the home page", async ({
+test("every story is drawn, not photographed, and each has its drawing on the home page", async ({
   page,
   isMobile,
 }) => {
@@ -236,9 +229,9 @@ test("every story is drawn, not photographed, and each has its sketch on the hom
     await expect(page.locator(".shot"), path).toHaveCount(0);
   }
   await page.goto("/");
-  await expect(page.locator(".feature img")).toHaveCount(0);
-  // Phones keep the note and leave the sketch out.
-  await expect(page.locator(".feature .sketch:visible")).toHaveCount(isMobile ? 0 : 3);
+  // With a mouse, a story's drawing follows the pointer along its row; phones
+  // leave the drawings out.
+  await expect(page.locator(".peek .sketch:visible")).toHaveCount(isMobile ? 0 : 3);
 });
 
 test("pages carry the security headers, and hashed files are kept for a year", async ({ request }) => {
@@ -331,8 +324,8 @@ for (const width of [320, 768, 1024, 1280]) {
 
 test.describe("colour theme", () => {
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  const LIGHT = "rgb(245, 247, 250)";
-  const DARK = "rgb(15, 19, 27)";
+  const LIGHT = "rgb(252, 252, 251)";
+  const DARK = "rgb(14, 14, 14)";
 
   const choose = (page: Page, name: string) => page.getByRole("radio", { name, exact: true }).check();
 

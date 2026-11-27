@@ -7,12 +7,12 @@ export const metadata: Metadata = { title: "Page not found", alternates: { canon
 
 export default function NotFound() {
   return (
-    <div className="sheet plain">
+    <div className="page">
       <header className="page-head">
         <h1>Nothing written on this page</h1>
         <p className="lede">That address doesn&apos;t match anything here. It may have moved when the site was rewritten.</p>
-        <p className="part-more">
-          <Link href="/">
+        <p className="lede">
+          <Link className="more" href="/">
             Go to the home page <Arrow />
           </Link>
         </p>

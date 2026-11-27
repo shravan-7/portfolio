@@ -49,3 +49,7 @@ Future work must not fabricate any of these. Never add a plausible-looking inven
 2. Truth over polish. Only real work, real numbers and real mistakes.
 3. A human, not a template: the owner's voice, the margin notes, real details from life off the clock.
 4. One outcome: everything leads to an email.
+
+## Brand Commitments
+
+- **Minimal, by the owner's choice (Nov 2026).** After comparing eleven prototype directions, the owner chose a minimal, text-first site in one narrow column, with Lee Robinson's and Rauno Freiberg's personal sites as the bar for restraint and craft, and asked that it keep a personal touch and stay unique. The personal touch lives in behaviour (the headline that comes apart, the time in Udupi, drawings that follow the pointer), not decoration. Two other directions, a 1960s product manual and a system-design whiteboard, are kept for reference in `prototypes/`, outside the build.

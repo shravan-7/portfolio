@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getNotes } from "@/lib/notes";
-import { Arrow } from "@/components/Arrow";
 
 export const metadata: Metadata = {
   title: "Notes",
@@ -11,28 +10,23 @@ export const metadata: Metadata = {
 export default function NotesPage() {
   const notes = getNotes();
   return (
-    <div className="sheet plain">
+    <div className="page">
       <header className="page-head">
         <h1>Notes</h1>
         <p className="lede">How things actually work. Each note takes one thing apart.</p>
       </header>
       {notes.length > 0 ? (
-        <ol className="entries">
+        <ol className="note-list">
           {notes.map((note) => (
-            <li key={note.slug} className="entry">
-              <p className="entry-date">
+            <li key={note.slug}>
+              <h2>
+                <Link href={`/notes/${note.slug}`}>{note.title}</Link>
+              </h2>
+              <p className="facts-line">
                 <time dateTime={note.date}>{formatDate(note.date)}</time>
-                <span className="entry-minutes">{note.minutes} min read</span>
+                <span>{note.minutes} min read</span>
               </p>
-              <div className="entry-main">
-                <h2 className="entry-title">
-                  <Link href={`/notes/${note.slug}`}>{note.title}</Link>
-                </h2>
-                <p>{note.summary}</p>
-                <Link className="read" href={`/notes/${note.slug}`} aria-label={`Read the note: ${note.title}`}>
-                  Read the note <Arrow />
-                </Link>
-              </div>
+              <p>{note.summary}</p>
             </li>
           ))}
         </ol>

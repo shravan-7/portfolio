@@ -6,17 +6,15 @@ import { CopyEmail } from "@/components/CopyEmail";
 // nobody has to scroll back up to find it.
 export function Closing({ heading, text }: { heading: string; text: string }) {
   return (
-    <section className="part closing" aria-labelledby="closing">
+    <section className="closing" aria-labelledby="closing">
       <h2 id="closing">{heading}</h2>
-      <div className="part-body">
-        <p>{text}</p>
-        <p className="offer-actions">
-          <a className="write big" href={`mailto:${site.email}`}>
-            {site.email} <Arrow />
-          </a>
-          <CopyEmail />
-        </p>
-      </div>
+      <p>{text}</p>
+      <p className="offer-actions">
+        <a className="email" href={`mailto:${site.email}`}>
+          {site.email} <Arrow />
+        </a>
+        <CopyEmail />
+      </p>
     </section>
   );
 }

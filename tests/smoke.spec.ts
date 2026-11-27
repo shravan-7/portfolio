@@ -108,6 +108,41 @@ test("a story's facts sit under its heading, ending with its length", async ({ p
   const facts = page.locator(".page-head .facts-line span");
   await expect(facts).toHaveCount(4);
   await expect(facts.last()).toHaveText(/^\d+ min read$/);
+
+  // Short facts never break inside themselves; lines break between facts.
+  await page.goto("/work/map-tool");
+  for (const fact of await page.locator(".page-head .facts-line span").all()) {
+    const text = (await fact.textContent())!;
+    if (text.length > 24) continue;
+    expect((await fact.boundingBox())!.height, text).toBeLessThan(30);
+  }
+  // Lists in a story use the same ruled strokes as every other list.
+  const list = page.locator(".prose ul").first();
+  expect(await list.evaluate((el) => getComputedStyle(el).listStyleType)).toBe("none");
+  expect(await list.locator("li").first().evaluate((el) => getComputedStyle(el, "::before").borderTopStyle)).toBe(
+    "solid",
+  );
+  // Stories describe themselves to search engines as articles.
+  const data = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(data.some((json) => JSON.parse(json)["@type"] === "Article")).toBe(true);
+});
+
+test("About puts the work first and life off the clock last", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.locator(".about > .section > h2")).toHaveText([
+    "How I work",
+    "Work with me",
+    "Résumé",
+    "Off the clock",
+  ]);
+});
+
+test("the home page lists notes once there are a few, and repeats no links", async ({ page }) => {
+  await page.goto("/notes");
+  const notes = await page.locator(".note-list > li").count();
+  await page.goto("/");
+  await expect(page.getByRole("region", { name: "Writing" })).toHaveCount(notes >= 2 ? 1 : 0);
+  await expect(page.getByRole("region", { name: "Elsewhere" })).toHaveCount(0);
 });
 
 test("a long story lists its sections beside the text, and each jumps to its heading", async ({ page, isMobile }) => {
@@ -176,7 +211,6 @@ test("the home page lists all the work in one line each, the stories marked", as
   // Stories open their page; the rest lead to their place on the Work page.
   await expect(work.filter({ hasText: "story" }).first()).toHaveAttribute("href", /^\/work\/[a-z-]+$/);
   await expect(work.filter({ hasNotText: "story" }).first()).toHaveAttribute("href", /^\/work#/);
-  await expect(page.getByRole("link", { name: /umask 077 and the file nobody could read/ })).toBeVisible();
 });
 
 test("every page reads in one narrow column", async ({ page, isMobile }) => {

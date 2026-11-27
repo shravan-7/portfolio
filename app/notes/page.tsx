@@ -23,8 +23,7 @@ export default function NotesPage() {
                 <Link href={`/notes/${note.slug}`}>{note.title}</Link>
               </h2>
               <p className="facts-line">
-                <time dateTime={note.date}>{formatDate(note.date)}</time>
-                <span>{note.minutes} min read</span>
+                <time dateTime={note.date}>{formatDate(note.date)}</time> <span>{note.minutes} min read</span>
               </p>
               <p>{note.summary}</p>
             </li>

@@ -6,7 +6,7 @@ import { Offer } from "@/components/Offer";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Shravan Kumar, a product engineer from Udupi: life off the clock, how I work, freelance work, and the full résumé.",
+    "Shravan Kumar, a product engineer from Udupi: how I work, freelance work, the full résumé, and life off the clock.",
 };
 
 export default function AboutPage() {
@@ -21,20 +21,8 @@ export default function AboutPage() {
         <p className="quote-line">{about.margin}</p>
       </header>
 
-      <section className="section" aria-labelledby="off-the-clock">
-        <h2 id="off-the-clock" className="section-title">
-          Off the clock
-        </h2>
-        <ul className="plain-list">
-          {about.offClock.map((item) => (
-            <li key={item.thing}>
-              <strong>{item.thing}</strong> {item.rest}
-            </li>
-          ))}
-        </ul>
-        <p>{about.offClockClose}</p>
-      </section>
-
+      {/* Work first, for the founders and clients who come here deciding;
+          life off the clock last. */}
       <section className="section" aria-labelledby="how-i-work">
         <h2 id="how-i-work" className="section-title">
           How I work
@@ -142,6 +130,20 @@ export default function AboutPage() {
             ))}
           </ol>
         </details>
+      </section>
+
+      <section className="section" aria-labelledby="off-the-clock">
+        <h2 id="off-the-clock" className="section-title">
+          Off the clock
+        </h2>
+        <ul className="plain-list">
+          {about.offClock.map((item) => (
+            <li key={item.thing}>
+              <strong>{item.thing}</strong> {item.rest}
+            </li>
+          ))}
+        </ul>
+        <p>{about.offClockClose}</p>
       </section>
     </div>
   );

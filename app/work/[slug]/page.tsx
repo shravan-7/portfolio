@@ -6,6 +6,7 @@ import { getStories } from "@/lib/work";
 import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
 import { Closing } from "@/components/Closing";
+import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -57,9 +58,7 @@ export default async function StoryPage({ params }: Props) {
         </p>
         <h1>{story.headline}</h1>
         <p className="facts-line" aria-label="About this work">
-          <span>{story.place}</span>
-          <span>{story.when}</span>
-          <span>{story.role}</span>
+          <span>{story.place}</span> <span>{story.when}</span> <span>{story.role}</span>{" "}
           <span>{readingMinutes(markdown)} min read</span>
         </p>
         {story.inShort ? (
@@ -121,6 +120,17 @@ export default async function StoryPage({ params }: Props) {
           </Link>
         </p>
       )}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: story.headline,
+          description: story.summary,
+          url: `${site.url}/work/${story.slug}`,
+          image: `${site.url}/work/${story.slug}/opengraph-image`,
+          author: { "@type": "Person", name: site.name, url: site.url },
+        }}
+      />
     </article>
   );
 }

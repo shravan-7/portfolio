@@ -65,7 +65,9 @@ export default function Home() {
         </Follow>
       </section>
 
-      {notes.length > 0 && (
+      {/* One note on its own reads as a section left unfinished, so the
+          home page lists them once there are a few. */}
+      {notes.length >= 2 && (
         <section className="section" aria-labelledby="writing">
           <h2 id="writing" className="section-title">
             Writing
@@ -99,18 +101,6 @@ export default function Home() {
             {site.email}
           </a>
           <CopyEmail />
-        </p>
-      </section>
-
-      <section className="section" aria-labelledby="elsewhere">
-        <h2 id="elsewhere" className="section-title">
-          Elsewhere
-        </h2>
-        <p className="links-line">
-          <a href={site.github}>GitHub</a>
-          <a href={site.linkedin}>LinkedIn</a>
-          <a href={site.resumePdf}>Résumé (PDF)</a>
-          <Link href="/about">About me</Link>
         </p>
       </section>
     </div>

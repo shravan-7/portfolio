@@ -214,7 +214,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and buttons, 0.5rem on the 
 - **Comes apart:** the last two words of the home headline, one span per letter, each with a fixed drift; on hover they separate over 0.6s and settle back. Off with reduced motion.
 - **Local time:** the time in Udupi, to the minute, filled in after load.
 - **Work entry:** title and year on one line, a meta line, the summary, points with ruled strokes, the stack in meta type, and a read link for stories. An entry reached from a link gets a deep-paper wash that fades.
-- **Story head:** a back link, the title, a facts line (place · when · role · read time) that wraps like a sentence, and the in-short summary on deep paper.
+- **Story head:** a back link, the title, a facts line (place · when · role · read time) that breaks only between whole facts, each line ending on its separator, and the in-short summary on deep paper.
 - **Closing:** a rule, a bold small heading, one line, the address and its copy button, at the end of every story and note.
 - **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a Menu button opens a full-screen list.
 - **Theme switch:** three icon options in a pill tray; the active one fills deep paper.

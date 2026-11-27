@@ -577,12 +577,6 @@ a:hover > .arrow-back {
   }
 }
 
-.links-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-}
-
 /* The Work page. */
 
 .work-list {
@@ -666,21 +660,25 @@ a:hover > .arrow-back {
   }
 }
 
-/* Lists with points: a short rule instead of a bullet. */
+/* Lists with points, here and in stories and notes: a short rule instead of
+   a bullet. */
 .points,
-.plain-list {
+.plain-list,
+.prose ul {
   padding: 0;
   list-style: none;
 }
 
 .points li,
-.plain-list li {
+.plain-list li,
+.prose ul > li {
   position: relative;
   padding-left: 1.125rem;
 }
 
 .points li::before,
-.plain-list li::before {
+.plain-list li::before,
+.prose ul > li::before {
   content: "";
   position: absolute;
   top: 0.8em;
@@ -696,17 +694,22 @@ a:hover > .arrow-back {
 
 /* Stories and notes. */
 
-/* The facts under a title, run together like a sentence, so a line that
-   wraps breaks between words rather than at a separator. */
+/* The facts under a title. Each fact stays whole, so a line breaks between
+   facts, and the separator ends the line rather than starting the next. A
+   fact longer than the line still wraps inside itself. */
 .facts-line {
   margin-top: 0.75rem;
   color: var(--print-soft);
   font-size: var(--fs-small);
 }
 
-.facts-line > * + *::before {
-  content: " · ";
-  white-space: pre;
+.facts-line > * {
+  display: inline-block;
+}
+
+.facts-line > :not(:last-child)::after {
+  content: "·";
+  margin-left: 0.35em;
 }
 
 .in-short {
@@ -823,7 +826,6 @@ a:hover > .arrow-back {
   font-weight: 600;
 }
 
-.prose ul,
 .prose ol {
   padding-left: 1.25rem;
 }
@@ -1179,10 +1181,10 @@ a:hover > .arrow-back {
   font-weight: 600;
 }
 
+/* In print, not grey: this is what the reader acts on. */
 .closing > p,
 .offer-body > p {
   margin-top: 0.5rem;
-  color: var(--print-soft);
 }
 
 .offer-body > ul {
@@ -1529,7 +1531,6 @@ a:hover > .arrow-back {
 
 @media (pointer: coarse) {
   .status-line a,
-  .links-line a,
   .more,
   .email,
   .resume-pdf a {
@@ -1537,17 +1538,12 @@ a:hover > .arrow-back {
   }
 
   .status-line a::after,
-  .links-line a::after,
   .more::after,
   .email::after,
   .resume-pdf a::after {
     content: "";
     position: absolute;
     inset: -0.5625rem -0.25rem;
-  }
-
-  .links-line {
-    row-gap: 1.25rem;
   }
 
   .work-head h2 a,
@@ -1684,7 +1680,8 @@ a:hover > .arrow-back {
   }
 
   .points li::before,
-  .plain-list li::before {
+  .plain-list li::before,
+  .prose ul > li::before {
     forced-color-adjust: none;
     border-color: CanvasText;
   }

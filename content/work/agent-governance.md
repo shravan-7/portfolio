@@ -19,11 +19,14 @@ points:
 stack: [TypeScript, NestJS, Prisma, PostgreSQL, Redis, BullMQ, AWS KMS, IAM, SQS, SSM, Bedrock AgentCore, Cedar, Docker, nginx, GitHub Actions]
 # A note in the margin beside this entry.
 margin: the audit trail survives someone who owns the database.
-# A small drawing in the margin of the home page.
+# A small drawing beside the entry on the home page.
 sketch: chain
+# The story in three lines, at the top of its page.
+inShort:
+  what: A control plane that deploys AI agents on AWS, decides which tools each one may call, and records what they did.
+  did: Built the tamper-proof audit trail, the signed commands for agents on machines we don't own, and almost all of the deployment setup.
+  result: A rewritten audit event is caught even by someone who owns the database, and forged, expired or replayed commands are refused on a live host outside AWS.
 ---
-
-> margin: this page leaves out names and clients. The engineering is all real.
 
 ## The problem
 

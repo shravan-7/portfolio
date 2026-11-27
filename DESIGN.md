@@ -138,13 +138,13 @@ components:
 
 Every page is a sheet from a product engineer's working notebook, set in clean modern type rather than faked handwriting. Two hands share the sheet. Print, blue-black on cool paper, carries what is stated: headings, entries, reading text. Ink, one deep fountain-pen blue, carries what is written by hand: margin notes, links, the one action, and the strokes of every drawing. The reader's eye learns the split within a screen: blue means the owner leaning in.
 
-The page is a grid with a margin. Dates and headings hang to the left of the text, the text runs in one main column at a reading measure, and a single hairline separates a margin column where notes sit beside the thing they comment on. Ruled entry lines cross the whole sheet, margin included, like printed notebook rules. Depth is absent; this is paper. Drawings are line diagrams in the same two hands, and the ink layer arrives last: it draws in once as each drawing scrolls into view. Everything else is still.
+The page is a grid. Dates and headings hang to the left of the text, and the text runs in one main column at a reading measure. On stories and notes, the long reading, a single hairline separates a margin column where notes sit beside the thing they comment on; the index pages (home, Work, Notes, About) have no margin and use the width instead. Ruled entry lines cross the whole sheet, margin included, like printed notebook rules. Depth is absent; this is paper. Drawings are line diagrams in the same two hands, and the ink layer arrives last: it draws in once as each drawing scrolls into view. Everything else is still.
 
 Night is the same notebook, not a terminal costume: blue-black paper, paper-white print, a lighter ink. The world rejects cream paper, the hero-plus-cards portfolio, and dark terminal styling.
 
 **Key Characteristics:**
 - Two hands: print for what is stated, ink for what is written by hand.
-- A notebook grid from 64rem: date, gutter, main text, gutter, margin, with a hairline at the margin.
+- A notebook grid from 64rem: date, gutter, main text, gutter, margin, with a hairline at the margin. Index pages (`.sheet.plain`) set the margin and second gutter to zero and drop the hairline.
 - Hanging headings and dates; body text in one main column at 38rem.
 - Margin notes in Piazzolla italic ink; inline with a 1px ink rule on narrow screens.
 - Flat paper: hairline rules only, no shadows.
@@ -198,7 +198,7 @@ Cool paper, blue-black print in two strengths, two greys of ruling, and one blue
 
 One sheet width everywhere: header, page and footer all sit at min(100% - 2 × pad, 74rem). Below 64rem the sheet is one column; margin notes sit inline after their text with a 1px ink rule on the left, and facts drop below a rule.
 
-From 64rem the sheet becomes the notebook grid: date (7.5rem), gutter (2.5rem), main (fluid), gutter (3.5rem), margin (14.5rem). A 1px rule-colored hairline runs the full height of the sheet, centred in the second gutter. Sections, entries and page heads subgrid onto these columns: dates and back links sit in the date column, headings hang from the date column across to the main column, body sits in the main column, and notes, sketches, facts and asides sit in the margin. Screenshots run across into the margin.
+From 64rem the sheet becomes the notebook grid: date (7.5rem), gutter (2.5rem), main (fluid), gutter (3.5rem), margin (14.5rem). A 1px rule-colored hairline runs the full height of the sheet, centred in the second gutter. Sections, entries and page heads subgrid onto these columns: dates and back links sit in the date column, headings hang from the date column across to the main column, body sits in the main column, and notes and facts sit in the margin. Screenshots and diagrams stop short of the hairline.
 
 In long-form prose, paragraphs are indented to the main column while h2 and h3 hang left; margin notes written as `> margin:` float right into the margin beside the paragraph that follows them; diagrams start at the main column and run into the margin. A diagram with a narrow version swaps to it below 40rem; otherwise it keeps a 34rem minimum and scrolls sideways.
 
@@ -208,6 +208,10 @@ Rhythm: parts are separated by clamp(4rem, 9vw, 6.5rem); entries pad 1.5rem abov
 **The Hanging Rule.** Headings and dates hang left of the text; body never starts at the date column on a wide screen.
 
 **The One Hairline Rule.** One vertical hairline marks the margin. Ruled entry lines run across the whole sheet, margin included.
+
+**The Hang Needs A Reason Rule.** Text hangs to the right of the date column only where that column carries dates (entries, the in-short labels, story prose under its headings). A section with no dates, like the home opening and "Have something to build?", sits on one left edge with its heading. The home headline tops out at 3.75rem so it stays in proportion with the 1.125rem intro beneath it.
+
+**The Margin Is For Reading Rule.** The margin exists only on stories and notes, where a note sits beside the paragraph it comments on. Index pages have none: a note worth keeping there becomes an ink line in the text (`.ink-line`) or under its entry (`.feature-note`), and a note that only describes the page is deleted.
 
 ## Elevation & Depth
 
@@ -242,7 +246,10 @@ Square paper with barely softened edges: 0.25rem on buttons, code blocks and scr
 - Light, dark and system, as three 2rem icon options in a 1px rule tray (0.375rem radius). The active option has an ink border, ink-wash fill and ink icon. Shown only with scripts and `light-dark()` support; restated in system colors under forced colors.
 
 ### Timeline Entry
-- A ruled row: mono date in the date column, serif title and short text in the main column (titles in print with a strong-rule underline that turns ink on hover), and a margin note, ink sketch or mono aside in the margin. Bulleted points use ruled strokes; the stack closes in mono soft print.
+- A ruled row: mono date in the date column, serif title and text in the main column (titles in print with a strong-rule underline that turns ink on hover). Bulleted points use ruled strokes; the stack closes in mono soft print. On phones the Work page hides the date column (the meta line carries the dates) and clamps the stack to two lines.
+- Home features (`.feature`): the three stories, each with its year hanging in the date column, title, one line, a read link, and on the right its ink sketch (or screenshot) with its note beneath in ink italic. On phones the year sits on the title's line and the sketch is hidden, leaving the note with a 1px ink rule.
+- Brief rows (`.brief`): mono date and a serif title link, one line each, for the rest of the work and the latest note.
+- Story summary (`.in-short`): three rows, "What it is", "What I did", "What came of it", with labels in the date column; the story's facts (Where, When, Role) sit in the margin, and become one soft line under the heading on phones.
 
 ### Margin Note
 - Piazzolla italic ink, 1.0625rem/1.4. In the margin column on wide screens; inline with a 1px ink left rule and 1rem indent on narrow ones. May carry a small ink sketch above it (max 11rem, 9rem narrow).
@@ -260,7 +267,8 @@ Square paper with barely softened edges: 0.25rem on buttons, code blocks and scr
 
 ### Do:
 - **Do** put everything written by hand (notes, captions, links, actions, drawing strokes) in ink, and everything stated in print.
-- **Do** hang headings and dates left of the 38rem main column, and put asides in the 14.5rem margin beside what they comment on.
+- **Do** hang headings and dates left of the 38rem main column, and on stories and notes put asides in the 14.5rem margin beside what they comment on.
+- **Don't** give an index page a margin column, or say a thing twice on one page: each piece of content has one home (stories on their pages, the full list on Work, the offer on About).
 - **Do** draw diagrams as line drawings in the two hands, with a narrow version for screens under 40rem when the shape doesn't fit.
 - **Do** separate with 1px rules; let entry rules cross the margin.
 - **Do** keep motion to fades and the one ink draw-in, and keep everything static with reduced motion or without scripts.

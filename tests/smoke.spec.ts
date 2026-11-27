@@ -92,12 +92,36 @@ test("every story opens from the Work page and links to the next", async ({ page
   expect(errors).toEqual([]);
 });
 
-test("the home page shows the headline, the timeline and the latest note", async ({ page }) => {
+test("the home page leads with the stories, then the rest of the work in brief", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Curious how it all works, down to the last part.");
-  await expect(page.locator(".opening-note")).toContainText("currently");
-  await expect(page.locator("#work ~ .entries > .entry")).toHaveCount(8);
-  await expect(page.getByRole("link", { name: "Read the note: umask 077 and the file nobody could read" })).toBeVisible();
+  await expect(page.locator(".feature")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: /^Read the story: / })).toHaveCount(3);
+  // The other entries are one line each, and lead to their place on the Work page.
+  const brief = page.locator(".brief").first().getByRole("link");
+  await expect(brief).toHaveCount(5);
+  await expect(brief.first()).toHaveAttribute("href", /^\/work#/);
+  await expect(page.getByRole("link", { name: "umask 077 and the file nobody could read" })).toBeVisible();
+});
+
+test("only stories and notes have the margin; the index pages use the width", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have no margin column");
+  const hairline = () => page.locator(".sheet").evaluate((el) => getComputedStyle(el, "::before").display);
+  for (const path of ["/", "/work", "/notes", "/about"]) {
+    await page.goto(path);
+    expect(await hairline(), path).toBe("none");
+  }
+  for (const path of ["/work/agent-governance", "/notes/umask-077"]) {
+    await page.goto(path);
+    expect(await hairline(), path).not.toBe("none");
+  }
+});
+
+test("each story opens with what it is, what I did and what came of it", async ({ page }) => {
+  for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly"]) {
+    await page.goto(path);
+    await expect(page.locator(".in-short dt"), path).toHaveText(["What it is", "What I did", "What came of it"]);
+  }
 });
 
 test("margin notes sit in the margin on a wide screen and inline on a phone", async ({ page, isMobile }) => {
@@ -110,7 +134,7 @@ test("margin notes sit in the margin on a wide screen and inline on a phone", as
 });
 
 test("each drawing shows whole, in the shape that fits", async ({ page }) => {
-  for (const path of ["/work/agent-governance", "/work/map-tool", "/notes/umask-077"]) {
+  for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077"]) {
     await page.goto(path);
     for (const frame of await page.locator(".diagram-frame").all()) {
       const svg = frame.locator("svg:visible");
@@ -122,7 +146,7 @@ test("each drawing shows whole, in the shape that fits", async ({ page }) => {
 });
 
 test("each drawing has a text description", async ({ page }) => {
-  for (const path of ["/work/agent-governance", "/work/map-tool", "/notes/umask-077"]) {
+  for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077"]) {
     await page.goto(path);
     const drawings = page.locator("figure.diagram svg");
     expect(await drawings.count()).toBeGreaterThan(0);
@@ -152,18 +176,18 @@ test("with reduced motion the ink is there from the start", async ({ page }) => 
   expect(await ink.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
 });
 
-test("the Vaultly screenshot shows whole", async ({ page }) => {
-  await page.goto("/work/vaultly");
-  const img = page.locator(".shot img");
-  await expect(img).toBeVisible();
-  const { natural, shown } = await img.evaluate((el: HTMLImageElement) => ({
-    natural: el.naturalWidth / el.naturalHeight,
-    shown: el.clientWidth / el.clientHeight,
-  }));
-  expect(Math.abs(natural - shown)).toBeLessThan(0.02);
-  // A screen that doesn't need the full-size image gets the smaller copy.
-  await img.scrollIntoViewIfNeeded();
-  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain("vaultly-1088.webp");
+test("every story is drawn, not photographed, and each has its sketch on the home page", async ({
+  page,
+  isMobile,
+}) => {
+  for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly"]) {
+    await page.goto(path);
+    await expect(page.locator(".shot"), path).toHaveCount(0);
+  }
+  await page.goto("/");
+  await expect(page.locator(".feature img")).toHaveCount(0);
+  // Phones keep the note and leave the sketch out.
+  await expect(page.locator(".feature .sketch:visible")).toHaveCount(isMobile ? 0 : 3);
 });
 
 test("pages carry the security headers, and hashed files are kept for a year", async ({ request }) => {
@@ -201,10 +225,17 @@ for (const theme of ["light", "dark"] as const) {
   });
 }
 
-test("the résumé is on the About page with its PDF", async ({ page, request }) => {
+test("the résumé is on the About page, folded, with its PDF", async ({ page, request }) => {
   await page.goto("/about");
   await expect(page.getByRole("heading", { name: "Résumé" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Interas Labs, Software engineer" })).toBeVisible();
+  const job = page.getByRole("heading", { name: "Interas Labs, Software engineer" });
+  await expect(job).toBeHidden();
+  await page.getByText("Show the full résumé").click();
+  await expect(job).toBeVisible();
+  // Printing opens the fold, so a printed page carries the whole résumé.
+  await page.reload();
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(job).toBeVisible();
   const pdf = await request.get((await page.getByRole("link", { name: "Download it as a PDF" }).getAttribute("href"))!);
   expect(pdf.headers()["content-type"]).toContain("pdf");
 });

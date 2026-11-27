@@ -33,6 +33,8 @@ try {
   await page.emulateMedia({ media: "print", colorScheme: "light" });
   await page.goto(`http://localhost:${PORT}/about`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  // The full résumé is folded away on the page.
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   await page.pdf({ path: OUT, format: "A4", printBackground: true, preferCSSPageSize: true });
   fs.writeFileSync(FINGERPRINT_FILE, `${resumeFingerprint(path.resolve("out"))}\n`);
   console.log(`resume-pdf: wrote ${path.relative(process.cwd(), OUT)}`);

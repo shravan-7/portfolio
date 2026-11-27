@@ -1,0 +1,56 @@
+<svg viewBox="0 0 340 436" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="vyn-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="vyn-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <rect class="p f" x="10" y="10" width="320" height="56" rx="3" />
+    <text x="26" y="35">Web app</text>
+    <text class="s" x="26" y="55">Next.js</text>
+
+    <rect class="p f" x="10" y="126" width="150" height="56" rx="3" />
+    <text x="26" y="151">Go API</text>
+    <text class="s" x="26" y="171">Chi</text>
+
+    <rect class="p f" x="180" y="126" width="150" height="56" rx="3" />
+    <text x="196" y="151">WebSocket hub</text>
+    <text class="s" x="196" y="171">live updates</text>
+
+    <rect class="p f" x="10" y="250" width="150" height="56" rx="3" />
+    <text x="26" y="275">PostgreSQL</text>
+    <text class="s" x="26" y="295">the main store</text>
+
+    <rect class="p f" x="180" y="250" width="150" height="56" rx="3" />
+    <text x="196" y="275">Redis</text>
+    <text class="s" x="196" y="295">the job queue</text>
+
+    <rect class="p f" x="180" y="370" width="150" height="56" rx="3" />
+    <text x="196" y="395">Go worker</text>
+    <text class="s" x="196" y="415">background jobs</text>
+
+    <line class="p" x1="60" y1="66" x2="60" y2="124" marker-end="url(#vyn-p)" />
+    <text class="s" x="70" y="100">HTTPS</text>
+
+    <line class="p" x1="255" y1="68" x2="255" y2="124" marker-start="url(#vyn-p)" marker-end="url(#vyn-p)" />
+
+    <line class="p" x1="40" y1="182" x2="40" y2="248" marker-end="url(#vyn-p)" />
+    <text class="s" x="50" y="230">reads and writes</text>
+
+    <path class="p" d="M130 182 V206 H255 V248" fill="none" marker-end="url(#vyn-p)" />
+    <text class="s" x="190" y="200">jobs</text>
+
+    <line class="p" x1="255" y1="306" x2="255" y2="368" marker-end="url(#vyn-p)" />
+    <text class="s" x="265" y="342">takes jobs</text>
+  </g>
+
+  <g class="ink">
+    <text class="note" x="16" y="392">the same Go code</text>
+    <text class="note" x="16" y="414">as the API</text>
+    <line class="i" x1="146" y1="400" x2="176" y2="400" marker-end="url(#vyn-i)" />
+  </g>
+</svg>

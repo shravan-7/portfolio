@@ -4,6 +4,7 @@ export {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
   Copy,
   Download,
   Mail,

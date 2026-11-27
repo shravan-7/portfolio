@@ -11,20 +11,14 @@ short: A secrets manager for teams, written from scratch in Go and Next.js.
 summary: A secrets manager for teams, with project vaults, access that expires, and an audit log. Sign-in, token rotation and the deploy pipeline work today; storing secrets is being built next.
 points: []
 stack: [Go, Chi, Next.js, TypeScript, PostgreSQL, Redis, Docker]
-# The main screenshot, kept in public/projects/. It shows whole, at its own
-# shape; width and height are the file's size in pixels.
-image:
-  src: /projects/vaultly.webp
-  alt: The Vaultly home page, with the headline "Every secret ships sealed." beside a sample credential opened from the registry.
-  width: 2176
-  height: 1099
-  # A narrower copy for phones.
-  small:
-    src: /projects/vaultly-1088.webp
-    width: 1088
+# A small drawing beside the entry on the home page, and its note.
+sketch: vault
+margin: built from scratch, to understand every layer.
+inShort:
+  what: A secrets manager for teams, with project vaults, access that expires, and an audit log.
+  did: All of it, alone and from scratch; a Go API and worker, a Next.js web app, PostgreSQL and Redis.
+  result: Sign-in, token rotation and the deploy pipeline work today. Encrypted secret storage is next.
 ---
-
-> margin: the one thing here I can show you a screenshot of.
 
 ## Why I'm building it
 
@@ -43,6 +37,8 @@ Three running parts: a Next.js web app, a Go API, and a Go worker for background
 - The browser talks to the Go API over HTTPS, and to a WebSocket hub for live updates.
 - The API reads and writes PostgreSQL, and puts background jobs on a Redis queue.
 - The worker takes jobs off that queue. It shares one codebase with the API.
+
+![The browser runs the Next.js web app, which calls the Go API over HTTPS and gets live updates from a WebSocket hub. The API reads and writes PostgreSQL and puts background jobs on a Redis queue, which the Go worker takes them from. The worker is the same Go code as the API.](diagram:vaultly "Three running parts and two stores; the API and the worker share one codebase.")
 
 > margin: 23 decision records so far. Past me keeps having opinions.
 

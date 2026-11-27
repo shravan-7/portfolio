@@ -13,7 +13,9 @@ export function resumeFingerprint(outDir) {
   const html = fs.readFileSync(path.join(outDir, "about.html"), "utf8");
   const section = html.match(/<section\b[^>]*\bid="resume"[\s\S]*?<\/section>/)?.[0];
   if (!section) throw new Error('out/about.html has no section with id="resume".');
+  // The fold's button isn't part of the résumé.
   const text = section
+    .replace(/<summary\b[\s\S]*?<\/summary>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();

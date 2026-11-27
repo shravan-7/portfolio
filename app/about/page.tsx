@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
-import { Download, ICON } from "@/components/icons";
+import { ChevronDown, Download, ICON } from "@/components/icons";
 import { Offer } from "@/components/Offer";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const { about, resume } = site;
   return (
-    <div className="sheet about">
+    <div className="sheet plain about">
       <header className="page-head">
         <h1>About</h1>
         {about.intro.map((paragraph, i) => (
@@ -20,9 +20,7 @@ export default function AboutPage() {
             {paragraph}
           </p>
         ))}
-        <aside className="margin-note">
-          <p>{about.margin}</p>
-        </aside>
+        <p className="ink-line">{about.margin}</p>
       </header>
 
       <section className="part" aria-labelledby="off-the-clock">
@@ -66,76 +64,84 @@ export default function AboutPage() {
             Download it as a PDF
           </a>
         </p>
-        <aside className="margin-note">
-          <p>The same thing, on one page.</p>
-        </aside>
 
-        <div className="resume-card">
-          <p className="resume-name">
-            {site.name} <span>({site.fullName})</span>
-          </p>
-          <p className="resume-line">
-            {site.role} · Udupi, Karnataka, India · open to remote work and relocating
-          </p>
-          <p className="resume-line">
-            {site.email} · github.com/shravan-7 · linkedin.com/in/csshravankumar
-          </p>
-        </div>
+        {/* Folded away: the Work page already tells most of it. Printing
+            opens it (see app/layout.tsx), so the PDF and a printed page carry
+            all of it. */}
+        <details className="resume-full">
+          <summary>
+            <span className="when-closed">Show the full résumé</span>
+            <span className="when-open">Hide the full résumé</span>
+            <ChevronDown {...ICON} />
+          </summary>
 
-        <h3>Experience</h3>
-        <ol className="entries">
-          {resume.experience.map((job) => (
-            <li key={job.company} className="entry">
-              <p className="entry-date">{job.period}</p>
+          <div className="resume-card">
+            <p className="resume-name">
+              {site.name} <span>({site.fullName})</span>
+            </p>
+            <p className="resume-line">
+              {site.role} · Udupi, Karnataka, India · open to remote work and relocating
+            </p>
+            <p className="resume-line">
+              {site.email} · github.com/shravan-7 · linkedin.com/in/csshravankumar
+            </p>
+          </div>
+
+          <h3>Experience</h3>
+          <ol className="entries">
+            {resume.experience.map((job) => (
+              <li key={job.company} className="entry">
+                <p className="entry-date">{job.period}</p>
+                <div className="entry-main">
+                  <h4 className="entry-title">
+                    {job.company}
+                    <span>, {job.title}</span>
+                  </h4>
+                  <ul className="entry-points">
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <h3>Side project</h3>
+          <ol className="entries">
+            <li className="entry">
+              <p className="entry-date">{resume.side.period}</p>
               <div className="entry-main">
-                <h4 className="entry-title">
-                  {job.company}
-                  <span>, {job.title}</span>
-                </h4>
-                <ul className="entry-points">
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
+                <p>
+                  <strong>{resume.side.name}:</strong> {resume.side.text}
+                </p>
               </div>
             </li>
-          ))}
-        </ol>
+          </ol>
 
-        <h3>Side project</h3>
-        <ol className="entries">
-          <li className="entry">
-            <p className="entry-date">{resume.side.period}</p>
-            <div className="entry-main">
-              <p>
-                <strong>{resume.side.name}:</strong> {resume.side.text}
-              </p>
-            </div>
-          </li>
-        </ol>
-
-        <h3>Skills</h3>
-        <dl className="entries skills">
-          {resume.skills.map((skill) => (
-            <div key={skill.area} className="entry">
-              <dt className="entry-date">{skill.area}</dt>
-              <dd className="entry-main">{skill.items}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <h3>Education</h3>
-        <ol className="entries">
-          {resume.education.map((item) => (
-            <li key={item.school} className="entry">
-              <p className="entry-date">{item.period}</p>
-              <div className="entry-main">
-                <h4 className="entry-title">{item.school}</h4>
-                <p>{item.degree}</p>
+          <h3>Skills</h3>
+          <dl className="entries skills">
+            {resume.skills.map((skill) => (
+              <div key={skill.area} className="entry">
+                <dt className="entry-date">{skill.area}</dt>
+                <dd className="entry-main">{skill.items}</dd>
               </div>
-            </li>
-          ))}
-        </ol>
+            ))}
+          </dl>
+
+          <h3>Education</h3>
+          <ol className="entries">
+            {resume.education.map((item) => (
+              <li key={item.school} className="entry">
+                <p className="entry-date">{item.period}</p>
+                <div className="entry-main">
+                  <h4 className="entry-title">{item.school}</h4>
+                  <p>{item.degree}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </details>
       </section>
     </div>
   );

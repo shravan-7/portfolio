@@ -4,7 +4,7 @@ import matter from "gray-matter";
 
 const WORK_DIR = path.join(process.cwd(), "content", "work");
 
-export type Sketch = "chain" | "tree";
+export type Sketch = "chain" | "tree" | "vault";
 
 export type Work = {
   slug: string;
@@ -30,6 +30,8 @@ export type Work = {
     small: { src: string; width: number } | null;
   } | null;
   order: number;
+  // The story in three lines, shown at the top of its page.
+  inShort: { what: string; did: string; result: string } | null;
   // The full story, when the entry has one. Entries without a body appear
   // only in the timeline.
   markdown: string | null;
@@ -46,8 +48,11 @@ function readWork(file: string): Work {
   if (data.image && !data.image.alt) {
     throw new Error(`content/work/${file} has an image without alt text.`);
   }
-  if (data.sketch && data.sketch !== "chain" && data.sketch !== "tree") {
-    throw new Error(`content/work/${file}: sketch must be "chain" or "tree".`);
+  if (data.inShort && !(data.inShort.what && data.inShort.did && data.inShort.result)) {
+    throw new Error(`content/work/${file}: inShort needs "what", "did" and "result".`);
+  }
+  if (data.sketch && !["chain", "tree", "vault"].includes(data.sketch)) {
+    throw new Error(`content/work/${file}: sketch must be "chain", "tree" or "vault".`);
   }
   return {
     slug,
@@ -76,6 +81,9 @@ function readWork(file: string): Work {
         }
       : null,
     order: Number(data.order ?? Infinity),
+    inShort: data.inShort
+      ? { what: String(data.inShort.what), did: String(data.inShort.did), result: String(data.inShort.result) }
+      : null,
     markdown: content.trim() ? content : null,
   };
 }

@@ -31,8 +31,8 @@ Visitors arrive from a profile, a message or a shared link. Founders skim the ho
 - Pages: home, Work (the full timeline), one page per story, Notes and one page per note, About (who the owner is, how they work, "Work with me" and the full résumé with a PDF). Old addresses (`/projects`, `/blog`, `/resume`, `/contact`) redirect through `public/_redirects`.
 - Display name "Shravan Kumar" (full name "C S Shravan Kumar" on the résumé), title "Product engineer", headline "Curious how it all works, down to the last part.", all confirmed by the owner.
 - Voice: plainspoken and a little wry, first person, short sentences. Work leads, with real personality. No photo.
-- NDA: most work is under NDA. Titles are descriptions, never codenames; no client names, business domains, account IDs or real screenshots. Drawings stand in for screenshots. The owner's employer agreed to the work being described in general terms.
-- Two deep stories (AI agent governance platform; enterprise map and data tool), each with a "What broke" part, plus a Vaultly page with its real screenshot. Every other entry appears only in the timeline.
+- NDA: most work is under NDA. Titles are descriptions, never codenames; no client names, business domains, account IDs or real screenshots. Drawings stand in for screenshots, Vaultly's included, so every story looks the same. The owner's employer agreed to the work being described in general terms.
+- Two deep stories (AI agent governance platform; enterprise map and data tool), each with a "What broke" part, plus a Vaultly page. Every other entry appears only in the timeline.
 - Notes are "how things actually work" pieces. The first, "umask 077 and the file nobody could read", was drafted from the owner's work log for the owner to rewrite.
 - The résumé PDF (`public/resume.pdf`) is made from the About page by `npm run resume`; it carries no phone number.
 - Deploys as a static export to Cloudflare Pages from the private GitHub repository `shravan-7/shravankumar`, at `csshravankumar.pages.dev` until the owner buys a domain.

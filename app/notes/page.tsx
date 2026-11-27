@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotesPage() {
   const notes = getNotes();
   return (
-    <div className="sheet">
+    <div className="sheet plain">
       <header className="page-head">
         <h1>Notes</h1>
         <p className="lede">How things actually work. Each note takes one thing apart.</p>
@@ -22,6 +22,7 @@ export default function NotesPage() {
             <li key={note.slug} className="entry">
               <p className="entry-date">
                 <time dateTime={note.date}>{formatDate(note.date)}</time>
+                <span className="entry-minutes">{note.minutes} min read</span>
               </p>
               <div className="entry-main">
                 <h2 className="entry-title">
@@ -32,7 +33,6 @@ export default function NotesPage() {
                   Read the note <Arrow />
                 </Link>
               </div>
-              <p className="entry-aside">{note.minutes} min read</p>
             </li>
           ))}
         </ol>

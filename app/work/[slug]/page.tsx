@@ -38,13 +38,10 @@ export default async function StoryPage({ params }: Props) {
           </Link>
         </p>
         <h1>{story.headline}</h1>
-        <p className="lede">{story.short}</p>
-        <aside className="facts" aria-label="About this work">
+        {/* In the margin on a wide screen; one line under the heading on a
+            phone. */}
+        <aside className="facts story-facts" aria-label="About this work">
           <dl>
-            <div>
-              <dt>What</dt>
-              <dd>{story.title}</dd>
-            </div>
             <div>
               <dt>Where</dt>
               <dd>{story.place}</dd>
@@ -54,11 +51,29 @@ export default async function StoryPage({ params }: Props) {
               <dd>{story.when}</dd>
             </div>
             <div>
-              <dt>My part</dt>
+              <dt>Role</dt>
               <dd>{story.role}</dd>
             </div>
           </dl>
         </aside>
+        {story.inShort ? (
+          <dl className="in-short">
+            <div>
+              <dt>What it is</dt>
+              <dd>{story.inShort.what}</dd>
+            </div>
+            <div>
+              <dt>What I did</dt>
+              <dd>{story.inShort.did}</dd>
+            </div>
+            <div>
+              <dt>What came of it</dt>
+              <dd>{story.inShort.result}</dd>
+            </div>
+          </dl>
+        ) : (
+          <p className="lede">{story.short}</p>
+        )}
       </header>
 
       {story.image && (

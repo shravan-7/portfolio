@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <div className="sheet">
+    <div className="sheet plain">
       <header className="page-head">
         <h1>Work</h1>
         <p className="lede">
@@ -18,7 +18,7 @@ export default function WorkPage() {
           describe the work instead of naming it, and the pictures are diagrams instead of screenshots.
         </p>
       </header>
-      <Timeline work={getWork()} full />
+      <Timeline work={getWork()} />
     </div>
   );
 }

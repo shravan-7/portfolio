@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 332" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="vy-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="vy-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <rect class="p f" x="8" y="136" width="152" height="64" rx="3" />
+    <text x="24" y="163">Web app</text>
+    <text class="s" x="24" y="184">Next.js</text>
+
+    <rect class="p f" x="260" y="40" width="160" height="64" rx="3" />
+    <text x="276" y="67">Go API</text>
+    <text class="s" x="276" y="88">Chi</text>
+
+    <rect class="p f" x="260" y="200" width="160" height="64" rx="3" />
+    <text x="276" y="227">WebSocket hub</text>
+    <text class="s" x="276" y="248">live updates</text>
+
+    <rect class="p f" x="548" y="40" width="164" height="64" rx="3" />
+    <text x="564" y="67">PostgreSQL</text>
+    <text class="s" x="564" y="88">the main store</text>
+
+    <rect class="p f" x="548" y="148" width="164" height="64" rx="3" />
+    <text x="564" y="175">Redis</text>
+    <text class="s" x="564" y="196">the job queue</text>
+
+    <rect class="p f" x="548" y="256" width="164" height="64" rx="3" />
+    <text x="564" y="283">Go worker</text>
+    <text class="s" x="564" y="304">background jobs</text>
+
+    <path class="p" d="M160 152 H210 V72 H258" fill="none" marker-end="url(#vy-p)" />
+    <text class="s" x="202" y="112" text-anchor="end">HTTPS</text>
+
+    <path class="p" d="M160 184 H210 V232 H258" fill="none" marker-start="url(#vy-p)" marker-end="url(#vy-p)" />
+
+    <line class="p" x1="420" y1="72" x2="546" y2="72" marker-end="url(#vy-p)" />
+    <text class="s" x="484" y="62" text-anchor="middle">reads and writes</text>
+
+    <path class="p" d="M420 92 H470 V180 H546" fill="none" marker-end="url(#vy-p)" />
+    <text class="s" x="478" y="140">jobs</text>
+
+    <line class="p" x1="630" y1="212" x2="630" y2="254" marker-end="url(#vy-p)" />
+    <text class="s" x="642" y="238">takes jobs</text>
+  </g>
+
+  <g class="ink">
+    <text class="note" x="260" y="300">the same Go code</text>
+    <text class="note" x="260" y="322">as the API</text>
+    <line class="i" x1="400" y1="294" x2="544" y2="294" marker-end="url(#vy-i)" />
+  </g>
+</svg>

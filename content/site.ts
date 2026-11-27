@@ -26,8 +26,8 @@ export const site = {
 
   headline: "Curious how it all works, down to the last part.",
   intro:
-    "By day I'm a software engineer at Interas Labs. Lately that means the parts nobody sees: which tools an AI agent may call, and a record of what it did that no one can quietly rewrite. Before that, it was maps, big tables and the screens people use all day. I like knowing the whole path, from the button to the signing key.",
-  // The note in the margin beside the headline. Change it as your work changes.
+    "I'm a software engineer at Interas Labs. Lately that means deciding which tools an AI agent may call, and keeping a record of what it did that no one can quietly rewrite.",
+  // The ink note on the link preview image. Change it as your work changes.
   currently: "currently teaching AI agents to ask permission.",
   status: "Employed, and open to the right role or project.",
 

@@ -18,8 +18,8 @@ const serif = Piazzolla({
 });
 // Everything else.
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
-// Code.
-const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono" });
+// Code. Only stories and notes have any, so it isn't preloaded on every page.
+const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

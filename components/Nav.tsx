@@ -25,7 +25,9 @@ export function Nav() {
   const navRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // Escape or a tap anywhere else closes it.
+  // Escape, a tap anywhere else, or a screen grown past phone width closes
+  // it. While it is open, the page it covers is out of reach, so Tab stays
+  // in the menu.
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -36,11 +38,20 @@ export function Nav() {
     const onPointer = (event: PointerEvent) => {
       if (!navRef.current?.contains(event.target as Node)) setOpenOn(null);
     };
+    const phone = window.matchMedia("(max-width: 39.999rem)");
+    const onResize = () => {
+      if (!phone.matches) setOpenOn(null);
+    };
+    const covered = document.querySelectorAll<HTMLElement>("main, body > footer");
+    covered.forEach((el) => (el.inert = true));
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onPointer);
+    phone.addEventListener("change", onResize);
     return () => {
+      covered.forEach((el) => (el.inert = false));
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointer);
+      phone.removeEventListener("change", onResize);
     };
   }, [open]);
 

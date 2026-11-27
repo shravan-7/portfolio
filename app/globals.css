@@ -161,7 +161,7 @@ svg {
   top: 0.75rem;
   left: 0.75rem;
   z-index: 10;
-  padding: 0.5rem 0.875rem;
+  padding: 0.625rem 0.875rem;
   border-radius: 0.375rem;
   background: var(--print);
   color: var(--paper);
@@ -564,7 +564,7 @@ a:hover > .arrow.back {
   margin: 0;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .peek {
     display: block;
   }
@@ -768,16 +768,19 @@ a:hover > .arrow.back {
   }
 
   .contents ol {
-    margin-top: 0.5rem;
+    margin-top: 0.3125rem;
     padding: 0;
     list-style: none;
   }
 
-  .contents li + li {
-    margin-top: 0.375rem;
+  .contents li {
+    line-height: 1.4;
   }
 
+  /* Padding rather than gaps, so each link is a target of its own. */
   .contents a {
+    display: inline-block;
+    padding-block: 0.1875rem;
     color: var(--print-soft);
     text-decoration: none;
     line-height: 1.4;
@@ -1511,10 +1514,44 @@ a:hover > .arrow.back {
 .next a::after {
   content: "";
   position: absolute;
-  inset: -0.625rem -0.375rem;
+  inset: -0.6875rem -0.375rem;
 }
 
 @media (pointer: coarse) {
+  .status-line a,
+  .links-line a,
+  .more,
+  .email,
+  .resume-pdf a {
+    position: relative;
+  }
+
+  .status-line a::after,
+  .links-line a::after,
+  .more::after,
+  .email::after,
+  .resume-pdf a::after {
+    content: "";
+    position: absolute;
+    inset: -0.5625rem -0.25rem;
+  }
+
+  .links-line {
+    row-gap: 1.25rem;
+  }
+
+  .work-head h2 a,
+  .note-list h2 a {
+    position: relative;
+  }
+
+  .work-head h2 a::after,
+  .note-list h2 a::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
+
   .theme-switch label {
     width: 2.75rem;
     height: 2.75rem;

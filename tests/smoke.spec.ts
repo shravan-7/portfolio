@@ -66,6 +66,10 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
 
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
+  // Tab stays in the menu rather than reaching the page it covers.
+  await nav.getByRole("link", { name: "Write to me" }).focus();
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest("main, body > footer"))).toBe(false);
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute("aria-expanded", "false");
@@ -228,10 +232,13 @@ test("every story is drawn, not photographed, and each has its drawing on the ho
     await page.goto(path);
     await expect(page.locator(".shot"), path).toHaveCount(0);
   }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  // With a mouse, a story's drawing follows the pointer along its row; phones
-  // leave the drawings out.
+  // With a mouse, a story's drawing follows the pointer along its row; phones,
+  // and anyone who asks for reduced motion, go without.
   await expect(page.locator(".peek .sketch:visible")).toHaveCount(isMobile ? 0 : 3);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".peek .sketch:visible")).toHaveCount(0);
 });
 
 test("pages carry the security headers, and hashed files are kept for a year", async ({ request }) => {

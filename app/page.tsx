@@ -25,9 +25,10 @@ export default function Home() {
         <p className="lede">{site.intro}</p>
         <p className="status-line">
           <span>{site.status}</span>
-          <a href={`mailto:${site.email}`}>
+          {/* The same place as Write to me in the header. */}
+          <Link href="/about#work-with-me">
             Write to me <Arrow />
-          </a>
+          </Link>
         </p>
         <p className="meta-line">
           <LocalTime />

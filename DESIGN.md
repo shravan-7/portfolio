@@ -103,13 +103,13 @@ components:
     padding: "0.0625rem 0.375rem"
   button:
     backgroundColor: "transparent"
-    textColor: "{colors.print-soft}"
-    typography: "{typography.small}"
-    rounded: "{rounded.md}"
-    padding: "0.25rem 0.875rem"
-    height: "2.25rem"
-  button-hover:
     textColor: "{colors.print}"
+    typography: "{typography.meta}"
+    rounded: "{rounded.pill}"
+    padding: "0 0.75rem"
+    height: "1.75rem"
+  button-hover:
+    backgroundColor: "{colors.paper-deep}"
   in-short:
     backgroundColor: "{colors.paper-deep}"
     rounded: "{rounded.lg}"
@@ -205,7 +205,7 @@ Flat, with two exceptions, both things that really do float over the page: the d
 
 ## Shapes
 
-Gentle: 0.125rem on focus outlines, 0.375rem on rows and buttons, 0.5rem on the story summary, code blocks and images, pill on tags and the theme switch. Borders are 1px. List marks are short ruled strokes.
+Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0.5rem on the story summary, code blocks and images, 0.75rem on the phone menu card, and pill on every control: tags, the theme switch, the Menu button and the address's copy button. Borders are 1px. List marks are short ruled strokes.
 
 ## Components
 
@@ -216,6 +216,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and buttons, 0.5rem on the 
 - **Work entry:** title and year on one line, a meta line, a story's drawing (on every screen, so phones see it too), the summary, points with ruled strokes, the stack in meta type, and a read link for stories. An entry reached from a link gets a deep-paper wash that fades.
 - **Story head:** a back link, the title, a facts line (place · when · role · read time) that breaks only between whole facts, each line ending on its separator, and the in-short summary on deep paper.
 - **Closing:** a rule, a bold small heading, one line, the address and its copy button, at the end of every story and note.
+- **Copy address:** a pill beside the address, 1.75rem tall so it sits on the address's line, with a copy icon and "Copy address" in print; it reads "Copied" with a check for 2s, keeping its width, and announces it. Hover fills deep paper. On touch screens its hit area is a thumb's height, though the pill stays small.
 - **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a small pill button reading Menu (Close while open, the two words sharing one width) opens a card under it: 15rem wide, 0.75rem radius, the pages as padded rows with the current one on deep paper, then a rule, "Write to me" and the address. The button is a thumb's height though the pill is smaller.
 - **Theme switch:** three icon options in a pill tray; the active one fills deep paper.
 - **Code block:** deep paper, 0.5rem radius, quiet syntax in print and soft print, a Copy button that appears on hover.

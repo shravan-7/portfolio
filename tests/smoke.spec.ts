@@ -9,6 +9,9 @@ const PAGES = [
   "/work/vaultly",
   "/notes",
   "/notes/umask-077",
+  "/notes/kms-4kb",
+  "/notes/transform-fixed",
+  "/notes/bind-mount-inode",
   "/about",
 ];
 
@@ -407,7 +410,12 @@ test("the copy button copies the address, keeps its width and announces it", asy
   await page.goto("/about");
   const button = page.getByRole("button", { name: "Copy address" });
   await button.scrollIntoViewIfNeeded();
-  const before = (await button.boundingBox())!.width;
+  // A small pill on the address's line, not a box of its own.
+  const pill = (await button.boundingBox())!;
+  const address = (await page.locator("#work-with-me .email").boundingBox())!;
+  expect(pill.height).toBeLessThanOrEqual(30);
+  expect(Math.abs(pill.y + pill.height / 2 - (address.y + address.height / 2))).toBeLessThan(6);
+  const before = pill.width;
   await button.click();
   const copied = page.getByRole("button", { name: "Copied" });
   await expect(copied).toBeVisible();

@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Arrow } from "@/components/Arrow";
 
 // No canonical address: a missing page should not claim one.
 export const metadata: Metadata = { title: "Page not found", alternates: { canonical: null } };
 
 export default function NotFound() {
   return (
-    <section className="page">
-      <h1>Page not found</h1>
-      <p className="lede">That address does not match anything on this site.</p>
-      <div className="actions">
-        <Link className="button" href="/">
-          Go to the home page
-        </Link>
-      </div>
-    </section>
+    <div className="sheet">
+      <header className="page-head">
+        <h1>Nothing written on this page</h1>
+        <p className="lede">That address doesn&apos;t match anything here. It may have moved when the site was rewritten.</p>
+        <p className="part-more">
+          <Link href="/">
+            Go to the home page <Arrow />
+          </Link>
+        </p>
+      </header>
+    </div>
   );
 }

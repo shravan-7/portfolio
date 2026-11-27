@@ -1,14 +1,5 @@
-// Everything a visitor reads about you lives in this file, in
-// content/projects/ and in content/posts/.
-
-export const LAYERS = [
-  { id: "interface", label: "Interface" },
-  { id: "api", label: "API" },
-  { id: "data", label: "Data" },
-  { id: "infra", label: "Infra" },
-] as const;
-
-export type LayerId = (typeof LAYERS)[number]["id"];
+// Everything a visitor reads about you lives in this file, in content/work/
+// and in content/notes/.
 
 export type Job = {
   company: string;
@@ -21,54 +12,131 @@ export const site = {
   // The address the site is published at. Used for the sitemap and RSS feed.
   // Change it when a custom domain is added in Cloudflare Pages.
   url: "https://csshravankumar.pages.dev",
-  name: "C S Shravan Kumar",
-  role: "Full-stack developer",
-  pitch:
-    "I build web products end to end, from Vue and React interfaces to the Python and Go APIs and the databases behind them.",
-  location: "Udupi, Karnataka, India",
-  availability: "Open to full-stack and product engineering roles",
+  name: "Shravan Kumar",
+  fullName: "C S Shravan Kumar",
+  role: "Product engineer",
+  place: "Udupi, India",
+  reach: "remote, or anywhere",
   email: "shravank120@gmail.com",
   github: "https://github.com/shravan-7",
   linkedin: "https://www.linkedin.com/in/csshravankumar",
-  // Put a PDF in public/ and set this to its path, for example "/resume.pdf".
-  resumePdf: "/resume.pdf" as string | null,
+  // A PDF in public/, made from the résumé on the About page by
+  // `npm run resume`.
+  resumePdf: "/resume.pdf",
 
-  about: [
-    "I am a computer science graduate from St Joseph Engineering College, Mangaluru. Since September 2024 I have been an intern at Ardelis Technologies, where I build Arthead, a web platform that helps record labels and independent artists manage releases, artist profiles, contracts and industry contacts.",
-    "Most of my work is in Python and JavaScript: Flask, Django and FastAPI on the server, Vue.js and React in the browser, and PostgreSQL underneath. My latest project, Vaultly, is written in Go and Next.js. I am looking for a full-stack or product engineering role where I can own a feature from the database to the screen.",
+  headline: "Curious how it all works, down to the last part.",
+  intro:
+    "By day I'm a software engineer at Interas Labs. Lately that means the parts nobody sees: which tools an AI agent may call, and a record of what it did that no one can quietly rewrite. Before that, it was maps, big tables and the screens people use all day. I like knowing the whole path, from the button to the signing key.",
+  // The note in the margin beside the headline. Change it as your work changes.
+  currently: "currently teaching AI agents to ask permission.",
+  status: "Employed, and open to the right role or project.",
+
+  about: {
+    intro: [
+      "I'm Shravan Kumar, a product engineer from Udupi, on the coast of Karnataka.",
+      "I'm a simple guy who gets bored easily, which is probably why I keep taking things apart. It doesn't matter much what the thing is. If it works, I want to know why it works that way and not some other way. Then I want to build it again from the ground up, to check that I really understood it.",
+      "At work that has taken me from the screens people use all day down to Linux hosts, TLS certificates and signing keys. I like new tools, but I like knowing what they're doing underneath even more.",
+    ],
+    margin: "I'd rather be great at a few things than average at many.",
+    offClock: [
+      { thing: "Surfing at Mulki,", rest: "a short ride down the coast from home." },
+      { thing: "Chess,", rest: "online and over the board with friends." },
+      {
+        thing: "Poker",
+        rest: "with friends. I like it more than I probably should: it's probability, patience and reading people at the same table.",
+      },
+      {
+        thing: "Cricket,",
+        rest: "as an all-rounder, because choosing between batting and bowling felt unnecessary.",
+      },
+      {
+        thing: "Travel.",
+        rest: "The plan is to see most of India first. The next place isn't decided yet, which is half the fun.",
+      },
+    ],
+    offClockClose: "I'm a bit of an introvert who still wants to meet everyone.",
+    principles: [
+      {
+        title: "Check it against the real thing.",
+        text: "A test that only talks to mocks hasn't tested much. I'm not finished until it has run somewhere real.",
+      },
+      {
+        title: "Write down what broke.",
+        text: "My work logs keep a list of mistakes and of what wasn't tested. That list is how the next person avoids them.",
+      },
+      {
+        title: "Fail loudly.",
+        text: "A bug that looks like success is the worst kind, so I'd rather an app stop with a clear error than carry on wrong.",
+      },
+      {
+        title: "Own the whole path.",
+        text: "I want to know how a feature works from the database to the screen, even the parts that aren't mine.",
+      },
+    ],
+  },
+
+  // "Have something to build?" on the home page and "Work with me" on About.
+  offer: [
+    { title: "A first version of your product,", text: "from the database to a live URL." },
+    { title: "Backends and APIs:", text: "the data model, the integrations, and the dull parts done properly." },
+    {
+      title: "Getting to production safely:",
+      text: "CI, TLS, secrets, backups, and cloud access no wider than it needs to be.",
+    },
   ],
+  offerClose: "Tell me what you're building and when you need it. I reply within a day.",
 
-  // The tools you actually use in each layer.
-  tools: {
-    interface: ["Vue.js", "Nuxt", "React", "Next.js", "TypeScript", "TailwindCSS"],
-    api: ["Python", "Flask", "Django", "FastAPI", "Go"],
-    data: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
-    infra: ["Docker", "GitHub Actions", "Linux", "Git"],
-  } as Record<LayerId, string[]>,
-
-  experience: [
-    {
-      company: "Ardelis Technologies",
-      title: "Intern",
-      period: "Sep 2024 to present",
-      points: [
-        "Developed Arthead, a web platform built with Flask, Vue.js and PostgreSQL that centralizes music releases, artist profiles and industry contacts for record labels and independent artists.",
-        "Built contract generation and secure file upload, so artists and managers can handle legal documents and release materials in one place.",
-        "Built a RESTful API for managing and tracking artist and release details.",
-      ],
+  resume: {
+    experience: [
+      {
+        company: "Interas Labs",
+        title: "Software engineer",
+        period: "Jan 2025 to now",
+        points: [
+          "Built the tamper-proof audit trail for an AI agent governance platform: checkpoints signed with KMS over a hash chain, and signed audit packs that can be verified offline.",
+          "Ran governed agent sandboxes on customer-owned hosts, including outside AWS, with signed commands, IAM Roles Anywhere and key rotation without a gap.",
+          "Built the deployment setup almost alone: nginx and Let's Encrypt, SSM secrets, GitHub-to-AWS deploys over OIDC, Postgres over TLS, off-site backups.",
+          "Took an internal AI document assistant to production, and wrote the approval rules that stop self-approval, refuse to overwrite changed documents, and roll back failed publishes.",
+          "Main frontend contributor on two enterprise Angular apps: maps and very large tables with hierarchies up to twenty levels deep, permissions per client, and keyboard and screen reader support.",
+          "Wrote Java APIs (JAX-RS, Hibernate) with schema changes, bulk import and change history, and GitHub Actions deploys to EC2.",
+          "Built a canvas-based renderer for shelf layouts, packaged as a web component.",
+        ],
+      },
+      {
+        company: "Ardelis Technologies",
+        title: "Intern",
+        period: "Sep 2024 to Jan 2025",
+        points: [
+          "Main developer of a platform for record labels and artists (173 of 195 commits): a Flask API, a Vue 3 frontend and a FastAPI storage service.",
+          "Added WebSockets, token revocation through Redis, Docker, nginx and automatic SSL setup.",
+        ],
+      },
+    ] as Job[],
+    side: {
+      name: "Vaultly",
+      period: "2026",
+      text: "a secrets manager for teams, in Go and Next.js, built from scratch.",
     },
-  ] as Job[],
-
-  education: [
-    {
-      school: "St Joseph Engineering College, Mangaluru",
-      degree: "B.E. in Computer Science, CGPA 7.93",
-      period: "Dec 2020 to Mar 2024",
-    },
-    {
-      school: "Govinda Dasa PU College, Surathkal",
-      degree: "12th grade, Computer Science, 93.33%",
-      period: "Jun 2018 to Mar 2020",
-    },
-  ],
+    skills: [
+      { area: "Interface", items: "TypeScript, Angular, React, Next.js, Vue, Tailwind" },
+      { area: "Server", items: "Node.js and NestJS, Java (JAX-RS, Spring Boot), Python (Flask, FastAPI), Go" },
+      { area: "Data", items: "PostgreSQL, Prisma, Hibernate, Redis, BullMQ" },
+      {
+        area: "Cloud and infrastructure",
+        items: "AWS (IAM, KMS, SQS, SSM, EC2, ECR, Bedrock AgentCore), Docker, nginx, GitHub Actions, Linux",
+      },
+    ],
+    education: [
+      {
+        school: "St Joseph Engineering College, Mangaluru",
+        degree: "B.E. in Computer Science, CGPA 7.93",
+        period: "Dec 2020 to Mar 2024",
+      },
+      {
+        school: "Govinda Dasa PU College, Surathkal",
+        degree: "12th grade, Computer Science, 93.33%",
+        period: "Jun 2018 to Mar 2020",
+      },
+    ],
+  },
 };

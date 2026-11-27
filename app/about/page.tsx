@@ -1,75 +1,142 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { LAYERS, site } from "@/content/site";
-import { Arrow } from "@/components/Arrow";
-import { ContactLinks } from "@/components/ContactLinks";
-import { FileText, ICON, MapPin } from "@/components/icons";
+import { site } from "@/content/site";
+import { Download, ICON } from "@/components/icons";
+import { Offer } from "@/components/Offer";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.name}, ${site.role.toLowerCase()}.`,
+  description:
+    "Shravan Kumar, a product engineer from Udupi: life off the clock, how I work, freelance work, and the full résumé.",
 };
 
-export default function About() {
+export default function AboutPage() {
+  const { about, resume } = site;
   return (
-    <section className="page">
-      <h1>About</h1>
+    <div className="sheet about">
+      <header className="page-head">
+        <h1>About</h1>
+        {about.intro.map((paragraph, i) => (
+          <p key={paragraph} className={i === 0 ? "lede" : undefined}>
+            {paragraph}
+          </p>
+        ))}
+        <aside className="margin-note">
+          <p>{about.margin}</p>
+        </aside>
+      </header>
 
-      <div className="split">
-        <div>
-          <div className="prose">
-            {site.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+      <section className="part" aria-labelledby="off-the-clock">
+        <h2 id="off-the-clock">Off the clock</h2>
+        <div className="part-body">
+          <ul className="plain-list">
+            {about.offClock.map((item) => (
+              <li key={item.thing}>
+                <strong>{item.thing}</strong> {item.rest}
+              </li>
             ))}
-          </div>
+          </ul>
+          <p>{about.offClockClose}</p>
+        </div>
+      </section>
 
-          <section className="part">
-            <h2>What I work with</h2>
-            <dl className="pairs layered">
-              {LAYERS.map((layer) => (
-                <div key={layer.id}>
-                  <dt>{layer.label}</dt>
-                  <dd>{site.tools[layer.id].join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+      <section className="part" aria-labelledby="how-i-work">
+        <h2 id="how-i-work">How I work</h2>
+        <div className="part-body">
+          <ul className="plain-list">
+            {about.principles.map((item) => (
+              <li key={item.title}>
+                <strong>{item.title}</strong> {item.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          <section className="part">
-            <h2>Where I have worked</h2>
-            <dl className="pairs">
-              {site.experience.map((job) => (
-                <div key={job.company + job.period}>
-                  <dt>{job.period}</dt>
-                  <dd>
-                    {job.title}, {job.company}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <Link className="more" href="/resume">
-              Full résumé <Arrow />
-            </Link>
-          </section>
+      <Offer
+        id="work-with-me"
+        heading="Work with me"
+        intro="I'm employed at Interas Labs and open to the right full-time role, remote or somewhere new. Alongside that, I take on a few freelance projects:"
+      />
+
+      <section className="part resume" id="resume" aria-labelledby="resume-heading">
+        <h2 id="resume-heading">Résumé</h2>
+        <p className="part-body resume-pdf">
+          <a href={site.resumePdf} download="Shravan-Kumar-resume.pdf">
+            <Download {...ICON} />
+            Download it as a PDF
+          </a>
+        </p>
+        <aside className="margin-note">
+          <p>The same thing, on one page.</p>
+        </aside>
+
+        <div className="resume-card">
+          <p className="resume-name">
+            {site.name} <span>({site.fullName})</span>
+          </p>
+          <p className="resume-line">
+            {site.role} · Udupi, Karnataka, India · open to remote work and relocating
+          </p>
+          <p className="resume-line">
+            {site.email} · github.com/shravan-7 · linkedin.com/in/csshravankumar
+          </p>
         </div>
 
-        <aside className="side" aria-label="At a glance">
-          <p className="side-fact">
-            <MapPin {...ICON} />
-            {site.location}
-          </p>
-          <p>{site.availability}</p>
-          <ContactLinks />
-          <ul className="links">
-            <li>
-              <Link href="/resume">
-                <FileText {...ICON} />
-                Résumé
-              </Link>
+        <h3>Experience</h3>
+        <ol className="entries">
+          {resume.experience.map((job) => (
+            <li key={job.company} className="entry">
+              <p className="entry-date">{job.period}</p>
+              <div className="entry-main">
+                <h4 className="entry-title">
+                  {job.company}
+                  <span>, {job.title}</span>
+                </h4>
+                <ul className="entry-points">
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+          ))}
+        </ol>
+
+        <h3>Side project</h3>
+        <ol className="entries">
+          <li className="entry">
+            <p className="entry-date">{resume.side.period}</p>
+            <div className="entry-main">
+              <p>
+                <strong>{resume.side.name}:</strong> {resume.side.text}
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <h3>Skills</h3>
+        <dl className="entries skills">
+          {resume.skills.map((skill) => (
+            <div key={skill.area} className="entry">
+              <dt className="entry-date">{skill.area}</dt>
+              <dd className="entry-main">{skill.items}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3>Education</h3>
+        <ol className="entries">
+          {resume.education.map((item) => (
+            <li key={item.school} className="entry">
+              <p className="entry-date">{item.period}</p>
+              <div className="entry-main">
+                <h4 className="entry-title">{item.school}</h4>
+                <p>{item.degree}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
   );
 }

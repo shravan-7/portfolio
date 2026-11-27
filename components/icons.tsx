@@ -1,21 +1,17 @@
 import type { SVGProps } from "react";
 
 export {
+  ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Check,
-  Clock,
   Copy,
   Download,
-  FileText,
   Mail,
-  MapPin,
   Menu,
   Monitor,
   Moon,
   Rss,
   Sun,
-  Tag,
   X,
 } from "lucide-react";
 

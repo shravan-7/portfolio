@@ -1,0 +1,47 @@
+<svg viewBox="0 0 340 290" xmlns="http://www.w3.org/2000/svg">
+  <g class="print">
+    <text class="s" x="64" y="18" text-anchor="middle">owner</text>
+    <text class="s" x="170" y="18" text-anchor="middle">group</text>
+    <text class="s" x="276" y="18" text-anchor="middle">others</text>
+
+    <text x="16" y="52">asks for <tspan class="m">666</tspan></text>
+    <text x="16" y="136">umask <tspan class="m">077</tspan></text>
+    <text x="16" y="220">gets <tspan class="m">600</tspan></text>
+
+    <rect class="p f" x="16" y="62" width="32" height="40" rx="2" /><text class="bit" x="32" y="88">r</text>
+    <rect class="p f" x="48" y="62" width="32" height="40" rx="2" /><text class="bit" x="64" y="88">w</text>
+    <rect class="p f" x="80" y="62" width="32" height="40" rx="2" /><text class="bit off" x="96" y="88">-</text>
+    <rect class="p f" x="122" y="62" width="32" height="40" rx="2" /><text class="bit" x="138" y="88">r</text>
+    <rect class="p f" x="154" y="62" width="32" height="40" rx="2" /><text class="bit" x="170" y="88">w</text>
+    <rect class="p f" x="186" y="62" width="32" height="40" rx="2" /><text class="bit off" x="202" y="88">-</text>
+    <rect class="p f" x="228" y="62" width="32" height="40" rx="2" /><text class="bit" x="244" y="88">r</text>
+    <rect class="p f" x="260" y="62" width="32" height="40" rx="2" /><text class="bit" x="276" y="88">w</text>
+    <rect class="p f" x="292" y="62" width="32" height="40" rx="2" /><text class="bit off" x="308" y="88">-</text>
+
+    <rect class="p f" x="16" y="146" width="32" height="40" rx="2" /><text class="bit off" x="32" y="172">-</text>
+    <rect class="p f" x="48" y="146" width="32" height="40" rx="2" /><text class="bit off" x="64" y="172">-</text>
+    <rect class="p f" x="80" y="146" width="32" height="40" rx="2" /><text class="bit off" x="96" y="172">-</text>
+
+    <rect class="p f" x="16" y="230" width="32" height="40" rx="2" /><text class="bit" x="32" y="256">r</text>
+    <rect class="p f" x="48" y="230" width="32" height="40" rx="2" /><text class="bit" x="64" y="256">w</text>
+    <rect class="p f" x="80" y="230" width="32" height="40" rx="2" /><text class="bit off" x="96" y="256">-</text>
+    <rect class="p f" x="122" y="230" width="32" height="40" rx="2" /><text class="bit off" x="138" y="256">-</text>
+    <rect class="p f" x="154" y="230" width="32" height="40" rx="2" /><text class="bit off" x="170" y="256">-</text>
+    <rect class="p f" x="186" y="230" width="32" height="40" rx="2" /><text class="bit off" x="202" y="256">-</text>
+    <rect class="p f" x="228" y="230" width="32" height="40" rx="2" /><text class="bit off" x="244" y="256">-</text>
+    <rect class="p f" x="260" y="230" width="32" height="40" rx="2" /><text class="bit off" x="276" y="256">-</text>
+    <rect class="p f" x="292" y="230" width="32" height="40" rx="2" /><text class="bit off" x="308" y="256">-</text>
+  </g>
+
+  <g class="ink">
+    <rect class="i wash" x="122" y="146" width="96" height="40" rx="2" />
+    <rect class="i wash" x="228" y="146" width="96" height="40" rx="2" />
+    <text class="bit ink-bit" x="138" y="172">r</text>
+    <text class="bit ink-bit" x="170" y="172">w</text>
+    <text class="bit ink-bit" x="202" y="172">x</text>
+    <text class="bit ink-bit" x="244" y="172">r</text>
+    <text class="bit ink-bit" x="276" y="172">w</text>
+    <text class="bit ink-bit" x="308" y="172">x</text>
+    <text class="note" x="324" y="136" text-anchor="end">taken away</text>
+  </g>
+</svg>

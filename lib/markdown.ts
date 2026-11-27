@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { Marked, type Tokens } from "marked";
 import {
   bundledLanguages,
@@ -53,25 +55,47 @@ const marked = new Marked({
       return `<div class="code"><button type="button" class="copy">Copy</button>${pre}</div>\n`;
     },
     // An image on its own line becomes a figure; its "title" is the caption.
+    // An image whose address is "diagram:name" is the drawing in
+    // content/diagrams/name.svg, inlined so it can follow the theme.
     paragraph({ tokens }) {
       const [only] = tokens;
       if (tokens.length !== 1 || only.type !== "image") return false;
       const caption = only.title ? `<figcaption>${escape(only.title)}</figcaption>` : "";
+      if (only.href.startsWith("diagram:")) {
+        return `<figure class="diagram" data-ink>${diagram(only.href.slice(8), only.text)}${caption}</figure>\n`;
+      }
       return `<figure><img src="${escape(only.href)}" alt="${escape(only.text)}" loading="lazy">${caption}</figure>\n`;
+    },
+    // A quote that starts with "margin:" is a note in the margin beside the
+    // paragraph that follows it.
+    blockquote({ tokens, text }) {
+      const html = this.parser.parse(tokens);
+      if (!/^margin:/i.test(text.trim())) return `<blockquote>${html}</blockquote>\n`;
+      return `<aside class="margin-note">${html.replace(/<p>\s*margin:\s*/i, "<p>")}</aside>\n`;
     },
   },
 });
 
-export function renderMarkdown(markdown: string) {
-  return marked.parse(markdown) as Promise<string>;
+// The drawing is described once, by the image's alt text; the labels inside
+// it are part of the picture. A drawing can come in two shapes: name.svg, and
+// name.narrow.svg stacked for phones. CSS shows the one that fits.
+function diagram(name: string, label: string) {
+  if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`Diagram names are lowercase words: "${name}"`);
+  const file = (suffix: string) => path.join(process.cwd(), "content", "diagrams", `${name}${suffix}.svg`);
+  if (!fs.existsSync(file(""))) throw new Error(`content/diagrams/${name}.svg does not exist.`);
+  if (!label.trim()) throw new Error(`The diagram ${name} needs a description as its alt text.`);
+  const read = (suffix: string, shape: string) =>
+    fs
+      .readFileSync(file(suffix), "utf8")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/<svg\b/, `<svg class="${shape}" role="img" aria-label="${escape(label)}"`)
+      .trim();
+  const narrow = fs.existsSync(file(".narrow")) ? read(".narrow", "narrow") : "";
+  return `<div class="diagram-frame${narrow ? " two-shapes" : ""}">${read("", "wide")}${narrow}</div>`;
 }
 
-// The second-level headings, for a table of contents.
-export function outline(markdown: string) {
-  return marked
-    .lexer(markdown)
-    .filter((token): token is Tokens.Heading => token.type === "heading" && token.depth === 2)
-    .map((heading) => ({ id: anchor(heading.text), text: heading.text.replace(/[`*_]/g, "") }));
+export function renderMarkdown(markdown: string) {
+  return marked.parse(markdown) as Promise<string>;
 }
 
 export function readingMinutes(markdown: string) {

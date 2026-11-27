@@ -1,0 +1,60 @@
+<svg viewBox="0 0 340 470" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="hcn-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <text x="10" y="22">As written</text>
+    <text x="190" y="22">After a rewrite</text>
+
+    <rect class="p f" x="10" y="40" width="130" height="44" rx="3" />
+    <text x="22" y="59">event 1</text><text class="m" x="22" y="76">a41f</text>
+    <rect class="p f" x="10" y="104" width="130" height="44" rx="3" />
+    <text x="22" y="123">event 2</text><text class="m" x="22" y="140">5d10</text>
+    <rect class="p f" x="10" y="168" width="130" height="44" rx="3" />
+    <text x="22" y="187">event 3</text><text class="m" x="22" y="204">3e9a</text>
+    <rect class="p f" x="10" y="232" width="130" height="44" rx="3" />
+    <text x="22" y="251">event 4</text><text class="m" x="22" y="268">b07c</text>
+    <rect class="p f" x="10" y="296" width="130" height="44" rx="3" />
+    <text x="22" y="315">event 5</text><text class="m" x="22" y="332">d215</text>
+    <line class="p" x1="75" y1="84" x2="75" y2="102" marker-end="url(#hcn-p)" />
+    <line class="p" x1="75" y1="148" x2="75" y2="166" marker-end="url(#hcn-p)" />
+    <line class="p" x1="75" y1="212" x2="75" y2="230" marker-end="url(#hcn-p)" />
+    <line class="p" x1="75" y1="276" x2="75" y2="294" marker-end="url(#hcn-p)" />
+
+    <rect class="p f" x="190" y="40" width="130" height="44" rx="3" />
+    <text x="202" y="59">event 1</text><text class="m" x="202" y="76">a41f</text>
+    <rect class="p f" x="190" y="104" width="130" height="44" rx="3" />
+    <text x="202" y="123">event 2</text><text class="m" x="202" y="140">5d10</text>
+    <text x="202" y="187">event 3</text>
+    <text x="202" y="251">event 4</text>
+    <text x="202" y="315">event 5</text>
+    <line class="p" x1="255" y1="84" x2="255" y2="102" marker-end="url(#hcn-p)" />
+    <line class="p" x1="255" y1="148" x2="255" y2="166" marker-end="url(#hcn-p)" />
+    <line class="p" x1="255" y1="212" x2="255" y2="230" marker-end="url(#hcn-p)" />
+    <line class="p" x1="255" y1="276" x2="255" y2="294" marker-end="url(#hcn-p)" />
+  </g>
+
+  <g class="ink">
+    <line class="i" x1="75" y1="340" x2="75" y2="356" />
+    <circle class="i f" cx="75" cy="372" r="15" />
+    <path class="i" d="M68 372 l5 5 l9 -10" />
+    <text class="note" x="75" y="412" text-anchor="middle">signed by KMS</text>
+
+    <rect class="i wash" x="190" y="168" width="130" height="44" rx="3" />
+    <rect class="i dash" x="190" y="232" width="130" height="44" rx="3" />
+    <rect class="i dash" x="190" y="296" width="130" height="44" rx="3" />
+    <text class="m ink-m" x="202" y="204">7c0d</text>
+    <text class="m ink-m" x="202" y="268">e52a</text>
+    <text class="m ink-m" x="202" y="332">19b8</text>
+
+    <line class="i" x1="255" y1="340" x2="255" y2="356" />
+    <circle class="i f" cx="255" cy="372" r="15" />
+    <path class="i" d="M249 366 l12 12 M261 366 l-12 12" />
+    <text class="note" x="255" y="412" text-anchor="middle">no longer matches</text>
+    <text class="note" x="190" y="444">event 3 edited,</text>
+    <text class="note" x="190" y="464">the rest recomputed</text>
+  </g>
+</svg>

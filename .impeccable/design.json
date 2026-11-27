@@ -1,389 +1,352 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-16T18:04:44Z",
-  "title": "Design System: Portfolio",
+  "generatedAt": "2026-11-23T18:42:49+00:00",
+  "title": "Design System: Shravan Kumar",
   "extensions": {
     "colorMeta": {
-      "lime": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f5f7fa",
+        "tonalRamp": [
+          "#1f252e",
+          "#313d4f",
+          "#415472",
+          "#5372a2",
+          "#7b93b7",
+          "#a6b4c9",
+          "#ced5de",
+          "#f0f2f4"
+        ],
+        "source": "light-dark() light value of --paper (app/globals.css)",
+        "pairedWith": "night-paper"
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Paper",
+        "canonical": "#eaeef4",
+        "tonalRamp": [
+          "#1f252d",
+          "#323d4e",
+          "#425570",
+          "#5573a0",
+          "#7d93b5",
+          "#a7b4c8",
+          "#cfd5de",
+          "#f0f2f4"
+        ],
+        "source": "light-dark() light value of --paper-deep (app/globals.css)",
+        "pairedWith": "night-paper-deep"
+      },
+      "print": {
+        "role": "neutral",
+        "displayName": "Blue-Black Print",
+        "canonical": "#151b2b",
+        "tonalRamp": [
+          "#1f232e",
+          "#30394f",
+          "#404e72",
+          "#5168a3",
+          "#7a8bb8",
+          "#a6afca",
+          "#ced2df",
+          "#f0f1f4"
+        ],
+        "source": "light-dark() light value of --print (app/globals.css)",
+        "pairedWith": "night-print"
+      },
+      "print-soft": {
+        "role": "neutral",
+        "displayName": "Soft Print",
+        "canonical": "#4c5566",
+        "tonalRamp": [
+          "#232529",
+          "#393e46",
+          "#4f5664",
+          "#69758c",
+          "#8c95a6",
+          "#b0b5bf",
+          "#d3d5da",
+          "#f1f2f3"
+        ],
+        "source": "light-dark() light value of --print-soft (app/globals.css)",
+        "pairedWith": "night-print-soft"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d5dae3",
+        "tonalRamp": [
+          "#22252b",
+          "#373d49",
+          "#4b5568",
+          "#637492",
+          "#8794ab",
+          "#adb5c2",
+          "#d1d5db",
+          "#f1f2f3"
+        ],
+        "source": "light-dark() light value of --rule (app/globals.css)",
+        "pairedWith": "night-rule"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#7f8899",
+        "tonalRamp": [
+          "#242529",
+          "#3b3e45",
+          "#515762",
+          "#6d7688",
+          "#8f96a3",
+          "#b2b6be",
+          "#d3d5d9",
+          "#f2f2f3"
+        ],
+        "source": "light-dark() light value of --rule-strong (app/globals.css)",
+        "pairedWith": "night-rule-strong"
+      },
+      "ink": {
         "role": "primary",
-        "displayName": "Electric Lime",
-        "canonical": "#c6ff3d",
+        "displayName": "Fountain-Pen Ink",
+        "canonical": "#2342a8",
         "tonalRamp": [
-          "oklch(15% 0.095 125)",
-          "oklch(26% 0.147 125)",
-          "oklch(38% 0.210 125)",
-          "oklch(50% 0.210 125)",
-          "oklch(62% 0.210 125)",
-          "oklch(74% 0.210 125)",
-          "oklch(86% 0.168 125)",
-          "oklch(95% 0.105 125)"
-        ]
+          "#181e35",
+          "#23305d",
+          "#294089",
+          "#2c51c9",
+          "#5e7ad4",
+          "#95a5da",
+          "#c6cee6",
+          "#eef0f6"
+        ],
+        "source": "light-dark() light value of --ink (app/globals.css)",
+        "pairedWith": "night-ink"
       },
-      "lime-ink": {
-        "role": "neutral",
-        "displayName": "Lime Ink",
-        "canonical": "#10140a",
-        "tonalRamp": [
-          "oklch(15% 0.013 125)",
-          "oklch(26% 0.021 125)",
-          "oklch(38% 0.030 125)",
-          "oklch(50% 0.030 125)",
-          "oklch(62% 0.030 125)",
-          "oklch(74% 0.030 125)",
-          "oklch(86% 0.024 125)",
-          "oklch(95% 0.015 125)"
-        ]
-      },
-      "ground": {
-        "role": "neutral",
-        "displayName": "Ground",
-        "canonical": "#0a0b0a",
-        "tonalRamp": [
-          "oklch(15% 0.002 145)",
-          "oklch(26% 0.003 145)",
-          "oklch(38% 0.004 145)",
-          "oklch(50% 0.004 145)",
-          "oklch(62% 0.004 145)",
-          "oklch(74% 0.004 145)",
-          "oklch(86% 0.003 145)",
-          "oklch(95% 0.002 145)"
-        ]
-      },
-      "raised": {
-        "role": "neutral",
-        "displayName": "Raised",
-        "canonical": "#131512",
-        "tonalRamp": [
-          "oklch(15% 0.003 135)",
-          "oklch(26% 0.005 135)",
-          "oklch(38% 0.007 135)",
-          "oklch(50% 0.007 135)",
-          "oklch(62% 0.007 135)",
-          "oklch(74% 0.007 135)",
-          "oklch(86% 0.006 135)",
-          "oklch(95% 0.004 135)"
-        ]
-      },
-      "line": {
-        "role": "neutral",
-        "displayName": "Line",
-        "canonical": "#2b3029",
-        "tonalRamp": [
-          "oklch(15% 0.005 138)",
-          "oklch(26% 0.008 138)",
-          "oklch(38% 0.012 138)",
-          "oklch(50% 0.012 138)",
-          "oklch(62% 0.012 138)",
-          "oklch(74% 0.012 138)",
-          "oklch(86% 0.010 138)",
-          "oklch(95% 0.006 138)"
-        ]
-      },
-      "line-strong": {
-        "role": "neutral",
-        "displayName": "Line Strong",
-        "canonical": "#4a5246",
-        "tonalRamp": [
-          "oklch(15% 0.009 135)",
-          "oklch(26% 0.014 135)",
-          "oklch(38% 0.020 135)",
-          "oklch(50% 0.020 135)",
-          "oklch(62% 0.020 135)",
-          "oklch(74% 0.020 135)",
-          "oklch(86% 0.016 135)",
-          "oklch(95% 0.010 135)"
-        ]
-      },
-      "text": {
-        "role": "neutral",
-        "displayName": "Text",
-        "canonical": "#ecefe8",
-        "tonalRamp": [
-          "oklch(15% 0.005 125)",
-          "oklch(26% 0.007 125)",
-          "oklch(38% 0.010 125)",
-          "oklch(50% 0.010 125)",
-          "oklch(62% 0.010 125)",
-          "oklch(74% 0.010 125)",
-          "oklch(86% 0.008 125)",
-          "oklch(95% 0.005 125)"
-        ]
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Muted",
-        "canonical": "#a3ab9c",
-        "tonalRamp": [
-          "oklch(15% 0.009 130)",
-          "oklch(26% 0.014 130)",
-          "oklch(38% 0.020 130)",
-          "oklch(50% 0.020 130)",
-          "oklch(62% 0.020 130)",
-          "oklch(74% 0.020 130)",
-          "oklch(86% 0.016 130)",
-          "oklch(95% 0.010 130)"
-        ]
-      },
-      "code-string": {
-        "role": "tertiary",
-        "displayName": "Pale Lime",
-        "canonical": "#d9ee9c",
-        "tonalRamp": [
-          "oklch(15% 0.050 122)",
-          "oklch(26% 0.077 122)",
-          "oklch(38% 0.110 122)",
-          "oklch(50% 0.110 122)",
-          "oklch(62% 0.110 122)",
-          "oklch(74% 0.110 122)",
-          "oklch(86% 0.088 122)",
-          "oklch(95% 0.055 122)"
-        ]
-      },
-      "code-parameter": {
-        "role": "neutral",
-        "displayName": "Soft Text",
-        "canonical": "#c8cfc0",
-        "tonalRamp": [
-          "oklch(15% 0.008 128)",
-          "oklch(26% 0.013 128)",
-          "oklch(38% 0.018 128)",
-          "oklch(50% 0.018 128)",
-          "oklch(62% 0.018 128)",
-          "oklch(74% 0.018 128)",
-          "oklch(86% 0.014 128)",
-          "oklch(95% 0.009 128)"
-        ]
-      },
-      "code-comment": {
-        "role": "neutral",
-        "displayName": "Dim Sage",
-        "canonical": "#8b9385",
-        "tonalRamp": [
-          "oklch(15% 0.008 130)",
-          "oklch(26% 0.013 130)",
-          "oklch(38% 0.018 130)",
-          "oklch(50% 0.018 130)",
-          "oklch(62% 0.018 130)",
-          "oklch(74% 0.018 130)",
-          "oklch(86% 0.014 130)",
-          "oklch(95% 0.009 130)"
-        ]
-      },
-      "light-ground": {
-        "role": "neutral",
-        "displayName": "Light Ground",
-        "canonical": "#f8f6f2",
-        "tonalRamp": [
-          "oklch(15% 0.002 145)",
-          "oklch(26% 0.003 145)",
-          "oklch(38% 0.004 145)",
-          "oklch(50% 0.004 145)",
-          "oklch(62% 0.004 145)",
-          "oklch(74% 0.004 145)",
-          "oklch(86% 0.003 145)",
-          "oklch(95% 0.002 145)"
-        ]
-      },
-      "light-raised": {
-        "role": "neutral",
-        "displayName": "Light Raised",
-        "canonical": "#f0ede7",
-        "tonalRamp": [
-          "oklch(15% 0.003 135)",
-          "oklch(26% 0.005 135)",
-          "oklch(38% 0.007 135)",
-          "oklch(50% 0.007 135)",
-          "oklch(62% 0.007 135)",
-          "oklch(74% 0.007 135)",
-          "oklch(86% 0.006 135)",
-          "oklch(95% 0.004 135)"
-        ]
-      },
-      "light-line": {
-        "role": "neutral",
-        "displayName": "Light Line",
-        "canonical": "#e2dfd8",
-        "tonalRamp": [
-          "oklch(15% 0.005 138)",
-          "oklch(26% 0.008 138)",
-          "oklch(38% 0.012 138)",
-          "oklch(50% 0.012 138)",
-          "oklch(62% 0.012 138)",
-          "oklch(74% 0.012 138)",
-          "oklch(86% 0.010 138)",
-          "oklch(95% 0.006 138)"
-        ]
-      },
-      "light-line-strong": {
-        "role": "neutral",
-        "displayName": "Light Line Strong",
-        "canonical": "#807e77",
-        "tonalRamp": [
-          "oklch(15% 0.009 135)",
-          "oklch(26% 0.014 135)",
-          "oklch(38% 0.020 135)",
-          "oklch(50% 0.020 135)",
-          "oklch(62% 0.020 135)",
-          "oklch(74% 0.020 135)",
-          "oklch(86% 0.016 135)",
-          "oklch(95% 0.010 135)"
-        ]
-      },
-      "light-text": {
-        "role": "neutral",
-        "displayName": "Light Text",
-        "canonical": "#1a2422",
-        "tonalRamp": [
-          "oklch(15% 0.005 125)",
-          "oklch(26% 0.007 125)",
-          "oklch(38% 0.010 125)",
-          "oklch(50% 0.010 125)",
-          "oklch(62% 0.010 125)",
-          "oklch(74% 0.010 125)",
-          "oklch(86% 0.008 125)",
-          "oklch(95% 0.005 125)"
-        ]
-      },
-      "light-muted": {
-        "role": "neutral",
-        "displayName": "Light Muted",
-        "canonical": "#525a56",
-        "tonalRamp": [
-          "oklch(15% 0.009 130)",
-          "oklch(26% 0.014 130)",
-          "oklch(38% 0.020 130)",
-          "oklch(50% 0.020 130)",
-          "oklch(62% 0.020 130)",
-          "oklch(74% 0.020 130)",
-          "oklch(86% 0.016 130)",
-          "oklch(95% 0.010 130)"
-        ]
-      },
-      "light-accent": {
+      "ink-wash": {
         "role": "primary",
-        "displayName": "Light Accent",
-        "canonical": "#0b665b",
+        "displayName": "Ink Wash",
+        "canonical": "rgb(35 66 168 / 0.08)",
         "tonalRamp": [
-          "oklch(15% 0.095 125)",
-          "oklch(26% 0.147 125)",
-          "oklch(38% 0.210 125)",
-          "oklch(50% 0.210 125)",
-          "oklch(62% 0.210 125)",
-          "oklch(74% 0.210 125)",
-          "oklch(86% 0.168 125)",
-          "oklch(95% 0.105 125)"
-        ]
+          "#181e35",
+          "#23305d",
+          "#294089",
+          "#2c51c9",
+          "#5e7ad4",
+          "#95a5da",
+          "#c6cee6",
+          "#eef0f6"
+        ],
+        "source": "light-dark() light value of --ink-wash (app/globals.css)",
+        "pairedWith": "night-ink-wash"
       },
-      "light-code-string": {
-        "role": "tertiary",
-        "displayName": "Light Code String",
-        "canonical": "#0b5771",
+      "ink-select": {
+        "role": "primary",
+        "displayName": "Ink Selection",
+        "canonical": "rgb(35 66 168 / 0.18)",
         "tonalRamp": [
-          "oklch(15% 0.050 122)",
-          "oklch(26% 0.077 122)",
-          "oklch(38% 0.110 122)",
-          "oklch(50% 0.110 122)",
-          "oklch(62% 0.110 122)",
-          "oklch(74% 0.110 122)",
-          "oklch(86% 0.088 122)",
-          "oklch(95% 0.055 122)"
-        ]
+          "#181e35",
+          "#23305d",
+          "#294089",
+          "#2c51c9",
+          "#5e7ad4",
+          "#95a5da",
+          "#c6cee6",
+          "#eef0f6"
+        ],
+        "source": "light-dark() light value of --ink-select (app/globals.css)",
+        "pairedWith": "night-ink-select"
       },
-      "light-code-parameter": {
+      "night-paper": {
         "role": "neutral",
-        "displayName": "Light Code Parameter",
-        "canonical": "#374240",
+        "displayName": "Night Paper",
+        "canonical": "#0f131b",
         "tonalRamp": [
-          "oklch(15% 0.008 128)",
-          "oklch(26% 0.013 128)",
-          "oklch(38% 0.018 128)",
-          "oklch(50% 0.018 128)",
-          "oklch(62% 0.018 128)",
-          "oklch(74% 0.018 128)",
-          "oklch(86% 0.014 128)",
-          "oklch(95% 0.009 128)"
-        ]
+          "#20242d",
+          "#333b4c",
+          "#44526e",
+          "#586f9d",
+          "#7f90b3",
+          "#a9b3c7",
+          "#cfd4dd",
+          "#f1f2f4"
+        ],
+        "source": "light-dark() dark value of --paper",
+        "pairedWith": "paper"
       },
-      "light-code-comment": {
+      "night-paper-deep": {
         "role": "neutral",
-        "displayName": "Light Code Comment",
-        "canonical": "#5c625d",
+        "displayName": "Night Deep Paper",
+        "canonical": "#171c27",
         "tonalRamp": [
-          "oklch(15% 0.008 130)",
-          "oklch(26% 0.013 130)",
-          "oklch(38% 0.018 130)",
-          "oklch(50% 0.018 130)",
-          "oklch(62% 0.018 130)",
-          "oklch(74% 0.018 130)",
-          "oklch(86% 0.014 130)",
-          "oklch(95% 0.009 130)"
-        ]
+          "#21242c",
+          "#343b4b",
+          "#46526c",
+          "#5c6f99",
+          "#8290b0",
+          "#aab3c5",
+          "#d0d4dc",
+          "#f1f2f4"
+        ],
+        "source": "light-dark() dark value of --paper-deep",
+        "pairedWith": "paper-deep"
+      },
+      "night-print": {
+        "role": "neutral",
+        "displayName": "Night Print",
+        "canonical": "#e6e9ef",
+        "tonalRamp": [
+          "#21252b",
+          "#363c4a",
+          "#495469",
+          "#607295",
+          "#8592ad",
+          "#acb4c3",
+          "#d1d4dc",
+          "#f1f2f4"
+        ],
+        "source": "light-dark() dark value of --print",
+        "pairedWith": "print"
+      },
+      "night-print-soft": {
+        "role": "neutral",
+        "displayName": "Night Soft Print",
+        "canonical": "#a2abba",
+        "tonalRamp": [
+          "#23252a",
+          "#393e46",
+          "#4e5764",
+          "#69768c",
+          "#8c96a6",
+          "#b0b6bf",
+          "#d3d5da",
+          "#f1f2f3"
+        ],
+        "source": "light-dark() dark value of --print-soft",
+        "pairedWith": "print-soft"
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "#262d3a",
+        "tonalRamp": [
+          "#22252b",
+          "#363d49",
+          "#4a5568",
+          "#627393",
+          "#8693ac",
+          "#adb4c3",
+          "#d1d5db",
+          "#f1f2f3"
+        ],
+        "source": "light-dark() dark value of --rule",
+        "pairedWith": "rule"
+      },
+      "night-rule-strong": {
+        "role": "neutral",
+        "displayName": "Night Strong Rule",
+        "canonical": "#5d6779",
+        "tonalRamp": [
+          "#232529",
+          "#3a3e46",
+          "#505763",
+          "#6b768a",
+          "#8d96a5",
+          "#b1b6be",
+          "#d3d5d9",
+          "#f1f2f3"
+        ],
+        "source": "light-dark() dark value of --rule-strong",
+        "pairedWith": "rule-strong"
+      },
+      "night-ink": {
+        "role": "primary",
+        "displayName": "Night Ink",
+        "canonical": "#92abff",
+        "tonalRamp": [
+          "#101a3c",
+          "#13286c",
+          "#1032a2",
+          "#033af2",
+          "#3f68f3",
+          "#839bec",
+          "#bec9ee",
+          "#eceff8"
+        ],
+        "source": "light-dark() dark value of --ink",
+        "pairedWith": "ink"
+      },
+      "night-ink-wash": {
+        "role": "primary",
+        "displayName": "Night Ink Wash",
+        "canonical": "rgb(146 171 255 / 0.12)",
+        "tonalRamp": [
+          "#101a3c",
+          "#13286c",
+          "#1032a2",
+          "#033af2",
+          "#3f68f3",
+          "#839bec",
+          "#bec9ee",
+          "#eceff8"
+        ],
+        "source": "light-dark() dark value of --ink-wash",
+        "pairedWith": "ink-wash"
+      },
+      "night-ink-select": {
+        "role": "primary",
+        "displayName": "Night Ink Selection",
+        "canonical": "rgb(146 171 255 / 0.3)",
+        "tonalRamp": [
+          "#101a3c",
+          "#13286c",
+          "#1032a2",
+          "#033af2",
+          "#3f68f3",
+          "#839bec",
+          "#bec9ee",
+          "#eceff8"
+        ],
+        "source": "light-dark() dark value of --ink-select",
+        "pairedWith": "ink-select"
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The owner's name in the home hero. One per site."
+        "purpose": "The home headline only, max 17em."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "The h1 of every inner page; post titles capped at 20ch."
-      },
-      "headline-narrow": {
-        "displayName": "Headline, narrow",
-        "purpose": "Inner-page h1 at viewports of 22.5rem and below, so a long word stays on one line."
-      },
-      "closing-title": {
-        "displayName": "Closing Title",
-        "purpose": "The heading of the home page's closing call."
+        "purpose": "Inner page titles."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Section headings in pages and prose."
+        "purpose": "Section headings hung at the left edge; the big email action and next-story link share the serif scale."
       },
-      "next": {
-        "displayName": "Next",
-        "purpose": "The Next link that closes a project or post."
-      },
-      "row-title": {
-        "displayName": "Row Title",
-        "purpose": "Title of a project or post row."
-      },
-      "subtitle": {
-        "displayName": "Subtitle",
-        "purpose": "h3: résumé entries and prose subheads."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "The owner's name in the header."
-      },
-      "hero-pitch": {
-        "displayName": "Hero Pitch",
-        "purpose": "Muted role and pitch under the name, max 40rem."
+      "entry-title": {
+        "displayName": "Entry Title",
+        "purpose": "Timeline entry titles; clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem) on the Work page."
       },
       "lede": {
         "displayName": "Lede",
-        "purpose": "Muted paragraph under a page heading, max 40rem."
-      },
-      "prose": {
-        "displayName": "Prose",
-        "purpose": "Markdown bodies and the about text, max 42rem, with running text capped at 38rem."
+        "purpose": "Page ledes and the home intro (1.125rem), 38rem measure."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default text, row summaries, pair and rail values."
+        "purpose": "Reading text at a 38rem measure; strong is 600."
       },
-      "button": {
-        "displayName": "Button",
-        "purpose": "Button labels."
+      "small": {
+        "displayName": "Small",
+        "purpose": "Meta lines, facts, footer, buttons."
+      },
+      "margin-note": {
+        "displayName": "Margin Note",
+        "purpose": "The owner's hand: Piazzolla italic in ink for margin notes and figure captions."
       },
       "label": {
-        "displayName": "Label",
-        "purpose": "Nav, dates, terms, layer marks, rail, icon links, captions, footer, Copy button."
-      },
-      "code": {
-        "displayName": "Code",
-        "purpose": "Inline code and code blocks only."
+        "displayName": "Machine Marks",
+        "purpose": "Fragment Mono only for dates, hashes, permission bits, stacks, read time and code."
       }
     },
     "shadows": [],
@@ -391,222 +354,186 @@
       {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The only easing curve (--ease); every transition and animation uses it."
+        "purpose": "The one ease-out curve for every transition."
       },
       {
         "name": "state",
         "value": "0.2s",
-        "purpose": "Colour, border and opacity changes on hover, focus and current state."
+        "purpose": "Color, border and underline changes on hover."
       },
       {
-        "name": "arrow-slide",
-        "value": "0.25s, 0.25rem (0.375rem in a row)",
-        "purpose": "The arrow's slide in its direction of travel on hover and focus."
+        "name": "arrow-nudge",
+        "value": "translate 0.25s, 0.1875rem",
+        "purpose": "Action arrows nudge forward (back arrows backward) on hover."
       },
       {
         "name": "arrive",
         "value": "opacity 0 to 1, 0.3s",
-        "purpose": "Page fade on every navigation (app/template.tsx remounts .enter)."
+        "purpose": "Every page fades in."
       },
       {
-        "name": "settle",
-        "value": "opacity 0 and translate 0 0.875rem to rest, 0.7s, 0.07s stagger",
-        "purpose": "The home hero's four lines settling in order."
+        "name": "page-out",
+        "value": "opacity to 0, 0.15s",
+        "purpose": "View transition: the old page fades while the header stays put."
       },
       {
-        "name": "lit",
-        "value": "0.6s, 0.11s per layer, base 0.4s plus 0.08s per project row",
-        "purpose": "Built-layer dots grow from 0.4 scale and hollow to solid lime while labels rise from muted to text, in stack order; on arrival for the first list, at 50% visibility on scroll for the rest, once each."
+        "name": "theme-crossfade",
+        "value": "0.45s ease-in-out, blending off",
+        "purpose": "Theme change: the whole page crossfades; element transitions are paused. Kept with reduced motion."
       },
       {
-        "name": "nav-underline",
-        "value": "transform 0.45s, opacity 0.2s",
-        "purpose": "One 2px lime underline sliding to the current nav link; falls back to a per-link border without scripts."
-      },
-      {
-        "name": "press",
-        "value": "translate 0 1px",
-        "purpose": "Active state of buttons and the Copy button."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "transition-duration 0.01ms; hero uses arrive with no delay; dots do not scale",
-        "purpose": "Keeps fades, drops movement, stagger and scaling."
+        "name": "ink-draw-in",
+        "value": "clip-path inset(0 100% 0 0) to none, 1.2s, 0.15s delay",
+        "purpose": "A drawing's ink layer wipes in left to right once it is 12% into view. Static with reduced motion or without scripts."
       }
     ],
     "breakpoints": [
       {
-        "name": "rail",
-        "value": "60rem",
-        "purpose": "At and below: side rail stacks under the main column; above it on project pages."
-      },
-      {
-        "name": "marks",
-        "value": "52rem",
-        "purpose": "At and below: layer marks drop under a project row's summary."
-      },
-      {
-        "name": "stack",
+        "name": "narrow-diagram",
         "value": "40rem",
-        "purpose": "At and below: grids collapse to one column, header unsticks and wraps, text controls get a 2.75rem tap height."
+        "purpose": "Below this, diagrams with a narrow version swap to it."
       },
       {
-        "name": "narrow",
-        "value": "22.5rem",
-        "purpose": "At and below: inner-page h1 is a fixed 2rem."
+        "name": "notebook",
+        "value": "64rem",
+        "purpose": "From here, the five-column notebook grid with the margin hairline."
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "The lime action; one per group, always first. May lead with one 16px icon.",
-      "html": "<a class=\"ds-btn\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/></svg>name@example.com</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.875rem; padding: 0 1.25rem; border: 1px solid var(--lime); border-radius: 0.375rem; background: var(--lime); color: var(--lime-ink); font: 600 1rem/1 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { border-color: var(--text); background: var(--text); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
+      "name": "Ink Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Every link: ink with a 45% ink underline that goes full ink on hover.",
+      "html": "<p class=\"ds-body\">Read <a class=\"ds-link\" href=\"#\">how the relay signs requests</a> in the notes.</p>",
+      "css": ".ds-body{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--print,#151b2b)} .ds-link{color:var(--ink,#2342a8);text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:0.2em;text-decoration-color:color-mix(in srgb,var(--ink,#2342a8) 45%,transparent);transition:text-decoration-color .2s cubic-bezier(0.16,1,0.3,1)} .ds-link:hover{text-decoration-color:var(--ink,#2342a8)} .ds-link:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px;border-radius:0.125rem}"
     },
     {
-      "name": "Ghost Button",
+      "name": "Write to Me",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "The second action beside a primary; border and label turn lime on hover.",
-      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Get in touch</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.875rem; padding: 0 1.25rem; border: 1px solid var(--lime); border-radius: 0.375rem; background: var(--lime); color: var(--lime-ink); font: 600 1rem/1 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { border-color: var(--text); background: var(--text); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; } .ds-btn-ghost { border-color: var(--line-strong); background: transparent; color: var(--text); } .ds-btn-ghost:hover { border-color: var(--lime); background: transparent; color: var(--lime); }"
+      "refersTo": "write-big",
+      "description": "The one action: the email in ink, serif title scale, with an SVG arrow that nudges on hover.",
+      "html": "<a class=\"ds-write\" href=\"#\">hello@example.com <svg class=\"ds-arrow\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-write{display:inline-flex;align-items:baseline;gap:0.375rem;font-family:Piazzolla,Georgia,serif;font-size:clamp(1.375rem,1rem + 1.2vw,1.75rem);font-weight:500;color:var(--ink,#2342a8);text-decoration:underline 1px;text-underline-offset:0.2em;text-decoration-color:color-mix(in srgb,var(--ink,#2342a8) 45%,transparent)} .ds-write:hover{text-decoration-color:var(--ink,#2342a8)} .ds-arrow{flex:none;vertical-align:-0.15em;transition:translate .25s cubic-bezier(0.16,1,0.3,1)} .ds-write:hover .ds-arrow{translate:0.1875rem 0} .ds-write:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px;border-radius:0.125rem}"
+    },
+    {
+      "name": "Outlined Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The quiet copy button beside the address: strong-rule outline that turns ink on hover.",
+      "html": "<button class=\"ds-btn\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>Copy address</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:0.5rem;min-height:2.25rem;padding:0.25rem 0.875rem;border:1px solid var(--rule-strong,#7f8899);border-radius:0.25rem;background:transparent;color:var(--print-soft,#4c5566);font:400 0.9375rem/1.2 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer;transition:color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1)} .ds-btn:hover{border-color:var(--ink,#2342a8);color:var(--ink,#2342a8)} .ds-btn:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px}"
     },
     {
       "name": "Header Navigation",
       "kind": "nav",
       "refersTo": "nav-link",
-      "description": "Sticky header: name, page links with the 2px lime underline on the current one (it slides between links with scripts), small Contact button.",
-      "html": "<header class=\"ds-top\"><a class=\"ds-top-name\" href=\"#\">Owner Name</a><nav><a href=\"#\" aria-current=\"page\">Projects</a><a href=\"#\">About</a><a href=\"#\">Résumé</a></nav><a class=\"ds-btn-small\" href=\"#\">Contact</a></header>",
-      "css": ".ds-top { display: flex; align-items: center; gap: 1rem 2.25rem; padding: 0.875rem 1.5rem; border-bottom: 1px solid var(--line); background: var(--ground); } .ds-top-name { margin-right: auto; color: var(--text); font: 600 1.125rem/1.2 var(--font-display), system-ui, sans-serif; text-decoration: none; } .ds-top nav { display: flex; gap: 2.25rem; } .ds-top nav a { padding: 0.375rem 0; border-bottom: 2px solid transparent; color: var(--muted); font: 400 0.9375rem/1.6 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-top nav a:hover { color: var(--text); } .ds-top nav a[aria-current] { border-bottom-color: var(--lime); color: var(--text); } .ds-btn-small { display: inline-flex; align-items: center; min-height: 2.375rem; padding: 0 1rem; border: 1px solid var(--lime); border-radius: 0.375rem; background: var(--lime); color: var(--lime-ink); font: 600 0.9375rem/1 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: background-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-small:hover { border-color: var(--text); background: var(--text); } .ds-top a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
+      "description": "Name in serif at left; pages in print with hidden underlines; current page underlined 2px in ink; Write to me in ink.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-name\" href=\"#\">Shravan Kumar</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Notes</a><a href=\"#\">About</a><a class=\"ds-nav-write\" href=\"#\">Write to me</a></nav></header>",
+      "css": ".ds-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem 2rem;padding:1.75rem 0 1.25rem;border-bottom:1px solid var(--rule,#d5dae3);background:var(--paper,#f5f7fa)} .ds-name{color:var(--print,#151b2b);font-family:Piazzolla,Georgia,serif;font-size:1.3125rem;font-weight:500;text-decoration:none} .ds-nav{display:flex;flex-wrap:wrap;gap:0.25rem 1.5rem;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1.0625rem} .ds-nav a{padding-block:0.25rem;color:var(--print,#151b2b);text-decoration:underline 1px transparent;text-underline-offset:0.2em;transition:text-decoration-color .2s} .ds-nav a:hover,.ds-nav a[aria-current=page]{text-decoration-color:var(--ink,#2342a8)} .ds-nav a[aria-current=page]{text-decoration-thickness:2px} .ds-nav .ds-nav-write{color:var(--ink,#2342a8);text-decoration-color:color-mix(in srgb,var(--ink,#2342a8) 45%,transparent)} .ds-nav a:focus-visible{outline:2px solid var(--ink,#2342a8);outline-offset:3px}"
     },
     {
-      "name": "Project Row",
-      "kind": "custom",
-      "refersTo": "row",
-      "description": "The unit of content: year, display-face title, muted summary and layer marks; the rule and title turn lime and an arrow slides in on hover and focus.",
-      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-meta\">2025</span><span class=\"ds-row-main\"><strong>Project title<svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></strong><span>One sentence on what the project is and who it is for.</span></span><ul class=\"ds-marks\"><li class=\"ds-built\">Interface</li><li class=\"ds-built\">API</li><li class=\"ds-built\">Data</li><li>Infra</li></ul></a>",
-      "css": ".ds-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0.5rem 2rem; align-items: baseline; padding: 1.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--text); font: 400 1.0625rem/1.6 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row:hover, .ds-row:focus-visible { border-bottom-color: var(--lime); } .ds-row:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; } .ds-row-meta { color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; } .ds-row-main { display: grid; gap: 0.25rem; } .ds-row-main strong { display: inline-flex; align-items: center; gap: 0.625rem; font: 600 1.3125rem/1.25 var(--font-display), system-ui, sans-serif; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row-main > span { max-width: 34rem; color: var(--muted); } .ds-row .ds-arrow { flex: none; opacity: 0; translate: -0.375rem 0; transition: opacity 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), translate 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-row:hover strong, .ds-row:focus-visible strong { color: var(--lime); } .ds-row:hover .ds-arrow, .ds-row:focus-visible .ds-arrow { opacity: 1; translate: 0; } .ds-marks { display: flex; gap: 1.125rem; margin: 0; padding: 0; list-style: none; color: var(--muted); font: 400 0.9375rem/1.6 var(--font-sans), system-ui, sans-serif; } .ds-marks li { display: inline-flex; align-items: center; gap: 0.4375rem; } .ds-marks li::before { content: ''; width: 0.5rem; height: 0.5rem; border: 1.5px solid var(--line-strong); border-radius: 50%; box-sizing: border-box; } .ds-marks .ds-built { color: var(--text); animation: ds-lit-label 0.6s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) calc(0.4s + var(--i, 0) * 0.11s) backwards; } .ds-marks .ds-built::before { border-color: var(--lime); background: var(--lime); animation: ds-lit-dot 0.6s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) calc(0.4s + var(--i, 0) * 0.11s) backwards; } .ds-marks li:nth-child(2) { --i: 1; } .ds-marks li:nth-child(3) { --i: 2; } .ds-marks li:nth-child(4) { --i: 3; } @keyframes ds-lit-label { from { color: var(--muted); } } @keyframes ds-lit-dot { from { border-color: var(--line-strong); background: transparent; scale: 0.4; } } @media (prefers-reduced-motion: reduce) { .ds-marks .ds-built::before { animation: none; } }"
+      "name": "Theme Switch",
+      "kind": "chip",
+      "refersTo": "theme-switch-option",
+      "description": "Light, dark or system in a ruled tray; the active option is ink on ink wash.",
+      "html": "<fieldset class=\"ds-switch\"><legend class=\"ds-vh\">Theme</legend><label class=\"ds-opt\" data-on><input type=\"radio\" name=\"t\" checked aria-label=\"System\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg></label><label class=\"ds-opt\"><input type=\"radio\" name=\"t\" aria-label=\"Light\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2\"/></svg></label><label class=\"ds-opt\"><input type=\"radio\" name=\"t\" aria-label=\"Dark\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></label></fieldset>",
+      "css": ".ds-switch{display:inline-flex;gap:0.125rem;margin:0;padding:0.125rem;border:1px solid var(--rule,#d5dae3);border-radius:0.375rem} .ds-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .ds-opt{position:relative;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid transparent;border-radius:0.25rem;color:var(--print-soft,#4c5566);transition:color .2s,border-color .2s} .ds-opt:hover{color:var(--print,#151b2b)} .ds-opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer} .ds-opt:has(input:focus-visible){outline:2px solid var(--ink,#2342a8);outline-offset:1px} .ds-opt:has(input:checked){border-color:var(--ink,#2342a8);background:var(--ink-wash,rgb(35 66 168 / 0.08));color:var(--ink,#2342a8)}"
     },
     {
-      "name": "Layer List",
-      "kind": "custom",
-      "refersTo": "row",
-      "description": "Project page: one stack layer per ruled line, lit dot and bold name when built, hollow ring and muted line when not.",
-      "html": "<ul class=\"ds-layers\"><li class=\"ds-built\"><strong>Interface</strong><span>What was built in this layer, in one sentence.</span></li><li class=\"ds-built\"><strong>API</strong><span>What was built in this layer, in one sentence.</span></li><li><strong>Infra</strong><span>Not my part of this project.</span></li></ul>",
-      "css": ".ds-layers { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); font: 400 1.0625rem/1.6 var(--font-sans), system-ui, sans-serif; } .ds-layers li { display: grid; grid-template-columns: 0.625rem 7rem minmax(0, 1fr); gap: 0.25rem 1rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--muted); } .ds-layers li::before { content: ''; width: 0.625rem; height: 0.625rem; border: 1.5px solid var(--line-strong); border-radius: 50%; box-sizing: border-box; } .ds-layers strong { font-weight: 400; } .ds-layers .ds-built { color: var(--text); } .ds-layers .ds-built::before { border-color: var(--lime); background: var(--lime); } .ds-layers .ds-built strong { font-weight: 600; }"
+      "name": "Timeline Entry",
+      "kind": "card",
+      "refersTo": "entry-date",
+      "description": "A ruled row: mono date, serif title and text with ruled-stroke points, an ink margin note.",
+      "html": "<article class=\"ds-entry\"><p class=\"ds-date\">2025 – now</p><div class=\"ds-main\"><h3 class=\"ds-title\"><a href=\"#\">AI agent governance platform</a></h3><p>Signed every request an agent makes, so a log can prove who asked for what.</p><ul class=\"ds-points\"><li>Hash-chained audit log</li><li>Keys held in KMS</li></ul><p class=\"ds-stack\">Go · Postgres · AWS KMS</p></div><aside class=\"ds-note\"><p>The part that broke was the clock, not the crypto.</p></aside></article>",
+      "css": ".ds-entry{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 14.5rem;column-gap:2.5rem;padding-block:1.5rem 1.625rem;border-block:1px solid var(--rule,#d5dae3);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--print,#151b2b);background:var(--paper,#f5f7fa)} .ds-entry p,.ds-entry ul,.ds-entry h3{margin:0} .ds-date{padding-top:0.4rem;color:var(--print-soft,#4c5566);font-family:'Fragment Mono',ui-monospace,monospace;font-size:0.8125rem;line-height:1.4;font-variant-numeric:tabular-nums} .ds-main>*+*{margin-top:0.5rem} .ds-title{font-family:Piazzolla,Georgia,serif;font-weight:500;font-size:1.375rem;line-height:1.25} .ds-title a{color:var(--print,#151b2b);text-decoration:underline 1px var(--rule-strong,#7f8899);text-underline-offset:0.2em} .ds-title a:hover{text-decoration-color:var(--ink,#2342a8)} .ds-points{padding:0;list-style:none} .ds-points li{position:relative;padding-left:1.375rem} .ds-points li::before{content:'';position:absolute;top:0.8em;left:0.125rem;width:0.625rem;height:1px;background:var(--rule-strong,#7f8899)} .ds-stack{color:var(--print-soft,#4c5566);font-family:'Fragment Mono',ui-monospace,monospace;font-size:0.8125rem} .ds-note{padding-top:0.25rem} .ds-note p{font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:1.0625rem;line-height:1.4;color:var(--ink,#2342a8)}"
     },
     {
-      "name": "Layered Pairs",
+      "name": "Margin Note",
       "kind": "custom",
-      "refersTo": "layered-pair",
-      "description": "Tool lists on home, about and résumé: ruled pairs whose term is a layer name led by a lit dot.",
-      "html": "<dl class=\"ds-pairs\"><div><dt>Interface</dt><dd>React, Next.js, TypeScript</dd></div><div><dt>API</dt><dd>Python, Go</dd></div><div><dt>Data</dt><dd>PostgreSQL, Redis</dd></div></dl>",
-      "css": ".ds-pairs { max-width: 46rem; margin: 0; border-top: 1px solid var(--line); color: var(--text); font: 400 1.0625rem/1.6 var(--font-sans), system-ui, sans-serif; } .ds-pairs div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: baseline; padding: 0.9375rem 0; border-bottom: 1px solid var(--line); } .ds-pairs dt { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 0.9375rem; } .ds-pairs dt::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--lime); } .ds-pairs dd { margin: 0; }"
+      "refersTo": "margin-note",
+      "description": "The owner's hand: Piazzolla italic in ink; inline with a 1px ink rule on narrow screens.",
+      "html": "<aside class=\"ds-margin\"><p>Currently: building a signing relay, and losing at chess.</p></aside>",
+      "css": ".ds-margin{max-width:14.5rem;padding-left:1rem;border-left:1px solid var(--ink,#2342a8)} .ds-margin p{margin:0;font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:1.0625rem;line-height:1.4;color:var(--ink,#2342a8)}"
     },
     {
-      "name": "Side Rail",
+      "name": "Line Diagram",
       "kind": "custom",
-      "refersTo": "icon-link",
-      "description": "The facts rail beside long reading: muted terms over text-colour values, a location line, and icon links that turn lime on hover.",
-      "html": "<aside class=\"ds-side\"><dl><div><dt>Year</dt><dd>2025</dd></div><div><dt>Role</dt><dd>Solo developer</dd></div></dl><p class=\"ds-side-fact\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>City, Country</p><ul class=\"ds-links\"><li><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/></svg>Email</a></li><li><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4\"/><path d=\"M9 18c-4.51 2-5-2-7-2\"/></svg>GitHub</a></li><li><a href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z\"/><rect width=\"4\" height=\"12\" x=\"2\" y=\"9\"/><circle cx=\"4\" cy=\"4\" r=\"2\"/></svg>LinkedIn</a></li></ul></aside>",
-      "css": ".ds-side { display: grid; gap: 1.5rem; justify-items: start; color: var(--muted); font: 400 0.9375rem/1.6 var(--font-sans), system-ui, sans-serif; } .ds-side dl { display: grid; gap: 1.125rem; margin: 0; } .ds-side dd { margin: 0; color: var(--text); font-size: 1.0625rem; } .ds-side-fact { display: flex; align-items: center; gap: 0.625rem; margin: 0; } .ds-links { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; list-style: none; } .ds-links a { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 1.75rem; color: var(--text); text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-links svg, .ds-side-fact svg { flex: none; color: var(--muted); transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-links a:hover, .ds-links a:hover svg { color: var(--lime); } .ds-links a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
-    },
-    {
-      "name": "More Link",
-      "kind": "custom",
-      "refersTo": "text-link",
-      "description": "Muted text link with an arrow that slides 0.25rem on hover; Back is the same with the arrow rotated.",
-      "html": "<a class=\"ds-more\" href=\"#\">All projects <svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
-      "css": ".ds-more { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); font: 400 0.9375rem/1.6 var(--font-sans), system-ui, sans-serif; text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-more .ds-arrow { flex: none; transition: translate 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-more:hover { color: var(--lime); } .ds-more:hover .ds-arrow { translate: 0.25rem 0; } .ds-more:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
-    },
-    {
-      "name": "Next Link",
-      "kind": "custom",
-      "refersTo": "next-link",
-      "description": "Closes a project or post: muted 'Next:' and the next title between two hairlines; text and bottom rule turn lime, arrow slides.",
-      "html": "<a class=\"ds-next\" href=\"#\"><span>Next:</span><span>Another <span class=\"ds-next-end\">project<svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span></span></a>",
-      "css": ".ds-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; max-width: 46rem; padding: 1.5rem 0; border-block: 1px solid var(--line); color: var(--text); font: 600 1.75rem/1.2 var(--font-display), system-ui, sans-serif; text-decoration: none; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-next > span:first-child { color: var(--muted); font-weight: 400; } .ds-next-end { display: inline-flex; align-items: center; gap: 0.75rem; white-space: nowrap; } .ds-next .ds-arrow { flex: none; transition: translate 0.25s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-next:hover, .ds-next:focus-visible { border-bottom-color: var(--lime); color: var(--lime); } .ds-next:hover .ds-arrow, .ds-next:focus-visible .ds-arrow { translate: 0.25rem 0; } .ds-next:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
-    },
-    {
-      "name": "Code Block",
-      "kind": "custom",
-      "refersTo": "code-block",
-      "description": "Highlighted code on the raised surface with the Copy button in its own strip above the first line; syntax colours stay in the palette.",
-      "html": "<div class=\"ds-code\"><button type=\"button\" class=\"ds-copy\">Copy</button><pre><code><span class=\"ds-c\">// keep refresh atomic</span>\n<span class=\"ds-k\">const</span> token <span class=\"ds-p\">=</span> <span class=\"ds-k\">await</span> rotate<span class=\"ds-p\">(</span><span class=\"ds-a\">session</span><span class=\"ds-p\">,</span> <span class=\"ds-s\">\"refresh\"</span><span class=\"ds-p\">);</span></code></pre></div>",
-      "css": ".ds-code { position: relative; } .ds-code pre { margin: 0; padding: 3rem 1.25rem 1.125rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--raised); color: var(--text); font: 400 0.9140625rem/1.65 var(--font-mono), ui-monospace, monospace; } .ds-code code { font: inherit; } .ds-k { color: var(--lime); } .ds-s { color: #d9ee9c; } .ds-a { color: #c8cfc0; } .ds-p { color: var(--muted); } .ds-c { color: #8b9385; } .ds-copy { position: absolute; top: 0.5rem; right: 0.5rem; min-height: 2rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--raised); color: var(--muted); font: 400 0.9375rem/1 var(--font-sans), system-ui, sans-serif; cursor: pointer; transition: color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.2s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-copy:hover { border-color: var(--lime); color: var(--lime); } .ds-copy:active { translate: 0 1px; } .ds-copy:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }"
+      "refersTo": "margin-note",
+      "description": "A drawing in two hands: print strokes and labels, ink strokes and a handwritten ink note, paper fills.",
+      "html": "<figure class=\"ds-fig\"><svg viewBox=\"0 0 360 90\" width=\"360\" height=\"90\"><g><rect class=\"p f\" x=\"10\" y=\"30\" width=\"70\" height=\"40\" rx=\"2\"/><text x=\"45\" y=\"55\" text-anchor=\"middle\">block</text><path class=\"p\" d=\"M80 50 H120\"/><rect class=\"p f\" x=\"120\" y=\"30\" width=\"70\" height=\"40\" rx=\"2\"/><text class=\"m\" x=\"155\" y=\"55\" text-anchor=\"middle\">a1f3</text></g><g><path class=\"i\" d=\"M190 50 H240\"/><circle class=\"i f\" cx=\"262\" cy=\"50\" r=\"16\"/><path class=\"i\" d=\"M255 50 l5 5 l9 -10\"/><text class=\"note\" x=\"290\" y=\"30\">signed</text></g></svg><figcaption>Each block carries the hash of the one before it.</figcaption></figure>",
+      "css": ".ds-fig{margin:0} .ds-fig svg{overflow:visible} .ds-fig text{fill:var(--print,#151b2b);font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:15px} .ds-fig text.m{fill:var(--print-soft,#4c5566);font-family:'Fragment Mono',ui-monospace,monospace;font-size:12.5px} .ds-fig text.note{fill:var(--ink,#2342a8);font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:17px} .ds-fig .p,.ds-fig .i{fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round} .ds-fig .p{stroke:var(--print,#151b2b)} .ds-fig .i{stroke:var(--ink,#2342a8);stroke-width:1.5} .ds-fig .f{fill:var(--paper,#f5f7fa)} .ds-fig figcaption{margin-top:0.875rem;color:var(--ink,#2342a8);font-family:Piazzolla,Georgia,serif;font-style:italic;font-size:1.0625rem;line-height:1.4}"
     }
   ],
   "narrative": {
-    "northStar": "The Lit Stack",
-    "overview": "A conventional professional engineering portfolio, played straight. The page is a green-black ground with off-white type and hairline rules; a single electric lime marks what can be acted on and what was built. Nothing else is coloured. The one owned idea is the layer mark: every project states which of four stack layers (Interface, API, Data, Infra) the owner built, as a filled lime dot, against a hollow ring for a layer that was not theirs. The same lit dot leads the tool lists on the home, about and résumé pages, and the link preview cards.\n\nDensity is calm and list-like. Work and writing are ruled rows in a single 68rem column, not cards. Reading pages (a project, about, the résumé) put a 46rem main column beside a quiet rail of facts and icon links. The system is flat: no shadows, no gradients, one raised surface reserved for code and for the bed behind an image. Icons are 16px line drawings in the muted colour, always beside a text label.\n\nMotion is small and tells the same story as the marks. Pages fade in, the home hero settles line by line, and the layer dots light one after another in stack order, once on arrival for the first list and once as each later list scrolls into view. The current-page underline in the header slides between sections. Everything else is a colour change or a quarter-rem slide of an arrow. With reduced motion the fades stay and all movement and scaling go.",
+    "northStar": "The Annotated Notebook",
+    "overview": "Creative North Star: \"The Annotated Notebook\"\n\nEvery page is a sheet from a product engineer's working notebook, set in clean modern type rather than faked handwriting. Two hands share the sheet. Print, blue-black on cool paper, carries what is stated: headings, entries, reading text. Ink, one deep fountain-pen blue, carries what is written by hand: margin notes, links, the one action, and the strokes of every drawing. The reader's eye learns the split within a screen: blue means the owner leaning in.\n\nThe page is a grid with a margin. Dates and headings hang to the left of the text, the text runs in one main column at a reading measure, and a single hairline separates a margin column where notes sit beside the thing they comment on. Ruled entry lines cross the whole sheet, margin included, like printed notebook rules. Depth is absent; this is paper. Drawings are line diagrams in the same two hands, and the ink layer arrives last: it draws in once as each drawing scrolls into view. Everything else is still.\n\nNight is the same notebook, not a terminal costume: blue-black paper, paper-white print, a lighter ink. The world rejects cream paper, the hero-plus-cards portfolio, and dark terminal styling.",
     "keyCharacteristics": [
-      "Green-black ground, off-white text, gray-green hairlines.",
-      "One accent, electric lime, spent on actions, current location, hover and focus, built-layer dots, prose links and code keywords.",
-      "Ruled rows with a fixed meta column instead of cards; a side rail of facts beside long reading.",
-      "Filled dot for built, hollow ring for not built, always paired with a text label; the dots light in stack order.",
-      "Funnel Display for headings at weight 600, Funnel Sans for everything read, Martian Mono only inside code.",
-      "16px line icons at 1.75 stroke, muted, never without a label.",
-      "Flat surfaces; state is shown by colour and a short slide of the arrow."
+      "Two hands: print for what is stated, ink for what is written by hand.",
+      "A notebook grid from 64rem: date, gutter, main text, gutter, margin, with a hairline at the margin.",
+      "Hanging headings and dates; body text in one main column at 38rem.",
+      "Margin notes in Piazzolla italic ink; inline with a 1px ink rule on narrow screens.",
+      "Flat paper: hairline rules only, no shadows.",
+      "Line drawings whose ink strokes draw in once on scroll; static with reduced motion or no scripts."
     ],
     "rules": [
       {
-        "name": "The One Colour Rule",
-        "body": "Lime is the only hue. It is spent on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword, and on nothing decorative. Code highlighting adds tints of the text colour and of lime, never a second hue.",
+        "name": "The Two Hands Rule",
+        "body": "Ink is for what the owner writes by hand: notes, links, actions and drawing strokes. Never set stated content (headings, body, entry titles) in ink, and never introduce a second accent; syntax highlighting stays inside ink and shades of print.",
         "section": "colors"
       },
       {
-        "name": "The Print Inversion Rule",
-        "body": "In print the same tokens are remapped to black on white (text #111, muted #444, rules #ccc, strong rules #999) and the lime becomes ink black; the header, footer, skip link, Copy buttons and the résumé's download button are hidden.",
+        "name": "The Cool Paper Rule",
+        "body": "Paper is cool (#f5f7fa), never cream or warm.",
         "section": "colors"
       },
       {
-        "name": "The Mono Is Code Rule",
-        "body": "Martian Mono appears inside `code` and `pre` and nowhere else. Dates, years, labels and metadata are Funnel Sans.",
+        "name": "The Machine Marks Rule",
+        "body": "Mono is for what a machine would write: dates, hashes, permission bits, stacks, read time and code. Never for headings, labels of UI or decoration.",
         "section": "typography"
       },
       {
-        "name": "The Balanced Heading Rule",
-        "body": "Headings wrap balanced and may break inside a long word; paragraphs, list items and definitions wrap pretty. Negative tracking is used only at headline size and above (-0.01em), easing to -0.005em at title size and 0 at h3.",
+        "name": "The Hand Is Italic Rule",
+        "body": "Anything in the owner's handwriting voice (margin notes, captions, notes inside drawings) is Piazzolla italic in ink. Italic serif is not used for stated content.",
         "section": "typography"
       },
       {
-        "name": "The Tap Height Rule",
-        "body": "At 40rem and below every text control is at least 2.75rem tall: nav links, the header name, the small button, More and Back links, icon links and the Copy button. Stacked icon links tighten their gap to 0.125rem so the taller targets do not spread the list. Full buttons are already 2.875rem at every size.",
+        "name": "The Hanging Rule",
+        "body": "Headings and dates hang left of the text; body never starts at the date column on a wide screen.",
         "section": "layout"
       },
       {
-        "name": "The Hairline Rule",
-        "body": "Structure is a 1px line in the line colour. A surface never lifts; a rule turns lime when its row or Next link is hovered or focused, and that is the whole depth vocabulary.",
+        "name": "The One Hairline Rule",
+        "body": "One vertical hairline marks the margin. Ruled entry lines run across the whole sheet, margin included.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Nothing casts a shadow. If something needs separating, rule it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Ink Arrives Last Rule",
+        "body": "Only the ink layer of a drawing animates, once, on scroll into view. Print strokes, text and layout never animate in.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep lime as the only hue, and spend it only on an action, the current location, a hover or focus state, a built layer, a prose link or a code keyword.",
-      "Do list work and writing as ruled rows: a 7.5rem meta column, a display-face title, a muted summary, 1px rules in the line colour.",
-      "Do show a layer's status with the filled dot or hollow ring and a text label together, with the hidden \"Built:\" / \"Not built:\" prefix.",
-      "Do light layer dots in stack order, once per list, on arrival for the first list and on scroll for the rest.",
-      "Do put facts and links about a page in the side rail, and on a project page move them above the write-up at 60rem and below.",
-      "Do build hierarchy from size and the text/muted pair; headings are Funnel Display at 600, everything else Funnel Sans.",
-      "Do draw every icon from the one set at 16px and 1.75 stroke, muted, to the left of a text label.",
-      "Do keep highlighted code inside the palette: lime keywords, text-colour tints for the rest.",
-      "Do keep motion to fades, colour changes (0.2s) and translations of at most 0.875rem on the one ease-out curve, and under reduced motion keep the fades and drop the movement.",
-      "Do collapse every two-column grid to one column at 40rem and below and keep every text control at least 2.75rem tall there.",
-      "Do keep the global focus outline: 2px lime, 3px offset.",
-      "Do end a project or post with the Next link whenever there is another to go to."
+      "Do put everything written by hand (notes, captions, links, actions, drawing strokes) in ink, and everything stated in print.",
+      "Do hang headings and dates left of the 38rem main column, and put asides in the 14.5rem margin beside what they comment on.",
+      "Do draw diagrams as line drawings in the two hands, with a narrow version for screens under 40rem when the shape doesn't fit.",
+      "Do separate with 1px rules; let entry rules cross the margin.",
+      "Do keep motion to fades and the one ink draw-in, and keep everything static with reduced motion or without scripts.",
+      "Do restate every color-carried state in system colors under forced colors."
     ],
     "donts": [
-      "Don't introduce a second accent colour, a gradient, or a tinted panel.",
-      "Don't put projects or posts in a card grid.",
-      "Don't add shadows, blur or translucent layers; depth is a hairline.",
-      "Don't use Martian Mono outside `code` and `pre`.",
-      "Don't use the raised surface for anything but code and the bed behind an image.",
-      "Don't use an icon without a label, mix in a second icon set, or fill an icon.",
-      "Don't animate anything on scroll except the layer dots, or replay an arrival that has already played.",
-      "Don't set text smaller than 0.9375rem outside code.",
-      "Don't rely on the dot's colour alone to say whether a layer was built."
+      "Don't add a second accent color, or use ink for headings or body text.",
+      "Don't use cream or warm paper, or turn night into a terminal theme.",
+      "Don't use Fragment Mono for anything a machine wouldn't write.",
+      "Don't add shadows, cards or lifted surfaces.",
+      "Don't use bullet glyphs; list marks are short ruled strokes.",
+      "Don't animate print, text or layout into view."
     ]
   }
 }

@@ -1,18 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Funnel_Display, Funnel_Sans, Martian_Mono } from "next/font/google";
+import { Fragment_Mono, Piazzolla, Schibsted_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import { Nav } from "@/components/Nav";
-import { LitStack } from "@/components/LitStack";
+import { InkIn } from "@/components/InkIn";
 import { JsonLd } from "@/components/JsonLd";
-import { ContactLinks } from "@/components/ContactLinks";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
+import { GithubIcon, ICON, LinkedinIcon, Mail, Rss } from "@/components/icons";
 import "./globals.css";
 
-const display = Funnel_Display({ subsets: ["latin"], variable: "--font-display" });
-const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-sans" });
-// Only code uses this face, so pages without code never download it.
-const mono = Martian_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
+// Headlines and everything written in the margin.
+const serif = Piazzolla({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-serif",
+});
+// Reading text.
+const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
+// Dates, stacks and code.
+const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,25 +27,26 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "./", types: { "application/rss+xml": "/feed.xml" } },
   title: { default: `${site.name}, ${site.role.toLowerCase()}`, template: `%s | ${site.name}` },
-  description: `${site.name} is a ${site.role.toLowerCase()}. ${site.pitch}`,
+  description: `${site.name} is a ${site.role.toLowerCase()} in ${site.place}. ${site.headline}`,
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0b0a" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f131b" },
   ],
   colorScheme: "light dark",
 };
 
-// Runs before the first paint, so neither the theme nor the phone header jumps.
+// Runs before the first paint, so the theme never flashes.
 const BEFORE_PAINT = `(function(){var r=document.documentElement;r.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const year = new Date().getFullYear();
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
       // The script below marks <html> before React loads.
       suppressHydrationWarning
     >
@@ -59,24 +67,49 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
 
         <footer className="foot">
-          <span>
-            {site.name}, {site.role.toLowerCase()}
-          </span>
-          <div className="foot-end">
-            <ContactLinks />
-            <ThemeSwitch />
-          </div>
+          <p className="foot-sign">
+            {site.name} · {site.place.split(",")[0]} · {year}
+          </p>
+          <ul className="foot-links">
+            <li>
+              <a href={`mailto:${site.email}`}>
+                <Mail {...ICON} />
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.github}>
+                <GithubIcon />
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={site.linkedin}>
+                <LinkedinIcon />
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href="/feed.xml">
+                <Rss {...ICON} />
+                Notes feed
+              </a>
+            </li>
+          </ul>
+          <ThemeSwitch />
         </footer>
-        <LitStack />
+        <InkIn />
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "Person",
             name: site.name,
+            alternateName: site.fullName,
             jobTitle: site.role,
-            description: site.pitch,
+            description: site.headline,
             url: site.url,
             email: `mailto:${site.email}`,
+            address: { "@type": "PostalAddress", addressLocality: "Udupi", addressCountry: "IN" },
             sameAs: [site.github, site.linkedin],
           }}
         />

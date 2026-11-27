@@ -8,42 +8,44 @@ web
 
 ## Stack
 
-Next.js App Router (chosen by the owner). Every page is statically generated; projects and blog posts are Markdown files in `content/projects/` and `content/posts/`. Deploy target undecided.
+Next.js App Router (chosen by the owner). Every page is statically generated. Work entries are Markdown files in `content/work/`, notes are Markdown files in `content/notes/`, drawings are SVG files in `content/diagrams/`, and everything else a visitor reads is in `content/site.ts`.
 
 ## Users
 
-Hiring managers, recruiters, and engineering leads evaluating the owner for a full-stack / product engineering role. They are comparing several candidates, usually in a short visit, and need to judge whether this person can build product features end to end.
+Startup founders first, then freelance clients, then fellow engineers. Founders and clients are deciding whether this person can take a product from idea to production; engineers are reading to see how the owner thinks. Most arrive from a link and stay a few minutes.
 
 ## Product Purpose
 
-A personal engineering portfolio. It shows the owner's projects and shipped work so that a visitor evaluating them for a role decides to reach out. Success is an interview request.
+A personal site for a product engineer. It shows real work and how the owner thinks, so that a founder or client writes an email. Success is an email to shravank120@gmail.com.
 
 ## Positioning
 
-Range across the stack: an engineer who moves fluently between frontend, backend, and the layers in between, rather than a single-layer specialist. The work shown must demonstrate that range; it cannot only be asserted.
+A product engineer who takes systems apart to see why they work, then builds them again: curious, first principles, and comfortable from the screen down to Linux hosts, TLS and signing keys. The owner is employed (software engineer at Interas Labs since Jan 2025) and open to the right full-time role, remote or relocating, and takes on freelance projects: first versions of products, backends and APIs, and getting to production safely.
 
 ## Operating Context
 
-Visitors typically arrive from a résumé, application, or profile link while screening candidates. The site is evaluated alongside the owner's other material (résumé, code hosting profile) once those exist.
+Visitors arrive from a profile, a message or a shared link. Founders skim the home page and one story; engineers read stories and notes in full.
 
 ## Capabilities and Constraints
 
-- Pages: home, projects index and one page per project, blog index and posts, about, résumé, contact.
-- Profile, experience and education are filled from the owner's résumé (`public/resume.pdf`). One project, Vaultly, is shown; it is filled from the owner's account of it and its repository. The blog holds one sample post marked as a draft, so nothing is published until the owner writes a first post.
-- Display name is "C S Shravan Kumar" and title "Full-stack developer", taken from the résumé; the owner has not confirmed the wording.
-- Projects: Vaultly only (private repository, in development; its page states what works today and what is only designed). At the owner's request, Arthead, Kantrix, Exercise Tracker, the Tourist Places Recommendation System and the Dynamic Form Generator are not shown as projects. Arthead still appears in the work history and about text, because it is the owner's internship work. With one project, the home page heads the section "Featured project" and the projects page shows no filter; both return to their plural forms as projects are added.
-- Contact is an email link plus GitHub and LinkedIn profile links, all from the résumé. The phone number appears only inside the downloadable PDF, not on any page.
-- Deploys as a static export to Cloudflare Pages from the private GitHub repository `shravan-7/csshravankumar`, at `csshravankumar.pages.dev` until the owner buys a domain. Analytics is Cloudflare Web Analytics, switched on in the Pages dashboard; no script ships in the code.
+- Pages: home, Work (the full timeline), one page per story, Notes and one page per note, About (who the owner is, how they work, "Work with me" and the full résumé with a PDF). Old addresses (`/projects`, `/blog`, `/resume`, `/contact`) redirect through `public/_redirects`.
+- Display name "Shravan Kumar" (full name "C S Shravan Kumar" on the résumé), title "Product engineer", headline "Curious how it all works, down to the last part.", all confirmed by the owner.
+- Voice: plainspoken and a little wry, first person, short sentences. Work leads, with real personality. No photo.
+- NDA: most work is under NDA. Titles are descriptions, never codenames; no client names, business domains, account IDs or real screenshots. Drawings stand in for screenshots. The owner's employer agreed to the work being described in general terms.
+- Two deep stories (AI agent governance platform; enterprise map and data tool), each with a "What broke" part, plus a Vaultly page with its real screenshot. Every other entry appears only in the timeline.
+- Notes are "how things actually work" pieces. The first, "umask 077 and the file nobody could read", was drafted from the owner's work log for the owner to rewrite.
+- The résumé PDF (`public/resume.pdf`) is made from the About page by `npm run resume`; it carries no phone number.
+- Deploys as a static export to Cloudflare Pages from the private GitHub repository `shravan-7/shravankumar`, at `csshravankumar.pages.dev` until the owner buys a domain.
 
 ## Evidence on Hand
 
-The owner's one-page résumé: a summary, skills, one internship (Ardelis Technologies, Sep 2024 to present), three personal projects with two live links, and education. The owner's GitHub account (`shravan-7`) supplies the README, code and dates for Vaultly. No screenshots, metrics, testimonials, or photos have been provided.
+The owner's commits and work logs in six work repositories from Ardelis Technologies and Interas Labs, read with the owner's permission; the owner's answers in the planning rounds (hobbies: surfing at Mulki, chess online and over the board, poker with friends, cricket as an all-rounder, travelling India); the old résumé for education and the Ardelis internship; the Vaultly repository and screenshot. Copy was drafted in `drafts/` and approved by the owner.
 
-Future work must not fabricate any of these. Project pages say only what the résumé and repositories support; anything missing (screenshots, outcomes, years) stays absent until the owner supplies it. Never add a plausible-looking invented project, employer, number, or quote.
+Future work must not fabricate any of these. Never add a plausible-looking invented project, employer, number, quote or outcome; claims come from the commits and logs, and team work says what the owner's own commits show.
 
 ## Product Principles
 
-1. Show range through real work. Each featured project should make visible which layers the owner built.
-2. Respect a screening visit. A hiring manager should grasp who this is, what they build, and how to reach them within moments.
-3. Truth over polish. Only real projects, roles, and outcomes appear; gaps stay visible as gaps until filled.
-4. One outcome. Everything leads toward the visitor contacting the owner about a role.
+1. Show how the owner thinks, not just what was built: decisions, and what broke.
+2. Truth over polish. Only real work, real numbers and real mistakes.
+3. A human, not a template: the owner's voice, the margin notes, real details from life off the clock.
+4. One outcome: everything leads to an email.

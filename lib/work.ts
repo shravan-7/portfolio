@@ -1,0 +1,85 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+
+const WORK_DIR = path.join(process.cwd(), "content", "work");
+
+export type Sketch = "chain" | "tree";
+
+export type Work = {
+  slug: string;
+  title: string;
+  // The heading of the full story; the title when it has none of its own.
+  headline: string;
+  year: string;
+  when: string;
+  place: string;
+  role: string;
+  short: string;
+  summary: string;
+  points: string[];
+  stack: string[];
+  margin: string | null;
+  sketch: Sketch | null;
+  image: { src: string; alt: string; width: number; height: number } | null;
+  order: number;
+  // The full story, when the entry has one. Entries without a body appear
+  // only in the timeline.
+  markdown: string | null;
+};
+
+const text = (value: unknown) => (value == null || value === "" ? null : String(value));
+
+function readWork(file: string): Work {
+  const slug = file.replace(/\.md$/, "");
+  const { data, content } = matter(fs.readFileSync(path.join(WORK_DIR, file), "utf8"));
+  for (const field of ["title", "year", "when", "place", "role", "short", "summary"]) {
+    if (!data[field]) throw new Error(`content/work/${file} needs "${field}" in its front matter.`);
+  }
+  if (data.image && !data.image.alt) {
+    throw new Error(`content/work/${file} has an image without alt text.`);
+  }
+  if (data.sketch && data.sketch !== "chain" && data.sketch !== "tree") {
+    throw new Error(`content/work/${file}: sketch must be "chain" or "tree".`);
+  }
+  return {
+    slug,
+    title: String(data.title),
+    headline: String(data.headline ?? data.title),
+    year: String(data.year),
+    when: String(data.when),
+    place: String(data.place),
+    role: String(data.role),
+    short: String(data.short),
+    summary: String(data.summary),
+    points: Array.isArray(data.points) ? data.points.map(String) : [],
+    stack: Array.isArray(data.stack) ? data.stack.map(String) : [],
+    margin: text(data.margin),
+    sketch: data.sketch ?? null,
+    image: data.image?.src
+      ? {
+          src: String(data.image.src),
+          alt: String(data.image.alt),
+          // Reserves the right space while the image loads.
+          width: Number(data.image.width ?? 1600),
+          height: Number(data.image.height ?? 1000),
+        }
+      : null,
+    order: Number(data.order ?? Infinity),
+    markdown: content.trim() ? content : null,
+  };
+}
+
+// The whole timeline, in the order set by `order` in each file.
+export function getWork(): Work[] {
+  return fs
+    .readdirSync(WORK_DIR)
+    .filter((file) => file.endsWith(".md"))
+    .map(readWork)
+    .sort((a, b) => a.order - b.order);
+}
+
+// The entries with a full story, each of which gets its own page.
+export function getStories(): Work[] {
+  return getWork().filter((work) => work.markdown);
+}

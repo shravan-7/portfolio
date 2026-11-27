@@ -54,12 +54,12 @@ const pages = htmlFiles(OUT);
 for (const file of pages) {
   const page = "/" + path.relative(OUT, file);
   const html = fs.readFileSync(file, "utf8");
-  // The 404 page, the stand-in for an empty blog and search engine
+  // The 404 page, the stand-in for no published notes and search engine
   // verification files are not real pages.
   const special =
     page === "/404.html" ||
     page.startsWith("/_not-found") ||
-    page === "/blog/none.html" ||
+    page === "/notes/none.html" ||
     /^\/google[0-9a-f]+\.html$/.test(page);
 
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));

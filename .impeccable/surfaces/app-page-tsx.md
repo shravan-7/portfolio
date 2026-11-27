@@ -7,26 +7,24 @@ related_targets: ["app/layout.tsx"]
 
 # Home page and site shell
 
-Scope: `app/page.tsx` and the shared shell in `app/layout.tsx`; inner pages (`/projects`, `/projects/[slug]`, `/blog`, `/blog/[slug]`, `/about`, `/resume`, `/contact`) inherit this world. Visitor mode: Persuade on the home page; Read on blog posts, project pages, about and résumé.
+Scope: `app/page.tsx` and the shared shell in `app/layout.tsx`; inner pages (`/work`, `/work/[slug]`, `/notes`, `/notes/[slug]`, `/about`) inherit this world. Visitor mode: Persuade on the home page; Read on stories, notes and about.
 
-Audience and job: hiring managers screening for a full-stack / product role. Action: contact the owner. Proof: project pages that state which layers of the stack the owner built. Constraints: profile and project content is real, taken from the owner's résumé and GitHub repositories (`content/site.ts`, `content/projects/`); nothing may be invented. The one sample post in `content/posts/` is a draft and is not published; the Blog link always shows (the owner's call), and the home page's writing section and the RSS link appear only once a post is published.
+Audience and job: startup founders first, then freelance clients and fellow engineers. Action: email the owner. Proof: two deep stories (AI agent governance platform, enterprise map and data tool) with a "what broke" part each, a dated work timeline, and notes on how things work. Constraints: work is under NDA, so descriptive titles only, no codenames, clients, business domains or real screenshots; every claim comes from the owner's commits and work logs. Copy was approved by the owner in `drafts/`.
 
-History: an earlier interactive "live request" opening was built and then removed at the owner's request ("Remove it": "Replace it with a clean, standard professional hero") in favour of a multi-page professional portfolio.
+History: replaces the lime-on-black ruled-row portfolio (2025–26) at the owner's request: "the portfolio feels very generic and without any creativity involved and without human touch."
 
-Unresolved: a custom domain (the site is at `csshravankumar.pages.dev`), real project screenshots (placeholders ship until the owner replaces them), and a first real post. The site shows a single project, Vaultly, at the owner's request.
+Unresolved: custom domain; the résumé PDF carries no phone number until the owner asks for one.
 
 ## Direction contract
 
-THESIS: A conventional professional engineering portfolio, played straight at high craft; its one owned idea is that every project states which of the four stack layers the owner built. It refuses the card grid: work and writing are ruled rows.
+THESIS: A product engineer's working notebook set in clean, modern type: dated entries, margin annotations in the owner's voice, and line diagrams that show how the systems work. It refuses the hero-plus-cards portfolio and the dark terminal costume.
 
-OWN-WORLD (dark theme; a flat light theme of soft warm white, deep ink and one teal, with no lime, was settled with the owner over several rounds; the site follows the system setting by default, with a Light, Dark and System switch in the footer, see DESIGN.md): Green-black ground (#0A0B0A), hairline rules in dim gray-green, electric lime (#C6FF3D) as the only colour, spent on actions, the current nav item, hover, and built-layer marks. Funnel Display headings, Funnel Sans text, Martian Mono only for code. Filled lime dot for a built layer, hollow ring for one not built.
+OWN-WORLD: Two hands on one page. Print: cool off-white paper (never cream), blue-black text, Piazzolla for display, Schibsted Grotesk for reading, Fragment Mono only for dates, stacks and code. Ink: one deep fountain-pen blue for everything written by hand, meaning margin notes in Piazzolla italic, links and diagram strokes. One hairline rule marks the margin column. Dark theme: a blue-black night page, paper-white text, lighter ink.
 
-STORY: The visitor learns who this is and what they do, scans projects and sees range from the layer marks, reads a project or post, and gets in touch.
+STORY: A founder learns who this is in one sentence, scans dated entries and their margin asides, opens a story to see how the owner thinks (what was built, what broke), and writes an email.
 
-FIRST VIEWPORT: Sticky header with name, four page links and a Contact button. The owner's name at display size, top left; role and one-sentence pitch beneath; View projects (lime) and Get in touch; location and availability line. The top of the Selected projects rows shows at the fold on desktop.
+FIRST VIEWPORT: The name at top left; Work, Notes and About, plus "Write to me" in ink, at top right. The headline at display size across the main column; the margin column holds the "currently" note in ink italic beside it; the intro, status line and email below it; the first dated entries show at the fold on desktop.
 
-FORM: seed: none (pinned). "Remove it" / "Replace it with a clean, standard professional hero"; "it should be professional software engineer portfolio website"; "separate dedicated page ... like blogs and other pages"; "Darker, sleeker mood"; "One vivid accent" / "Electric lime".
-
-Signature interaction: a row's rule turns lime and its title gains an arrow on hover and focus. Motion grammar (amended with the owner's approval): colour and short translations, ease-out. The layer dots light in stack order, on arrival for the first list and on scroll for lists below; the nav underline slides between sections; pages fade in; the home hero settles line by line. Reduced motion keeps fades only.
+FORM: seed: none (pinned). "Annotated notebook (Recommended)": "Clean, modern pages laid out like an engineer's notebook: dated entries, margin notes in your voice, and simple line diagrams"; "Paper + one ink colour"; "Characterful serif + clean sans"; signature piece "None, keep it still". Signature moment: the ink layer arrives last, so diagram strokes draw once as they scroll into view. Motion is quiet ease-out; reduced motion is static.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

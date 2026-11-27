@@ -1,0 +1,73 @@
+<svg viewBox="0 0 720 308" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="hc-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="hc-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <text x="20" y="34">As written</text>
+
+    <rect class="p f" x="20" y="64" width="104" height="56" rx="3" />
+    <text x="34" y="89">event 1</text>
+    <text class="m" x="34" y="108">a41f</text>
+    <rect class="p f" x="160" y="64" width="104" height="56" rx="3" />
+    <text x="174" y="89">event 2</text>
+    <text class="m" x="174" y="108">5d10</text>
+    <rect class="p f" x="300" y="64" width="104" height="56" rx="3" />
+    <text x="314" y="89">event 3</text>
+    <text class="m" x="314" y="108">3e9a</text>
+    <rect class="p f" x="440" y="64" width="104" height="56" rx="3" />
+    <text x="454" y="89">event 4</text>
+    <text class="m" x="454" y="108">b07c</text>
+    <rect class="p f" x="580" y="64" width="104" height="56" rx="3" />
+    <text x="594" y="89">event 5</text>
+    <text class="m" x="594" y="108">d215</text>
+    <line class="p" x1="124" y1="92" x2="158" y2="92" marker-end="url(#hc-p)" />
+    <line class="p" x1="264" y1="92" x2="298" y2="92" marker-end="url(#hc-p)" />
+    <line class="p" x1="404" y1="92" x2="438" y2="92" marker-end="url(#hc-p)" />
+    <line class="p" x1="544" y1="92" x2="578" y2="92" marker-end="url(#hc-p)" />
+
+    <text x="20" y="184">After someone rewrites event 3</text>
+
+    <rect class="p f" x="20" y="214" width="104" height="56" rx="3" />
+    <text x="34" y="239">event 1</text>
+    <text class="m" x="34" y="258">a41f</text>
+    <rect class="p f" x="160" y="214" width="104" height="56" rx="3" />
+    <text x="174" y="239">event 2</text>
+    <text class="m" x="174" y="258">5d10</text>
+    <line class="p" x1="124" y1="242" x2="158" y2="242" marker-end="url(#hc-p)" />
+    <line class="p" x1="264" y1="242" x2="298" y2="242" marker-end="url(#hc-p)" />
+    <line class="p" x1="404" y1="242" x2="438" y2="242" marker-end="url(#hc-p)" />
+    <line class="p" x1="544" y1="242" x2="578" y2="242" marker-end="url(#hc-p)" />
+    <text x="314" y="239">event 3</text>
+    <text x="454" y="239">event 4</text>
+    <text x="594" y="239">event 5</text>
+  </g>
+
+  <g class="ink">
+    <!-- The signed checkpoint on the newest event. -->
+    <line class="i" x1="632" y1="64" x2="632" y2="46" />
+    <circle class="i f" cx="632" cy="30" r="15" />
+    <path class="i" d="M625 30 l5 5 l9 -10" />
+    <text class="note" x="608" y="35" text-anchor="end">signed by KMS</text>
+
+    <!-- The rewritten event and the hashes recomputed after it. -->
+    <rect class="i wash" x="300" y="214" width="104" height="56" rx="3" />
+    <rect class="i dash" x="440" y="214" width="104" height="56" rx="3" />
+    <rect class="i dash" x="580" y="214" width="104" height="56" rx="3" />
+    <text class="m ink-m" x="314" y="258">7c0d</text>
+    <text class="m ink-m" x="454" y="258">e52a</text>
+    <text class="m ink-m" x="594" y="258">19b8</text>
+    <text class="note" x="352" y="296" text-anchor="middle">edited</text>
+    <text class="note" x="562" y="296" text-anchor="middle">hashes recomputed</text>
+
+    <line class="i" x1="632" y1="214" x2="632" y2="196" />
+    <circle class="i f" cx="632" cy="180" r="15" />
+    <path class="i" d="M626 174 l12 12 M638 174 l-12 12" />
+    <text class="note" x="608" y="185" text-anchor="end">no longer matches</text>
+  </g>
+</svg>

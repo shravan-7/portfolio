@@ -1,0 +1,54 @@
+<svg viewBox="0 0 340 540" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="srn-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="srn-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <rect class="p f" x="10" y="10" width="320" height="56" rx="3" />
+    <text x="26" y="35">Platform</text>
+    <text class="s" x="26" y="55">signs each command</text>
+
+    <rect class="p dash" x="4" y="124" width="332" height="410" rx="6" />
+    <text class="s" x="20" y="148">their machine, their network</text>
+
+    <rect class="p f" x="20" y="162" width="300" height="56" rx="3" />
+    <text x="36" y="187">Host agent</text>
+    <text class="s" x="36" y="207">checks every command</text>
+
+    <line class="p" x1="44" y1="218" x2="44" y2="382" />
+    <line class="p" x1="44" y1="246" x2="62" y2="246" />
+    <line class="p" x1="44" y1="280" x2="62" y2="280" />
+    <line class="p" x1="44" y1="314" x2="62" y2="314" />
+    <line class="p" x1="44" y1="348" x2="62" y2="348" />
+    <line class="p" x1="44" y1="382" x2="62" y2="382" />
+    <text x="96" y="251">forged</text>
+    <text x="96" y="285">expired</text>
+    <text x="96" y="319">dated in the future</text>
+    <text x="96" y="353">meant for another host</text>
+    <text x="96" y="387">a replay of a real one</text>
+
+    <line class="p" x1="306" y1="218" x2="306" y2="464" marker-end="url(#srn-p)" />
+    <text class="s" x="0" y="0" transform="translate(320 300) rotate(90)">allowed</text>
+
+    <rect class="p f" x="20" y="466" width="300" height="56" rx="3" />
+    <text x="36" y="491">Sandbox</text>
+    <text class="s" x="36" y="511">runs the agent</text>
+  </g>
+
+  <g class="ink">
+    <line class="i" x1="170" y1="66" x2="170" y2="122" marker-end="url(#srn-i)" />
+    <text class="note" x="184" y="100">signed</text>
+    <path class="i" d="M70 240 l12 12 M82 240 l-12 12" />
+    <path class="i" d="M70 274 l12 12 M82 274 l-12 12" />
+    <path class="i" d="M70 308 l12 12 M82 308 l-12 12" />
+    <path class="i" d="M70 342 l12 12 M82 342 l-12 12" />
+    <path class="i" d="M70 376 l12 12 M82 376 l-12 12" />
+    <text class="note" x="44" y="420">refused, each with</text>
+    <text class="note" x="44" y="442">a clear reason</text>
+  </g>
+</svg>

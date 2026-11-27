@@ -1,96 +1,82 @@
 import Link from "next/link";
-import { LAYERS, site } from "@/content/site";
-import { getPosts } from "@/lib/posts";
-import { getProjects } from "@/lib/projects";
+import { site } from "@/content/site";
+import { formatDate, getNotes } from "@/lib/notes";
+import { getWork } from "@/lib/work";
 import { Arrow } from "@/components/Arrow";
-import { ICON, Mail, MapPin } from "@/components/icons";
-import { CopyEmail } from "@/components/CopyEmail";
-import { ProjectList } from "@/components/ProjectList";
-import { PostList } from "@/components/PostList";
+import { Offer } from "@/components/Offer";
+import { Timeline } from "@/components/Timeline";
 
 export default function Home() {
-  const projects = getProjects();
-  const posts = getPosts().slice(0, 3);
+  const work = getWork();
+  const [latest] = getNotes();
+  const lines = site.headline.split(/(?<=,) /);
+  const longest = Math.max(...lines.map((line) => line.length));
 
   return (
-    <>
-      <section className="hero">
-        <h1>{site.name}</h1>
-        <p className="hero-pitch">
-          {site.role}. {site.pitch}
-        </p>
-        <div className="actions">
-          <Link className="button" href="/projects">
-            View projects
-          </Link>
-          <Link className="button ghost" href="/contact">
-            Get in touch
-          </Link>
-        </div>
-        <p className="hero-facts">
-          <span>
-            <MapPin {...ICON} />
-            {site.location}
-          </span>
-          <span className="available">{site.availability}</span>
-        </p>
-      </section>
-
-      <section className="block">
-        <div className="block-head">
-          <h2>{projects.length === 1 ? "Featured project" : "Selected projects"}</h2>
-          {projects.length > 3 && (
-            <Link className="more" href="/projects">
-              All projects <Arrow />
-            </Link>
-          )}
-        </div>
-        <ProjectList projects={projects.slice(0, 3)} lit />
-      </section>
-
-      <section className="block">
-        <div className="block-head">
-          <h2>Across the stack</h2>
-          <Link className="more" href="/about">
-            More about me <Arrow />
-          </Link>
-        </div>
-        <dl className="pairs layered wide">
-          {LAYERS.map((layer) => (
-            <div key={layer.id}>
-              <dt>{layer.label}</dt>
-              <dd>{site.tools[layer.id].join(", ")}</dd>
-            </div>
+    <div className="sheet">
+      <section className="opening" aria-labelledby="headline">
+        {/* One line for each half of the sentence, broken after the comma.
+            The longest line's length lets CSS fit it to a phone's width. */}
+        <h1 id="headline" style={{ "--chars": longest } as React.CSSProperties}>
+          {lines.map((line, i) => (
+            <span key={i} className="line">
+              {i > 0 && " "}
+              {line}
+            </span>
           ))}
-        </dl>
+        </h1>
+        <aside className="margin-note opening-note">
+          <p>{site.currently}</p>
+        </aside>
+        <p className="opening-who">
+          {site.role} · {site.place} · {site.reach}
+        </p>
+        <p className="opening-intro">{site.intro}</p>
+        <p className="opening-status">
+          {site.status}{" "}
+          <a className="write" href={`mailto:${site.email}`}>
+            Write to me <Arrow />
+          </a>
+          <span className="opening-email">{site.email}</span>
+        </p>
       </section>
 
-      {posts.length > 0 && (
-        <section className="block">
-          <div className="block-head">
-            <h2>Recent writing</h2>
-            <Link className="more" href="/blog">
-              All posts <Arrow />
-            </Link>
-          </div>
-          <PostList posts={posts} />
+      <section className="part" aria-labelledby="work">
+        <h2 id="work">Work</h2>
+        <aside className="margin-note part-note">
+          <p>Newest first. Most of it is under NDA, so the titles are descriptions, not names.</p>
+        </aside>
+        <Timeline work={work} />
+        <p className="part-more">
+          <Link href="/work">
+            All work, in detail <Arrow />
+          </Link>
+        </p>
+      </section>
+
+      <Offer id="build" heading="Have something to build?" />
+
+      {latest && (
+        <section className="part" aria-labelledby="latest">
+          <h2 id="latest">Latest note</h2>
+          <ol className="entries">
+            <li className="entry">
+              <p className="entry-date">
+                <time dateTime={latest.date}>{formatDate(latest.date)}</time>
+              </p>
+              <div className="entry-main">
+                <h3 className="entry-title">
+                  <Link href={`/notes/${latest.slug}`}>{latest.title}</Link>
+                </h3>
+                <p>{latest.summary}</p>
+                <Link className="read" href={`/notes/${latest.slug}`} aria-label={`Read the note: ${latest.title}`}>
+                  Read the note <Arrow />
+                </Link>
+              </div>
+            </li>
+          </ol>
         </section>
       )}
-
-      <section className="block close">
-        <h2>Hiring for a full-stack role?</h2>
-        <p>I would like to hear about it. Email is the fastest way to reach me.</p>
-        <div className="actions">
-          <a className="button" href={`mailto:${site.email}`}>
-            <Mail {...ICON} />
-            {site.email}
-          </a>
-          <CopyEmail />
-          <Link className="button ghost" href="/resume">
-            Read my résumé
-          </Link>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

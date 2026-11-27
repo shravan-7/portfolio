@@ -1,0 +1,61 @@
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg">
+  <g class="print">
+    <text class="s" x="20" y="285">areas</text>
+    <text class="s" x="20" y="205">districts</text>
+    <text class="s" x="20" y="125">regions</text>
+
+    <!-- Areas roll up into districts, districts into regions. -->
+    <line class="p" x1="110" y1="280" x2="132" y2="200" />
+    <line class="p" x1="132" y1="280" x2="132" y2="200" />
+    <line class="p" x1="154" y1="280" x2="132" y2="200" />
+    <line class="p" x1="176" y1="280" x2="198" y2="200" />
+    <line class="p" x1="198" y1="280" x2="198" y2="200" />
+    <line class="p" x1="220" y1="280" x2="198" y2="200" />
+    <line class="p" x1="242" y1="280" x2="264" y2="200" />
+    <line class="p" x1="264" y1="280" x2="264" y2="200" />
+    <line class="p" x1="286" y1="280" x2="264" y2="200" />
+    <line class="p" x1="308" y1="280" x2="330" y2="200" />
+    <line class="p" x1="330" y1="280" x2="330" y2="200" />
+    <line class="p" x1="352" y1="280" x2="330" y2="200" />
+    <line class="p" x1="132" y1="200" x2="165" y2="120" />
+    <line class="p" x1="198" y1="200" x2="165" y2="120" />
+    <line class="p" x1="264" y1="200" x2="297" y2="120" />
+    <line class="p" x1="330" y1="200" x2="297" y2="120" />
+
+    <circle class="p f" cx="110" cy="280" r="4" />
+    <circle class="p f" cx="132" cy="280" r="4" />
+    <circle class="p f" cx="154" cy="280" r="4" />
+    <circle class="p f" cx="176" cy="280" r="4" />
+    <circle class="p f" cx="198" cy="280" r="4" />
+    <circle class="p f" cx="220" cy="280" r="4" />
+    <circle class="p f" cx="242" cy="280" r="4" />
+    <circle class="p f" cx="264" cy="280" r="4" />
+    <circle class="p f" cx="286" cy="280" r="4" />
+    <circle class="p f" cx="308" cy="280" r="4" />
+    <circle class="p f" cx="330" cy="280" r="4" />
+    <circle class="p f" cx="352" cy="280" r="4" />
+    <circle class="p f" cx="132" cy="200" r="6" />
+    <circle class="p f" cx="198" cy="200" r="6" />
+    <circle class="p f" cx="264" cy="200" r="6" />
+    <circle class="p f" cx="330" cy="200" r="6" />
+
+    <!-- The same regions on a map. -->
+    <path class="p" d="M430 70 L520 52 L600 64 L690 90 L700 170 L676 250 L600 290 L500 282 L440 240 L424 160 Z" />
+    <path class="p thin" d="M426 160 L550 142 M488 158 L470 262 M550 142 L697 140 M628 72 L616 140 M620 140 L644 268" />
+    <text class="s" x="430" y="314">the same regions, on the map</text>
+  </g>
+
+  <g class="ink">
+    <line class="i dash" x1="165" y1="120" x2="231" y2="52" />
+    <line class="i dash" x1="297" y1="120" x2="231" y2="52" />
+    <circle class="i f" cx="165" cy="120" r="8" />
+    <circle class="i f" cx="297" cy="120" r="8" />
+    <circle class="i f" cx="231" cy="44" r="8" />
+    <text class="note" x="250" y="32">up to level 20</text>
+
+    <path class="i wash" d="M430 70 L520 52 L560 58 L550 142 L566 200 L540 287 L500 282 L440 240 L424 160 Z" />
+    <path class="i" d="M560 58 L550 142 L566 200 L540 287" />
+    <text class="note" x="452" y="122">region 1</text>
+    <text class="note" x="606" y="214">region 2</text>
+  </g>
+</svg>

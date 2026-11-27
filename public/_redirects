@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects. The site was rewritten in November 2026; these
+# keep the old addresses working.
+/projects/vaultly /work/vaultly 301
+/projects /work 301
+/projects/* /work 301
+/blog /notes 301
+/blog/* /notes 301
+/resume /about#resume 301
+/contact /about#work-with-me 301

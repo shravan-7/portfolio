@@ -8,22 +8,20 @@ export const ogContentType = "image/png";
 
 const font = (file: string) => fs.readFile(path.join(process.cwd(), "assets", "fonts", file));
 
-type Mark = { label: string; lit: boolean };
+// The light theme's paper, print and ink, as hex for the image renderer.
+const PAPER = "#f5f7fa";
+const PRINT = "#151b2b";
+const PRINT_SOFT = "#4c5566";
+const RULE = "#d5dae3";
+const INK = "#2342a8";
 
-// The link preview card: the page title on the site ground, with either a
-// line of text or the four stack layers along the bottom.
-export async function ogImage({
-  title,
-  note,
-  marks,
-}: {
-  title: string;
-  note?: string;
-  marks?: Mark[];
-}) {
-  const [display, sans] = await Promise.all([
-    font("FunnelDisplay-SemiBold.ttf"),
-    font("FunnelSans-Regular.ttf"),
+// The link preview card: a notebook page with the title in print and a note
+// in ink in the margin.
+export async function ogImage({ title, note }: { title: string; note?: string }) {
+  const [serif, italic, sans] = await Promise.all([
+    font("Piazzolla-Medium.ttf"),
+    font("Piazzolla-Italic.ttf"),
+    font("SchibstedGrotesk-Regular.ttf"),
   ]);
 
   return new ImageResponse(
@@ -31,76 +29,64 @@ export async function ogImage({
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
           width: "100%",
           height: "100%",
-          padding: "64px 72px",
-          background: "#0a0b0a",
-          color: "#ecefe8",
-          fontFamily: "Funnel Sans",
+          background: PAPER,
+          color: PRINT,
+          fontFamily: "Schibsted Grotesk",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 30 }}>
-          <div style={{ width: 16, height: 16, borderRadius: 8, background: "#c6ff3d" }} />
-          <div style={{ fontFamily: "Funnel Display" }}>{site.name}</div>
-          <div style={{ color: "#a3ab9c" }}>{site.role}</div>
-        </div>
-
         <div
           style={{
             display: "flex",
-            fontFamily: "Funnel Display",
-            fontSize: title.length > 48 ? 68 : 92,
-            lineHeight: 1.04,
-            letterSpacing: -1,
+            flexDirection: "column",
+            justifyContent: "space-between",
+            width: 860,
+            padding: "64px 56px 60px 72px",
           }}
         >
-          {title}
+          <div style={{ display: "flex", gap: 16, fontSize: 28, color: PRINT_SOFT }}>
+            <div style={{ fontFamily: "Piazzolla", color: PRINT }}>{site.name}</div>
+            <div>{site.role}</div>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontFamily: "Piazzolla",
+              fontSize: title.length > 60 ? 60 : title.length > 36 ? 72 : 88,
+              lineHeight: 1.04,
+              letterSpacing: -1,
+            }}
+          >
+            {title}
+          </div>
+          <div style={{ display: "flex", fontSize: 24, color: PRINT_SOFT }}>
+            {site.url.replace(/^https?:\/\//, "")}
+          </div>
         </div>
-
         <div
           style={{
             display: "flex",
-            gap: 40,
-            paddingTop: 28,
-            borderTop: "1px solid #2b3029",
-            color: "#a3ab9c",
-            fontSize: 28,
+            alignItems: "flex-end",
+            width: 340,
+            padding: "64px 56px 60px 36px",
+            borderLeft: `1px solid ${RULE}`,
+            fontFamily: "Piazzolla Italic",
+            fontSize: 30,
+            lineHeight: 1.25,
+            color: INK,
           }}
         >
-          {marks
-            ? marks.map((mark) => (
-                <div
-                  key={mark.label}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 12,
-                    color: mark.lit ? "#ecefe8" : "#a3ab9c",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 14,
-                      height: 14,
-                      borderRadius: 7,
-                      border: `2px solid ${mark.lit ? "#c6ff3d" : "#4a5246"}`,
-                      background: mark.lit ? "#c6ff3d" : "transparent",
-                    }}
-                  />
-                  {mark.label}
-                </div>
-              ))
-            : note}
+          {note}
         </div>
       </div>
     ),
     {
       ...ogSize,
       fonts: [
-        { name: "Funnel Display", data: display, weight: 600, style: "normal" },
-        { name: "Funnel Sans", data: sans, weight: 400, style: "normal" },
+        { name: "Piazzolla", data: serif, weight: 500, style: "normal" },
+        { name: "Piazzolla Italic", data: italic, weight: 400, style: "normal" },
+        { name: "Schibsted Grotesk", data: sans, weight: 400, style: "normal" },
       ],
     },
   );

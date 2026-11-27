@@ -3,98 +3,76 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { site } from "@/content/site";
+import { Arrow } from "@/components/Arrow";
 import { ICON, Menu, X } from "@/components/icons";
 
 const LINKS = [
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
+  { href: "/work", label: "Work" },
+  { href: "/notes", label: "Notes" },
   { href: "/about", label: "About" },
-  { href: "/resume", label: "Résumé" },
 ];
 
+// Three pages and the one action. On a wide screen they sit in a row. On a
+// phone they fold behind a Menu button, so the header stays one line; without
+// scripts they show in a row there too.
 export function Nav() {
   const pathname = usePathname();
-  const nav = useRef<HTMLElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
+  // The menu is open on the page it was opened on, so moving to another page
+  // closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const navRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
-  // One underline that slides to the current section. Without scripts each
-  // link keeps its own underline instead.
-  useEffect(() => {
-    const el = nav.current;
-    if (!el) return;
-    const place = () => {
-      const current = el.querySelector<HTMLElement>("[aria-current]");
-      if (current) {
-        el.style.setProperty("--mark-x", `${current.offsetLeft}px`);
-        el.style.setProperty("--mark-w", `${current.offsetWidth}`);
-      }
-      // Wait a frame before showing it, so it never slides in from the edge.
-      requestAnimationFrame(() => (el.dataset.mark = current ? "on" : "off"));
-    };
-    place();
-    const resize = new ResizeObserver(place);
-    resize.observe(el);
-    return () => resize.disconnect();
-  }, [pathname]);
-
-  // On phones the links sit behind a menu button. It closes on navigation,
-  // on Escape (returning focus to the button), and on a tap or keyboard focus
-  // outside the header, so it never covers what is focused.
-  useEffect(() => setOpen(false), [pathname]);
-
+  // Escape or a tap anywhere else closes it.
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      setOpen(false);
-      toggle.current?.focus();
+      setOpenOn(null);
+      buttonRef.current?.focus();
     };
-    const onOutside = (event: Event) => {
-      if (!toggle.current?.closest("header")?.contains(event.target as Node)) setOpen(false);
+    const onPointer = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setOpenOn(null);
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onOutside);
-    document.addEventListener("focusin", onOutside);
+    document.addEventListener("pointerdown", onPointer);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onOutside);
-      document.removeEventListener("focusin", onOutside);
+      document.removeEventListener("pointerdown", onPointer);
     };
   }, [open]);
 
   return (
-    <>
-      {/* Before the links, so Tab moves from the button into the open menu. */}
+    <nav aria-label="Main" className="nav" ref={navRef} data-open={open ? "" : undefined}>
       <button
-        ref={toggle}
+        ref={buttonRef}
         type="button"
-        className="menu-toggle"
+        className="nav-toggle"
         aria-expanded={open}
-        aria-controls="main-nav"
-        onClick={() => setOpen((value) => !value)}
+        aria-controls="nav-links"
+        aria-label="Menu"
+        onClick={() => setOpenOn(open ? null : pathname)}
       >
-        {open ? <X {...ICON} size={20} /> : <Menu {...ICON} size={20} />}
-        <span className="visually-hidden">Menu</span>
+        {open ? <X {...ICON} size={22} /> : <Menu {...ICON} size={22} />}
       </button>
-      <nav aria-label="Main" id="main-nav" ref={nav} data-open={open ? "" : undefined}>
+      <div id="nav-links" className="nav-links">
         {LINKS.map((link) => (
           <Link
             key={link.href}
             href={link.href}
             aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+            onClick={() => setOpenOn(null)}
           >
             {link.label}
           </Link>
         ))}
-      </nav>
-      <Link
-        className="button small"
-        href="/contact"
-        aria-current={pathname.startsWith("/contact") ? "page" : undefined}
-      >
-        Contact
-      </Link>
-    </>
+        <a className="nav-write" href={`mailto:${site.email}`}>
+          Write to me <Arrow />
+        </a>
+        <p className="nav-email">{site.email}</p>
+      </div>
+    </nav>
   );
 }

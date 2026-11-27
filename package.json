@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build && node scripts/check-site.mjs",
     "start": "node scripts/serve.mjs",
+    "resume": "node scripts/resume-pdf.mjs",
     "test": "playwright test"
   },
   "dependencies": {

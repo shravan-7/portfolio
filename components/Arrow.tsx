@@ -1,5 +1,6 @@
-import { ArrowRight, ICON } from "@/components/icons";
+import { ArrowLeft, ArrowRight, ICON } from "@/components/icons";
 
-export function Arrow() {
-  return <ArrowRight className="arrow" {...ICON} />;
+export function Arrow({ back = false }: { back?: boolean }) {
+  const Icon = back ? ArrowLeft : ArrowRight;
+  return <Icon className="arrow" {...ICON} />;
 }

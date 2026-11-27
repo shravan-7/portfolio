@@ -2,7 +2,7 @@
 # without a file extension, so name their type here.
 /opengraph-image
   Content-Type: image/png
-/projects/*/opengraph-image
+/work/*/opengraph-image
   Content-Type: image/png
-/blog/*/opengraph-image
+/notes/*/opengraph-image
   Content-Type: image/png

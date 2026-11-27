@@ -1,0 +1,37 @@
+<svg viewBox="0 0 340 580" xmlns="http://www.w3.org/2000/svg">
+  <g class="print">
+    <text class="s" x="0" y="265">areas</text>
+    <text class="s" x="0" y="195">districts</text>
+    <text class="s" x="0" y="125">regions</text>
+
+    <path class="p" d="M100 260 L120 190 M120 260 L120 190 M140 260 L120 190 M160 260 L180 190 M180 260 L180 190 M200 260 L180 190 M220 260 L240 190 M240 260 L240 190 M260 260 L240 190 M280 260 L300 190 M300 260 L300 190 M320 260 L300 190 M120 190 L150 120 M180 190 L150 120 M240 190 L270 120 M300 190 L270 120" />
+    <circle class="p f" cx="100" cy="260" r="4" /><circle class="p f" cx="120" cy="260" r="4" /><circle class="p f" cx="140" cy="260" r="4" />
+    <circle class="p f" cx="160" cy="260" r="4" /><circle class="p f" cx="180" cy="260" r="4" /><circle class="p f" cx="200" cy="260" r="4" />
+    <circle class="p f" cx="220" cy="260" r="4" /><circle class="p f" cx="240" cy="260" r="4" /><circle class="p f" cx="260" cy="260" r="4" />
+    <circle class="p f" cx="280" cy="260" r="4" /><circle class="p f" cx="300" cy="260" r="4" /><circle class="p f" cx="320" cy="260" r="4" />
+    <circle class="p f" cx="120" cy="190" r="6" /><circle class="p f" cx="180" cy="190" r="6" />
+    <circle class="p f" cx="240" cy="190" r="6" /><circle class="p f" cx="300" cy="190" r="6" />
+
+    <g transform="translate(-404 262)">
+      <path class="p" d="M430 70 L520 52 L600 64 L690 90 L700 170 L676 250 L600 290 L500 282 L440 240 L424 160 Z" />
+      <path class="p thin" d="M426 160 L550 142 M488 158 L470 262 M550 142 L697 140 M628 72 L616 140 M620 140 L644 268" />
+    </g>
+    <text class="s" x="20" y="576">the same regions, on the map</text>
+  </g>
+
+  <g class="ink">
+    <line class="i dash" x1="150" y1="120" x2="210" y2="50" />
+    <line class="i dash" x1="270" y1="120" x2="210" y2="50" />
+    <circle class="i f" cx="150" cy="120" r="8" />
+    <circle class="i f" cx="270" cy="120" r="8" />
+    <circle class="i f" cx="210" cy="42" r="8" />
+    <text class="note" x="224" y="26">up to level 20</text>
+
+    <g transform="translate(-404 262)">
+      <path class="i wash" d="M430 70 L520 52 L560 58 L550 142 L566 200 L540 287 L500 282 L440 240 L424 160 Z" />
+      <path class="i" d="M560 58 L550 142 L566 200 L540 287" />
+      <text class="note" x="452" y="122">region 1</text>
+      <text class="note" x="606" y="214">region 2</text>
+    </g>
+  </g>
+</svg>

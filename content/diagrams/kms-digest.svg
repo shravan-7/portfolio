@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 232" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="kd-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="kd-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <!-- Raw: KMS does the hashing, so the whole message has to reach it. -->
+    <rect class="p f" x="96" y="30" width="150" height="64" rx="3" />
+    <text x="112" y="57">message</text>
+    <text class="s" x="112" y="78">sent whole</text>
+    <line class="p" x1="246" y1="62" x2="294" y2="62" marker-end="url(#kd-p)" />
+    <rect class="p f" x="296" y="30" width="236" height="64" rx="3" />
+    <text x="312" y="57">KMS</text>
+    <text class="s" x="312" y="78">hashes it, then signs the hash</text>
+    <line class="p" x1="532" y1="62" x2="574" y2="62" marker-end="url(#kd-p)" />
+    <rect class="p f" x="576" y="30" width="128" height="64" rx="3" />
+    <text x="592" y="67">signature</text>
+
+    <text class="s" x="8" y="58">raw</text>
+    <text class="s" x="8" y="178">digest</text>
+
+    <!-- Digest: the hashing happens here, and only the hash travels. -->
+    <rect class="p f" x="96" y="150" width="150" height="64" rx="3" />
+    <text x="112" y="177">pack</text>
+    <text class="s" x="112" y="198">any size</text>
+    <line class="p" x1="246" y1="182" x2="294" y2="182" marker-end="url(#kd-p)" />
+    <rect class="p f" x="296" y="150" width="88" height="64" rx="3" />
+    <text x="312" y="177">SHA-256</text>
+    <text class="s" x="312" y="198">here</text>
+    <rect class="p f" x="448" y="150" width="84" height="64" rx="3" />
+    <text x="462" y="177">KMS</text>
+    <text class="s" x="462" y="198">signs</text>
+    <line class="p" x1="532" y1="182" x2="574" y2="182" marker-end="url(#kd-p)" />
+    <rect class="p f" x="576" y="150" width="128" height="64" rx="3" />
+    <text x="592" y="187">signature</text>
+  </g>
+
+  <g class="ink">
+    <text class="note" x="171" y="120" text-anchor="middle">4 KB at most</text>
+    <rect class="i wash" x="296" y="150" width="88" height="64" rx="3" />
+    <line class="i" x1="384" y1="182" x2="446" y2="182" marker-end="url(#kd-i)" />
+    <text class="note" x="415" y="172" text-anchor="middle">32 bytes</text>
+    <text class="note" x="640" y="128" text-anchor="middle">the same hash, signed</text>
+  </g>
+</svg>

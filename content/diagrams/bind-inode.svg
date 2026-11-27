@@ -1,0 +1,46 @@
+<svg viewBox="0 0 720 284" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="bi-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="bi-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <!-- Before: both names lead to one file. -->
+    <text class="s" x="8" y="20">before</text>
+    <text x="8" y="70">trusted-keys</text>
+    <text class="s" x="8" y="90">on the host</text>
+    <text x="8" y="180">trusted-keys</text>
+    <text class="s" x="8" y="200">in the container</text>
+    <line class="p" x1="128" y1="74" x2="208" y2="108" marker-end="url(#bi-p)" />
+    <line class="p" x1="128" y1="176" x2="208" y2="142" marker-end="url(#bi-p)" />
+    <rect class="p f" x="210" y="86" width="132" height="76" rx="3" />
+    <text x="226" y="117">file A</text>
+    <text class="s" x="226" y="140">old key</text>
+
+    <line class="p thin" x1="364" y1="8" x2="364" y2="276" />
+
+    <!-- After a replace: the host's name moves on, the mount does not. -->
+    <text class="s" x="384" y="20">after the file is replaced</text>
+    <text x="384" y="70">trusted-keys</text>
+    <text class="s" x="384" y="90">on the host</text>
+    <text x="384" y="180">trusted-keys</text>
+    <text class="s" x="384" y="200">in the container</text>
+    <line class="p" x1="504" y1="176" x2="578" y2="176" marker-end="url(#bi-p)" />
+    <rect class="p f" x="580" y="144" width="132" height="64" rx="3" />
+    <text x="596" y="171">file A</text>
+    <text class="s" x="596" y="192">old key</text>
+    <rect class="p f" x="580" y="34" width="132" height="64" rx="3" />
+    <text x="596" y="61">file B</text>
+    <text class="s" x="596" y="82">old and new key</text>
+  </g>
+
+  <g class="ink">
+    <rect class="i wash" x="580" y="34" width="132" height="64" rx="3" />
+    <line class="i" x1="504" y1="66" x2="578" y2="66" marker-end="url(#bi-i)" />
+    <text class="note" x="384" y="252">the container still holds file A</text>
+  </g>
+</svg>

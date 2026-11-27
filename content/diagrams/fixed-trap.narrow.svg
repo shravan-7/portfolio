@@ -1,0 +1,23 @@
+<svg viewBox="0 0 340 312" xmlns="http://www.w3.org/2000/svg">
+  <g class="print">
+    <rect class="p" x="8" y="8" width="324" height="296" rx="6" />
+    <text class="s" x="20" y="28">the window</text>
+
+    <rect class="p thin dash" x="16" y="40" width="308" height="256" rx="3" />
+    <text class="s" x="28" y="62">where the backdrop should reach</text>
+
+    <rect class="p" x="40" y="80" width="260" height="150" rx="3" />
+    <text x="54" y="104">table</text>
+    <text x="54" y="126"><tspan class="m">transform: translateY(0)</tspan></text>
+  </g>
+
+  <g class="ink">
+    <rect class="i wash" x="40" y="80" width="260" height="150" rx="3" />
+    <text class="note" x="170" y="264" text-anchor="middle">the backdrop stops at the table</text>
+  </g>
+
+  <g class="print">
+    <rect class="p f" x="110" y="150" width="120" height="52" rx="3" />
+    <text x="170" y="181" text-anchor="middle">dialog</text>
+  </g>
+</svg>

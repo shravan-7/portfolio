@@ -1,0 +1,44 @@
+<svg viewBox="0 0 340 492" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="bin-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="bin-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <text class="s" x="8" y="18">before</text>
+    <text x="8" y="56">trusted-keys</text>
+    <text class="s" x="8" y="76">on the host</text>
+    <text x="8" y="160">trusted-keys</text>
+    <text class="s" x="8" y="180">in the container</text>
+    <line class="p" x1="128" y1="60" x2="198" y2="92" marker-end="url(#bin-p)" />
+    <line class="p" x1="128" y1="156" x2="198" y2="126" marker-end="url(#bin-p)" />
+    <rect class="p f" x="200" y="72" width="132" height="72" rx="3" />
+    <text x="214" y="102">file A</text>
+    <text class="s" x="214" y="124">old key</text>
+
+    <line class="p thin" x1="8" y1="216" x2="332" y2="216" />
+
+    <text class="s" x="8" y="246">after the file is replaced</text>
+    <text x="8" y="290">trusted-keys</text>
+    <text class="s" x="8" y="310">on the host</text>
+    <text x="8" y="400">trusted-keys</text>
+    <text class="s" x="8" y="420">in the container</text>
+    <line class="p" x1="128" y1="396" x2="198" y2="396" marker-end="url(#bin-p)" />
+    <rect class="p f" x="200" y="364" width="132" height="64" rx="3" />
+    <text x="214" y="391">file A</text>
+    <text class="s" x="214" y="412">old key</text>
+    <rect class="p f" x="200" y="254" width="132" height="64" rx="3" />
+    <text x="214" y="281">file B</text>
+    <text class="s" x="214" y="302">old and new key</text>
+  </g>
+
+  <g class="ink">
+    <rect class="i wash" x="200" y="254" width="132" height="64" rx="3" />
+    <line class="i" x1="128" y1="286" x2="198" y2="286" marker-end="url(#bin-i)" />
+    <text class="note" x="8" y="472">the container still holds file A</text>
+  </g>
+</svg>

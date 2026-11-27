@@ -97,7 +97,6 @@ export const site = {
           "Governed AI agent sandboxes on our servers and on customer-owned hosts, including outside AWS: signed policy bundles, signed commands, IAM Roles Anywhere and key rotation without a gap.",
           "Built the checks that connect a customer's AWS account, and measured how long a revoked permission takes to stop an agent: a median of 8 to 11 seconds.",
           "Built the deployment setup almost alone: nginx and Let's Encrypt, SSM secrets split by environment, GitHub-to-AWS deploys over OIDC, Postgres over TLS, off-site backups and an incident log.",
-          "Took an internal AI document assistant to production, and wrote the approval rules that stop self-approval, refuse to overwrite changed documents, and roll back failed publishes.",
           "Top frontend contributor on two enterprise Angular apps: nested regions up to twenty levels deep in trees, charts and very large tables; composite audiences; permissions per client; shared components and keyboard support.",
           "Wrote Java APIs (JAX-RS, Hibernate) with schema changes, bulk import and change history, and GitHub Actions deploys to EC2.",
           "Wrote most of a to-scale canvas renderer for shelf layouts: the viewport, hit-testing at any zoom, and image caching.",

@@ -193,7 +193,7 @@ test("a long story lists its sections beside the text, and each jumps to its hea
   test.skip(isMobile, "narrow screens leave the list out");
   await page.goto("/work/agent-governance");
   const contents = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
-  await expect(contents).toHaveCount(7);
+  await expect(contents).toHaveCount(9);
   await contents.filter({ hasText: "What broke" }).click();
   await expect(page).toHaveURL(/#what-broke$/);
   const top = await page.locator("#what-broke").evaluate((h) => h.getBoundingClientRect().top);
@@ -250,7 +250,7 @@ test("the home page lists all the work in one line each, the stories marked", as
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Curious how it all works, down to the last part.");
   const work = page.getByRole("region", { name: "Work", exact: true }).getByRole("link");
-  await expect(work).toHaveCount(8);
+  await expect(work).toHaveCount(6);
   await expect(page.locator(".rows .tag")).toHaveCount(3);
   // Stories open their page; the rest lead to their place on the Work page.
   await expect(work.filter({ hasText: "story" }).first()).toHaveAttribute("href", /^\/work\/[a-z-]+$/);

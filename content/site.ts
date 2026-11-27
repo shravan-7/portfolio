@@ -94,12 +94,13 @@ export const site = {
         period: "Jan 2025 to now",
         points: [
           "Built the tamper-proof audit trail for an AI agent governance platform: checkpoints signed with KMS over a hash chain, and signed audit packs that can be verified offline.",
-          "Ran governed agent sandboxes on customer-owned hosts, including outside AWS, with signed commands, IAM Roles Anywhere and key rotation without a gap.",
-          "Built the deployment setup almost alone: nginx and Let's Encrypt, SSM secrets, GitHub-to-AWS deploys over OIDC, Postgres over TLS, off-site backups.",
+          "Governed AI agent sandboxes on our servers and on customer-owned hosts, including outside AWS: signed policy bundles, signed commands, IAM Roles Anywhere and key rotation without a gap.",
+          "Built the checks that connect a customer's AWS account, and measured how long a revoked permission takes to stop an agent: a median of 8 to 11 seconds.",
+          "Built the deployment setup almost alone: nginx and Let's Encrypt, SSM secrets split by environment, GitHub-to-AWS deploys over OIDC, Postgres over TLS, off-site backups and an incident log.",
           "Took an internal AI document assistant to production, and wrote the approval rules that stop self-approval, refuse to overwrite changed documents, and roll back failed publishes.",
-          "Main frontend contributor on two enterprise Angular apps: maps and very large tables with hierarchies up to twenty levels deep, permissions per client, and keyboard and screen reader support.",
+          "Top frontend contributor on two enterprise Angular apps: nested regions up to twenty levels deep in trees, charts and very large tables; composite audiences; permissions per client; shared components and keyboard support.",
           "Wrote Java APIs (JAX-RS, Hibernate) with schema changes, bulk import and change history, and GitHub Actions deploys to EC2.",
-          "Built a canvas-based renderer for shelf layouts, packaged as a web component.",
+          "Wrote most of a to-scale canvas renderer for shelf layouts: the viewport, hit-testing at any zoom, and image caching.",
         ],
       },
       {
@@ -108,7 +109,7 @@ export const site = {
         period: "Sep 2024 to Jan 2025",
         points: [
           "Main developer of a platform for record labels and artists (173 of 195 commits): a Flask API, a Vue 3 frontend and a FastAPI storage service.",
-          "Added WebSockets, token revocation through Redis, Docker, nginx and automatic SSL setup.",
+          "Built company accounts with invitations, contract PDFs, spreadsheet import, live notifications, a separate file-storage service, token revocation through Redis, Docker, nginx and automatic SSL setup.",
         ],
       },
     ] as Job[],

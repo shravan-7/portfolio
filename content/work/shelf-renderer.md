@@ -5,12 +5,13 @@ year: "2025"
 order: 6
 when: Feb to Apr 2025
 place: Interas Labs
-role: Built the frontend
-short: A canvas you can zoom, pan and measure, packaged as a web component.
-summary: A 2D canvas that draws store fixtures, shelves and products to scale.
+role: Most of the frontend, in a team of four
+short: A canvas you can zoom, pan and measure, drawn to scale.
+summary: A viewer that draws a store's fixtures, shelves and products to scale on a 2D canvas, the way they were recorded.
 points:
-  - "Zoom, pan, keyboard control, measuring tools, and switching between inches, centimetres and pixels."
-  - "Cached product images so a busy shelf redraws smoothly."
-  - "Packaged as a web component so another app can embed it."
-stack: [Angular, TypeScript, HTML Canvas, NgRx]
+  - "Set up the app and wrote most of its rendering and interaction code, about four fifths of the frontend."
+  - "Wrote the viewport: zoom that stays on the point under the cursor, nothing drawn that's off screen, and sharp lines on high-density screens."
+  - "Kept small products easy to click at any zoom, with box selection, double-click to zoom in, keyboard control, and measuring in inches, centimetres or pixels."
+  - "Stopped busy shelves flickering by caching product images, and replaced an early canvas library and state store with plain Canvas 2D, removing about 3,000 lines."
+stack: [Angular 19, TypeScript, HTML Canvas, RxJS, Docker, nginx]
 ---

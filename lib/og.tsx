@@ -48,7 +48,6 @@ export async function ogImage({ title, note }: { title: string; note?: string })
             fontFamily: "Piazzolla",
             fontSize: title.length > 60 ? 60 : title.length > 36 ? 72 : 84,
             lineHeight: 1.08,
-            letterSpacing: -1,
           }}
         >
           {title}

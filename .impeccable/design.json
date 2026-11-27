@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T13:38:18+00:00",
+  "generatedAt": "2026-11-27T13:56:16+00:00",
   "title": "Design System: Shravan Kumar",
   "extensions": {
     "colorMeta": {
@@ -443,7 +443,7 @@
       "refersTo": "comes-apart",
       "description": "The last words of the home headline: one span per letter, each drifting a fixed little way on hover and settling back. Off with reduced motion.",
       "html": "<h1 class=\"ds-head\">Curious how it all works, down to the <span class=\"ds-apart\"><span style=\"--dx:-2px;--dy:-4px;--r:-3deg\">l</span><span style=\"--dx:3px;--dy:2px;--r:4deg\">a</span><span style=\"--dx:-1px;--dy:5px;--r:-6deg\">s</span><span style=\"--dx:4px;--dy:-3px;--r:2deg\">t</span> <span style=\"--dx:-3px;--dy:3px;--r:5deg\">p</span><span style=\"--dx:2px;--dy:-5px;--r:-2deg\">a</span><span style=\"--dx:-4px;--dy:1px;--r:7deg\">r</span><span style=\"--dx:1px;--dy:4px;--r:-5deg\">t</span></span>.</h1>",
-      "css": ".ds-head{margin:0;font-family:Piazzolla,Georgia,serif;font-size:1.625rem;font-weight:500;line-height:1.2;letter-spacing:-.012em;color:#161616} .ds-apart{display:inline-block;white-space:nowrap} .ds-apart>span{display:inline-block;transition:transform .6s cubic-bezier(.16,1,.3,1)} @media (hover:hover) and (prefers-reduced-motion:no-preference){.ds-apart:hover>span{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}"
+      "css": ".ds-head{margin:0;font-family:Piazzolla,Georgia,serif;font-size:1.625rem;font-weight:500;line-height:1.2;word-spacing:.04em;color:#161616} .ds-apart{display:inline-block;white-space:nowrap} .ds-apart>span{display:inline-block;transition:transform .6s cubic-bezier(.16,1,.3,1)} @media (hover:hover) and (prefers-reduced-motion:no-preference){.ds-apart:hover>span{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}"
     }
   ],
   "narrative": {

@@ -182,7 +182,7 @@ a:hover > .arrow {
   translate: 0.15rem 0;
 }
 
-a:hover > .arrow.back {
+a:hover > .arrow-back {
   translate: -0.15rem 0;
 }
 
@@ -356,11 +356,13 @@ a:hover > .arrow.back {
 
 /* Page openings. */
 
+/* Piazzolla is narrow, so titles keep its own spacing and open the word
+   gaps a touch. */
 .page-head h1 {
   font-family: var(--font-serif), Georgia, serif;
   font-size: 1.75rem;
   line-height: 1.2;
-  letter-spacing: -0.012em;
+  word-spacing: 0.04em;
 }
 
 .lede {
@@ -399,7 +401,7 @@ a:hover > .arrow.back {
   font-family: var(--font-serif), Georgia, serif;
   font-size: 1.625rem;
   line-height: 1.2;
-  letter-spacing: -0.012em;
+  word-spacing: 0.04em;
 }
 
 .status-line {
@@ -975,6 +977,14 @@ a:hover > .arrow.back {
   width: var(--breakout);
   margin-inline: calc((100% - var(--breakout)) / 2);
   margin-block: 2.5rem;
+}
+
+/* Where the story's contents and margin notes sit in the gutters, a drawing
+   widens only partway into the gap, so it stays clear of both. */
+@media (min-width: 80rem) {
+  .prose > .diagram {
+    --breakout: min(var(--wide), var(--measure) + 4rem);
+  }
 }
 
 .prose > .diagram figcaption {

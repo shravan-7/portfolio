@@ -80,6 +80,29 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
   await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
 });
 
+test("back links keep the arrow beside the word, and drawings keep clear of the gutters", async ({
+  page,
+  isMobile,
+}) => {
+  for (const path of ["/work/agent-governance", "/notes/umask-077"]) {
+    await page.goto(path);
+    const link = (await page.locator(".back a").boundingBox())!;
+    const arrow = (await page.locator(".back a svg").boundingBox())!;
+    expect(link.height, path).toBeLessThan(30);
+    expect(Math.abs(arrow.y + arrow.height / 2 - (link.y + link.height / 2)), path).toBeLessThan(4);
+  }
+
+  test.skip(isMobile, "the gutters are for wide screens");
+  await page.goto("/work/agent-governance");
+  const contents = (await page.locator(".contents").boundingBox())!;
+  const note = (await page.locator(".prose > .margin-note").first().boundingBox())!;
+  for (const drawing of await page.locator(".prose > .diagram").all()) {
+    const box = (await drawing.boundingBox())!;
+    expect(box.x).toBeGreaterThan(contents.x + contents.width + 16);
+    expect(box.x + box.width).toBeLessThan(note.x - 16);
+  }
+});
+
 test("a story's facts sit under its heading, ending with its length", async ({ page }) => {
   await page.goto("/work/vaultly");
   const facts = page.locator(".page-head .facts-line span");

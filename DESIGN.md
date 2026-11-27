@@ -24,13 +24,13 @@ typography:
     fontSize: "1.75rem"
     fontWeight: 500
     lineHeight: 1.2
-    letterSpacing: "-0.012em"
+    letterSpacing: "0em"
   home-headline:
     fontFamily: "Piazzolla, Georgia, serif"
     fontSize: "1.625rem"
     fontWeight: 500
     lineHeight: 1.2
-    letterSpacing: "-0.012em"
+    letterSpacing: "0em"
   subhead:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "1.1875rem"
@@ -177,7 +177,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one blue
 **Mono Font:** Fragment Mono, for code only
 
 ### Hierarchy
-- **Headline** (Piazzolla 500, 1.75rem, 1.2): inner page titles. The home headline is 1.625rem.
+- **Headline** (Piazzolla 500, 1.75rem, 1.2): inner page titles. The home headline is 1.625rem. Piazzolla is narrow, so titles keep its own letter spacing (never tightened) and open the word gaps by 0.04em.
 - **Subhead** (Schibsted 600, 1.1875rem): prose h2.
 - **Item title** (Schibsted 600, 1.0625rem): Work entries and note titles.
 - **Body** (Schibsted 400, 1rem, 1.65): reading text, at the 38rem measure.
@@ -194,7 +194,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one blue
 
 Everything shares one column, min(100% − 2 × pad, 38rem), centred. Sections are 3.5rem apart, each led by a soft-print heading. Rows are flex lines (title, a 1px hairline that fills the gap, date) with 0.625rem hit padding that hangs outside the column.
 
-On stories and notes, drawings break out to min(52rem, the viewport less its padding). From 80rem the empty gutters work: the story's "On this page" list sits sticky in the left gutter, and margin notes sit in the right gutter beside the paragraph they comment on. Narrower, the list is left out and margin notes sit inline with a 2px rule.
+On stories and notes, drawings break out to min(52rem, the viewport less its padding). From 80rem the empty gutters work: the story's "On this page" list sits sticky in the left gutter, and margin notes sit in the right gutter beside the paragraph they comment on; drawings then widen only 2rem past the column on each side, so they stay clear of both. Narrower, the list is left out and margin notes sit inline with a 2px rule.
 
 ### Named Rules
 **The One Column Rule.** No page is wider than the column except drawings. Nothing sits side by side in the column.

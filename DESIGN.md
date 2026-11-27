@@ -249,6 +249,10 @@ Square paper with barely softened edges: 0.25rem on buttons, code blocks and scr
 - A ruled row: mono date in the date column, serif title and text in the main column (titles in print with a strong-rule underline that turns ink on hover). Bulleted points use ruled strokes; the stack closes in mono soft print. On phones the Work page hides the date column (the meta line carries the dates) and clamps the stack to two lines.
 - Home features (`.feature`): the three stories, each with its year hanging in the date column, title, one line, a read link, and on the right its ink sketch (or screenshot) with its note beneath in ink italic. On phones the year sits on the title's line and the sketch is hidden, leaving the note with a 1px ink rule.
 - Brief rows (`.brief`): mono date and a serif title link, one line each, for the rest of the work and the latest note.
+- Story margin (`.head-margin`): the facts (Where, When, Role, Length) and below a rule an "On this page" list of the story's sections, in print, turning ink on hover. It sits at the top of the margin, not stuck to the screen, so it never covers the margin notes further down. Phones show the facts as one line and leave the list out.
+- Closing (`.closing`): at the end of every story and note, a heading, one line and the address in ink with its copy button, so the reader never has to scroll back up to get in touch. Notes then link back to all notes.
+- Arrival: an entry reached by a link (`/work#slug`) gets a soft ink wash that fades after a couple of seconds, from `:target` or, after a move within the site, `data-arrived`.
+- Hit areas: small text links (read links, back links, footer links, "Next") carry an invisible layer about 44px tall, so they are easy to tap without changing the layout. One-line rows (`.brief-row`) are a single link the height of the row.
 - Story summary (`.in-short`): three rows, "What it is", "What I did", "What came of it", with labels in the date column; the story's facts (Where, When, Role) sit in the margin, and become one soft line under the heading on phones.
 
 ### Margin Note

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getWork } from "@/lib/work";
+import { MarkArrival } from "@/components/MarkArrival";
 import { Timeline } from "@/components/Timeline";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function WorkPage() {
         </p>
       </header>
       <Timeline work={getWork()} />
+      <MarkArrival />
     </div>
   );
 }

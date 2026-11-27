@@ -468,7 +468,10 @@ svg {
   /* Text hangs to the right of the date column only where that column
      carries dates. The opening and the offer have none, so they sit on one
      left edge with their headings. */
-  .build > .part-body {
+  .build > .part-body,
+  .sheet.plain .page-head > p,
+  .about .part:not(.resume) > :is(.part-body, .offer-body),
+  .about .resume > .part-body {
     grid-column: date-start / main-end;
   }
 }
@@ -563,6 +566,28 @@ svg {
   align-items: baseline;
   gap: 0.375rem;
   font-weight: 500;
+}
+
+/* Small text links get a hit area a thumb can find, about 44px tall, from an
+   invisible layer around them, so nothing on the page moves. */
+.read,
+.part-more a,
+.back a,
+.next a,
+.write:not(.big),
+.foot-links a {
+  position: relative;
+}
+
+.read::after,
+.part-more a::after,
+.back a::after,
+.next a::after,
+.write:not(.big)::after,
+.foot-links a::after {
+  content: "";
+  position: absolute;
+  inset: -0.625rem -0.375rem;
 }
 
 /* Home: the stories, each beside its drawing and the one note worth keeping
@@ -703,7 +728,8 @@ svg {
   }
 }
 
-/* Home: the rest of the work, one line each, and the latest note. */
+/* Home: the rest of the work, one line each, and the latest note. Each row
+   is one link, tall enough for a thumb. */
 
 .brief-heading {
   margin-top: 2.25rem;
@@ -719,15 +745,21 @@ svg {
 }
 
 .brief li {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding-block: 0.75rem;
   border-top: 1px solid var(--rule);
 }
 
 .brief > li:last-child {
   border-bottom: 1px solid var(--rule);
+}
+
+.brief-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-block: 0.75rem;
+  color: var(--print);
+  text-decoration: none;
 }
 
 .brief-date {
@@ -739,26 +771,34 @@ svg {
   font-variant-numeric: tabular-nums;
 }
 
-.brief a {
-  color: var(--print);
+.brief-title {
   font-family: var(--font-serif), Georgia, serif;
   font-size: 1.125rem;
   line-height: 1.3;
-  text-decoration-color: var(--rule-strong);
+  text-decoration: underline 1px var(--rule-strong);
+  text-underline-offset: 0.2em;
 }
 
-.brief a:hover {
+.brief-row:hover .brief-title {
   text-decoration-color: var(--ink);
 }
 
 @media (min-width: 64rem) {
-  .brief {
+  .brief,
+  .brief li {
     display: grid;
-    grid-column: date-start / main-end;
     grid-template-columns: subgrid;
   }
 
+  .brief {
+    grid-column: date-start / main-end;
+  }
+
   .brief li {
+    grid-column: 1 / -1;
+  }
+
+  .brief-row {
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
@@ -769,7 +809,7 @@ svg {
     grid-column: date-start / date-end;
   }
 
-  .brief a {
+  .brief-title {
     grid-column: main-start / main-end;
     justify-self: start;
   }
@@ -880,8 +920,27 @@ svg {
 /* The Work page: each entry in full. */
 
 .entries.full .entry {
+  position: relative;
   padding-block: 2.25rem 2.5rem;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 2.5rem;
+}
+
+/* The entry a link from the home page points at: a wash of ink that fades,
+   so it's clear which one you were sent to. */
+.entries.full .entry:is(:target, [data-arrived])::before {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem;
+  z-index: -1;
+  border-radius: 0.25rem;
+  background: var(--ink-wash);
+  animation: found 2.4s var(--ease) 0.8s forwards;
+}
+
+@keyframes found {
+  to {
+    background: transparent;
+  }
 }
 
 .entries.full .entry-title {
@@ -1016,18 +1075,18 @@ svg {
     margin-top: 0.75rem;
   }
 
-  .story-facts dl {
+  .facts.story-facts dl {
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.5rem;
   }
 
-  .story-facts dl > div {
+  .facts.story-facts dl > div {
     display: flex;
     gap: 0.5rem;
   }
 
-  .story-facts dl > div + div::before {
+  .facts.story-facts dl > div + div::before {
     content: "·";
   }
 
@@ -1043,6 +1102,67 @@ svg {
   .story-facts dd {
     color: var(--print-soft);
   }
+}
+
+/* A story's margin: its facts, then its sections to jump to. Phones show
+   the facts as one line and leave the sections out. */
+.contents {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  /* The margin is taller than the heading and summary beside it. A last,
+     flexible row takes up the difference, so the gap falls after the
+     summary, not between it and the heading. */
+  .page-head:has(> .head-margin) {
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .page-head > .head-margin {
+    grid-column: margin-start / margin-end;
+    grid-row: 2 / span 3;
+    padding-top: 0.5rem;
+  }
+
+  .contents {
+    display: block;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+}
+
+.contents-label {
+  margin-bottom: 0.5rem;
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+.contents ol {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents a {
+  display: inline-block;
+  padding-block: 0.125rem;
+  color: var(--print);
+  line-height: 1.35;
+  text-decoration-color: transparent;
+}
+
+.contents a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* A jump to a section leaves room above its heading. */
+.prose h2 {
+  scroll-margin-top: 2rem;
 }
 
 /* A story in three lines, at the top of its page. The labels hang in the
@@ -1662,12 +1782,8 @@ svg {
   display: none;
 }
 
-/* Inside the fold the entries keep the date column, on their own grid, and
-   the button lines up with the PDF link above it. */
+/* Inside the fold the entries keep the date column, on their own grid. */
 @media (min-width: 64rem) {
-  .resume-full > summary {
-    margin-left: calc(var(--date) + var(--t1));
-  }
 
   .resume-full .entries {
     display: grid;
@@ -1816,6 +1932,13 @@ svg {
 
 .theme-switch label:hover {
   color: var(--print);
+}
+
+@media (pointer: coarse) {
+  .theme-switch label {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
 }
 
 .theme-switch input {

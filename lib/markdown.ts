@@ -98,6 +98,16 @@ export function renderMarkdown(markdown: string) {
   return marked.parse(markdown) as Promise<string>;
 }
 
+// The ## sections of a page, with the ids their headings get, for a list of
+// contents. Code blocks are skipped, so a "##" inside one isn't a section.
+export function sections(markdown: string) {
+  const outside = markdown.replace(/^```[\s\S]*?^```/gm, "");
+  return [...outside.matchAll(/^## (.+)$/gm)].map(([, text]) => ({
+    text: text.replace(/[`*_]/g, "").trim(),
+    id: anchor(text),
+  }));
+}
+
 export function readingMinutes(markdown: string) {
   return Math.max(1, Math.round(markdown.split(/\s+/).length / 220));
 }

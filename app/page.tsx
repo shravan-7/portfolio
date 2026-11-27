@@ -51,8 +51,10 @@ export default function Home() {
         <ol className="brief">
           {rest.map((entry) => (
             <li key={entry.slug}>
-              <span className="brief-date">{entry.year}</span>
-              <Link href={`/work#${entry.slug}`}>{entry.title}</Link>
+              <Link className="brief-row" href={`/work#${entry.slug}`}>
+                <span className="brief-date">{entry.year}</span>
+                <span className="brief-title">{entry.title}</span>
+              </Link>
             </li>
           ))}
         </ol>
@@ -87,10 +89,12 @@ export default function Home() {
           <h2 id="latest">Latest note</h2>
           <ol className="brief">
             <li>
-              <time className="brief-date" dateTime={latest.date}>
-                {formatDate(latest.date)}
-              </time>
-              <Link href={`/notes/${latest.slug}`}>{latest.title}</Link>
+              <Link className="brief-row" href={`/notes/${latest.slug}`}>
+                <time className="brief-date" dateTime={latest.date}>
+                  {formatDate(latest.date)}
+                </time>
+                <span className="brief-title">{latest.title}</span>
+              </Link>
             </li>
           </ol>
         </section>

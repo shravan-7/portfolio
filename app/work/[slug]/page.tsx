@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { renderMarkdown } from "@/lib/markdown";
+import { readingMinutes, renderMarkdown, sections } from "@/lib/markdown";
 import { getStories } from "@/lib/work";
+import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
+import { Closing } from "@/components/Closing";
 import { Prose } from "@/components/Prose";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,6 +29,8 @@ export default async function StoryPage({ params }: Props) {
   if (index === -1) notFound();
   const story = stories[index];
   const next = stories[(index + 1) % stories.length];
+  const markdown = story.markdown ?? "";
+  const contents = sections(markdown);
 
   return (
     <article className="sheet">
@@ -38,24 +42,43 @@ export default async function StoryPage({ params }: Props) {
           </Link>
         </p>
         <h1>{story.headline}</h1>
-        {/* In the margin on a wide screen; one line under the heading on a
-            phone. */}
-        <aside className="facts story-facts" aria-label="About this work">
-          <dl>
-            <div>
-              <dt>Where</dt>
-              <dd>{story.place}</dd>
-            </div>
-            <div>
-              <dt>When</dt>
-              <dd>{story.when}</dd>
-            </div>
-            <div>
-              <dt>Role</dt>
-              <dd>{story.role}</dd>
-            </div>
-          </dl>
-        </aside>
+        {/* The margin beside the heading on a wide screen: the facts, then
+            the sections to jump to. On a phone the facts are one line under
+            the heading, and the sections are left out. */}
+        <div className="head-margin">
+          <aside className="facts story-facts" aria-label="About this work">
+            <dl>
+              <div>
+                <dt>Where</dt>
+                <dd>{story.place}</dd>
+              </div>
+              <div>
+                <dt>When</dt>
+                <dd>{story.when}</dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd>{story.role}</dd>
+              </div>
+              <div>
+                <dt>Length</dt>
+                <dd>{readingMinutes(markdown)} min read</dd>
+              </div>
+            </dl>
+          </aside>
+          {contents.length > 2 && (
+            <nav className="contents" aria-label="On this page">
+              <p className="contents-label">On this page</p>
+              <ol>
+                {contents.map((section) => (
+                  <li key={section.id}>
+                    <a href={`#${section.id}`}>{section.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+        </div>
         {story.inShort ? (
           <dl className="in-short">
             <div>
@@ -99,12 +122,14 @@ export default async function StoryPage({ params }: Props) {
         </figure>
       )}
 
-      <Prose html={await renderMarkdown(story.markdown ?? "")} />
+      <Prose html={await renderMarkdown(markdown)} />
 
       <dl className="built-with">
         <dt>Built with</dt>
         <dd className="stack">{story.stack.join(" · ")}</dd>
       </dl>
+
+      <Closing heading="Have something like this to build?" text={site.offerClose} />
 
       {next.slug !== story.slug && (
         <p className="next">

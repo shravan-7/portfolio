@@ -76,6 +76,57 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
   await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
 });
 
+test("a story's facts are one line on a phone, with its length", async ({ page, isMobile }) => {
+  await page.goto("/work/vaultly");
+  const facts = page.locator(".story-facts dd");
+  await expect(facts.last()).toHaveText(/^\d+ min read$/);
+  if (isMobile) {
+    const tops = await facts.evaluateAll((dds) => dds.map((dd) => Math.round(dd.getBoundingClientRect().top)));
+    expect(new Set(tops).size, "the facts wrap onto several lines").toBe(1);
+  }
+});
+
+test("a long story lists its sections in the margin, and each jumps to its heading", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones leave the list out");
+  await page.goto("/work/agent-governance");
+  const contents = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+  await expect(contents).toHaveCount(7);
+  await contents.filter({ hasText: "What broke" }).click();
+  await expect(page).toHaveURL(/#what-broke$/);
+  const top = await page.locator("#what-broke").evaluate((h) => h.getBoundingClientRect().top);
+  expect(top).toBeGreaterThan(0);
+  expect(top).toBeLessThan(100);
+});
+
+test("stories and notes end with a way to get in touch", async ({ page }) => {
+  for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077"]) {
+    await page.goto(path);
+    const closing = page.locator(".closing");
+    await expect(closing, path).toBeVisible();
+    await expect(closing.getByRole("link", { name: /shravank120@gmail\.com/ }), path).toHaveAttribute("href", /^mailto:/);
+    await expect(closing.getByRole("button", { name: /copy/i }), path).toBeVisible();
+  }
+});
+
+test("Write to me in the header leads to the address and its copy button", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await openMenu(page, isMobile);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Write to me" }).click();
+  await expect(page).toHaveURL(/\/about#work-with-me$/);
+  await expect(page.locator("#work-with-me").locator("..").getByRole("button", { name: /copy/i })).toBeVisible();
+});
+
+test("an entry reached from the home page is marked, and the one-line rows are easy to tap", async ({ page }) => {
+  await page.goto("/");
+  const row = page.locator(".brief-row").first();
+  expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await row.click();
+  await expect(page).toHaveURL(/\/work#/);
+  const target = page.locator(".entry:is(:target, [data-arrived])");
+  await expect(target).toHaveCount(1);
+  expect(await target.evaluate((el) => getComputedStyle(el, "::before").content)).not.toBe("none");
+});
+
 test("every story opens from the Work page and links to the next", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/work");
@@ -107,7 +158,7 @@ test("the home page leads with the stories, then the rest of the work in brief",
 test("only stories and notes have the margin; the index pages use the width", async ({ page, isMobile }) => {
   test.skip(isMobile, "phones have no margin column");
   const hairline = () => page.locator(".sheet").evaluate((el) => getComputedStyle(el, "::before").display);
-  for (const path of ["/", "/work", "/notes", "/about"]) {
+  for (const path of ["/", "/work", "/notes", "/about", "/nothing-here"]) {
     await page.goto(path);
     expect(await hairline(), path).toBe("none");
   }

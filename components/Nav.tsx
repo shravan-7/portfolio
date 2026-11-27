@@ -68,9 +68,11 @@ export function Nav() {
             {link.label}
           </Link>
         ))}
-        <a className="nav-write" href={`mailto:${site.email}`}>
+        {/* To the section with the address and a copy button, rather than
+            a mailto link, which does nothing where no mail app is set up. */}
+        <Link className="nav-write" href="/about#work-with-me" onClick={() => setOpenOn(null)}>
           Write to me <Arrow />
-        </a>
+        </Link>
         <p className="nav-email">{site.email}</p>
       </div>
     </nav>

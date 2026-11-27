@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { renderMarkdown } from "@/lib/markdown";
 import { formatDate, getNote, noteParams } from "@/lib/notes";
 import { Arrow } from "@/components/Arrow";
+import { Closing } from "@/components/Closing";
 import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
 import { site } from "@/content/site";
@@ -48,6 +49,15 @@ export default async function NotePage({ params }: Props) {
         </p>
       </header>
       <Prose html={await renderMarkdown(note.markdown)} />
+      <Closing
+        heading="A question, or something I got wrong?"
+        text="Write to me. I read everything, and I reply within a day."
+      />
+      <p className="next">
+        <Link href="/notes">
+          All notes <Arrow />
+        </Link>
+      </p>
       <JsonLd
         data={{
           "@context": "https://schema.org",

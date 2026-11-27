@@ -18,6 +18,10 @@ image:
   alt: The Vaultly home page, with the headline "Every secret ships sealed." beside a sample credential opened from the registry.
   width: 2176
   height: 1099
+  # A narrower copy for phones.
+  small:
+    src: /projects/vaultly-1088.webp
+    width: 1088
 ---
 
 > margin: the one thing here I can show you a screenshot of.

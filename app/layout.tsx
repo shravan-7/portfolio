@@ -38,8 +38,10 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
-// Runs before the first paint, so the theme never flashes.
-const BEFORE_PAINT = `(function(){var r=document.documentElement;r.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.dataset.theme=t}catch(e){}})()`;
+// Runs before the first paint, so the theme never flashes. It also marks the
+// first move to another page of the site, so pages fade in when you move
+// between them but the first page shows at once.
+const BEFORE_PAINT = `(function(){var r=document.documentElement;r.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.dataset.theme=t}catch(e){}function m(){r.dataset.navigated=""}addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a[href^='/']"))m()},true);addEventListener("popstate",m)})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const year = new Date().getFullYear();

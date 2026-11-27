@@ -7,6 +7,7 @@
     "build": "next build && node scripts/check-site.mjs",
     "start": "node scripts/serve.mjs",
     "resume": "node scripts/resume-pdf.mjs",
+    "lint": "eslint .",
     "test": "playwright test"
   },
   "dependencies": {
@@ -19,10 +20,14 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^7.0.2"
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }

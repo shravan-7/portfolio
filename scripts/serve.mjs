@@ -1,6 +1,7 @@
 // Serves the built site in out/ the way Cloudflare Pages does: clean
-// addresses (/about serves about.html) and the 404 page for anything else.
-// Used by `npm start` and by the browser tests.
+// addresses (/about serves about.html), the 404 page for anything else, and
+// the response headers in _headers. Used by `npm start` and by the browser
+// tests.
 
 import fs from "node:fs";
 import http from "node:http";
@@ -24,6 +25,29 @@ const TYPES = {
   ".pdf": "application/pdf",
 };
 
+// _headers: a path on its own line ("*" matches anything), then its headers,
+// indented, one per line. Every rule whose path matches applies.
+function readHeaders() {
+  const file = path.join(OUT, "_headers");
+  if (!fs.existsSync(file)) return [];
+  const rules = [];
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+    if (!line.trim() || line.trim().startsWith("#")) continue;
+    if (!/^\s/.test(line)) {
+      const pattern = line.trim().replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+      rules.push({ match: new RegExp(`^${pattern}$`), headers: {} });
+    } else if (rules.length > 0) {
+      const at = line.indexOf(":");
+      rules.at(-1).headers[line.slice(0, at).trim()] = line.slice(at + 1).trim();
+    }
+  }
+  return rules;
+}
+
+const RULES = readHeaders();
+const headersFor = (urlPath) =>
+  Object.assign({}, ...RULES.filter((rule) => rule.match.test(urlPath)).map((rule) => rule.headers));
+
 function resolve(urlPath) {
   const file = path.join(OUT, path.normalize(decodeURIComponent(urlPath)));
   if (!file.startsWith(OUT)) return null;
@@ -41,7 +65,7 @@ http
     const body = file ?? path.join(OUT, "404.html");
     // Link preview images are written without a file extension.
     const type = body.endsWith("opengraph-image") ? "image/png" : TYPES[path.extname(body)];
-    response.writeHead(status, { "Content-Type": type ?? "application/octet-stream" });
+    response.writeHead(status, { "Content-Type": type ?? "application/octet-stream", ...headersFor(urlPath) });
     fs.createReadStream(body).pipe(response);
   })
   .listen(PORT, () => console.log(`Serving out/ at http://localhost:${PORT}`));

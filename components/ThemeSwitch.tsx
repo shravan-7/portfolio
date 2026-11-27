@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { ICON, Monitor, Moon, Sun } from "@/components/icons";
 
 const OPTIONS = [
@@ -25,6 +25,35 @@ function syncBrowserBar(choice: Choice) {
   meta.dataset.chosenTheme = "";
   meta.content = getComputedStyle(document.documentElement).backgroundColor;
   document.head.prepend(meta);
+}
+
+// The saved choice starts on <html data-theme>, which the script in
+// app/layout.tsx sets from storage before the first paint. A new choice is
+// recorded here at once, so the switch shows it while the page fades over.
+let current: Choice | undefined;
+const readChoice = (): Choice =>
+  current ?? (document.documentElement.dataset.theme as Choice | undefined) ?? "system";
+const listeners = new Set<() => void>();
+
+function record(choice: Choice) {
+  current = choice;
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  // A choice made in another tab applies here too.
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== "theme" && event.key !== null) return;
+    const next = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "system";
+    record(next);
+    showChoice(next);
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
 }
 
 function showChoice(choice: Choice) {
@@ -66,26 +95,13 @@ function fadeTo(choice: Choice) {
 // Light, dark or system, in the footer. System is the default. The highlight
 // comes from CSS reading data-theme, so it is right before scripts load.
 export function ThemeSwitch() {
-  const [choice, setChoice] = useState<Choice>("system");
+  const choice = useSyncExternalStore(subscribe, readChoice, () => "system" as Choice);
 
-  useEffect(() => {
-    const saved = (document.documentElement.dataset.theme as Choice | undefined) ?? "system";
-    setChoice(saved);
-    syncBrowserBar(saved);
-
-    // A choice made in another tab applies here too.
-    const onStorage = (event: StorageEvent) => {
-      if (event.key !== "theme" && event.key !== null) return;
-      const next = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "system";
-      setChoice(next);
-      showChoice(next);
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  // The browser bar on the first page follows a saved choice.
+  useEffect(() => syncBrowserBar(readChoice()), []);
 
   const choose = (next: Choice) => {
-    setChoice(next);
+    record(next);
     storeChoice(next);
     fadeTo(next);
   };

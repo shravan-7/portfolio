@@ -7,10 +7,12 @@
 // - every page has one h1, a title and a description
 // - the published address is not a placeholder
 // - the JavaScript each page loads stays inside a budget
+// - public/resume.pdf was made from the résumé now on the About page
 
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+import { FINGERPRINT_FILE, resumeFingerprint } from "./resume-fingerprint.mjs";
 
 const OUT = path.resolve("out");
 // Compressed JavaScript per page, in kilobytes. Raise it on purpose, not by accident.
@@ -76,6 +78,10 @@ for (const file of pages) {
 
   for (const img of tags(html, "img")) {
     if (!attr(img, "alt")?.trim()) fail(page, `image without alt text: ${attr(img, "src")}`);
+    for (const candidate of (attr(img, "srcset") ?? "").split(",")) {
+      const url = candidate.trim().split(/\s+/)[0];
+      if (url?.startsWith("/") && !exists(url)) fail(page, `broken image in srcset ${url}`);
+    }
   }
 
   if (!special) {
@@ -90,6 +96,14 @@ for (const file of pages) {
   const kb = [...scripts].reduce((sum, src) => sum + gzipSize(path.join(OUT, src.split("?")[0])), 0) / 1024;
   if (kb > largest.kb) largest = { page, kb };
   if (kb > JS_BUDGET_KB) fail(page, `loads ${kb.toFixed(0)} kB of compressed JavaScript; the budget is ${JS_BUDGET_KB} kB`);
+}
+
+const recorded = fs.existsSync(FINGERPRINT_FILE) ? fs.readFileSync(FINGERPRINT_FILE, "utf8").trim() : null;
+if (recorded !== resumeFingerprint(OUT)) {
+  fail(
+    "/about.html",
+    "the résumé changed since public/resume.pdf was made. Run `npm run resume && npm run build`, and commit the new PDF and scripts/resume.fingerprint",
+  );
 }
 
 if (problems.length > 0) {

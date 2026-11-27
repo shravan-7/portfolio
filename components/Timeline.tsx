@@ -44,11 +44,13 @@ export function Timeline({ work, full = false }: { work: Work[]; full?: boolean 
                 </Link>
               )}
             </div>
+            {/* A plain div, not an aside: outside a section an aside is a
+                landmark, and one per entry would crowd the page's landmarks. */}
             {(entry.margin || entry.sketch) && (
-              <aside className="margin-note">
+              <div className="margin-note">
                 {entry.sketch && <Sketch name={entry.sketch} />}
                 {entry.margin && <p>{entry.margin}</p>}
-              </aside>
+              </div>
             )}
           </li>
         );

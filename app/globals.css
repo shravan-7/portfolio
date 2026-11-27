@@ -1494,9 +1494,10 @@ svg {
   color: var(--ink);
 }
 
-/* Arrival: every page fades in. */
+/* Arrival: a page you move to fades in. The first page, and every page
+   without scripts, shows at once. */
 
-.enter {
+[data-navigated] .enter {
   animation: arrive 0.3s var(--ease) backwards;
 }
 

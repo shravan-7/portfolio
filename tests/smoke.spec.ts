@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const PAGES = [
@@ -160,7 +161,45 @@ test("the Vaultly screenshot shows whole", async ({ page }) => {
     shown: el.clientWidth / el.clientHeight,
   }));
   expect(Math.abs(natural - shown)).toBeLessThan(0.02);
+  // A screen that doesn't need the full-size image gets the smaller copy.
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain("vaultly-1088.webp");
 });
+
+test("pages carry the security headers, and hashed files are kept for a year", async ({ request }) => {
+  const response = await request.get("/");
+  const headers = response.headers();
+  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  const asset = (await response.text()).match(/\/_next\/static\/[^"]+\.css/)![0];
+  expect((await request.get(asset)).headers()["cache-control"]).toContain("immutable");
+});
+
+test("the first page shows at once, and the next one fades in", async ({ page, isMobile }) => {
+  const fade = () => page.locator(".enter").evaluate((el) => getComputedStyle(el).animationName);
+  await page.goto("/");
+  expect(await fade()).toBe("none");
+  await openMenu(page, isMobile);
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About", exact: true }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  expect(await fade()).toBe("arrive");
+});
+
+// axe checks contrast, names, landmarks and ARIA on every page, in both themes.
+for (const theme of ["light", "dark"] as const) {
+  test(`no accessibility problems axe can find, ${theme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+    const problems: string[] = [];
+    for (const path of PAGES) {
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      for (const v of violations) {
+        problems.push(`${path}: ${v.id}, ${v.help} (${v.nodes.map((n) => n.target.join(" ")).join(", ")})`);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+}
 
 test("the résumé is on the About page with its PDF", async ({ page, request }) => {
   await page.goto("/about");

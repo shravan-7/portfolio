@@ -21,7 +21,14 @@ export type Work = {
   stack: string[];
   margin: string | null;
   sketch: Sketch | null;
-  image: { src: string; alt: string; width: number; height: number } | null;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    // An optional narrower copy, so phones don't download the full image.
+    small: { src: string; width: number } | null;
+  } | null;
   order: number;
   // The full story, when the entry has one. Entries without a body appear
   // only in the timeline.
@@ -63,6 +70,9 @@ function readWork(file: string): Work {
           // Reserves the right space while the image loads.
           width: Number(data.image.width ?? 1600),
           height: Number(data.image.height ?? 1000),
+          small: data.image.small?.src
+            ? { src: String(data.image.small.src), width: Number(data.image.small.width) }
+            : null,
         }
       : null,
     order: Number(data.order ?? Infinity),

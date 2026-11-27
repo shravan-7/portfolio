@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { renderMarkdown } from "@/lib/markdown";
 import { formatDate, getNote, noteParams } from "@/lib/notes";
 import { Arrow } from "@/components/Arrow";
+import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
+import { site } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,6 +48,18 @@ export default async function NotePage({ params }: Props) {
         </p>
       </header>
       <Prose html={await renderMarkdown(note.markdown)} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: note.title,
+          description: note.summary,
+          datePublished: note.date,
+          url: `${site.url}/notes/${note.slug}`,
+          image: `${site.url}/notes/${note.slug}/opengraph-image`,
+          author: { "@type": "Person", name: site.name, url: site.url },
+        }}
+      />
     </article>
   );
 }

@@ -1,12 +1,19 @@
 // Makes public/resume.pdf from the résumé on the About page, using the print
-// styles in app/globals.css. Run it after `npm run build` whenever the résumé
-// in content/site.ts changes, then build again so out/ carries the new PDF:
+// styles in app/globals.css, and records the résumé's fingerprint so the
+// build can tell when the PDF is out of date. Run it after `npm run build`
+// whenever the résumé in content/site.ts changes, then build again so out/
+// carries the new PDF:
 //
-//   npm run build && npm run resume && npm run build
+//   npm run build; npm run resume && npm run build
+//
+// (The first build stops at the check that the PDF is current, but out/ is
+// already written by then, which is all this script needs.)
 
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
+import { FINGERPRINT_FILE, resumeFingerprint } from "./resume-fingerprint.mjs";
 
 const PORT = 3297;
 const OUT = path.resolve("public", "resume.pdf");
@@ -27,6 +34,7 @@ try {
   await page.goto(`http://localhost:${PORT}/about`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({ path: OUT, format: "A4", printBackground: true, preferCSSPageSize: true });
+  fs.writeFileSync(FINGERPRINT_FILE, `${resumeFingerprint(path.resolve("out"))}\n`);
   console.log(`resume-pdf: wrote ${path.relative(process.cwd(), OUT)}`);
 } finally {
   await browser.close();

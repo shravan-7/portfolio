@@ -66,6 +66,14 @@ export default async function StoryPage({ params }: Props) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={story.image.src}
+            srcSet={
+              story.image.small
+                ? `${story.image.small.src} ${story.image.small.width}w, ${story.image.src} ${story.image.width}w`
+                : undefined
+            }
+            // The main column: about 58rem wide on a wide screen, the full
+            // width less the page edges on a phone.
+            sizes={story.image.small ? "(min-width: 64rem) 58rem, calc(100vw - 2.5rem)" : undefined}
             alt={story.image.alt}
             width={story.image.width}
             height={story.image.height}

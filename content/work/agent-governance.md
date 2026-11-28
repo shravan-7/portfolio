@@ -18,7 +18,7 @@ points:
   - "Ran those sandboxes on machines the platform doesn't own, including one outside AWS, with signed commands and key rotation without a gap."
   - "Built the checks that connect someone's AWS account, and measured how long it takes for a revoked permission to stop an agent."
   - "Built the deployment setup almost alone: TLS edge, secrets split by environment, CI/CD with no long-lived keys, backups and an incident log."
-stack: [TypeScript, NestJS, Prisma, PostgreSQL, Redis, BullMQ, gRPC, React, AWS KMS, IAM, IAM Roles Anywhere, SQS, SSM, S3, CloudFormation, Bedrock AgentCore, Cedar, Docker, nginx, GitHub Actions]
+stack: [TypeScript, NestJS, PostgreSQL, AWS KMS, IAM, Bedrock AgentCore, Cedar, Docker, GitHub Actions]
 # A note in the margin beside this entry.
 margin: the audit trail survives someone who owns the database.
 # A small drawing beside the entry on the home page.
@@ -54,7 +54,7 @@ Auditors can also download a signed pack of the trail and check it offline with 
 
 ## Sandboxes that only take signed orders
 
-Agents can also run in sandboxes, behind a gateway that controls what each one may reach. Teammates got the first sandboxes running; I built the governance around them, in six steps.
+Agents can also run in sandboxes, behind a gateway that controls what each one may reach. Teammates got the first sandboxes running; I built the governance around them.
 
 - **Signed policy bundles.** Each sandbox's rules are published as a bundle the platform signs.
 - **A check in front of the gateway.** A small service refuses any change to a sandbox that the platform didn't sign, and reports what it refused to the audit trail.
@@ -104,9 +104,9 @@ I built the setup that runs the platform, almost entirely on my own: all but two
 
 > margin: the same installer had another bug, with its own note: [umask 077 and the file nobody could read](/notes/umask-077).
 
-- **A 4 KB limit that only the real thing found.** KMS refuses to sign a raw message over 4,096 bytes. Every mocked test passed. The first live run made an unsigned audit pack, because real manifests are bigger than that. The fallback did its job and said why in the pack. The fix was to sign the SHA-256 digest instead, which is the same signature a verifier checks.
+- **A 4 KB limit that only the real thing found.** KMS refuses to sign a raw message over 4,096 bytes. Every mocked test passed. The first live run made an unsigned audit pack, because real manifests are bigger than that. The fallback did its job and said why in the pack. The fix was to sign the SHA-256 digest instead, which is the same signature a verifier checks. [The full note](/notes/kms-4kb).
 - **The installer that quietly dropped credentials.** Re-running the host installer without one set of options regenerated its config without the credential helper, and the gateway lost its AWS access. Now the installer notices an existing setup and stops with "Nothing was installed" unless you opt out on purpose.
-- **A file that changed on disk but not in the container.** The installer rewrote trusted-key files by replacing them, which creates a new file. A running container kept the old one, so after a key rotation the host trusted only the old key. Any file mounted on its own now gets written in place.
+- **A file that changed on disk but not in the container.** The installer rewrote trusted-key files by replacing them, which creates a new file. A running container kept the old one, so after a key rotation the host trusted only the old key. Any file mounted on its own now gets written in place. [The full note](/notes/bind-mount-inode).
 - **A trust policy AWS refused without saying so.** Connecting an account needs a role the platform can assume, with session tags. With the tag permission in the same statement as the external ID condition, AWS refuses the tags and gives no reason. The role template now splits them, and the onboarding checks warn about the combined shape.
 - **A database that stayed down for 31 hours.** After a routine patch reboot, Postgres shut down so cleanly and so fast that Docker recorded it as stopped on purpose, and its restart policy never brought it back. The health check stayed green the whole time, because it only checked the edge. Every long-running service now restarts always, and the incident log says any probe must check the API, not just the edge.
 

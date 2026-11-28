@@ -15,7 +15,7 @@ export default function WorkPage() {
       <header className="page-head">
         <h1>Work</h1>
         <p className="lede">
-          Everything since my first production app, newest first. Most of it is under NDA, so the titles
+          Everything since my first production app, newest first, with my side project at the end. Most of it is under NDA, so the titles
           describe the work instead of naming it, and the pictures are diagrams instead of screenshots.
         </p>
       </header>

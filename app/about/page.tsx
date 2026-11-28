@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
 import { ChevronDown, Download, ICON } from "@/components/icons";
 import { Offer } from "@/components/Offer";
+import { OffClockSketch } from "@/components/Sketch";
 
 export const metadata: Metadata = {
   title: "About",
@@ -160,6 +161,7 @@ export default function AboutPage() {
         <h2 id="off-the-clock" className="section-title">
           Off the clock
         </h2>
+        <OffClockSketch />
         <ul className="plain-list">
           {about.offClock.map((item) => (
             <li key={item.thing}>

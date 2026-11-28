@@ -230,6 +230,16 @@ test("on Work, a story's entry shows its first three points", async ({ page }) =
   await expect(page.locator("#audience-app .points li")).toHaveCount(5);
 });
 
+test("the time in Udupi says what the sun is doing there", async ({ page }) => {
+  // 5:20 pm in Udupi on 28 November; the sun sets there at about 6:01.
+  await page.clock.setFixedTime(new Date("2026-11-28T17:20:00+05:30"));
+  await page.goto("/");
+  await expect(page.locator(".local-time")).toHaveText("5:20 pm in Udupi · sunset over the sea in 40 minutes");
+  await page.clock.setFixedTime(new Date("2026-11-28T20:49:00+05:30"));
+  await page.goto("/");
+  await expect(page.locator(".local-time")).toHaveText("8:49 pm in Udupi · the sun set over the sea 3 hours ago");
+});
+
 test("About says what I'm on now, and links to both projects", async ({ page }) => {
   await page.goto("/about");
   const now = page.getByRole("region", { name: "Now" });

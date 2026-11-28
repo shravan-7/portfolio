@@ -1266,6 +1266,12 @@ a:hover > .arrow-back {
   overflow: visible;
 }
 
+/* Off the clock on About: five things in a row, so a little wider. */
+.sketch-strip {
+  max-width: 17.5rem;
+  margin-block: 0.75rem 1rem;
+}
+
 /* The blue arrives last: once a drawing scrolls into view, its blue strokes
    draw in from left to right. Before scripts run, or with reduced motion,
    they are simply there. */

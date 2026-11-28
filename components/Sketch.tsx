@@ -62,3 +62,39 @@ function Tree() {
     </g>
   );
 }
+
+// Off the clock on About, one thing each in the order of the list: a wave at
+// Mulki, a knight, a hand of cards, a bat and ball, and a road to somewhere.
+export function OffClockSketch() {
+  return (
+    <svg className="sketch sketch-strip" viewBox="0 0 320 64" aria-hidden="true" data-ink>
+      <g className="ink">
+        <path className="i" d="M4 50 C12 50 16 36 24 28 C32 20 46 20 50 30 C53 38 46 44 40 40 C36 37 38 32 42 32" />
+        <path className="i" d="M4 57 q8 -5 16 0 t16 0 t16 0 t10 0" />
+
+        <path className="i" d="M84 50 C85 42 91 38 94 34 L87 34 C83 33 82 28 86 25 L95 17 L97 10 L101 15 C110 18 113 31 108 50" />
+        <rect className="i" x="81" y="50" width="30" height="6" rx="1" />
+        <circle className="i" cx="95" cy="23" r="0.75" />
+
+        <g transform="rotate(-12 152 33)">
+          <rect className="i f" x="140" y="16" width="24" height="34" rx="2" />
+        </g>
+        <g transform="rotate(10 164 33)">
+          <rect className="i f" x="152" y="16" width="24" height="34" rx="2" />
+          <path className="i" d="M164 26 L169 33 L164 40 L159 33 Z" />
+        </g>
+
+        <g transform="translate(214 20) rotate(-28)">
+          <path className="i" d="M0 -12 V2" />
+          <rect className="i" x="-6" y="2" width="12" height="32" rx="3" />
+        </g>
+        <circle className="i" cx="242" cy="50" r="5" />
+        <path className="i" d="M238.5 46.5 Q242 50 238.5 53.5 M245.5 46.5 Q242 50 245.5 53.5" />
+
+        <path className="i" d="M258 24 Q272 11 286 19 Q300 9 316 21" />
+        <path className="i" d="M266 58 Q282 46 287.5 35 M313 58 Q297 46 291.5 35" />
+        <path className="i dash" d="M289.5 57 V38" />
+      </g>
+    </svg>
+  );
+}

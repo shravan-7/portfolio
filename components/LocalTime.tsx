@@ -1,21 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sky } from "@/lib/sun";
 
-// The time at home, to the minute. Empty until the page has loaded, so the
-// server never guesses.
+// The time at home, to the minute, and what the sun is doing there. Empty
+// until the page has loaded, so the server never guesses.
 export function LocalTime() {
-  const [now, setNow] = useState("");
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
-    const format = new Intl.DateTimeFormat("en-IN", {
-      hour: "numeric",
-      minute: "2-digit",
-      timeZone: "Asia/Kolkata",
-    });
-    const tick = () => setNow(format.format(new Date()));
+    const tick = () => setNow(new Date());
     tick();
     const id = window.setInterval(tick, 15_000);
     return () => window.clearInterval(id);
   }, []);
-  return <span className="local-time">{now ? `${now} in Udupi` : " "}</span>;
+  if (!now) return <span className="local-time"> </span>;
+  const time = new Intl.DateTimeFormat("en-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Kolkata",
+  }).format(now);
+  return (
+    <span className="local-time">
+      {time} in Udupi · {sky(now)}
+    </span>
+  );
 }

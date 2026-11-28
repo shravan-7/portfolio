@@ -811,6 +811,18 @@ a:hover > .arrow-back {
   margin-left: 0.35em;
 }
 
+/* Under a note's facts: how the problem was found and the fix checked. */
+.evidence {
+  margin-top: 0.5rem;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.evidence span {
+  color: var(--print);
+  font-weight: 500;
+}
+
 .in-short {
   display: grid;
   gap: 0.75rem;
@@ -1007,7 +1019,8 @@ a:hover > .arrow-back {
   }
 }
 
-.prose code {
+.prose code,
+.til-list code {
   padding: 0.1em 0.35em;
   border-radius: 0.25rem;
   background: var(--paper-deep);
@@ -1154,6 +1167,202 @@ a:hover > .arrow-back {
   .two-shapes .narrow {
     display: block;
     max-width: 26rem;
+  }
+}
+
+/* A drawing you can play with (components/HashChainLab): once it has
+   loaded, it takes the still drawing's place. */
+[data-lab-ready] > .diagram-frame {
+  display: none;
+}
+
+.lab {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-block: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.prose .lab-chain {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .lab-chain > li {
+  margin: 0;
+  padding: 0;
+}
+
+.prose .lab-chain > li::before {
+  content: none;
+}
+
+.prose .lab-chain > li:not(.lab-seal) {
+  position: relative;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--print);
+  border-radius: 0.25rem;
+  background: var(--paper);
+}
+
+/* The link from each event to the one before it. */
+.prose .lab-chain > li:not(.lab-seal) + li:not(.lab-seal)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 1rem;
+  border-top: 1px solid var(--print);
+}
+
+.lab-event {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.prose .lab-chain code {
+  display: block;
+  padding: 0;
+  background: none;
+  color: var(--print-soft);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.prose .lab-chain > li[data-state] {
+  border-color: var(--ink);
+}
+
+.prose .lab-chain > li[data-state] code {
+  color: var(--ink);
+}
+
+.prose .lab-chain > li[data-state="edited"] {
+  background: var(--ink-wash);
+}
+
+.prose .lab-chain > li[data-state="recomputed"] {
+  border-style: dashed;
+}
+
+/* The checkpoint, pinned above the newest event. */
+.prose .lab-chain > .lab-seal {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.375rem);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.lab-edit {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1.5rem;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.lab-edit input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.375rem;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.lab-edit input:focus-visible {
+  outline: 2px solid var(--print);
+  outline-offset: 1px;
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.lab-actions button {
+  min-height: 2.5rem;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.lab-actions button:hover:not(:disabled) {
+  border-color: var(--print);
+}
+
+.lab-actions button:disabled {
+  color: var(--print-soft);
+  border-color: var(--rule);
+  cursor: default;
+}
+
+.lab-status {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.125rem;
+  border-radius: 0.5rem;
+  background: var(--paper-deep);
+  font-size: var(--fs-small);
+}
+
+.lab-status dt {
+  font-weight: 500;
+}
+
+.lab-status [data-bad] dd {
+  color: var(--ink);
+}
+
+@media (max-width: 40rem) {
+  .prose .lab-chain {
+    gap: 0.5rem;
+  }
+
+  .prose .lab-chain > li:not(.lab-seal) {
+    padding: 0.375rem 0.25rem;
+    text-align: center;
+  }
+
+  .prose .lab-chain > li:not(.lab-seal) + li:not(.lab-seal)::before {
+    width: 0.5rem;
+  }
+
+  .lab-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .prose .lab-chain code {
+    font-size: 0.75rem;
   }
 }
 
@@ -1392,6 +1601,50 @@ a:hover > .arrow-back {
 
 .note-list .facts-line {
   margin-top: 0.25rem;
+}
+
+/* Today I learned: a date, a sentence or two, and where it happened. */
+.til-list {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.til-list li + li {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.til-list time {
+  display: block;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.til-list p {
+  margin-top: 0.25rem;
+}
+
+/* What shaped how I build: what kind of thing and whose, then its name. */
+.shaped-kind {
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.til-list .shaped-title {
+  margin-top: 0.125rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.til-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+  font-size: var(--fs-small);
 }
 
 .empty {
@@ -1814,6 +2067,10 @@ a:hover > .arrow-back {
 
 /* Printing, and the résumé PDF: only the résumé, in black on white. */
 @media print {
+  [data-lab-ready] > .diagram-frame {
+    display: block;
+  }
+
   :root {
     --paper: #fff;
     --paper-deep: #fff;
@@ -1844,7 +2101,8 @@ a:hover > .arrow-back {
   .resume > h2,
   .resume-pdf,
   .resume-full > summary,
-  .contents-fold {
+  .contents-fold,
+  .lab-mount {
     display: none;
   }
 

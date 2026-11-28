@@ -2,6 +2,7 @@
 title: KMS won't sign more than 4 KB
 date: 2026-11-27
 summary: Every mocked test passed. The first run against real AWS made an audit pack nobody had signed.
+evidence: "Found on a live run in a real AWS account. The fix has a regression test that signs a 50,000-byte message."
 ---
 
 Every test passed. Then the first run against real AWS made an audit pack that nobody had signed.

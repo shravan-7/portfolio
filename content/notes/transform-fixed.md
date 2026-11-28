@@ -2,6 +2,7 @@
 title: The transform that trapped a modal
 date: 2026-11-27
 summary: A dialog's backdrop stopped at the edge of a table, because of a line of CSS that looked like it did nothing.
+evidence: "Found in the running app after a refactor, and fixed in the fifteen places that used the animation."
 ---
 
 After a refactor, the dialogs in a large app started looking broken. Their dark backdrop covered only part of the screen, and stopped neatly at the edge of a table.

@@ -46,6 +46,11 @@ export default async function NotePage({ params }: Props) {
         <p className="facts-line">
           <time dateTime={note.date}>{formatDate(note.date)}</time> <span>{note.minutes} min read</span>
         </p>
+        {note.evidence && (
+          <p className="evidence">
+            <span>How I know:</span> {note.evidence}
+          </p>
+        )}
       </header>
       <Prose html={await renderMarkdown(note.markdown)} />
       <Closing

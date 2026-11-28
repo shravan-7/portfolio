@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { til } from "@/content/til";
+import { renderInline } from "@/lib/markdown";
+import { formatDate } from "@/lib/notes";
+import { Arrow } from "@/components/Arrow";
+
+export const metadata: Metadata = {
+  title: "Today I learned",
+  description: "Short things Shravan Kumar learned the hard way, about AWS, Linux, Postgres and the web.",
+};
+
+export default async function TilPage() {
+  const entries = [...til].sort((a, b) => b.date.localeCompare(a.date));
+  const html = await Promise.all(entries.map((entry) => renderInline(entry.text)));
+  return (
+    <div className="page">
+      <header className="page-head">
+        <h1>Today I learned</h1>
+        <p className="lede">
+          Short things I learned the hard way, newest first. The longer ones become <Link href="/notes">notes</Link>.
+        </p>
+      </header>
+      <ol className="til-list">
+        {entries.map((entry, i) => (
+          <li key={`${entry.date}-${i}`}>
+            <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+            <p dangerouslySetInnerHTML={{ __html: html[i] }} />
+            {entry.link && (
+              <Link className="til-link" href={entry.link.href}>
+                {entry.link.text} <Arrow />
+              </Link>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}

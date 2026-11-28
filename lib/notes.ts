@@ -10,6 +10,8 @@ export type Note = {
   title: string;
   date: string;
   summary: string;
+  // How the problem was found and the fix checked, in a line.
+  evidence?: string;
   minutes: number;
   draft: boolean;
   markdown: string;
@@ -26,6 +28,7 @@ function readNote(file: string): Note {
     title: String(data.title),
     date: new Date(data.date).toISOString().slice(0, 10),
     summary: String(data.summary),
+    evidence: data.evidence ? String(data.evidence) : undefined,
     minutes: readingMinutes(content),
     draft: data.draft === true,
     markdown: content,

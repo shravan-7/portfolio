@@ -39,7 +39,9 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-        <p className="now-updated">Updated {about.now.updated}</p>
+        <p className="now-updated">
+          Updated {about.now.updated} · <Link href="/uses">What I build with</Link>
+        </p>
       </section>
 
       <section className="section" aria-labelledby="how-i-work">
@@ -59,6 +61,9 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+        <Link className="more" href="/shaped">
+          What shaped how I build <Arrow />
+        </Link>
       </section>
 
       <Offer

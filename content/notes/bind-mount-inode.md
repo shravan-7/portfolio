@@ -2,6 +2,7 @@
 title: The file changed on disk, but not in the container
 date: 2026-11-27
 summary: After a key rotation the host still trusted only the old key, because a container was holding on to a file that had already been replaced.
+evidence: "Found during a live key rotation on a real host. The fix was checked by comparing inodes across two installs."
 ---
 
 We rotated a signing key, updated the file that lists which keys to trust, and the host went on trusting only the old one. The file on disk was right. The container reading it disagreed.

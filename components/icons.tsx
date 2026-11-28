@@ -3,6 +3,7 @@ import type { SVGProps } from "react";
 export {
   ArrowLeft,
   ArrowRight,
+  Check,
   ChevronDown,
   Download,
   Mail,
@@ -10,6 +11,7 @@ export {
   Moon,
   Rss,
   Sun,
+  X,
 } from "lucide-react";
 
 // Every icon on the site is drawn at this size and weight.

@@ -64,6 +64,12 @@ const marked = new Marked({
       if (only.href.startsWith("diagram:")) {
         return `<figure class="diagram" data-ink>${diagram(only.href.slice(8), only.text)}${caption}</figure>\n`;
       }
+      // "lab:name" is the same drawing, which components/Labs swaps for a
+      // version you can play with once the page has loaded.
+      if (only.href.startsWith("lab:")) {
+        const name = only.href.slice(4);
+        return `<figure class="diagram" data-ink data-lab="${escape(name)}">${diagram(name, only.text)}${caption}</figure>\n`;
+      }
       return `<figure><img src="${escape(only.href)}" alt="${escape(only.text)}" loading="lazy">${caption}</figure>\n`;
     },
     // A quote that starts with "margin:" is a note in the margin beside the
@@ -96,6 +102,11 @@ function diagram(name: string, label: string) {
 
 export function renderMarkdown(markdown: string) {
   return marked.parse(markdown) as Promise<string>;
+}
+
+// One line of Markdown, without a paragraph around it.
+export function renderInline(markdown: string) {
+  return marked.parseInline(markdown) as Promise<string>;
 }
 
 // The ## sections of a page, with the ids their headings get, for a list of

@@ -230,12 +230,60 @@ test("on Work, a story's entry shows its first three points", async ({ page }) =
   await expect(page.locator("#audience-app .points li")).toHaveCount(5);
 });
 
+test("the audit chain in the story can be broken by hand, and the signature catches the cover-up", async ({ page }) => {
+  await page.goto("/work/agent-governance");
+  const lab = page.locator("figure[data-lab]");
+  const status = lab.getByRole("status");
+  await expect(status).toContainText("Intact.");
+  await expect(lab.locator(".diagram-frame")).toBeHidden();
+  await lab.getByRole("textbox").fill("agent-7 called fetch-invoice: denied");
+  await expect(status).toContainText("Broken at event 3");
+  await lab.getByRole("button", { name: "Recompute every hash after it" }).click();
+  await expect(status).toContainText("the chain agrees with itself");
+  await expect(status).toContainText("Doesn't verify.");
+  await lab.getByRole("button", { name: "Start over" }).click();
+  await expect(status).toContainText("Verifies.");
+});
+
+test("notes say how I know, and short lessons have a page of their own", async ({ page }) => {
+  await page.goto("/notes/kms-4kb");
+  await expect(page.locator(".evidence")).toContainText("real AWS account");
+  await page.goto("/notes");
+  await page.getByRole("link", { name: "Today I learned" }).click();
+  await expect(page).toHaveURL(/\/til$/);
+  const entries = page.locator(".til-list > li");
+  expect(await entries.count()).toBeGreaterThanOrEqual(10);
+  const dates = await entries.locator("time").evaluateAll((all) => all.map((t) => t.getAttribute("datetime")!));
+  expect(dates).toEqual([...dates].sort().reverse());
+});
+
+test("Vaultly keeps a devlog, and About links to what I build with", async ({ page }) => {
+  await page.goto("/work/vaultly");
+  await expect(page.locator("#devlog")).toBeVisible();
+  await page.goto("/about");
+  await page.getByRole("link", { name: "What I build with" }).click();
+  await expect(page).toHaveURL(/\/uses$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Uses");
+});
+
+test("About links to what shaped how I build, and each entry says why", async ({ page }) => {
+  await page.goto("/about");
+  await page.getByRole("link", { name: "What shaped how I build" }).click();
+  await expect(page).toHaveURL(/\/shaped$/);
+  const entries = page.locator(".til-list > li");
+  expect(await entries.count()).toBeGreaterThan(0);
+  for (const entry of await entries.all()) {
+    await expect(entry.locator(".shaped-title")).not.toBeEmpty();
+    await expect(entry.locator("p").last()).not.toBeEmpty();
+  }
+});
+
 test("About says what I'm on now, and links to both projects", async ({ page }) => {
   await page.goto("/about");
   const now = page.getByRole("region", { name: "Now" });
   await expect(now.getByRole("link", { name: "the AI agent governance platform" })).toHaveAttribute("href", "/work/agent-governance");
   await expect(now.getByRole("link", { name: "Vaultly" })).toHaveAttribute("href", "/work/vaultly");
-  await expect(now.getByText(/^Updated \w+ \d{4}$/)).toBeVisible();
+  await expect(now.getByText(/^Updated \w+ \d{4}/)).toBeVisible();
 });
 
 test("each principle on About links to where it happened", async ({ page }) => {
@@ -331,10 +379,12 @@ test("margin notes sit in the margin on a wide screen and inline on a phone", as
   else expect(n.x).toBeGreaterThan(t.x + t.width);
 });
 
+// A drawing that can be played with (figure[data-lab]) swaps its still
+// drawing for the working one, and has a test of its own.
 test("each drawing shows whole, in the shape that fits", async ({ page }) => {
   for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077"]) {
     await page.goto(path);
-    for (const frame of await page.locator(".diagram-frame").all()) {
+    for (const frame of await page.locator("figure.diagram:not([data-lab]) .diagram-frame").all()) {
       const svg = frame.locator("svg:visible");
       await expect(svg).toHaveCount(1);
       const [f, s] = [(await frame.boundingBox())!, (await svg.boundingBox())!];
@@ -346,7 +396,7 @@ test("each drawing shows whole, in the shape that fits", async ({ page }) => {
 test("each drawing has a text description", async ({ page }) => {
   for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077"]) {
     await page.goto(path);
-    const drawings = page.locator("figure.diagram svg");
+    const drawings = page.locator("figure.diagram .diagram-frame > svg");
     expect(await drawings.count()).toBeGreaterThan(0);
     for (const svg of await drawings.all()) {
       await expect(svg).toHaveAttribute("role", "img");
@@ -358,7 +408,7 @@ test("each drawing has a text description", async ({ page }) => {
 test("the ink in a drawing draws in once it scrolls into view", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/work/agent-governance");
-  const figure = page.locator("figure.diagram").first();
+  const figure = page.locator("figure.diagram:not([data-lab])").first();
   // Wide screens show the wide shape of the drawing, phones the narrow one.
   const clip = () => figure.locator("svg:visible .ink").evaluate((el) => getComputedStyle(el).clipPath);
   expect(await clip()).toBe("inset(0px 100% 0px 0px)");

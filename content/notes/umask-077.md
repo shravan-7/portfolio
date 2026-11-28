@@ -2,6 +2,7 @@
 title: umask 077 and the file nobody could read
 date: 2026-11-23
 summary: An installer worked everywhere except on the one machine that was set up carefully.
+evidence: "Found on a fresh test server set up with umask 077."
 ---
 
 The installer worked on every machine I tried, until it met one that had been set up carefully.

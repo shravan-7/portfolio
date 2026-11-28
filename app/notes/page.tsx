@@ -13,7 +13,10 @@ export default function NotesPage() {
     <div className="page">
       <header className="page-head">
         <h1>Notes</h1>
-        <p className="lede">How things actually work. Each note takes one thing apart.</p>
+        <p className="lede">
+          How things actually work. Each note takes one thing apart. Shorter things go in{" "}
+          <Link href="/til">Today I learned</Link>.
+        </p>
       </header>
       {notes.length > 0 ? (
         <ol className="note-list">

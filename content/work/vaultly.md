@@ -64,3 +64,19 @@ The repository is private, and it's still being built.
 - **Working and tested:** sign-up, sign-in, token refresh with rotation and theft detection, sign-out, password reset and email verification in the API, though emails aren't sent yet; the web app's sign-in and public pages; a CI pipeline that lints, tests and builds every change.
 - **In progress:** the app's shell, with its sidebar, command palette and workspace switcher, on a branch.
 - **Designed, not started:** workspaces, vaults, encrypted secret storage, access requests, share links, the audit log, background jobs and live notifications.
+
+## Devlog
+
+Newest first. A line goes here whenever something lands.
+
+- **27 to 28 Aug 2026.** A design system of its own, and every public page rebuilt in it. Then the start of the signed-in app: a sidebar, a top bar, and places for workspaces and settings, on a branch.
+- **1 Aug.** Integration tests against a real PostgreSQL in a container, in their own CI job. They prove that a password reset answers the same for an email with no account, and that expired tokens are refused.
+- **29 Jul.** A hand-written OpenAPI 3.1 description of the API, with Swagger UI to try it.
+- **27 to 28 Jul.** Moved the HTTP layer from Gin to Chi, with a new decision record replacing the old one. Logging for production: UTC times, sampling, and a level that can change.
+- **22 to 23 Jul.** Passwords moved from bcrypt to Argon2id. Reset and verification tokens no longer come back in API responses, signing keys must be at least 2,048 bits, and a password reset happens in one transaction.
+- **14 to 15 Jul.** A week of refactoring. It turned up that the stolen-token check was dead code, and brought it back. Refresh-token rotation became a single transaction.
+- **12 Jul.** Every pull request now has to pass lint, formatting, tests and a build in CI, which replaced the pre-commit hooks.
+- **27 to 30 May.** The web app: public pages, then the sign-in screens, with the refresh token in a cookie and a silent refresh.
+- **24 to 25 May.** The sign-in backend in two days: accounts, password hashing, signed access tokens, refresh tokens with rotation and sign-out, then password reset, email verification and unit tests.
+- **16 to 17 May.** Started with the documents, what it is and the milestones, then the foundation.
+

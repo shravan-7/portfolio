@@ -46,7 +46,7 @@ The trouble is that the chain lives in the same database as the data. Anyone who
 
 So I added a signature from outside the database. Every few minutes the backend asks AWS KMS to sign the newest point in the chain. Each hash already covers everything before it, so one signature vouches for the whole history up to that point. The database never holds the private key.
 
-![Five audit events linked by hashes, with a checkpoint signed by KMS pinned to the newest. Event 3 is rewritten and every later hash recomputed: the links still agree with each other, but the signed checkpoint no longer matches.](diagram:hash-chain "Rewrite one event and recompute the rest: the chain still agrees with itself, but not with the signature.")
+![Five audit events linked by hashes, with a checkpoint signed by KMS pinned to the newest. Event 3 is rewritten and every later hash recomputed: the links still agree with each other, but the signed checkpoint no longer matches.](lab:hash-chain "Rewrite one event and recompute the rest: the chain still agrees with itself, but not with the signature.")
 
 Then I tested it the way an attacker would. With two checkpoints signed, I took full ownership of the table, rewrote event 3 and recomputed every hash after it. The old check said the chain was intact. Both signed checkpoints said it wasn't, and the backend refused to sign anything new on top of a broken chain.
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { site } from "@/content/site";
+import { Arrow } from "@/components/Arrow";
 import { ChevronDown, Download, ICON } from "@/components/icons";
 import { Offer } from "@/components/Offer";
 
@@ -31,6 +33,12 @@ export default function AboutPage() {
           {about.principles.map((item) => (
             <li key={item.title}>
               <strong>{item.title}</strong> {item.text}
+              {/* Where it happened, so the principle can be checked. */}
+              <span className="proof">
+                <Link href={item.proof.href}>
+                  {item.proof.text} <Arrow />
+                </Link>
+              </span>
             </li>
           ))}
         </ul>

@@ -229,6 +229,18 @@ test("on Work, a story's entry shows its first three points", async ({ page }) =
   await expect(page.locator("#audience-app .points li")).toHaveCount(5);
 });
 
+test("each principle on About links to where it happened", async ({ page }) => {
+  await page.goto("/about");
+  const links = page.getByRole("region", { name: "How I work" }).locator(".proof a");
+  await expect(links).toHaveCount(4);
+  for (const href of await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")!))) {
+    const [path, hash] = href.split("#");
+    const response = await page.goto(path);
+    expect(response!.status(), href).toBe(200);
+    if (hash) await expect(page.locator(`#${hash}`), href).toHaveCount(1);
+  }
+});
+
 test("stories and notes end with a way to get in touch", async ({ page }) => {
   for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077"]) {
     await page.goto(path);

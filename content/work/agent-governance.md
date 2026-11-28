@@ -80,6 +80,8 @@ Taking an agent's access away is only useful if it takes effect quickly. So I me
 - **AWS on its own**, deleting the permission directly: a median of 3.0 seconds, and 6.3 at worst.
 - **Through the platform**: a median of 7.9 to 10.7 seconds depending on the path, and 26.4 at worst.
 
+![Every run, in seconds from the revoke request to the first refused call. Deleting the permission in AWS directly: median 3.0, worst 6.3. Through the platform, suspending one agent's access: median 7.9, worst 10.2. Suspending the whole agent: median 9.4, worst 20.0. Disabling the policy: median 10.7, worst 26.4.](diagram:revoke-time "Each circle is one run. Suspending the whole agent shows 19, because one run lost its network connection on the testing side.")
+
 The write-up also says what the test doesn't show: the calls came from a stand-in role, not from a deployed agent.
 
 ## The deployment setup

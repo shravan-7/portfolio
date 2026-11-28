@@ -185,7 +185,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one blue
 
 Everything shares one column, min(100% − 2 × pad, 38rem), centred. Sections are 3.5rem apart, each led by a soft-print heading. Rows are flex lines (title, a 1px hairline that fills the gap, date) with 0.625rem hit padding that hangs outside the column.
 
-On stories and notes, drawings break out to min(52rem, the viewport less its padding). From 80rem the empty gutters work: the story's "On this page" list sits sticky in the left gutter, and margin notes sit in the right gutter beside the paragraph they comment on; drawings then widen only 2rem past the column on each side, so they stay clear of both. The section being read is marked in the list in ink. Narrower, a story with five sections or more folds the same list under its summary ("On this page", drawn like the résumé's fold); shorter ones leave it out. Margin notes then sit inline with a 2px rule.
+On stories and notes, drawings break out to min(52rem, the viewport less its padding). From 80rem the empty gutters work: the story's "On this page" list sits sticky in the left gutter, and margin notes sit in the right gutter beside the paragraph they comment on; drawings then widen only 2rem past the column on each side, so they stay clear of both. The section being read is marked in the list in print, the rest stay soft. Narrower, a story with five sections or more folds the same list under its summary ("On this page", drawn like the résumé's fold); shorter ones leave it out. Margin notes then sit inline with a 2px rule.
 
 ### Named Rules
 **The One Column Rule.** No page is wider than the column except drawings. Nothing sits side by side in the column.

@@ -1,0 +1,125 @@
+<svg viewBox="0 0 720 384" xmlns="http://www.w3.org/2000/svg">
+  <!-- Generated from the raw runs of the revocation write-up: one circle per
+       run that ended in a refusal, seconds from the revoke request to the
+       first refused call. The blue tick is each path's median. -->
+  <g class="print">
+    <text x="8" y="43.8">AWS on its own</text>
+    <text class="s" x="8" y="62.8">the permission deleted directly</text>
+    <line class="p thin" x1="236" y1="46.8" x2="686" y2="46.8" />
+    <circle class="p f" cx="252.1" cy="46.8" r="4" />
+    <circle class="p f" cx="257.7" cy="55.5" r="4" />
+    <circle class="p f" cx="260.8" cy="38.0" r="4" />
+    <circle class="p f" cx="264.7" cy="46.8" r="4" />
+    <circle class="p f" cx="265.1" cy="64.2" r="4" />
+    <circle class="p f" cx="266.6" cy="55.5" r="4" />
+    <circle class="p f" cx="270.0" cy="38.0" r="4" />
+    <circle class="p f" cx="273.8" cy="46.8" r="4" />
+    <circle class="p f" cx="279.9" cy="55.5" r="4" />
+    <circle class="p f" cx="280.4" cy="38.0" r="4" />
+    <circle class="p f" cx="283.0" cy="46.8" r="4" />
+    <circle class="p f" cx="283.7" cy="64.2" r="4" />
+    <circle class="p f" cx="289.3" cy="55.5" r="4" />
+    <circle class="p f" cx="293.3" cy="46.8" r="4" />
+    <circle class="p f" cx="303.9" cy="46.8" r="4" />
+    <circle class="p f" cx="312.1" cy="55.5" r="4" />
+    <circle class="p f" cx="317.4" cy="46.8" r="4" />
+    <circle class="p f" cx="323.8" cy="55.5" r="4" />
+    <circle class="p f" cx="325.0" cy="38.0" r="4" />
+    <circle class="p f" cx="331.1" cy="46.8" r="4" />
+    <text x="8" y="136.0">Suspend one agent’s access</text>
+    <text class="s" x="8" y="155.0">through the platform</text>
+    <line class="p thin" x1="236" y1="139.0" x2="686" y2="139.0" />
+    <circle class="p f" cx="306.9" cy="139.0" r="4" />
+    <circle class="p f" cx="307.4" cy="147.8" r="4" />
+    <circle class="p f" cx="311.1" cy="130.2" r="4" />
+    <circle class="p f" cx="320.2" cy="139.0" r="4" />
+    <circle class="p f" cx="326.0" cy="147.8" r="4" />
+    <circle class="p f" cx="326.7" cy="130.2" r="4" />
+    <circle class="p f" cx="328.5" cy="156.5" r="4" />
+    <circle class="p f" cx="328.8" cy="121.5" r="4" />
+    <circle class="p f" cx="329.7" cy="139.0" r="4" />
+    <circle class="p f" cx="355.0" cy="139.0" r="4" />
+    <circle class="p f" cx="368.0" cy="139.0" r="4" />
+    <circle class="p f" cx="374.0" cy="147.8" r="4" />
+    <circle class="p f" cx="379.9" cy="139.0" r="4" />
+    <circle class="p f" cx="382.2" cy="130.2" r="4" />
+    <circle class="p f" cx="384.6" cy="147.8" r="4" />
+    <circle class="p f" cx="384.7" cy="156.5" r="4" />
+    <circle class="p f" cx="384.8" cy="121.5" r="4" />
+    <circle class="p f" cx="385.4" cy="165.2" r="4" />
+    <circle class="p f" cx="386.8" cy="112.8" r="4" />
+    <circle class="p f" cx="388.5" cy="174.0" r="4" />
+    <text x="8" y="227.8">Suspend the whole agent</text>
+    <text class="s" x="8" y="246.8">through the platform</text>
+    <line class="p thin" x1="236" y1="230.8" x2="686" y2="230.8" />
+    <circle class="p f" cx="312.8" cy="230.8" r="4" />
+    <circle class="p f" cx="320.9" cy="239.5" r="4" />
+    <circle class="p f" cx="321.3" cy="222.0" r="4" />
+    <circle class="p f" cx="336.3" cy="230.8" r="4" />
+    <circle class="p f" cx="342.8" cy="239.5" r="4" />
+    <circle class="p f" cx="346.0" cy="230.8" r="4" />
+    <circle class="p f" cx="347.3" cy="222.0" r="4" />
+    <circle class="p f" cx="349.3" cy="248.2" r="4" />
+    <circle class="p f" cx="366.1" cy="230.8" r="4" />
+    <circle class="p f" cx="377.4" cy="230.8" r="4" />
+    <circle class="p f" cx="390.6" cy="230.8" r="4" />
+    <circle class="p f" cx="395.6" cy="239.5" r="4" />
+    <circle class="p f" cx="400.4" cy="230.8" r="4" />
+    <circle class="p f" cx="424.7" cy="230.8" r="4" />
+    <circle class="p f" cx="427.1" cy="239.5" r="4" />
+    <circle class="p f" cx="446.6" cy="230.8" r="4" />
+    <circle class="p f" cx="519.3" cy="230.8" r="4" />
+    <circle class="p f" cx="532.1" cy="230.8" r="4" />
+    <circle class="p f" cx="536.7" cy="239.5" r="4" />
+    <text x="8" y="311.2">Disable the policy</text>
+    <text class="s" x="8" y="330.2">through the platform</text>
+    <line class="p thin" x1="236" y1="314.2" x2="686" y2="314.2" />
+    <circle class="p f" cx="319.2" cy="314.2" r="4" />
+    <circle class="p f" cx="325.5" cy="323.0" r="4" />
+    <circle class="p f" cx="330.0" cy="314.2" r="4" />
+    <circle class="p f" cx="347.9" cy="314.2" r="4" />
+    <circle class="p f" cx="367.2" cy="314.2" r="4" />
+    <circle class="p f" cx="369.0" cy="323.0" r="4" />
+    <circle class="p f" cx="375.8" cy="305.5" r="4" />
+    <circle class="p f" cx="379.4" cy="314.2" r="4" />
+    <circle class="p f" cx="380.7" cy="323.0" r="4" />
+    <circle class="p f" cx="396.2" cy="314.2" r="4" />
+    <circle class="p f" cx="398.6" cy="323.0" r="4" />
+    <circle class="p f" cx="406.7" cy="314.2" r="4" />
+    <circle class="p f" cx="407.0" cy="305.5" r="4" />
+    <circle class="p f" cx="410.4" cy="323.0" r="4" />
+    <circle class="p f" cx="411.4" cy="331.8" r="4" />
+    <circle class="p f" cx="413.8" cy="296.8" r="4" />
+    <circle class="p f" cx="438.1" cy="314.2" r="4" />
+    <circle class="p f" cx="516.0" cy="314.2" r="4" />
+    <circle class="p f" cx="521.7" cy="323.0" r="4" />
+    <circle class="p f" cx="632.0" cy="314.2" r="4" />
+    <line class="p" x1="236" y1="354.2" x2="686" y2="354.2" />
+    <line class="p" x1="236.0" y1="354.2" x2="236.0" y2="359.2" />
+    <text class="s" x="236.0" y="377.2" text-anchor="middle">0</text>
+    <line class="p" x1="311.0" y1="354.2" x2="311.0" y2="359.2" />
+    <text class="s" x="311.0" y="377.2" text-anchor="middle">5</text>
+    <line class="p" x1="386.0" y1="354.2" x2="386.0" y2="359.2" />
+    <text class="s" x="386.0" y="377.2" text-anchor="middle">10</text>
+    <line class="p" x1="461.0" y1="354.2" x2="461.0" y2="359.2" />
+    <text class="s" x="461.0" y="377.2" text-anchor="middle">15</text>
+    <line class="p" x1="536.0" y1="354.2" x2="536.0" y2="359.2" />
+    <text class="s" x="536.0" y="377.2" text-anchor="middle">20</text>
+    <line class="p" x1="611.0" y1="354.2" x2="611.0" y2="359.2" />
+    <text class="s" x="611.0" y="377.2" text-anchor="middle">25</text>
+    <line class="p" x1="686.0" y1="354.2" x2="686.0" y2="359.2" />
+    <text class="s" x="686.0" y="377.2" text-anchor="middle">30 s</text>
+  </g>
+
+  <g class="ink">
+    <line class="i" x1="280.4" y1="31.0" x2="280.4" y2="71.2" />
+    <text class="note" x="286.4" y="26.0">median 3.0 s</text>
+    <line class="i" x1="355.0" y1="105.8" x2="355.0" y2="181.0" />
+    <text class="note" x="361.0" y="100.8">7.9</text>
+    <line class="i" x1="377.4" y1="215.0" x2="377.4" y2="255.2" />
+    <text class="note" x="383.4" y="210.0">9.4</text>
+    <line class="i" x1="396.2" y1="289.8" x2="396.2" y2="338.8" />
+    <text class="note" x="402.2" y="284.8">10.7</text>
+    <text class="note" x="632.0" y="284.8" text-anchor="middle">worst 26.4</text>
+  </g>
+</svg>

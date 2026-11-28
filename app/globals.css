@@ -766,6 +766,19 @@ a:hover > .arrow-back {
   margin-top: 0.5rem;
 }
 
+/* Under a principle on About, the place it happened. */
+.proof {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: var(--fs-small);
+}
+
+.proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
 /* Stories and notes. */
 
 /* The facts under a title. Each fact stays whole, so a line breaks between

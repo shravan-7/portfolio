@@ -59,18 +59,22 @@ export const site = {
       {
         title: "Check it against the real thing.",
         text: "A test that only talks to mocks hasn't tested much. I'm not finished until it has run somewhere real.",
+        proof: { text: "A limit only real AWS found", href: "/notes/kms-4kb" },
       },
       {
         title: "Write down what broke.",
         text: "My work logs keep a list of mistakes and of what wasn't tested. That list is how the next person avoids them.",
+        proof: { text: "How that works on my current team", href: "/work/agent-governance#how-i-work-on-this" },
       },
       {
         title: "Fail loudly.",
         text: "A bug that looks like success is the worst kind, so I'd rather an app stop with a clear error than carry on wrong.",
+        proof: { text: "A config that failed politely", href: "/work/map-tool#what-broke" },
       },
       {
         title: "Own the whole path.",
         text: "I want to know how a feature works from the database to the screen, even the parts that aren't mine.",
+        proof: { text: "Screens, APIs and deploys on one app", href: "/work/map-tool" },
       },
     ],
   },

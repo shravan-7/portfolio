@@ -7,7 +7,6 @@ export {
   ChevronDown,
   Download,
   Mail,
-  Monitor,
   Moon,
   Rss,
   Sun,

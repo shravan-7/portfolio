@@ -519,73 +519,113 @@ test.describe("colour theme", () => {
   const LIGHT = "rgb(247, 246, 242)";
   const DARK = "rgb(14, 14, 14)";
 
-  const choose = (page: Page, name: string) => page.getByRole("radio", { name, exact: true }).check();
+  const toggle = (page: Page) => page.getByRole("button", { name: "Dark theme" });
+  const stored = (page: Page) => page.evaluate(() => localStorage.getItem("theme"));
 
-  for (const [scheme, colour] of [["light", LIGHT], ["dark", DARK]] as const) {
+  for (const [scheme, colour, pressed] of [
+    ["light", LIGHT, "false"],
+    ["dark", DARK, "true"],
+  ] as const) {
     test(`follows a ${scheme} system by default`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/");
       expect(await ground(page)).toBe(colour);
-      expect(await page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+      await expect(toggle(page)).toHaveAttribute("aria-pressed", pressed);
+      expect(await stored(page)).toBeNull();
     });
   }
 
-  test("defaults to System in the footer", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.getByRole("group", { name: "Colour theme" }).getByRole("radio")).toHaveCount(3);
-    await expect(page.getByRole("radio", { name: "System", exact: true })).toBeChecked();
-  });
-
-  test("a choice survives a reload and can return to the system", async ({ page }) => {
+  test("one switch, whose icon is the theme a press goes to", async ({ page }) => {
+    const opacity = (icon: string) =>
+      toggle(page).locator(icon).evaluate((el) => getComputedStyle(el).opacity);
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
-    await choose(page, "Dark");
+    await expect(toggle(page)).toHaveCount(1);
+    expect(await opacity(".to-dark")).toBe("1");
+    expect(await opacity(".to-light")).toBe("0");
+    await toggle(page).click();
+    await expect.poll(() => opacity(".to-light")).toBe("1");
+    await expect.poll(() => opacity(".to-dark")).toBe("0");
+  });
+
+  test("an override survives a reload, and switching back follows the system again", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light" });
+    await page.goto("/");
+    await toggle(page).click();
     await expect.poll(() => ground(page)).toBe(DARK);
+    expect(await stored(page)).toBe("dark");
     await page.reload();
     expect(await ground(page)).toBe(DARK);
-    await expect(page.getByRole("radio", { name: "Dark", exact: true })).toBeChecked();
+    await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
 
-    await choose(page, "Light");
+    // Back to the system's own theme: nothing is stored, so the site follows it.
+    await toggle(page).click();
     await expect.poll(() => ground(page)).toBe(LIGHT);
-    expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe("light");
-
-    await choose(page, "System");
-    await expect.poll(() => page.evaluate(() => localStorage.getItem("theme"))).toBeNull();
+    await expect.poll(() => stored(page)).toBeNull();
     await page.emulateMedia({ colorScheme: "dark" });
     await expect.poll(() => ground(page)).toBe(DARK);
+    await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
   });
 
   test("the browser bar keeps a chosen theme across pages", async ({ page, isMobile }) => {
     const bar = () => page.evaluate(() => document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content);
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
-    await choose(page, "Dark");
+    await toggle(page).click();
     await expect.poll(bar).toBe(DARK);
     await page.evaluate(() => window.scrollTo(0, 0));
     await openMenu(page, isMobile);
     await page.getByRole("link", { name: "About", exact: true }).click();
     await expect(page).toHaveURL(/\/about$/);
     await expect.poll(bar).toBe(DARK);
-    await choose(page, "System");
+    await toggle(page).click();
     await expect.poll(() => page.locator("meta[data-chosen-theme]").count()).toBe(0);
   });
 
-  test("changing theme fades the whole page and then cleans up", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    const fade = await page.evaluate(async () => {
-      document.querySelector<HTMLInputElement>('input[value="dark"]')!.click();
-      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  // What the page animates while the theme changes, read a few frames in.
+  const changing = (page: Page) =>
+    page.evaluate(async () => {
+      document.querySelector<HTMLButtonElement>(".theme-switch")!.click();
+      for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame);
       return document.getAnimations().map((animation) => ({
         pseudo: (animation.effect as KeyframeEffect).pseudoElement,
         duration: animation.effect!.getComputedTiming().duration,
+        clip: (animation.effect as KeyframeEffect).getKeyframes().some((frame) => "clipPath" in frame),
       }));
     });
-    expect(fade).toContainEqual({ pseudo: "::view-transition-new(root)", duration: 450 });
-    expect(fade.some(({ pseudo }) => pseudo?.includes("site-header"))).toBe(false);
+
+  test("the new theme spreads from the switch, then cleans up", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const animations = await changing(page);
+    expect(animations).toContainEqual({ pseudo: "::view-transition-new(root)", duration: 650, clip: true });
+    expect(animations.some(({ pseudo }) => pseudo?.includes("site-header"))).toBe(false);
     await expect.poll(() => page.evaluate(() => "themeChanging" in document.documentElement.dataset)).toBe(false);
     expect(await ground(page)).toBe(DARK);
+  });
+
+  test("the page's scrollbar keeps the old theme until the change is done", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const bar = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollbarColor);
+    const before = await bar();
+    await toggle(page).click();
+    expect(await bar()).toBe(before);
+    await expect.poll(() => page.evaluate(() => "themeChanging" in document.documentElement.dataset)).toBe(false);
+    expect(await bar()).not.toBe(before);
+    expect(await page.evaluate(() => document.documentElement.style.scrollbarColor)).toBe("");
+  });
+
+  test("with reduced motion the new theme fades in instead", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const animations = await changing(page);
+    expect(animations).toContainEqual({ pseudo: "::view-transition-new(root)", duration: 450, clip: false });
+    expect(animations.some(({ clip }) => clip)).toBe(false);
+    await expect.poll(() => ground(page)).toBe(DARK);
   });
 
   test("a choice reaches other open tabs", async ({ page, context }) => {
@@ -594,18 +634,20 @@ test.describe("colour theme", () => {
     const other = await context.newPage();
     await other.emulateMedia({ colorScheme: "light" });
     await other.goto("/");
-    await expect(other.getByRole("radio", { name: "System", exact: true })).toBeChecked();
-    await choose(page, "Dark");
+    await expect(toggle(other)).toHaveAttribute("aria-pressed", "false");
+    await toggle(page).click();
     await expect.poll(() => ground(other)).toBe(DARK);
-    await expect(other.getByRole("radio", { name: "Dark", exact: true })).toBeChecked();
+    await expect(toggle(other)).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("the selected option stays marked in high contrast mode", async ({ page }) => {
+  test("the switch and its icon stay visible in high contrast mode", async ({ page }) => {
     await page.emulateMedia({ forcedColors: "active" });
     await page.goto("/");
-    const background = (option: string) =>
-      page.locator(`[data-option="${option}"]`).evaluate((el) => getComputedStyle(el).backgroundColor);
-    await expect.poll(() => background("system")).not.toBe(await background("light"));
+    await expect(toggle(page)).toBeVisible();
+    const shown = await toggle(page)
+      .locator("svg")
+      .evaluateAll((icons) => icons.filter((icon) => getComputedStyle(icon).opacity === "1").length);
+    expect(shown).toBe(1);
   });
 });
 

@@ -429,10 +429,10 @@
     {
       "name": "Theme Switch",
       "kind": "custom",
-      "refersTo": "theme-switch-option",
-      "description": "Three icon options in a pill tray; the active one fills deep paper.",
-      "html": "<div class=\"ds-switch\"><span class=\"on\">Light</span><span>Dark</span><span>System</span></div>",
-      "css": ".ds-switch{display:inline-flex;gap:.125rem;padding:.125rem;border:1px solid #dddad2;border-radius:999px;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.75rem} .ds-switch span{padding:.375rem .625rem;border-radius:999px;color:#64625c} .ds-switch .on{background:#ebe9e2;color:#1d1c1a}"
+      "refersTo": "theme-switch",
+      "description": "One round button between light and dark; it starts on the system's theme and a press overrides it.",
+      "html": "<span class=\"ds-switch\">Dark</span>",
+      "css": ".ds-switch{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid #dddad2;border-radius:999px;color:#64625c;font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:.625rem}"
     },
     {
       "name": "Comes Apart",

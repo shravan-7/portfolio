@@ -1784,16 +1784,22 @@ a:hover > .arrow-back {
 
 /* Footer. */
 
+/* The sign on its own line, then the links with the theme switch beside them.
+   When the links wrap on a narrow screen, the switch stays level with their
+   last line rather than dropping to a row of its own. */
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
   gap: 1rem 1.5rem;
   padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--rule);
   color: var(--print-soft);
   font-size: 0.8125rem;
+}
+
+.foot-sign {
+  grid-column: 1 / -1;
 }
 
 .foot-links {
@@ -1822,15 +1828,28 @@ a:hover > .arrow-back {
   flex: none;
 }
 
-/* Light, dark or system. It needs scripts, and a browser that can theme. */
+/* Light or dark, one switch. It needs scripts, and a browser that can theme.
+   Its icon is the theme a press goes to: a moon on a light page, a sun on a
+   dark one, picked here so it's right before scripts load. */
 .theme-switch {
   display: none;
-  gap: 0.125rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0.125rem;
-  border: 1px solid var(--rule);
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  /* Level with the last line of footer links (1.75rem tall), centre to centre. */
+  margin-bottom: calc((1.75rem - 2rem) / 2);
+  padding: 0;
+  /* The outline shows only when it's pointed at or focused; transparent at
+     rest, so nothing shifts when it appears. */
+  border: 1px solid transparent;
   border-radius: 999px;
+  background: none;
+  color: var(--print-soft);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 
 @supports (color: light-dark(white, black)) {
@@ -1839,42 +1858,59 @@ a:hover > .arrow-back {
   }
 }
 
-.theme-switch label {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.875rem;
-  height: 1.875rem;
-  border-radius: 999px;
-  color: var(--print-soft);
-  transition:
-    color 0.2s var(--ease),
-    background-color 0.2s var(--ease);
-}
-
-.theme-switch label:hover {
+.theme-switch:hover,
+.theme-switch:focus-visible {
+  border-color: var(--rule-strong);
   color: var(--print);
 }
 
-.theme-switch input {
+/* Both icons sit in the same spot. The one that isn't showing is turned a
+   quarter away and shrunk to nothing; on a switch, one turns out as the
+   other turns in, in step with the new theme spreading over the page. */
+.theme-switch {
+  position: relative;
+}
+
+.theme-switch svg {
   position: absolute;
   inset: 0;
-  margin: 0;
+  margin: auto;
+}
+
+.theme-switch .to-light,
+:root[data-theme="dark"] .theme-switch .to-dark {
   opacity: 0;
-  cursor: pointer;
+  transform: rotate(-90deg) scale(0.4);
 }
 
-.theme-switch label:has(input:focus-visible) {
-  outline: 2px solid var(--print);
-  outline-offset: 1px;
+:root[data-theme="dark"] .theme-switch .to-dark {
+  transform: rotate(90deg) scale(0.4);
 }
 
-:root:not([data-theme]) .theme-switch [data-option="system"],
-:root[data-theme="light"] .theme-switch [data-option="light"],
-:root[data-theme="dark"] .theme-switch [data-option="dark"] {
-  background: var(--paper-deep);
-  color: var(--print);
+:root[data-theme="dark"] .theme-switch .to-light {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .to-dark {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
+  }
+
+  :root:not([data-theme="light"]) .theme-switch .to-light {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switch svg,
+  :root[data-theme-changing] .theme-switch svg {
+    transition:
+      transform 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.4s var(--ease) !important;
+  }
 }
 
 /* Small links get a hit area a finger can find; on touch screens buttons
@@ -1926,9 +1962,10 @@ a:hover > .arrow-back {
     inset: -0.75rem -0.25rem;
   }
 
-  .theme-switch label {
+  .theme-switch {
     width: 2.75rem;
     height: 2.75rem;
+    margin-bottom: calc((1.75rem - 2.75rem) / 2);
   }
 
   .copy {
@@ -1990,8 +2027,9 @@ a:hover > .arrow-back {
   animation: none;
 }
 
-/* Changing theme: the whole page is one picture, and the new theme fades in
-   over the old. */
+/* Changing theme: the whole page is one picture. The new theme spreads over
+   the old from the switch (the circle is drawn by components/ThemeSwitch),
+   or fades in over it with reduced motion. */
 :root[data-theme-changing] .top {
   view-transition-name: none !important;
 }
@@ -2011,8 +2049,12 @@ a:hover > .arrow-back {
   animation: none;
 }
 
-:root[data-theme-changing]::view-transition-new(root) {
+:root[data-theme-changing="fade"]::view-transition-new(root) {
   animation: arrive 0.45s ease-in-out both;
+}
+
+:root[data-theme-changing="reveal"]::view-transition-new(root) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2030,7 +2072,7 @@ a:hover > .arrow-back {
     transition-duration: 0.01ms !important;
   }
 
-  :root[data-theme-changing]::view-transition-new(root) {
+  :root[data-theme-changing="fade"]::view-transition-new(root) {
     animation-duration: 0.45s !important;
   }
 }
@@ -2038,14 +2080,6 @@ a:hover > .arrow-back {
 /* High contrast modes paint their own colours, so marked states are restated
    in system colours. */
 @media (forced-colors: active) {
-  :root:not([data-theme]) .theme-switch [data-option="system"],
-  :root[data-theme="light"] .theme-switch [data-option="light"],
-  :root[data-theme="dark"] .theme-switch [data-option="dark"] {
-    forced-color-adjust: none;
-    background: Highlight;
-    color: HighlightText;
-  }
-
   .points li::before,
   .plain-list li::before,
   .prose ul > li::before {

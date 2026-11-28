@@ -116,13 +116,10 @@ components:
     typography: "{typography.code}"
     rounded: "{rounded.lg}"
     padding: "1rem 1.25rem"
-  theme-switch-option:
+  theme-switch:
     textColor: "{colors.print-soft}"
     rounded: "{rounded.pill}"
-    size: "1.875rem"
-  theme-switch-option-active:
-    backgroundColor: "{colors.paper-deep}"
-    textColor: "{colors.print}"
+    size: "2rem"
   section-title:
     textColor: "{colors.print-soft}"
     typography: "{typography.list}"
@@ -155,7 +152,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one blue
 
 ### Neutral
 - **Paper** (paper): the page.
-- **Deep Paper** (paper-deep): hovered rows, the story summary, code, the active theme option.
+- **Deep Paper** (paper-deep): hovered rows, the story summary, code.
 - **Print** (print): headings, reading text, links.
 - **Soft Print** (print-soft): section headings, dates, meta lines, margin notes, the footer. Ledes are whole paragraphs, so they read in print.
 - **Rule** (rule): row hairlines, dividers, borders of buttons and tags.
@@ -208,6 +205,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 
 - **Row:** a link the width of the column plus its hit padding: title, hairline, date, with a long title wrapping inside its own column. Hover fills deep paper; the rest of the list fades to 45%. A story row carries a pill "story" tag and, under it, one line in soft meta type saying what came of the story.
 - **Peek:** a story row's sketch in a small floating card that follows the pointer, only where there is a fine pointer that can hover. Off with reduced motion.
+- **Theme change:** the page is captured as one picture (a view transition) and the new theme spreads over it in a circle from the switch, 0.65s on an ease-in-out curve (cubic-bezier(0.65, 0, 0.35, 1)), until it reaches the furthest corner. The switch's icon turns with it: the leaving one rotates a quarter away and shrinks, the arriving one rotates in. With reduced motion the new theme fades in over 0.45s instead and the icon just swaps. Nothing else on the page animates during the change.
 - **Comes apart:** the last two words of the home headline, one span per letter, each with a fixed drift; on hover they separate over 0.6s and settle back; on a touch screen a tap separates them and they settle back after 1.5s. Off with reduced motion.
 - **Drawing you can play with:** written `![…](lab:name)` in Markdown, a figure that ships its still drawing (so it reads without scripts) and swaps in a working version once loaded (components/Labs, components/HashChainLab). The hash chain uses the real mechanics: SHA-256 links from 64 zeros and a P-256 ECDSA checkpoint signed by a key made in the browser. Boxes in print, what changed in ink (a wash for the edited event, dashed for recomputed ones), hashes in mono, actions as pill buttons, and the verdicts in a deep-paper box that is a status region. Prints as the still drawing.
 - **How I know:** under a note's facts, one line on how the problem was found and the fix checked, with the label in print. Only facts the repositories show.
@@ -219,7 +217,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 - **Story head:** a back link, the title, a facts line (place · when · role · read time) that breaks only between whole facts, each line ending on its separator, and the in-short summary on deep paper.
 - **Closing:** a rule, a bold small heading, one line, and the address, at the end of every story and note.
 - **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a small pill button reading Menu (Close while open, the two words sharing one width) opens a card under it: 15rem wide, 0.75rem radius, the pages as padded rows with the current one on deep paper, then a rule, "Write to me" and the address. The button is a thumb's height though the pill is smaller.
-- **Theme switch:** three icon options in a pill tray; the active one fills deep paper.
+- **Theme switch:** one round icon button, light or dark; its hairline pill shows only on hover and keyboard focus. It starts on the system's theme; a press overrides it and is remembered, and a press back to the system's own theme clears the override. Its icon is where a press goes (a moon on a light page, a sun on a dark one), picked by CSS; to assistive tech it's a "Dark theme" toggle that is pressed or not.
 - **Code block:** deep paper, 0.5rem radius, quiet syntax in print and soft print, a Copy button that appears on hover.
 - **Diagram:** inline SVG in print and the one blue; its blue strokes draw in once as it scrolls into view.
 

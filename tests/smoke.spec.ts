@@ -141,6 +141,7 @@ test("a story's facts sit under its heading, ending with its length", async ({ p
 test("About puts the work first and life off the clock last", async ({ page }) => {
   await page.goto("/about");
   await expect(page.locator(".about > .section > h2")).toHaveText([
+    "Now",
     "How I work",
     "Work with me",
     "Résumé",
@@ -227,6 +228,14 @@ test("on Work, a story's entry shows its first three points", async ({ page }) =
   await page.goto("/work");
   await expect(page.locator("#agent-governance .points li")).toHaveCount(3);
   await expect(page.locator("#audience-app .points li")).toHaveCount(5);
+});
+
+test("About says what I'm on now, and links to both projects", async ({ page }) => {
+  await page.goto("/about");
+  const now = page.getByRole("region", { name: "Now" });
+  await expect(now.getByRole("link", { name: "the AI agent governance platform" })).toHaveAttribute("href", "/work/agent-governance");
+  await expect(now.getByRole("link", { name: "Vaultly" })).toHaveAttribute("href", "/work/vaultly");
+  await expect(now.getByText(/^Updated \w+ \d{4}$/)).toBeVisible();
 });
 
 test("each principle on About links to where it happened", async ({ page }) => {

@@ -38,6 +38,26 @@ export const site = {
       "At work that has taken me from the screens people use all day down to Linux hosts, TLS certificates and signing keys. I like new tools, but I like knowing what they're doing underneath even more.",
     ],
     margin: "I'd rather be great at a few things than average at many.",
+    // What I'm on right now. Change the month whenever you change a line.
+    now: {
+      updated: "November 2026",
+      items: [
+        {
+          title: "At work:",
+          link: { text: "the AI agent governance platform", href: "/work/agent-governance" },
+          text: ", mostly the backend and the deployment, plus some of the console.",
+        },
+        {
+          title: "In my own time:",
+          link: { text: "Vaultly", href: "/work/vaultly" },
+          text: ", a secrets manager I'm building from scratch.",
+        },
+        {
+          title: "Learning:",
+          text: "AWS services in depth, AI agents and the harness that runs them, and how systems work from first principles.",
+        },
+      ] as { title: string; link?: { text: string; href: string }; text: string }[],
+    },
     offClock: [
       { thing: "Surfing at Mulki,", rest: "a short ride down the coast from home." },
       { thing: "Chess,", rest: "online and over the board with friends." },

@@ -776,6 +776,13 @@ a:hover > .arrow-back {
   margin-top: 0.5rem;
 }
 
+/* Under Now on About: when it was last true. */
+.now-updated {
+  margin-top: 0.75rem;
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
 /* Under a principle on About, the place it happened. */
 .proof {
   display: block;

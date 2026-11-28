@@ -25,6 +25,22 @@ export default function AboutPage() {
 
       {/* Work first, for the founders and clients who come here deciding;
           life off the clock last. */}
+      <section className="section" aria-labelledby="now">
+        <h2 id="now" className="section-title">
+          Now
+        </h2>
+        <ul className="plain-list">
+          {about.now.items.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}</strong>{" "}
+              {item.link && <Link href={item.link.href}>{item.link.text}</Link>}
+              {item.text}
+            </li>
+          ))}
+        </ul>
+        <p className="now-updated">Updated {about.now.updated}</p>
+      </section>
+
       <section className="section" aria-labelledby="how-i-work">
         <h2 id="how-i-work" className="section-title">
           How I work

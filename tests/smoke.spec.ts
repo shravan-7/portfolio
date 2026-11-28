@@ -457,7 +457,7 @@ for (const width of [320, 768, 1024, 1280]) {
 
 test.describe("colour theme", () => {
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  const LIGHT = "rgb(252, 252, 251)";
+  const LIGHT = "rgb(247, 246, 242)";
   const DARK = "rgb(14, 14, 14)";
 
   const choose = (page: Page, name: string) => page.getByRole("radio", { name, exact: true }).check();

@@ -9,9 +9,9 @@ export const ogContentType = "image/png";
 const font = (file: string) => fs.readFile(path.join(process.cwd(), "assets", "fonts", file));
 
 // The light theme's colours, as hex for the image renderer.
-const PAPER = "#fcfcfb";
-const PRINT = "#161616";
-const PRINT_SOFT = "#6b6b6b";
+const PAPER = "#f7f6f2";
+const PRINT = "#1d1c1a";
+const PRINT_SOFT = "#64625c";
 
 // The link preview card: the page's title in one quiet column, the name
 // above it, and the note and address below.

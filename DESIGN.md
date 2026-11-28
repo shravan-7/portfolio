@@ -2,15 +2,15 @@
 name: Shravan Kumar
 description: A minimal, text-first portfolio in one narrow column, black on near-white, whose character lives in small, careful behaviour rather than decoration.
 colors:
-  paper: "#fcfcfb"
-  paper-deep: "#f3f3f1"
-  print: "#161616"
-  print-soft: "#6b6b6b"
-  rule: "#e9e9e6"
-  rule-strong: "#b8b8b4"
-  ink: "#3451c6"
-  ink-wash: "rgb(52 81 198 / 0.08)"
-  ink-select: "rgb(22 22 22 / 0.12)"
+  paper: "#f7f6f2"
+  paper-deep: "#ebe9e2"
+  print: "#1d1c1a"
+  print-soft: "#64625c"
+  rule: "#dddad2"
+  rule-strong: "#aeaba3"
+  ink: "#2f49b0"
+  ink-wash: "rgb(47 73 176 / 0.08)"
+  ink-select: "rgb(29 28 26 / 0.12)"
   night-paper: "#0e0e0e"
   night-paper-deep: "#181818"
   night-print: "#ededed"
@@ -46,6 +46,11 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
+  long-read:
+    fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.7
   list:
     fontFamily: "Schibsted Grotesk, system-ui, sans-serif"
     fontSize: "0.9375rem"
@@ -131,11 +136,11 @@ components:
 
 The site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. The time in Udupi ticks beside the status line. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
 
-Colour is almost absent. Print is near-black on near-white by day and near-white on near-black by night, in two strengths. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.
+Colour is almost absent. Print is near-black on a faintly warm off-white paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the paper is a step down from white so it doesn't glare, and print sits at about 15.7:1 on it, not the full black on white. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.
 
 **Key Characteristics:**
 - One 38rem column for the header, every page and the footer; drawings may widen to 52rem.
-- Small type: 1rem reading text, 0.9375rem lists, quiet grey section headings.
+- Small type: 1rem reading text (1.0625rem in stories and notes), 0.9375rem lists, quiet grey section headings.
 - Lists of one-line rows (title, hairline, date) instead of cards.
 - A serif (Piazzolla) only for page titles and margin notes; everything else in Schibsted Grotesk.
 - Behaviour as the signature: the headline comes apart, the clock ticks, drawings follow the pointer, the rest of a list steps back while one row is pointed at.
@@ -152,14 +157,14 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one blue
 - **Paper** (paper): the page.
 - **Deep Paper** (paper-deep): hovered rows, the story summary, code, the active theme option.
 - **Print** (print): headings, reading text, links.
-- **Soft Print** (print-soft): ledes, section headings, dates, meta lines, margin notes, the footer.
+- **Soft Print** (print-soft): section headings, dates, meta lines, margin notes, the footer. Ledes are whole paragraphs, so they read in print.
 - **Rule** (rule): row hairlines, dividers, borders of buttons and tags.
 - **Strong Rule** (rule-strong): link underlines, list strokes.
 
 ### Named Rules
 **The Blue Stays In The Drawing Rule.** The blue is for drawings only. Links, actions, headings and states stay in print.
 
-**The Grey Means Quieter Rule.** Soft print is for things that support the text (ledes, dates, labels), never for something the reader must act on.
+**The Grey Means Quieter Rule.** Soft print is for things that support the text (dates, labels, headings of sections), never a paragraph to be read, and never for something the reader must act on.
 
 ## Typography
 
@@ -171,7 +176,8 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one blue
 - **Headline** (Piazzolla 500, 1.75rem, 1.2): inner page titles. The home headline is 1.625rem. Piazzolla is narrow, so titles keep its own letter spacing (never tightened) and open the word gaps by 0.04em.
 - **Subhead** (Schibsted 600, 1.1875rem): prose h2.
 - **Item title** (Schibsted 600, 1.0625rem): Work entries and note titles.
-- **Body** (Schibsted 400, 1rem, 1.65): reading text, at the 38rem measure.
+- **Body** (Schibsted 400, 1rem, 1.65): reading text, at the 38rem measure. Stories and notes are long reads and set it at 1.0625rem, 1.7.
+- **Smoothing:** greyscale smoothing (`-webkit-font-smoothing: antialiased`) in the dark theme only; it thins strokes, which suits light type on dark and starves dark type on light.
 - **List** (0.9375rem): rows, section headings (in soft print, weight 400), the header.
 - **Small and meta** (0.875rem and 0.8125rem): back links, facts lines, dates, the footer.
 - **Note** (Piazzolla italic, 0.9375rem): margin notes, in soft print. The About page's one quoted line uses the same face at 1.0625rem, in print.

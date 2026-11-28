@@ -5,15 +5,15 @@
    the list. One quiet blue, kept for the drawings alone. */
 
 :root {
-  --paper: #fcfcfb;
-  --paper-deep: #f3f3f1;
-  --print: #161616;
-  --print-soft: #6b6b6b;
-  --rule: #e9e9e6;
-  --rule-strong: #b8b8b4;
-  --ink: #3451c6;
-  --ink-wash: rgb(52 81 198 / 0.08);
-  --ink-select: rgb(22 22 22 / 0.12);
+  --paper: #f7f6f2;
+  --paper-deep: #ebe9e2;
+  --print: #1d1c1a;
+  --print-soft: #64625c;
+  --rule: #dddad2;
+  --rule-strong: #aeaba3;
+  --ink: #2f49b0;
+  --ink-wash: rgb(47 73 176 / 0.08);
+  --ink-select: rgb(29 28 26 / 0.12);
 
   color-scheme: light;
 
@@ -38,15 +38,15 @@
 @supports (color: light-dark(white, black)) {
   :root {
     color-scheme: light dark;
-    --paper: light-dark(#fcfcfb, #0e0e0e);
-    --paper-deep: light-dark(#f3f3f1, #181818);
-    --print: light-dark(#161616, #ededed);
-    --print-soft: light-dark(#6b6b6b, #8f8f8f);
-    --rule: light-dark(#e9e9e6, #222222);
-    --rule-strong: light-dark(#b8b8b4, #4a4a4a);
-    --ink: light-dark(#3451c6, #93a8ff);
-    --ink-wash: light-dark(rgb(52 81 198 / 0.08), rgb(147 168 255 / 0.12));
-    --ink-select: light-dark(rgb(22 22 22 / 0.12), rgb(237 237 237 / 0.2));
+    --paper: light-dark(#f7f6f2, #0e0e0e);
+    --paper-deep: light-dark(#ebe9e2, #181818);
+    --print: light-dark(#1d1c1a, #ededed);
+    --print-soft: light-dark(#64625c, #8f8f8f);
+    --rule: light-dark(#dddad2, #222222);
+    --rule-strong: light-dark(#aeaba3, #4a4a4a);
+    --ink: light-dark(#2f49b0, #93a8ff);
+    --ink-wash: light-dark(rgb(47 73 176 / 0.08), rgb(147 168 255 / 0.12));
+    --ink-select: light-dark(rgb(29 28 26 / 0.12), rgb(237 237 237 / 0.2));
   }
 
   :root[data-theme="light"] {
@@ -79,8 +79,19 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
   font-variant-numeric: lining-nums;
+}
+
+/* Greyscale smoothing thins strokes: right for light type on dark, too thin
+   for dark type on light, so only the dark theme gets it. */
+:root[data-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    -webkit-font-smoothing: antialiased;
+  }
 }
 
 main {
@@ -416,7 +427,6 @@ a:hover > .arrow-back {
 
 .lede {
   margin-top: 1rem;
-  color: var(--print-soft);
 }
 
 .page-head > h1 + p {
@@ -914,9 +924,12 @@ a:hover > .arrow-back {
 
 /* Prose. */
 
+/* Stories and notes are long reads, so a size up from the rest of the site. */
 .prose {
   position: relative;
   margin-top: 2.5rem;
+  font-size: var(--fs-lead);
+  line-height: 1.7;
 }
 
 .prose > * + * {
@@ -938,7 +951,7 @@ a:hover > .arrow-back {
 
 .prose h3 {
   margin-top: 2rem;
-  font-size: 1rem;
+  font-size: var(--fs-lead);
   font-weight: 600;
 }
 

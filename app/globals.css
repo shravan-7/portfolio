@@ -1,8 +1,7 @@
 /* Minimal. One narrow column of small, clear type, black on near-white, with
    nothing that isn't needed. The character is in the details and in how the
    page behaves: the last words of the headline come apart when you point at
-   them, the time at home ticks, a story's drawing follows the pointer down
-   the list. One quiet blue, kept for the drawings alone. */
+   them, and a story's drawing follows the pointer down the list. One quiet blue, kept for the drawings alone. */
 
 :root {
   --paper: #f7f6f2;
@@ -486,10 +485,6 @@ a:hover > .arrow-back {
   margin-top: 0.375rem;
   color: var(--print-soft);
   font-size: 0.8125rem;
-}
-
-.local-time {
-  min-width: 7.5rem;
 }
 
 /* Taking the last part apart: each letter drifts a fixed little way. */

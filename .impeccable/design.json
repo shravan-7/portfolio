@@ -445,13 +445,13 @@
   ],
   "narrative": {
     "northStar": "Quiet Until You Touch It",
-    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. The time in Udupi ticks beside the status line. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nColour is almost absent. Print is near-black on near-white by day and near-white on near-black by night, in two strengths. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.",
+    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nColour is almost absent. Print is near-black on near-white by day and near-white on near-black by night, in two strengths. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.",
     "keyCharacteristics": [
       "One 38rem column for the header, every page and the footer; drawings may widen to 52rem.",
       "Small type: 1rem reading text, 0.9375rem lists, quiet grey section headings.",
       "Lists of one-line rows (title, hairline, date) instead of cards.",
       "A serif (Piazzolla) only for page titles and margin notes; everything else in Schibsted Grotesk.",
-      "Behaviour as the signature: the headline comes apart, the clock ticks, drawings follow the pointer, the rest of a list steps back while one row is pointed at.",
+      "Behaviour as the signature: the headline comes apart, drawings follow the pointer, the rest of a list steps back while one row is pointed at.",
       "On a wide screen, a story's sections sit in the left gutter and its margin notes in the right, beside the text."
     ],
     "rules": [

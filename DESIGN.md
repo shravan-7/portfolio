@@ -134,7 +134,7 @@ components:
 
 **Creative North Star: "Quiet Until You Touch It"**
 
-The site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. The time in Udupi ticks beside the status line, with what the sun is doing over the sea there. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
+The site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
 
 Colour is almost absent. Print is near-black on a faintly warm off-white paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the paper is a step down from white so it doesn't glare, and print sits at about 15.7:1 on it, not the full black on white. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.
 
@@ -143,7 +143,7 @@ Colour is almost absent. Print is near-black on a faintly warm off-white paper b
 - Small type: 1rem reading text (1.0625rem in stories and notes), 0.9375rem lists, quiet grey section headings.
 - Lists of one-line rows (title, hairline, date) instead of cards.
 - A serif (Piazzolla) only for page titles and margin notes; everything else in Schibsted Grotesk.
-- Behaviour as the signature: the headline comes apart, the clock ticks, drawings follow the pointer, the rest of a list steps back while one row is pointed at.
+- Behaviour as the signature: the headline comes apart, drawings follow the pointer, the rest of a list steps back while one row is pointed at.
 - On a wide screen, a story's sections sit in the left gutter and its margin notes in the right, beside the text.
 
 ## Colors
@@ -209,7 +209,6 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 - **Row:** a link the width of the column plus its hit padding: title, hairline, date, with a long title wrapping inside its own column. Hover fills deep paper; the rest of the list fades to 45%. A story row carries a pill "story" tag and, under it, one line in soft meta type saying what came of the story.
 - **Peek:** a story row's sketch in a small floating card that follows the pointer, only where there is a fine pointer that can hover. Off with reduced motion.
 - **Comes apart:** the last two words of the home headline, one span per letter, each with a fixed drift; on hover they separate over 0.6s and settle back; on a touch screen a tap separates them and they settle back after 1.5s. Off with reduced motion.
-- **Local time:** the time in Udupi, to the minute, filled in after load, and a few words on the sun there ("the sun set over the sea 2 hours ago"), worked out in the browser from the date and Udupi's position, never fetched.
 - **Off the clock sketch:** one strip in the drawing hand on About, a thing for each item in the list's order (a wave, a knight, cards, a bat and ball, a road). Hidden from screen readers, like every sketch, because the list says it.
 - **Work entry:** title and year on one line, a meta line, a story's drawing (on every screen, so phones see it too), the summary, points with ruled strokes, the stack in meta type, and a read link for stories. An entry reached from a link gets a deep-paper wash that fades.
 - **Story head:** a back link, the title, a facts line (place · when · role · read time) that breaks only between whole facts, each line ending on its separator, and the in-short summary on deep paper.

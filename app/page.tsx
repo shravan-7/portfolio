@@ -5,7 +5,6 @@ import { getWork } from "@/lib/work";
 import { Arrow } from "@/components/Arrow";
 import { ComesApart } from "@/components/ComesApart";
 import { Follow } from "@/components/Follow";
-import { LocalTime } from "@/components/LocalTime";
 import { Sketch } from "@/components/Sketch";
 
 export default function Home() {
@@ -30,7 +29,6 @@ export default function Home() {
           </Link>
         </p>
         <p className="meta-line">
-          <LocalTime />
           <span>
             {site.role} · {site.reach}
           </span>

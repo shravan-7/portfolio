@@ -6,6 +6,8 @@ import { getStories } from "@/lib/work";
 import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
 import { Closing } from "@/components/Closing";
+import { ContentsSpy } from "@/components/ContentsSpy";
+import { ChevronDown, ICON } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Prose } from "@/components/Prose";
 
@@ -32,6 +34,15 @@ export default async function StoryPage({ params }: Props) {
   const next = stories[(index + 1) % stories.length];
   const markdown = story.markdown ?? "";
   const contents = sections(markdown);
+  const list = (
+    <ol>
+      {contents.map((section) => (
+        <li key={section.id}>
+          <a href={`#${section.id}`}>{section.text}</a>
+        </li>
+      ))}
+    </ol>
+  );
 
   return (
     <article className="page story">
@@ -39,14 +50,9 @@ export default async function StoryPage({ params }: Props) {
         <div className="contents-rail">
           <nav className="contents" aria-label="On this page">
             <p className="contents-label">On this page</p>
-            <ol>
-              {contents.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{section.text}</a>
-                </li>
-              ))}
-            </ol>
+            {list}
           </nav>
+          <ContentsSpy />
         </div>
       )}
       <header className="page-head">
@@ -78,6 +84,19 @@ export default async function StoryPage({ params }: Props) {
           </dl>
         ) : (
           <p className="lede">{story.short}</p>
+        )}
+        {/* Narrower than the rail needs, a long story folds the same list
+            away under its summary, so the sections are one tap from the top. */}
+        {contents.length >= 5 && (
+          <details className="contents-fold">
+            <summary>
+              On this page
+              <ChevronDown {...ICON} />
+            </summary>
+            <nav aria-label="On this page">
+              {list}
+            </nav>
+          </details>
         )}
       </header>
 

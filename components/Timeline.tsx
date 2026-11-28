@@ -3,9 +3,9 @@ import type { Work } from "@/lib/work";
 import { Arrow } from "@/components/Arrow";
 import { Sketch } from "@/components/Sketch";
 
-// Every entry on the Work page, newest first, with its role and stack. An
-// entry with a story keeps its points for the story and links to it, and
-// shows its drawing, on every screen; the others list their points here.
+// Every entry on the Work page, newest first, with its role, points and
+// stack. An entry with a story shows its first three points and links to the
+// rest, with its drawing on every screen; the others list all their points.
 export function Timeline({ work }: { work: Work[] }) {
   return (
     <ol className="work-list">
@@ -22,9 +22,9 @@ export function Timeline({ work }: { work: Work[] }) {
             </p>
             {entry.sketch && <Sketch name={entry.sketch} />}
             <p>{entry.summary}</p>
-            {!href && entry.points.length > 0 && (
+            {entry.points.length > 0 && (
               <ul className="points">
-                {entry.points.map((point) => (
+                {(href ? entry.points.slice(0, 3) : entry.points).map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>

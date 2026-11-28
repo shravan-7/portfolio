@@ -708,6 +708,11 @@ a:hover > .arrow-back {
   margin-top: 0.75rem;
 }
 
+/* All notes, under the latest few on the home page. */
+.section > .more {
+  margin-top: 1rem;
+}
+
 /* Where you landed from a link like /work#vaultly: a wash that fades. */
 .work-item:is(:target, [data-arrived])::before {
   content: "";
@@ -860,9 +865,38 @@ a:hover > .arrow-back {
     line-height: 1.4;
   }
 
-  .contents a:hover {
+  .contents a:hover,
+  .contents a[aria-current] {
     color: var(--print);
   }
+
+  .contents-fold {
+    display: none;
+  }
+}
+
+/* The same list on a narrower screen, folded under the story's summary. */
+.contents-fold {
+  margin-top: 1rem;
+}
+
+.contents-fold ol {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.contents-fold a {
+  display: block;
+  padding-block: 0.375rem;
+  color: var(--print-soft);
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.contents-fold a:hover {
+  color: var(--print);
 }
 
 /* Prose. */
@@ -1353,7 +1387,8 @@ a:hover > .arrow-back {
   margin-top: 0.75rem;
 }
 
-.resume-full > summary {
+.resume-full > summary,
+.contents-fold > summary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -1363,19 +1398,23 @@ a:hover > .arrow-back {
   cursor: pointer;
 }
 
-.resume-full > summary::-webkit-details-marker {
+.resume-full > summary::-webkit-details-marker,
+.contents-fold > summary::-webkit-details-marker {
   display: none;
 }
 
-.resume-full > summary:hover {
+.resume-full > summary:hover,
+.contents-fold > summary:hover {
   color: var(--print);
 }
 
-.resume-full > summary svg {
+.resume-full > summary svg,
+.contents-fold > summary svg {
   transition: rotate 0.25s var(--ease);
 }
 
-.resume-full[open] > summary svg {
+.resume-full[open] > summary svg,
+.contents-fold[open] > summary svg {
   rotate: 180deg;
 }
 
@@ -1770,7 +1809,8 @@ a:hover > .arrow-back {
   .about .section:not(.resume),
   .resume > h2,
   .resume-pdf,
-  .resume-full > summary {
+  .resume-full > summary,
+  .contents-fold {
     display: none;
   }
 

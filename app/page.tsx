@@ -66,14 +66,15 @@ export default function Home() {
       </section>
 
       {/* One note on its own reads as a section left unfinished, so the
-          home page lists them once there are a few. */}
+          home page lists them once there are a few, and the latest four
+          once there are more, with the rest on Notes. */}
       {notes.length >= 2 && (
         <section className="section" aria-labelledby="writing">
           <h2 id="writing" className="section-title">
             Writing
           </h2>
           <ol className="rows">
-            {notes.map((note) => (
+            {notes.slice(0, 4).map((note) => (
               <li key={note.slug}>
                 <Link className="row" href={`/notes/${note.slug}`}>
                   <span className="row-title">{note.title}</span>
@@ -85,6 +86,11 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          {notes.length > 4 && (
+            <Link className="more" href="/notes">
+              All {notes.length} notes <Arrow />
+            </Link>
+          )}
         </section>
       )}
 

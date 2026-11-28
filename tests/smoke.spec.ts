@@ -201,6 +201,34 @@ test("a long story lists its sections beside the text, and each jumps to its hea
   expect(top).toBeLessThan(100);
 });
 
+test("the list marks the section being read", async ({ page, isMobile }) => {
+  test.skip(isMobile, "narrow screens fold the list away");
+  await page.goto("/work/agent-governance");
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  await page.locator("#the-deployment-setup").evaluate((h) => scrollTo(0, h.getBoundingClientRect().top + scrollY - 100));
+  await expect(contents.locator("[aria-current=location]")).toHaveText("The deployment setup");
+  await expect(contents.locator("[aria-current]")).toHaveCount(1);
+});
+
+test("on a phone, a long story folds its sections under the summary", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "wide screens list them beside the text");
+  await page.goto("/work/agent-governance");
+  const fold = page.locator(".contents-fold");
+  await fold.getByText("On this page").click();
+  const links = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+  await expect(links).toHaveCount(9);
+  await links.filter({ hasText: "What broke" }).click();
+  await expect(page).toHaveURL(/#what-broke$/);
+  await page.goto("/work/map-tool");
+  await expect(page.locator(".contents-fold")).toHaveCount(0);
+});
+
+test("on Work, a story's entry shows its first three points", async ({ page }) => {
+  await page.goto("/work");
+  await expect(page.locator("#agent-governance .points li")).toHaveCount(3);
+  await expect(page.locator("#audience-app .points li")).toHaveCount(5);
+});
+
 test("stories and notes end with a way to get in touch", async ({ page }) => {
   for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077"]) {
     await page.goto(path);

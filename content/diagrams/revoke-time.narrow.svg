@@ -1,7 +1,7 @@
 <svg viewBox="0 0 340 478" xmlns="http://www.w3.org/2000/svg">
   <!-- Generated from the raw runs of the revocation write-up: one circle per
        run that ended in a refusal, seconds from the revoke request to the
-       first refused call. The blue tick is each path's median. -->
+       first refused call. The coloured tick is each path's median. -->
   <g class="print">
     <text x="14" y="23">AWS on its own</text>
     <line class="p thin" x1="14" y1="74.0" x2="314" y2="74.0" />

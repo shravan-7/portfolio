@@ -519,7 +519,7 @@ for (const width of [320, 768, 1024, 1280]) {
 
 test.describe("colour theme", () => {
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
-  const LIGHT = "rgb(247, 246, 242)";
+  const LIGHT = "rgb(250, 249, 245)";
   const DARK = "rgb(14, 14, 14)";
 
   const toggle = (page: Page) => page.getByRole("button", { name: "Dark theme" });

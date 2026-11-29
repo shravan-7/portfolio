@@ -15,6 +15,45 @@ const shown = (): Theme => {
   return chosen === "light" || chosen === "dark" ? chosen : systemTheme();
 };
 
+// The tab's icon is the theme's print with its paper cut out. Before scripts
+// run, its own media query follows the system. After, it is set here to the
+// theme on screen, at the moment the theme changes: from copies held in
+// memory, so the tab never waits on a download, and on a change of the
+// system's theme too, so it never waits on the browser to notice. The
+// framework rewrites the icon's tag on page changes, so it is put back
+// whenever the head changes.
+const tabIcons: Partial<Record<Theme, string>> = {};
+let watchingHead = false;
+
+function syncTabIcon() {
+  const icon = document.head.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+  if (!icon) return;
+  const theme = shown();
+  const href = tabIcons[theme] ?? `/icon-${theme}.svg`;
+  if (icon.getAttribute("href") !== href) icon.setAttribute("href", href);
+}
+
+function watchTabIcon() {
+  if (watchingHead) return;
+  watchingHead = true;
+  new MutationObserver(syncTabIcon).observe(document.head, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ["href"],
+  });
+  darkSystem().addEventListener("change", syncTabIcon);
+  for (const theme of ["light", "dark"] as const) {
+    fetch(`/icon-${theme}.svg`)
+      .then((response) => (response.ok ? response.text() : Promise.reject()))
+      .then((svg) => {
+        tabIcons[theme] = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+        syncTabIcon();
+      })
+      .catch(() => {});
+  }
+  syncTabIcon();
+}
+
 // The browser's own toolbar follows a chosen theme. This tag goes first in the
 // head, ahead of the two that follow the system, which the framework rewrites
 // on every page change.
@@ -34,7 +73,8 @@ function syncBrowserBar() {
 const listeners = new Set<() => void>();
 const changed = () => listeners.forEach((listener) => listener());
 
-// While the theme is changing, the browser's toolbar waits for the end.
+// While the theme is changing, the browser's toolbar waits for the end. The
+// tab's icon doesn't: it changes with the switch's own icon, at the press.
 let holding = false;
 
 // A choice of null means "follow the system".
@@ -42,6 +82,7 @@ function show(choice: Theme | null) {
   const root = document.documentElement;
   if (choice) root.dataset.theme = choice;
   else delete root.dataset.theme;
+  syncTabIcon();
   if (!holding) syncBrowserBar();
   changed();
 }
@@ -217,8 +258,11 @@ function changeTo(choice: Theme | null, from: HTMLElement) {
 export function ThemeSwitch() {
   const dark = useSyncExternalStore(subscribe, () => shown() === "dark", () => false);
 
-  // The browser bar on the first page follows a saved choice.
-  useEffect(syncBrowserBar, []);
+  // The browser bar and the tab's icon on the first page follow a saved choice.
+  useEffect(() => {
+    watchTabIcon();
+    syncBrowserBar();
+  }, []);
 
   const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const next: Theme = shown() === "dark" ? "light" : "dark";

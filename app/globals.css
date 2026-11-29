@@ -1,18 +1,19 @@
-/* Minimal. One narrow column of small, clear type, black on near-white, with
+/* Minimal. One narrow column of small, clear type, near-black on ivory, with
    nothing that isn't needed. The character is in the details and in how the
    page behaves: the last words of the headline come apart when you point at
-   them, and a story's drawing follows the pointer down the list. One quiet blue, kept for the drawings alone. */
+   them, and a story's drawing follows the pointer down the list. One drawing
+   colour, clay by day and blue by night, kept for the drawings alone. */
 
 :root {
-  --paper: #f7f6f2;
-  --paper-deep: #ebe9e2;
-  --print: #1d1c1a;
-  --print-soft: #64625c;
-  --rule: #dddad2;
-  --rule-strong: #aeaba3;
-  --ink: #2f49b0;
-  --ink-wash: rgb(47 73 176 / 0.08);
-  --ink-select: rgb(29 28 26 / 0.12);
+  --paper: #faf9f5;
+  --paper-deep: #efede5;
+  --print: #141413;
+  --print-soft: #5f5d57;
+  --rule: #e3e0d6;
+  --rule-strong: #b1ada1;
+  --ink: #a64a24;
+  --ink-wash: rgb(166 74 36 / 0.09);
+  --ink-select: rgb(20 20 19 / 0.12);
 
   color-scheme: light;
 
@@ -37,15 +38,15 @@
 @supports (color: light-dark(white, black)) {
   :root {
     color-scheme: light dark;
-    --paper: light-dark(#f7f6f2, #0e0e0e);
-    --paper-deep: light-dark(#ebe9e2, #181818);
-    --print: light-dark(#1d1c1a, #ededed);
-    --print-soft: light-dark(#64625c, #8f8f8f);
-    --rule: light-dark(#dddad2, #222222);
-    --rule-strong: light-dark(#aeaba3, #4a4a4a);
-    --ink: light-dark(#2f49b0, #93a8ff);
-    --ink-wash: light-dark(rgb(47 73 176 / 0.08), rgb(147 168 255 / 0.12));
-    --ink-select: light-dark(rgb(29 28 26 / 0.12), rgb(237 237 237 / 0.2));
+    --paper: light-dark(#faf9f5, #0e0e0e);
+    --paper-deep: light-dark(#efede5, #181818);
+    --print: light-dark(#141413, #ededed);
+    --print-soft: light-dark(#5f5d57, #8f8f8f);
+    --rule: light-dark(#e3e0d6, #222222);
+    --rule-strong: light-dark(#b1ada1, #4a4a4a);
+    --ink: light-dark(#a64a24, #93a8ff);
+    --ink-wash: light-dark(rgb(166 74 36 / 0.09), rgb(147 168 255 / 0.12));
+    --ink-select: light-dark(rgb(20 20 19 / 0.12), rgb(237 237 237 / 0.2));
   }
 
   :root[data-theme="light"] {
@@ -1412,7 +1413,7 @@ a:hover > .arrow-back {
 }
 
 /* Inside drawings: print strokes in the text colour, the hand's strokes in
-   the one blue. Labels use the site's faces. */
+   the one drawing colour. Labels use the site's faces. */
 
 .diagram text,
 .sketch text {
@@ -1521,9 +1522,9 @@ a:hover > .arrow-back {
   margin-block: 0.75rem 1rem;
 }
 
-/* The blue arrives last: once a drawing scrolls into view, its blue strokes
-   draw in from left to right. Before scripts run, or with reduced motion,
-   they are simply there. */
+/* The colour arrives last: once a drawing scrolls into view, its coloured
+   strokes draw in from left to right. Before scripts run, or with reduced
+   motion, they are simply there. */
 @media (prefers-reduced-motion: no-preference) {
   [data-ink] .ink {
     transition: clip-path 1.2s var(--ease) 0.15s;

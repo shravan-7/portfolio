@@ -1,16 +1,16 @@
 ---
 name: Shravan Kumar
-description: A minimal, text-first portfolio in one narrow column, black on near-white, whose character lives in small, careful behaviour rather than decoration.
+description: A minimal, text-first portfolio in one narrow column, near-black on ivory, whose character lives in small, careful behaviour rather than decoration.
 colors:
-  paper: "#f7f6f2"
-  paper-deep: "#ebe9e2"
-  print: "#1d1c1a"
-  print-soft: "#64625c"
-  rule: "#dddad2"
-  rule-strong: "#aeaba3"
-  ink: "#2f49b0"
-  ink-wash: "rgb(47 73 176 / 0.08)"
-  ink-select: "rgb(29 28 26 / 0.12)"
+  paper: "#faf9f5"
+  paper-deep: "#efede5"
+  print: "#141413"
+  print-soft: "#5f5d57"
+  rule: "#e3e0d6"
+  rule-strong: "#b1ada1"
+  ink: "#a64a24"
+  ink-wash: "rgb(166 74 36 / 0.09)"
+  ink-select: "rgb(20 20 19 / 0.12)"
   night-paper: "#0e0e0e"
   night-paper-deep: "#181818"
   night-print: "#ededed"
@@ -132,9 +132,9 @@ components:
 
 **Creative North Star: "Quiet Until You Touch It"**
 
-The site is one narrow column of small, clear type, black on near-white, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
+The site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
 
-Colour is almost absent. Print is near-black on a faintly warm off-white paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the paper is a step down from white so it doesn't glare, and print sits at about 15.7:1 on it, not the full black on white. One quiet blue exists, and only inside drawings, where it marks the part the drawing is about. Links are print with a grey underline that darkens on hover.
+Colour is almost absent. Print is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the ivory is a step down from white so it doesn't glare, and print sits at about 17.5:1 on it. One drawing colour exists, and only inside drawings, where it marks the part the drawing is about: a terracotta clay by day, a quiet blue by night. Links are print with a grey underline that darkens on hover.
 
 **Key Characteristics:**
 - One 38rem column for the header, every page and the footer; drawings may widen to 52rem.
@@ -146,10 +146,10 @@ Colour is almost absent. Print is near-black on a faintly warm off-white paper b
 
 ## Colors
 
-Two strengths of print, two greys of rule, one tonal step of paper, and one blue that lives only in drawings. Every colour is declared through `light-dark()`, so day and night are the same tokens.
+Two strengths of print, two greys of rule, one tonal step of paper, and one drawing colour (clay by day, blue by night) that lives only in drawings. Every colour is declared through `light-dark()`, so day and night are the same tokens.
 
 ### Primary
-- **Drawing Blue** (ink; night-ink): the strokes, notes and fills of the hand inside drawings and sketches, and nothing else.
+- **Drawing Clay** (ink; night-ink, a blue): the strokes, notes and fills of the hand inside drawings and sketches, and nothing else. Clay sits at 5.5:1 on the paper and 4.9:1 on deep paper, so its labels read as text.
 
 ### Neutral
 - **Paper** (paper): the page.
@@ -160,7 +160,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one blue
 - **Strong Rule** (rule-strong): link underlines, list strokes.
 
 ### Named Rules
-**The Blue Stays In The Drawing Rule.** The blue is for drawings only. Links, actions, headings and states stay in print.
+**The Ink Stays In The Drawing Rule.** The drawing colour is for drawings only. Links, actions, headings and states stay in print.
 
 **The Grey Means Quieter Rule.** Soft print is for things that support the text (dates, labels, headings of sections), never a paragraph to be read, and never for something the reader must act on.
 
@@ -222,8 +222,9 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 - **Not found:** the heading, one line saying the address may have a typo or have moved, the home page, Work and Notes as a short list, and "Or write to me".
 - **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a small pill button with a rule-strong hairline reading Menu (Close while open, the two words sharing one width) opens a card under it (0.2s, from 96% scale; it leaves in 0.15s on an ease-in curve, with the page coming back on the same curve): 15rem wide, 0.75rem radius, the pages as padded rows with the current one on deep paper, then a rule, "Write to me" and the address. The button is a thumb's height though the pill is smaller.
 - **Theme switch:** one round icon button, light or dark; its hairline pill shows only on hover and keyboard focus. It starts on the system's theme; a press overrides it and is remembered, and a press back to the system's own theme clears the override. Its icon is where a press goes (a moon on a light page, a sun on a dark one), picked by CSS; to assistive tech it's a "Dark theme" toggle that is pressed or not.
+- **Tab icon:** a serif "S" in a rounded tile, drawn as the theme's print with its paper cut out: a near-black tile with an ivory S in light, a near-white tile with a near-black S in dark, so it stands out on a tab bar of the same theme. Before scripts run, `app/icon.svg` follows the system with its own media query. After, the theme switch sets the icon to the theme on screen at the moment it changes (at the press, not after the reveal, and on a change of the system theme), from copies of `public/icon-light.svg` and `public/icon-dark.svg` held in memory, so the tab never waits on a download. The .ico and the home-screen icon keep the light version.
 - **Code block:** deep paper, 0.5rem radius, quiet syntax in print and soft print, a Copy button that appears on hover. No ligatures in code, so it shows what a reader would type. Lines are kept within the column on a wide screen (about 63 characters); on a phone wide code scrolls, with a soft shade on whichever edge has more behind it.
-- **Diagram:** inline SVG in print and the one blue; its blue strokes draw in once as it scrolls into view.
+- **Diagram:** inline SVG in print and the one drawing colour; its coloured strokes draw in once as it scrolls into view.
 
 ## Do's and Don'ts
 
@@ -235,6 +236,6 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 
 ### Don't:
 - **Don't** add cards, hero images, gradients or a second colour.
-- **Don't** use the blue outside drawings.
+- **Don't** use the drawing colour outside drawings.
 - **Don't** make type larger to make it important; use weight and grey.
 - **Don't** animate text or layout into view on load.

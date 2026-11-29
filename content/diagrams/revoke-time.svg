@@ -1,7 +1,7 @@
 <svg viewBox="0 0 720 384" xmlns="http://www.w3.org/2000/svg">
   <!-- Generated from the raw runs of the revocation write-up: one circle per
        run that ended in a refusal, seconds from the revoke request to the
-       first refused call. The blue tick is each path's median. -->
+       first refused call. The coloured tick is each path's median. -->
   <g class="print">
     <text x="8" y="43.8">AWS on its own</text>
     <text class="s" x="8" y="62.8">the permission deleted directly</text>

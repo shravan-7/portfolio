@@ -41,7 +41,8 @@ await kms.send(
     KeyId: keyId,
     Message: digest,
     MessageType: "DIGEST",
-    // One of the key's SHA-256 algorithms, such as "ECDSA_SHA_256".
+    // One of the key's SHA-256 algorithms,
+    // such as "ECDSA_SHA_256".
     SigningAlgorithm: algorithm,
   }),
 );

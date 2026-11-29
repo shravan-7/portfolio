@@ -60,3 +60,5 @@ There's a catch. Re-running the fixed script doesn't repair a machine installed 
 - A script inherits more than its arguments. umask, locale, `PATH` and the working directory are all inputs you didn't write down.
 - If a permission matters, set it explicitly. Don't rely on whatever the machine's defaults happen to be.
 - Test on a machine that's been set up more carefully than yours. The careful machines find the assumptions.
+
+This came from the [AI agent governance platform](/work/agent-governance). The same installer also gave me [the file that changed on disk, but not in the container](/notes/bind-mount-inode).

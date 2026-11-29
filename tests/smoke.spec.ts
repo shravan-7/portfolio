@@ -12,6 +12,9 @@ const PAGES = [
   "/notes/kms-4kb",
   "/notes/transform-fixed",
   "/notes/bind-mount-inode",
+  "/til",
+  "/uses",
+  "/shaped",
   "/about",
 ];
 
@@ -186,7 +189,7 @@ test("the home page lists notes once there are a few, and repeats no links", asy
   await page.goto("/notes");
   const notes = await page.locator(".note-list > li").count();
   await page.goto("/");
-  await expect(page.getByRole("region", { name: "Writing" })).toHaveCount(notes >= 2 ? 1 : 0);
+  await expect(page.getByRole("region", { name: "Notes" })).toHaveCount(notes >= 2 ? 1 : 0);
   await expect(page.getByRole("region", { name: "Elsewhere" })).toHaveCount(0);
 });
 
@@ -224,10 +227,10 @@ test("on a phone, a long story folds its sections under the summary", async ({ p
   await expect(page.locator(".contents-fold")).toHaveCount(0);
 });
 
-test("on Work, a story's entry shows its first three points", async ({ page }) => {
+test("on Work, every entry shows its first three points", async ({ page }) => {
   await page.goto("/work");
   await expect(page.locator("#agent-governance .points li")).toHaveCount(3);
-  await expect(page.locator("#audience-app .points li")).toHaveCount(5);
+  await expect(page.locator("#audience-app .points li")).toHaveCount(3);
 });
 
 test("the audit chain in the story can be broken by hand, and the signature catches the cover-up", async ({ page }) => {
@@ -236,7 +239,7 @@ test("the audit chain in the story can be broken by hand, and the signature catc
   const status = lab.getByRole("status");
   await expect(status).toContainText("Intact.");
   await expect(lab.locator(".diagram-frame")).toBeHidden();
-  await lab.getByRole("textbox").fill("agent-7 called fetch-invoice: denied");
+  await lab.getByRole("textbox").fill("agent-7 called read-report: denied");
   await expect(status).toContainText("Broken at event 3");
   await lab.getByRole("button", { name: "Recompute every hash after it" }).click();
   await expect(status).toContainText("the chain agrees with itself");
@@ -261,7 +264,7 @@ test("Vaultly keeps a devlog, and About links to what I build with", async ({ pa
   await page.goto("/work/vaultly");
   await expect(page.locator("#devlog")).toBeVisible();
   await page.goto("/about");
-  await page.getByRole("link", { name: "What I build with" }).click();
+  await page.getByRole("link", { name: "What I use" }).click();
   await expect(page).toHaveURL(/\/uses$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Uses");
 });

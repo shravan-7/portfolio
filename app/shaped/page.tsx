@@ -12,6 +12,12 @@ export default function ShapedPage() {
   return (
     <div className="page">
       <header className="page-head">
+        <p className="back">
+          <Link href="/about">
+            <Arrow back />
+            About
+          </Link>
+        </p>
         <h1>What shaped how I build</h1>
         <p className="lede">Books, papers, talks and bugs that changed how I work, with a line on why each one mattered.</p>
       </header>
@@ -26,7 +32,7 @@ export default function ShapedPage() {
             <p>{item.why}</p>
             {item.href && (
               <Link className="til-link" href={item.href}>
-                {item.href.startsWith("/") ? "Read it here" : "Read it"} <Arrow />
+                {item.href.startsWith("/notes/") ? "Read the note" : "Read it"} <Arrow />
               </Link>
             )}
           </li>

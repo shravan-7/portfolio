@@ -57,9 +57,14 @@ function trap(el) {
   const set = (value) => value !== undefined && value !== "none";
   for (let node = el.parentElement; node; node = node.parentElement) {
     const s = getComputedStyle(node);
+    const props = [
+      s.transform, s.translate, s.rotate, s.scale,
+      s.filter, s.backdropFilter, s.perspective,
+    ];
     if (
-      [s.transform, s.translate, s.rotate, s.scale, s.filter, s.backdropFilter, s.perspective].some(set) ||
-      /transform|translate|rotate|scale|filter|perspective/.test(s.willChange) ||
+      props.some(set) ||
+      /transform|translate|rotate|scale|filter|perspective/
+        .test(s.willChange) ||
       /paint|layout|strict|content/.test(s.contain)
     ) {
       return node;

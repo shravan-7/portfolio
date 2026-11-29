@@ -36,7 +36,7 @@ inShort:
 
 Getting an AI agent to call a real tool is easy now. The hard part is everything around it. Which tools is this agent allowed to touch? Who said so? And when something goes wrong, can you prove what it actually did?
 
-The platform answers those three questions. It deploys agents onto AWS, decides which tools each one may call through written policies, and records every decision. I worked on the backend and some of the console, and built the deployment setup.
+The platform answers those three questions, through written policies and a record of every decision.
 
 ## A record nobody can quietly rewrite
 
@@ -104,11 +104,11 @@ I built the setup that runs the platform, almost entirely on my own: all but two
 
 ## What broke
 
-> margin: the same installer had another bug, with its own note: [umask 077 and the file nobody could read](/notes/umask-077).
+> margin: the host installer below had another bug, with its own note: [umask 077 and the file nobody could read](/notes/umask-077).
 
-- **A 4 KB limit that only the real thing found.** KMS refuses to sign a raw message over 4,096 bytes. Every mocked test passed. The first live run made an unsigned audit pack, because real manifests are bigger than that. The fallback did its job and said why in the pack. The fix was to sign the SHA-256 digest instead, which is the same signature a verifier checks. [The full note](/notes/kms-4kb).
+- **A 4 KB limit that only the real thing found.** KMS refuses to sign a raw message over 4,096 bytes. Every mocked test passed. The first live run made an unsigned audit pack, because real manifests are bigger than that. The fallback did its job and said why in the pack. The fix was to sign the SHA-256 digest instead, which is the same signature a verifier checks. [The full note on the 4 KB limit](/notes/kms-4kb).
 - **The installer that quietly dropped credentials.** Re-running the host installer without one set of options regenerated its config without the credential helper, and the gateway lost its AWS access. Now the installer notices an existing setup and stops with "Nothing was installed" unless you opt out on purpose.
-- **A file that changed on disk but not in the container.** The installer rewrote trusted-key files by replacing them, which creates a new file. A running container kept the old one, so after a key rotation the host trusted only the old key. Any file mounted on its own now gets written in place. [The full note](/notes/bind-mount-inode).
+- **A file that changed on disk but not in the container.** The installer rewrote trusted-key files by replacing them, which creates a new file. A running container kept the old one, so after a key rotation the host trusted only the old key. Any file mounted on its own now gets written in place. [The full note on the replaced file](/notes/bind-mount-inode).
 - **A trust policy AWS refused without saying so.** Connecting an account needs a role the platform can assume, with session tags. With the tag permission in the same statement as the external ID condition, AWS refuses the tags and gives no reason. The role template now splits them, and the onboarding checks warn about the combined shape.
 - **A database that stayed down for 31 hours.** After a routine patch reboot, Postgres shut down so cleanly and so fast that Docker recorded it as stopped on purpose, and its restart policy never brought it back. The health check stayed green the whole time, because it only checked the edge. Every long-running service now restarts always, and the incident log says any probe must check the API, not just the edge.
 

@@ -12,7 +12,7 @@ export const til: Til[] = [
   {
     date: "2026-11-16",
     text: "Folding case and spaces isn't enough to stop two names looking the same. A Cyrillic `о`, full-width letters or a zero-width space make `prod` a different string, so new environment names now have to match a plain-letters pattern.",
-    link: { text: "Security fixes", href: "/work/agent-governance#smaller-pieces" },
+    link: { text: "Security fixes on the agent platform", href: "/work/agent-governance#smaller-pieces" },
   },
   {
     date: "2026-11-11",
@@ -21,7 +21,7 @@ export const til: Til[] = [
   {
     date: "2026-09-20",
     text: "Docker's `restart: unless-stopped` can lose a container across a reboot. Postgres shut down cleanly in under 100 ms, Docker recorded it as stopped on purpose, and it stayed down for 31 hours. Long-running services now use `restart: always`.",
-    link: { text: "What broke", href: "/work/agent-governance#what-broke" },
+    link: { text: "What broke on the agent platform", href: "/work/agent-governance#what-broke" },
   },
   {
     date: "2026-09-20",
@@ -38,12 +38,12 @@ export const til: Til[] = [
   {
     date: "2026-09-10",
     text: "In an IAM trust policy, `sts:TagSession` in the same statement as an `sts:ExternalId` condition gets refused when session tags are passed, and AWS doesn't say why. Give it a statement of its own.",
-    link: { text: "What broke", href: "/work/agent-governance#what-broke" },
+    link: { text: "What broke on the agent platform", href: "/work/agent-governance#what-broke" },
   },
   {
     date: "2026-08-04",
     text: "A config loader that falls back to a hard-coded address is worse than one that fails. With one build shipped to several environments, a failed load quietly points a whole environment at the wrong server.",
-    link: { text: "What broke", href: "/work/map-tool#what-broke" },
+    link: { text: "What broke on the map tool", href: "/work/map-tool#what-broke" },
   },
   {
     date: "2026-07-22",
@@ -53,7 +53,7 @@ export const til: Til[] = [
   {
     date: "2026-07-17",
     text: "An API can answer `200 OK` for a row it never saved, when the database rejects it after the response has gone out. Check required fields before replying.",
-    link: { text: "What broke", href: "/work/map-tool#what-broke" },
+    link: { text: "What broke on the map tool", href: "/work/map-tool#what-broke" },
   },
   {
     date: "2026-07-14",

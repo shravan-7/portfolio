@@ -11,14 +11,14 @@ export default function Home() {
   const work = getWork();
   const notes = getNotes();
   // "…, down to the last part." The last two words come apart.
-  const words = site.headline.replace(/\.$/, "").split(" ");
+  const words = site.headline.split(" ");
   const tail = words.splice(-2).join(" ");
 
   return (
     <div className="page">
       <section className="home-head" aria-labelledby="headline">
-        <h1 id="headline">
-          {words.join(" ")} <ComesApart text={tail} />.
+        <h1 id="headline" aria-label={site.headline}>
+          {words.join(" ")} <ComesApart text={tail} />
         </h1>
         <p className="lede">{site.intro}</p>
         <p className="status-line">
@@ -69,7 +69,7 @@ export default function Home() {
       {notes.length >= 2 && (
         <section className="section" aria-labelledby="writing">
           <h2 id="writing" className="section-title">
-            Writing
+            Notes
           </h2>
           <ol className="rows">
             {notes.slice(0, 4).map((note) => (
@@ -98,7 +98,7 @@ export default function Home() {
         </h2>
         <p>
           Alongside my job I take on a few projects: first versions of products, backends and APIs, and
-          getting to production safely. <Link href="/about#work-with-me">How I can help</Link>.
+          getting to production safely.
         </p>
         <p className="offer-actions">
           <a className="email" href={`mailto:${site.email}`}>

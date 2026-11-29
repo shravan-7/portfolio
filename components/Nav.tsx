@@ -6,10 +6,11 @@ import { usePathname } from "next/navigation";
 import { site } from "@/content/site";
 import { Arrow } from "@/components/Arrow";
 
+// Each page and the paths that count as part of it.
 const LINKS = [
-  { href: "/work", label: "Work" },
-  { href: "/notes", label: "Notes" },
-  { href: "/about", label: "About" },
+  { href: "/work", label: "Work", also: [] },
+  { href: "/notes", label: "Notes", also: ["/til"] },
+  { href: "/about", label: "About", also: ["/uses", "/shaped"] },
 ];
 
 // Three pages and the one action. On a wide screen they sit in a row. On a
@@ -77,7 +78,7 @@ export function Nav() {
           <Link
             key={link.href}
             href={link.href}
-            aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+            aria-current={[link.href, ...link.also].some((path) => pathname.startsWith(path)) ? "page" : undefined}
             onClick={() => setOpenOn(null)}
           >
             {link.label}

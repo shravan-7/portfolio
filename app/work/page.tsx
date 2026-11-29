@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { site } from "@/content/site";
 import { getWork } from "@/lib/work";
+import { Closing } from "@/components/Closing";
 import { MarkArrival } from "@/components/MarkArrival";
 import { Timeline } from "@/components/Timeline";
 
@@ -20,6 +22,7 @@ export default function WorkPage() {
         </p>
       </header>
       <Timeline work={getWork()} />
+      <Closing heading="Have something to build?" text={site.offerClose} />
       <MarkArrival />
     </div>
   );

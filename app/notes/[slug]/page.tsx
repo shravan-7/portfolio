@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { renderMarkdown } from "@/lib/markdown";
-import { formatDate, getNote, noteParams } from "@/lib/notes";
+import { formatDate, getNote, getNotes, noteParams } from "@/lib/notes";
 import { Arrow } from "@/components/Arrow";
 import { Closing } from "@/components/Closing";
 import { JsonLd } from "@/components/JsonLd";
@@ -32,6 +32,10 @@ export default async function NotePage({ params }: Props) {
   const { slug } = await params;
   const note = getNote(slug);
   if (!note) notFound();
+  // Newest first, so the next one along is the one written before it, and
+  // after the oldest it starts again from the newest.
+  const notes = getNotes();
+  const next = notes[(notes.findIndex((n) => n.slug === note.slug) + 1) % notes.length];
 
   return (
     <article className="page">
@@ -57,7 +61,12 @@ export default async function NotePage({ params }: Props) {
         heading="A question, or something I got wrong?"
         text="Write to me. I read everything, and I reply within a day."
       />
-      <p className="next">
+      <p className="next next-pair">
+        {next.slug !== note.slug && (
+          <Link href={`/notes/${next.slug}`}>
+            Next: {next.title} <Arrow />
+          </Link>
+        )}
         <Link href="/notes">
           All notes <Arrow />
         </Link>

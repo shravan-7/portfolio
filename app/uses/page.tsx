@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Arrow } from "@/components/Arrow";
 
 export const metadata: Metadata = {
   title: "Uses",
@@ -11,7 +13,7 @@ const uses: { area: string; items: { title: string; text: string }[] }[] = [
   {
     area: "Machine",
     items: [
-      { title: "ASUS Vivobook 14,", text: "with an Intel Core i5-12500H, 16 GB of memory and Iris Xe graphics." },
+      { title: "ASUS Vivobook 14", text: ", with an Intel Core i5-12500H, 16 GB of memory and Iris Xe graphics." },
       {
         title: "Arch Linux",
         text: "with GNOME on Wayland. Tiling Shell tiles the windows, and GSConnect links my phone.",
@@ -21,14 +23,14 @@ const uses: { area: string; items: { title: string; text: string }[] }[] = [
   {
     area: "Editing",
     items: [
-      { title: "Zed,", text: "my main editor, with Vim keys and JetBrains Mono." },
+      { title: "Zed", text: ", my main editor, with Vim keys and JetBrains Mono." },
       { title: "VS Code and Neovim", text: "alongside it." },
     ],
   },
   {
     area: "Terminal",
     items: [
-      { title: "Ghostty,", text: "in Catppuccin Mocha with JetBrains Mono." },
+      { title: "Ghostty", text: ", in Catppuccin Mocha with JetBrains Mono." },
       { title: "zsh", text: "with Starship, zoxide and fzf; eza and bat in place of ls and cat; tmux for sessions." },
       { title: "lazygit, yazi, btop", text: "for git, files and the machine; gh and gh-dash for GitHub." },
       { title: "Claude Code", text: "in the terminal, with a custom status line." },
@@ -37,8 +39,8 @@ const uses: { area: string; items: { title: string; text: string }[] }[] = [
   {
     area: "Building",
     items: [
-      { title: "Go, TypeScript, Java and Python,", text: "with pnpm, Maven and uv." },
-      { title: "Docker and the AWS CLI,", text: "DBeaver for databases, Postman for APIs." },
+      { title: "Go, TypeScript, Java and Python", text: ", with pnpm, Maven and uv." },
+      { title: "Docker and the AWS CLI", text: ", DBeaver for databases, Postman for APIs." },
     ],
   },
   {
@@ -53,6 +55,12 @@ export default function UsesPage() {
   return (
     <div className="page">
       <header className="page-head">
+        <p className="back">
+          <Link href="/about">
+            <Arrow back />
+            About
+          </Link>
+        </p>
         <h1>Uses</h1>
         <p className="lede">The machine, the editor and the tools I build with every day.</p>
       </header>
@@ -64,7 +72,9 @@ export default function UsesPage() {
           <ul className="plain-list">
             {group.items.map((item) => (
               <li key={item.title}>
-                <strong>{item.title}</strong> {item.text}
+                <strong>{item.title}</strong>
+                {item.text.startsWith(",") ? "" : " "}
+                {item.text}
               </li>
             ))}
           </ul>

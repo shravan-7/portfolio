@@ -16,6 +16,12 @@ export default async function TilPage() {
   return (
     <div className="page">
       <header className="page-head">
+        <p className="back">
+          <Link href="/notes">
+            <Arrow back />
+            Notes
+          </Link>
+        </p>
         <h1>Today I learned</h1>
         <p className="lede">
           Short things I learned the hard way, newest first. The longer ones become <Link href="/notes">notes</Link>.

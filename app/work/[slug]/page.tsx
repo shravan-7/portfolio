@@ -31,7 +31,7 @@ export default async function StoryPage({ params }: Props) {
   const index = stories.findIndex((s) => s.slug === slug);
   if (index === -1) notFound();
   const story = stories[index];
-  const next = stories[(index + 1) % stories.length];
+  const next = stories[index + 1];
   const markdown = story.markdown ?? "";
   const contents = sections(markdown);
   const list = (
@@ -132,13 +132,17 @@ export default async function StoryPage({ params }: Props) {
 
       <Closing heading="Have something like this to build?" text={site.offerClose} />
 
-      {next.slug !== story.slug && (
-        <p className="next">
+      <p className="next">
+        {next ? (
           <Link href={`/work/${next.slug}`}>
             Next: {next.headline} <Arrow />
           </Link>
-        </p>
-      )}
+        ) : (
+          <Link href="/work">
+            All work <Arrow />
+          </Link>
+        )}
+      </p>
       <JsonLd
         data={{
           "@context": "https://schema.org",

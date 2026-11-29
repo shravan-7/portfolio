@@ -40,7 +40,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <p className="now-updated">
-          Updated {about.now.updated} · <Link href="/uses">What I build with</Link>
+          Updated {about.now.updated} · <Link href="/uses">What I use</Link>
         </p>
       </section>
 
@@ -170,7 +170,7 @@ export default function AboutPage() {
         <ul className="plain-list">
           {about.offClock.map((item) => (
             <li key={item.thing}>
-              <strong>{item.thing}</strong> {item.rest}
+              {item.thing} {item.rest}
             </li>
           ))}
         </ul>

@@ -4,7 +4,7 @@ headline: Vaultly, a secrets manager from scratch
 year: Side project
 # Position in the timeline: lower numbers come first.
 order: 8
-when: May to Aug 2026
+when: May 2026 to now
 place: My own
 role: Solo
 short: A secrets manager for teams, written from scratch in Go and Next.js.
@@ -40,7 +40,7 @@ Today there are two parts: a Go API and a Next.js web app, with PostgreSQL as th
 - The API reads and writes PostgreSQL. Background jobs will go on a Redis queue.
 - The worker will take jobs off that queue. It already shares one codebase with the API, though it doesn't take jobs yet.
 
-![The browser runs the Next.js web app, which calls the Go API over HTTPS and gets live updates from a WebSocket hub. The API reads and writes PostgreSQL and puts background jobs on a Redis queue, which the Go worker takes them from. The worker is the same Go code as the API.](diagram:vaultly "The design: three running parts and two stores. The API, the web app and PostgreSQL run today.")
+![The browser runs the Next.js web app, which calls the Go API over HTTPS and gets live updates from a WebSocket hub. The API reads and writes PostgreSQL and puts background jobs on a Redis queue, which the Go worker takes them from. The worker is the same Go code as the API.](diagram:vaultly "The design: three running parts and two stores. The API, the web app and PostgreSQL run today; the dashed parts are planned.")
 
 > margin: 23 decision records so far. Past me keeps having opinions.
 
@@ -57,14 +57,6 @@ Sign-in is the part a secrets manager can least afford to get wrong, so it came 
 - **A password reset that ends every session**, all in one transaction.
 - **About 145 Go tests**, including integration tests against a real PostgreSQL in a container, which check, among other things, that a replayed token signs that person out everywhere and that expired tokens are refused.
 
-## Where it stands
-
-The repository is private, and it's still being built.
-
-- **Working and tested:** sign-up, sign-in, token refresh with rotation and theft detection, sign-out, password reset and email verification in the API, though emails aren't sent yet; the web app's sign-in and public pages; a CI pipeline that lints, tests and builds every change.
-- **In progress:** the app's shell, with its sidebar, command palette and workspace switcher, on a branch.
-- **Designed, not started:** workspaces, vaults, encrypted secret storage, access requests, share links, the audit log, background jobs and live notifications.
-
 ## Devlog
 
 Newest first. A line goes here whenever something lands.
@@ -80,3 +72,10 @@ Newest first. A line goes here whenever something lands.
 - **24 to 25 May.** The sign-in backend in two days: accounts, password hashing, signed access tokens, refresh tokens with rotation and sign-out, then password reset, email verification and unit tests.
 - **16 to 17 May.** Started with the documents, what it is and the milestones, then the foundation.
 
+## Where it stands
+
+The repository is private, and it's still being built.
+
+- **Working and tested:** sign-up, sign-in, token refresh with rotation and theft detection, sign-out, password reset and email verification in the API, though emails aren't sent yet; the web app's sign-in and public pages; a CI pipeline that lints, tests and builds every change.
+- **In progress:** the app's shell, with its sidebar, command palette and workspace switcher, on a branch.
+- **Designed, not started:** workspaces, vaults, encrypted secret storage, access requests, share links, the audit log, background jobs and live notifications.

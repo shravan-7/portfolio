@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, ICON, X } from "@/components/icons";
 
 // The audit chain from the agent governance story, small enough to break by
@@ -15,10 +15,10 @@ type Row = { seq: number; text: string; prevHash: string; hash: string };
 
 const GENESIS = "0".repeat(64);
 const EVENTS = [
-  "policy published: finance-read",
-  "agent-7 granted finance-read",
-  "agent-7 called fetch-invoice: allowed",
-  "agent-7 called send-payment: denied",
+  "policy published: reports-read",
+  "agent-7 granted reports-read",
+  "agent-7 called read-report: allowed",
+  "agent-7 called delete-report: denied",
   "agent-7's access revoked",
 ];
 const EDITABLE = 3;
@@ -65,6 +65,9 @@ export function HashChainLab() {
   const [sealHolds, setSealHolds] = useState(true);
   const [recomputed, setRecomputed] = useState(false);
   const [signed, setSigned] = useState<Row[] | null>(null);
+  // The button pressed turns itself off, so focus moves on to what comes next.
+  const inputRef = useRef<HTMLInputElement>(null);
+  const againRef = useRef<HTMLButtonElement>(null);
 
   async function start() {
     const fresh = await chainFrom(
@@ -117,11 +120,9 @@ export function HashChainLab() {
   if (!rows || !seal) return null;
 
   const edited = rows[EDITABLE - 1].text !== signed?.[EDITABLE - 1].text;
-  const stateOf = (row: Row) => {
-    if (broken?.reason === "content" && broken.at === row.seq) return "edited";
-    if (recomputed && row.hash !== signed?.[row.seq - 1].hash) return "recomputed";
-    return undefined;
-  };
+  // The edited event keeps its mark after the rest are recomputed over it.
+  const isEdited = (row: Row) => row.seq === EDITABLE && edited;
+  const isRedone = (row: Row) => recomputed && row.hash !== signed?.[row.seq - 1].hash;
 
   const edit = (text: string) => {
     setRows(rows.map((row) => (row.seq === EDITABLE ? { ...row, text } : row)));
@@ -129,13 +130,18 @@ export function HashChainLab() {
   const recompute = async () => {
     setRows(await chainFrom(rows, EDITABLE - 1));
     setRecomputed(true);
+    againRef.current?.focus();
+  };
+  const startOver = async () => {
+    await start();
+    inputRef.current?.focus();
   };
 
   return (
     <div className="lab">
       <ol className="lab-chain" aria-label="The audit chain">
         {rows.map((row) => (
-          <li key={row.seq} data-state={stateOf(row)}>
+          <li key={row.seq} data-edited={isEdited(row) ? "" : undefined} data-redone={isRedone(row) ? "" : undefined}>
             <span className="lab-event">
               <span className="lab-word">event </span>
               {row.seq}
@@ -145,7 +151,7 @@ export function HashChainLab() {
         ))}
         <li className="lab-seal" data-holds={sealHolds ? "" : undefined} aria-hidden="true">
           {sealHolds ? <Check {...ICON} /> : <X {...ICON} />}
-          signed
+          {sealHolds ? "signed" : "signature fails"}
         </li>
       </ol>
 
@@ -155,6 +161,7 @@ export function HashChainLab() {
           <em>denied</em>.
         </span>
         <input
+          ref={inputRef}
           type="text"
           value={rows[EDITABLE - 1].text}
           onChange={(event) => edit(event.target.value)}
@@ -167,7 +174,7 @@ export function HashChainLab() {
         <button type="button" onClick={recompute} disabled={broken?.reason !== "content"}>
           Recompute every hash after it
         </button>
-        <button type="button" onClick={start} disabled={!edited && !recomputed}>
+        <button type="button" ref={againRef} onClick={startOver} disabled={!edited && !recomputed}>
           Start over
         </button>
       </p>
@@ -194,6 +201,7 @@ export function HashChainLab() {
           </div>
         </dl>
       </div>
+      <p className="lab-note">The hashes are real SHA-256, and the signature a real P-256 one, made in your browser.</p>
     </div>
   );
 }

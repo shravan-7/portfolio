@@ -585,6 +585,47 @@ test.describe("colour theme", () => {
     await expect.poll(() => page.locator("meta[data-chosen-theme]").count()).toBe(0);
   });
 
+  test("the tab's icon follows the theme on screen, with no download", async ({ page, isMobile }) => {
+    // The tile's colour, drawn from the page's only icon tag: a second one
+    // (the framework's own) would be the one the browser shows.
+    const tile = () =>
+      page.evaluate(async () => {
+        const icons = document.querySelectorAll('link[rel~="icon"]');
+        if (icons.length !== 1) return `${icons.length} icon tags`;
+        const image = new Image();
+        image.src = (icons[0] as HTMLLinkElement).href;
+        await image.decode();
+        const canvas = Object.assign(document.createElement("canvas"), { width: 32, height: 32 });
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, 0, 0, 32, 32);
+        return context.getImageData(1, 16, 1, 1).data.slice(0, 3).join(", ");
+      });
+    const DARK_TILE = "20, 20, 19"; // the light theme's print
+    const LIGHT_TILE = "237, 237, 237"; // the dark theme's print
+    const downloads: string[] = [];
+    page.on("request", (request) => {
+      if (/icon[^/]*\.svg$/.test(new URL(request.url()).pathname)) downloads.push(request.url());
+    });
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/");
+    expect(await tile()).toBe(LIGHT_TILE);
+    await toggle(page).click();
+    await expect.poll(tile).toBe(DARK_TILE);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await openMenu(page, isMobile);
+    await page.getByRole("link", { name: "About", exact: true }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    expect(await tile()).toBe(DARK_TILE);
+    await page.reload();
+    expect(await tile()).toBe(DARK_TILE);
+    // Following the system again, it changes when the system does.
+    await toggle(page).click();
+    await expect.poll(tile).toBe(LIGHT_TILE);
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect.poll(tile).toBe(DARK_TILE);
+    expect(downloads).toEqual([]);
+  });
+
   // What the page animates while the theme changes, read a few frames in.
   const changing = (page: Page) =>
     page.evaluate(async () => {

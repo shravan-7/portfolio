@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { ICON, Moon, Sun } from "@/components/icons";
+import { TAB_ICONS } from "@/lib/tab-icon";
 
 type Theme = "light" | "dark";
 
@@ -15,42 +16,28 @@ const shown = (): Theme => {
   return chosen === "light" || chosen === "dark" ? chosen : systemTheme();
 };
 
-// The tab's icon is the theme's print with its paper cut out. Before scripts
-// run, its own media query follows the system. After, it is set here to the
-// theme on screen, at the moment the theme changes: from copies held in
-// memory, so the tab never waits on a download, and on a change of the
-// system's theme too, so it never waits on the browser to notice. The
-// framework rewrites the icon's tag on page changes, so it is put back
-// whenever the head changes.
-const tabIcons: Partial<Record<Theme, string>> = {};
-let watchingHead = false;
+// The tab's icon follows the theme on screen. The script in app/layout.tsx
+// puts in its tag before the first paint; it is the page's only icon tag and
+// the framework never touches it, so here it only has to change with the
+// theme: at the press, and on a change of the system's theme, so it never
+// waits on the browser to notice.
+let watchingSystem = false;
 
 function syncTabIcon() {
-  const icon = document.head.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
-  if (!icon) return;
-  const theme = shown();
-  const href = tabIcons[theme] ?? `/icon-${theme}.svg`;
+  let icon = document.head.querySelector<HTMLLinkElement>("link[data-tab-icon]");
+  if (!icon) {
+    icon = Object.assign(document.createElement("link"), { rel: "icon", type: "image/svg+xml" });
+    icon.dataset.tabIcon = "";
+    document.head.append(icon);
+  }
+  const href = TAB_ICONS[shown()];
   if (icon.getAttribute("href") !== href) icon.setAttribute("href", href);
 }
 
 function watchTabIcon() {
-  if (watchingHead) return;
-  watchingHead = true;
-  new MutationObserver(syncTabIcon).observe(document.head, {
-    childList: true,
-    subtree: true,
-    attributeFilter: ["href"],
-  });
+  if (watchingSystem) return;
+  watchingSystem = true;
   darkSystem().addEventListener("change", syncTabIcon);
-  for (const theme of ["light", "dark"] as const) {
-    fetch(`/icon-${theme}.svg`)
-      .then((response) => (response.ok ? response.text() : Promise.reject()))
-      .then((svg) => {
-        tabIcons[theme] = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-        syncTabIcon();
-      })
-      .catch(() => {});
-  }
   syncTabIcon();
 }
 

@@ -359,8 +359,14 @@ a:hover > .arrow-back {
     transition: opacity 0.2s var(--ease);
   }
 
-  html:has(.nav[data-open]) :is(main, body > footer) {
+  html:has(.nav[data-open]:not([data-closing])) :is(main, body > footer) {
     opacity: 0.35;
+  }
+
+  /* While the card fades out, the page comes back on the card's curve, so
+     the two never read at full strength over each other. */
+  html:has(.nav[data-closing]) :is(main, body > footer) {
+    transition: opacity 0.15s cubic-bezier(0.4, 0, 1, 1);
   }
 
   [data-js] .nav[data-open] .nav-links a:not(.nav-write) {
@@ -917,6 +923,7 @@ a:hover > .arrow-back {
     color: var(--print-soft);
     text-decoration: none;
     line-height: 1.4;
+    transition: color 0.2s var(--ease);
   }
 
   .contents a:hover,
@@ -1238,6 +1245,9 @@ a:hover > .arrow-back {
   border: 1px solid var(--print);
   border-radius: 0.25rem;
   background: var(--paper);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
 
 /* The link from each event to the one before it. */
@@ -1795,6 +1805,30 @@ a:hover > .arrow-back {
 .resume-full[open] > summary svg,
 .contents-fold[open] > summary svg {
   rotate: 180deg;
+}
+
+/* What a fold holds opens and closes at its own height, in step with the
+   chevron. On screen only: printing opens every fold at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .resume-full,
+  .contents-fold {
+    interpolate-size: allow-keywords;
+  }
+
+  .resume-full::details-content,
+  .contents-fold::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 0.25rem;
+    transition:
+      block-size 0.25s var(--ease),
+      content-visibility 0.25s allow-discrete;
+  }
+
+  .resume-full[open]::details-content,
+  .contents-fold[open]::details-content {
+    block-size: auto;
+  }
 }
 
 .resume-full[open] .when-closed,

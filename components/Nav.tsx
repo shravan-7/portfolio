@@ -24,6 +24,33 @@ export function Nav() {
   const open = openOn === pathname;
   const navRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const closing = useRef<Animation | null>(null);
+
+  // The card fades out the way it came in, and the page comes back with it;
+  // then the menu closes. With reduced motion it closes at once.
+  const close = () => {
+    const nav = navRef.current;
+    const card = nav?.querySelector<HTMLElement>(".nav-links");
+    if (!nav || !card || closing.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpenOn(null);
+      return;
+    }
+    nav.dataset.closing = "";
+    closing.current = card.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96 }], {
+      duration: 150,
+      easing: "cubic-bezier(0.4, 0, 1, 1)",
+      fill: "forwards",
+    });
+    closing.current.onfinish = () => setOpenOn(null);
+  };
+
+  // Once closed, the fade's hold is let go, ready for the next opening.
+  useEffect(() => {
+    if (open) return;
+    closing.current?.cancel();
+    closing.current = null;
+    delete navRef.current?.dataset.closing;
+  }, [open]);
 
   // Escape, a tap anywhere else, or a screen grown past phone width closes
   // it. While it is open, the page it covers is out of reach, so Tab stays
@@ -32,11 +59,11 @@ export function Nav() {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      setOpenOn(null);
+      close();
       buttonRef.current?.focus();
     };
     const onPointer = (event: PointerEvent) => {
-      if (!navRef.current?.contains(event.target as Node)) setOpenOn(null);
+      if (!navRef.current?.contains(event.target as Node)) close();
     };
     const phone = window.matchMedia("(max-width: 39.999rem)");
     const onResize = () => {
@@ -63,7 +90,7 @@ export function Nav() {
         className="nav-toggle"
         aria-expanded={open}
         aria-controls="nav-links"
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={() => (open ? close() : setOpenOn(pathname))}
       >
         {/* Both words share one cell, so the pill keeps its width. */}
         <span className="nav-pill">

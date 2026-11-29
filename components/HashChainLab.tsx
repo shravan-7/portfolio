@@ -23,6 +23,10 @@ const EVENTS = [
 ];
 const EDITABLE = 3;
 const encoder = new TextEncoder();
+// The pulse that shows which hashes just changed: one box after another,
+// down the chain, then the seal.
+const STEP_MS = 90;
+const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 async function sha256(text: string) {
   const digest = await crypto.subtle.digest("SHA-256", encoder.encode(text));
@@ -68,6 +72,10 @@ export function HashChainLab() {
   // The button pressed turns itself off, so focus moves on to what comes next.
   const inputRef = useRef<HTMLInputElement>(null);
   const againRef = useRef<HTMLButtonElement>(null);
+  const chainRef = useRef<HTMLOListElement>(null);
+  const shownHashes = useRef<string[] | null>(null);
+  const shownSeal = useRef<boolean | null>(null);
+  const cascade = useRef(0);
 
   async function start() {
     const fresh = await chainFrom(
@@ -117,6 +125,47 @@ export function HashChainLab() {
     };
   }, [rows, seal]);
 
+  // Every box whose hash just changed lights up in turn, so the cascade a
+  // recompute sets off can be seen. Typing changes no hash, so it sets
+  // off nothing. With reduced motion the boxes flash together, in place.
+  useEffect(() => {
+    const chain = chainRef.current;
+    if (!rows || !chain) return;
+    const hashes = rows.map((row) => row.hash);
+    const before = shownHashes.current;
+    shownHashes.current = hashes;
+    if (!before) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ring = `color-mix(in srgb, ${getComputedStyle(chain).getPropertyValue("--ink").trim()} 35%, transparent)`;
+    const boxes = chain.querySelectorAll<HTMLElement>(":scope > li:not(.lab-seal)");
+    let step = 0;
+    hashes.forEach((hash, i) => {
+      if (hash === before[i] || !boxes[i]) return;
+      boxes[i].animate(
+        reduce
+          ? [{ backgroundColor: ring, offset: 0 }]
+          : { boxShadow: [`0 0 0 0 ${ring}`, "0 0 0 0.5rem transparent"] },
+        { duration: reduce ? 400 : 600, delay: reduce ? 0 : step * STEP_MS, easing: EASE_OUT },
+      );
+      step++;
+    });
+    cascade.current = reduce ? 0 : step;
+  }, [rows]);
+
+  // The seal's verdict arrives after the cascade that changed it.
+  useEffect(() => {
+    const before = shownSeal.current;
+    shownSeal.current = sealHolds;
+    const mark = chainRef.current?.querySelector<HTMLElement>(".lab-seal");
+    if (before === null || before === sealHolds || !mark) return;
+    mark.animate([{ opacity: 0, offset: 0 }], {
+      duration: 250,
+      delay: cascade.current * STEP_MS,
+      easing: EASE_OUT,
+      fill: "backwards",
+    });
+  }, [sealHolds]);
+
   if (!rows || !seal) return null;
 
   const edited = rows[EDITABLE - 1].text !== signed?.[EDITABLE - 1].text;
@@ -139,7 +188,7 @@ export function HashChainLab() {
 
   return (
     <div className="lab">
-      <ol className="lab-chain" aria-label="The audit chain">
+      <ol className="lab-chain" aria-label="The audit chain" ref={chainRef}>
         {rows.map((row) => (
           <li key={row.seq} data-edited={isEdited(row) ? "" : undefined} data-redone={isRedone(row) ? "" : undefined}>
             <span className="lab-event">

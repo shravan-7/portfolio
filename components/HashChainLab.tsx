@@ -154,6 +154,7 @@ export function HashChainLab() {
           {sealHolds ? "signed" : "signature fails"}
         </li>
       </ol>
+      <p className="lab-note">The hashes are real SHA-256, and the signature a real P-256 one, made in your browser.</p>
 
       <label className="lab-edit">
         <span>
@@ -201,7 +202,6 @@ export function HashChainLab() {
           </div>
         </dl>
       </div>
-      <p className="lab-note">The hashes are real SHA-256, and the signature a real P-256 one, made in your browser.</p>
     </div>
   );
 }

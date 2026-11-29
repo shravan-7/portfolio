@@ -1043,6 +1043,7 @@ a:hover > .arrow-back {
 
 .prose code,
 .til-list code {
+  font-variant-ligatures: none;
   padding: 0.1em 0.35em;
   border-radius: 0.25rem;
   background: var(--paper-deep);
@@ -1070,7 +1071,14 @@ a:hover > .arrow-back {
 .prose .code pre {
   overflow-x: auto;
   border-radius: 0.5rem;
-  background: var(--paper-deep);
+  /* Covers that travel with the code hide each edge's shade once that edge
+     is reached, so a shade shows only where there is more to scroll. */
+  background:
+    linear-gradient(to right, var(--paper-deep) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--paper-deep) 40%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--print) 14%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--print) 14%, transparent), transparent) right / 0.75rem 100% no-repeat scroll,
+    var(--paper-deep);
   line-height: 1.6;
   scrollbar-color: var(--rule-strong) var(--paper-deep);
 }
@@ -1360,7 +1368,7 @@ a:hover > .arrow-back {
 }
 
 .lab-note {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   color: var(--print-soft);
   font-size: 0.8125rem;
 }

@@ -38,7 +38,8 @@ On a Linux machine with Docker:
 
 ```sh
 echo one > key.pem
-docker run -d --name demo -v "$PWD/key.pem:/key.pem:ro" alpine sleep 600
+docker run -d --name demo \
+  -v "$PWD/key.pem:/key.pem:ro" alpine sleep 600
 
 echo two > key.pem                         # written in place
 docker exec demo cat /key.pem              # two

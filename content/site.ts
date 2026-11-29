@@ -101,7 +101,7 @@ export const site = {
 
   // "Have something to build?" on the home page and "Work with me" on About.
   offer: [
-    { title: "A first version of your product,", text: "from the database to a live URL." },
+    { title: "A first version of your product:", text: "from the database to a live URL." },
     { title: "Backends and APIs:", text: "the data model, the integrations, and the dull parts done properly." },
     {
       title: "Getting to production safely:",

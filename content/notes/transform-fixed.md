@@ -54,8 +54,10 @@ When a fixed element is the wrong size, the cause is in one of its ancestors, no
 
 ```js
 function trap(el) {
-  const set = (value) => value !== undefined && value !== "none";
-  for (let node = el.parentElement; node; node = node.parentElement) {
+  const set = (value) =>
+    value !== undefined && value !== "none";
+  let node = el.parentElement;
+  while (node) {
     const s = getComputedStyle(node);
     const props = [
       s.transform, s.translate, s.rotate, s.scale,
@@ -69,6 +71,7 @@ function trap(el) {
     ) {
       return node;
     }
+    node = node.parentElement;
   }
   return null;
 }

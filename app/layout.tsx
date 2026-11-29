@@ -71,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <footer className="foot">
           <p className="foot-sign">
-            {site.name} · {site.place.split(",")[0]} · {year}
+            {site.name} · {year}
           </p>
           <ul className="foot-links">
             <li>

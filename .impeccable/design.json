@@ -367,8 +367,8 @@
       },
       {
         "name": "arrive",
-        "value": "opacity 0.3s",
-        "purpose": "A page reached by a link fades in."
+        "value": "opacity and translate 1.2rem, 0.7s, 50ms apart",
+        "purpose": "On every page, its parts rise into place one after another."
       },
       {
         "name": "ink-in",
@@ -502,7 +502,7 @@
       "Don't add cards, hero images, gradients or a second colour.",
       "Don't put ink on reading text, headings or large areas; it is the hand in the margin, not the page.",
       "Don't make type larger to make it important; use weight and grey.",
-      "Don't animate text or layout into view on load."
+      "Don't animate text or layout into view beyond the one arrival: no reveals on scroll, no second entrance."
     ]
   }
 }

@@ -1717,8 +1717,19 @@ a:hover > .arrow-back {
     opacity 0.2s ease-out;
 }
 
+/* A hairline between notes, as between entries on Work, inside the column
+   and halfway between them. */
 .note-list li + li {
-  margin-top: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.note-list li + li::before {
+  content: "";
+  position: absolute;
+  top: -0.625rem;
+  right: 0.625rem;
+  left: 0.625rem;
+  border-top: 1px solid var(--rule);
 }
 
 .note-list li:hover {
@@ -2256,16 +2267,41 @@ a.out:hover {
   }
 }
 
-/* Arrival: a page you move to fades in. The first page, and every page
-   without scripts, shows at once. */
+/* Arrival: on every page, the first one included, its parts rise 1.2rem
+   into place as they fade in, one after another, 50ms apart: the blocks of
+   the page in order, and inside a section or a list each heading and entry
+   in turn, counting on from where its section sits. The header and footer
+   stay put. Only the start is held (backwards), so nothing is left
+   transformed once it has arrived. With reduced motion everything is simply
+   there. */
+@media (prefers-reduced-motion: no-preference) {
+  .page > :not(.section, .note-list, .til-list, .work-list),
+  .page > .section > :not(.follow, .rows),
+  :is(.rows, .note-list, .til-list, .work-list) > li {
+    animation: arrive 0.7s var(--ease) backwards;
+    animation-delay: calc((var(--b, 0) + var(--i, 0)) * 50ms);
+  }
 
-[data-navigated] .enter {
-  animation: arrive 0.3s var(--ease) backwards;
+  .page > :nth-child(2) { --b: 1; }
+  .page > :nth-child(3) { --b: 2; }
+  .page > :nth-child(4) { --b: 3; }
+  .page > :nth-child(5) { --b: 4; }
+  .page > :nth-child(n + 6) { --b: 5; }
+
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(1) { --i: 0; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(2) { --i: 1; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(3) { --i: 2; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(4) { --i: 3; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(5) { --i: 4; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(6) { --i: 5; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(7) { --i: 6; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(n + 8) { --i: 7; }
 }
 
 @keyframes arrive {
   from {
     opacity: 0;
+    translate: 0 1.2rem;
   }
 }
 

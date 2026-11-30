@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/content/site";
-import { Arrow } from "@/components/Arrow";
 
 // Each page and the paths that count as part of it.
 const LINKS = [
@@ -13,9 +11,9 @@ const LINKS = [
   { href: "/about", label: "About", also: ["/uses", "/shaped"] },
 ];
 
-// Three pages and the one action. On a wide screen they sit in a row. On a
-// phone they fold into a small card under a Menu button, so the header stays
-// one line; without scripts they show in a row there too.
+// Three pages. On a wide screen they sit in a row. On a phone they fold into
+// a small card under a Menu button, so the header stays one line; without
+// scripts they show in a row there too.
 export function Nav() {
   const pathname = usePathname();
   // The menu is open on the page it was opened on, so moving to another page
@@ -111,12 +109,6 @@ export function Nav() {
             {link.label}
           </Link>
         ))}
-        {/* To the section with the address, where it can be read and copied, rather than
-            a mailto link, which does nothing where no mail app is set up. */}
-        <Link className="nav-write" href="/about#work-with-me" onClick={() => setOpenOn(null)}>
-          Write to me <Arrow />
-        </Link>
-        <p className="nav-email">{site.email}</p>
       </div>
     </nav>
   );

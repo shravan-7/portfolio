@@ -39,6 +39,10 @@ export const anchor = (text: string) =>
 
 type CodeToken = Tokens.Code & { highlighted?: string };
 
+// The arrow that marks a link to another site, as components/OutLink draws it.
+const OUT_ARROW =
+  '<svg class="out-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+
 const marked = new Marked({
   async: true,
   async walkTokens(token) {
@@ -49,6 +53,13 @@ const marked = new Marked({
   renderer: {
     heading({ tokens, depth, text }) {
       return `<h${depth} id="${anchor(text)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+    },
+    // A link to another site opens in a new tab, says so, and carries the
+    // arrow; links within the site are left as they are.
+    link({ href, title, tokens }) {
+      if (!/^https?:\/\//.test(href)) return false;
+      const titled = title ? ` title="${escape(title)}"` : "";
+      return `<a class="out" href="${escape(href)}"${titled} target="_blank" rel="noopener noreferrer">${this.parser.parseInline(tokens)}${OUT_ARROW}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
     },
     code(token) {
       const pre = (token as CodeToken).highlighted ?? `<pre><code>${escape(token.text)}</code></pre>`;

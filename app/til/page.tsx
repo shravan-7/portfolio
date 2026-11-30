@@ -4,6 +4,7 @@ import { til } from "@/content/til";
 import { renderInline } from "@/lib/markdown";
 import { formatDate } from "@/lib/notes";
 import { Arrow } from "@/components/Arrow";
+import { isOutside, OutLink } from "@/components/OutLink";
 
 export const metadata: Metadata = {
   title: "Today I learned",
@@ -32,11 +33,16 @@ export default async function TilPage() {
           <li key={`${entry.date}-${i}`}>
             <time dateTime={entry.date}>{formatDate(entry.date)}</time>
             <p dangerouslySetInnerHTML={{ __html: html[i] }} />
-            {entry.link && (
-              <Link className="til-link" href={entry.link.href}>
-                {entry.link.text} <Arrow />
-              </Link>
-            )}
+            {entry.link &&
+              (isOutside(entry.link.href) ? (
+                <OutLink className="til-link" href={entry.link.href}>
+                  {entry.link.text}
+                </OutLink>
+              ) : (
+                <Link className="til-link" href={entry.link.href}>
+                  {entry.link.text} <Arrow />
+                </Link>
+              ))}
           </li>
         ))}
       </ol>

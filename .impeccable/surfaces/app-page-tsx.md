@@ -19,7 +19,7 @@ Unresolved: custom domain; the résumé PDF carries no phone number until the ow
 
 THESIS: The familiar text-first engineer's site, done carefully: one narrow column, small type, near-black on ivory, rows instead of cards. Its character is in behaviour, not decoration.
 
-OWN-WORLD: One 38rem column for everything; Schibsted Grotesk for reading, Piazzolla for page titles and margin notes, Fragment Mono for code only. Two strengths of print and two greys of rule; one drawing colour (clay by day, blue by night) that lives only inside drawings. Dark is the same page, near-white on near-black.
+OWN-WORLD: One 38rem column for everything; Schibsted Grotesk for reading, Piazzolla for the name in the header, page titles and margin notes, Fragment Mono for code and the links that stand on their own. Two strengths of print and two greys of rule; one colour of the hand (clay by day, coral by night) for the drawings, the marks and notes in the margin, and the ways onward; never on reading text or headings. Dark is the same page, near-white on near-black.
 
 STORY: A founder reads the one-sentence headline and intro, sees the status and "Write to me", scans the work as one-line rows (stories marked), opens a story, and writes an email.
 

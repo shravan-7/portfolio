@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { shaped } from "@/content/shaped";
 import { Arrow } from "@/components/Arrow";
+import { isOutside, OutLink } from "@/components/OutLink";
 
 export const metadata: Metadata = {
   title: "What shaped how I build",
@@ -30,11 +31,16 @@ export default function ShapedPage() {
             </p>
             <h2 className="shaped-title">{item.title}</h2>
             <p>{item.why}</p>
-            {item.href && (
-              <Link className="til-link" href={item.href}>
-                {item.href.startsWith("/notes/") ? "Read the note" : "Read it"} <Arrow />
-              </Link>
-            )}
+            {item.href &&
+              (isOutside(item.href) ? (
+                <OutLink className="til-link" href={item.href}>
+                  Read it
+                </OutLink>
+              ) : (
+                <Link className="til-link" href={item.href}>
+                  {item.href.startsWith("/notes/") ? "Read the note" : "Read it"} <Arrow />
+                </Link>
+              ))}
           </li>
         ))}
       </ol>

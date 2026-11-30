@@ -9,15 +9,16 @@ colors:
   rule: "#e3e0d6"
   rule-strong: "#b1ada1"
   ink: "#a64a24"
+  ink-line: "rgb(166 74 36 / 0.45)"
   ink-wash: "rgb(166 74 36 / 0.09)"
-  ink-select: "rgb(20 20 19 / 0.12)"
+  ink-select: "rgb(166 74 36 / 0.18)"
   night-paper: "#0e0e0e"
   night-paper-deep: "#181818"
   night-print: "#ededed"
   night-print-soft: "#8f8f8f"
   night-rule: "#222222"
   night-rule-strong: "#4a4a4a"
-  night-ink: "#93a8ff"
+  night-ink: "#f08b73"
 typography:
   headline:
     fontFamily: "Piazzolla, Georgia, serif"
@@ -104,7 +105,7 @@ components:
   row-hover:
     backgroundColor: "{colors.paper-deep}"
   tag:
-    textColor: "{colors.print-soft}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
     padding: "0.0625rem 0.375rem"
   in-short:
@@ -134,41 +135,43 @@ components:
 
 The site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
 
-Colour is almost absent. Print is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the ivory is a step down from white so it doesn't glare, and print sits at about 17.5:1 on it. One drawing colour exists, and only inside drawings, where it marks the part the drawing is about: a terracotta clay by day, a quiet blue by night. Links are print with a grey underline that darkens on hover.
+Print is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the ivory is a step down from white so it doesn't glare, and print sits at about 17.5:1 on it. One colour besides print, a terracotta clay by day and a coral by night, is the owner's hand: it draws the drawings, writes the margin notes, and shows every way onward (link underlines, the one action, where you are, focus). Reading text and headings stay in print, so the ink reads as a pen in the margin of a printed page, a few percent of any screen. Links in a sentence are print with an ink underline, and turn to ink when pointed at; links that stand on their own are small mono with an ink line that draws in under them.
 
 **Key Characteristics:**
 - One 38rem column for the header, every page and the footer; drawings may widen to 52rem.
 - Small type: 1rem reading text (1.0625rem in stories and notes), 0.9375rem lists, quiet grey section headings.
 - Lists of one-line rows (title, hairline, date) instead of cards.
-- A serif (Piazzolla) only for page titles and margin notes; everything else in Schibsted Grotesk.
+- A serif (Piazzolla) only for the name in the header, page titles and margin notes; everything else in Schibsted Grotesk.
 - Behaviour as the signature: the headline comes apart, drawings follow the pointer, the rest of a list steps back while one row is pointed at.
 - On a wide screen, a story's sections sit in the left gutter and its margin notes in the right, beside the text.
 
 ## Colors
 
-Two strengths of print, two greys of rule, one tonal step of paper, and one drawing colour (clay by day, blue by night) that lives only in drawings. Every colour is declared through `light-dark()`, so day and night are the same tokens.
+Two strengths of print, two greys of rule, one tonal step of paper, and one colour of the hand: clay by day, coral by night. Every colour is declared through `light-dark()`, so day and night are the same tokens.
 
 ### Primary
-- **Drawing Clay** (ink; night-ink, a blue): the strokes, notes and fills of the hand inside drawings and sketches, and nothing else. Clay sits at 5.5:1 on the paper and 4.9:1 on deep paper, so its labels read as text.
+- **Hand Ink** (ink, clay; night-ink, coral): what the owner drew, marked or wrote in the margin, and what leads somewhere. Inside drawings and sketches: the strokes, notes and fills. Outside them: margin notes, the About pull line, the "story" tag, "Write to me" and the address, the name's handle when pointed at, the current page's underline, the current section in a story's list, a row's hairline and date when pointed at, link text when pointed at, and focus rings. Clay (#a64a24) sits at 5.5:1 on the paper and 4.9:1 on deep paper; coral (#f08b73, the coral of catala.dev) at 8:1 and 7.3:1 on the night papers, so everything in either reads as text.
+- **Hand Line** (ink-line): clay at 45% by day, coral at 55% by night. For link underlines, the tag's outline and the narrow margin note's rule.
+- **Selection** (ink-select): a wash of the ink (clay at 18%, coral at 30%) behind selected text, which stays print.
 
 ### Neutral
 - **Paper** (paper): the page.
 - **Deep Paper** (paper-deep): hovered rows, the story summary, code.
-- **Print** (print): headings, reading text, links.
-- **Soft Print** (print-soft): section headings, dates, meta lines, margin notes, the footer. Ledes are whole paragraphs, so they read in print.
-- **Rule** (rule): row hairlines, dividers, borders of buttons and tags.
-- **Strong Rule** (rule-strong): link underlines, list strokes.
+- **Print** (print): headings, reading text, link text at rest.
+- **Soft Print** (print-soft): section headings, dates, meta lines, back links. Ledes are whole paragraphs, so they read in print.
+- **Rule** (rule): row hairlines, dividers, borders of buttons.
+- **Strong Rule** (rule-strong): list strokes, hairline pills on controls, the scrollbar.
 
 ### Named Rules
-**The Ink Stays In The Drawing Rule.** The drawing colour is for drawings only. Links, actions, headings and states stay in print.
+**The Ink Is The Hand Rule.** The ink marks what the owner drew, marked or wrote in the margin, and the ways onward. It never colours reading text or a heading, never fills an area larger than a wash, and never carries meaning alone: every inked state also has an underline, a stroke, a fill or a position.
 
 **The Grey Means Quieter Rule.** Soft print is for things that support the text (dates, labels, headings of sections), never a paragraph to be read, and never for something the reader must act on.
 
 ## Typography
 
-**Display Font:** Piazzolla (with Georgia, serif), for page titles and margin notes
+**Display Font:** Piazzolla (with Georgia, serif), for the name in the header, page titles and margin notes
 **Body Font:** Schibsted Grotesk (with system-ui, sans-serif)
-**Mono Font:** Fragment Mono, for code only
+**Mono Font:** Fragment Mono, for code and for the links that stand on their own
 
 ### Hierarchy
 - **Headline** (Piazzolla 500, 1.75rem, 1.2): inner page titles. The home headline is 1.625rem. Piazzolla is narrow, so titles keep its own letter spacing (never tightened) and open the word gaps by 0.04em.
@@ -177,7 +180,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one draw
 - **Body** (Schibsted 400, 1rem, 1.65): reading text, at the 38rem measure. Stories and notes are long reads and set it at 1.0625rem, 1.7.
 - **Smoothing:** greyscale smoothing (`-webkit-font-smoothing: antialiased`) in the dark theme only; it thins strokes, which suits light type on dark and starves dark type on light.
 - **List** (0.9375rem): rows, section headings (in soft print, weight 400), the header.
-- **Small and meta** (0.875rem and 0.8125rem): back links, facts lines, dates, the footer.
+- **Small and meta** (0.875rem and 0.8125rem): facts lines, dates. Standalone links are mono at 0.75rem.
 - **Note** (Piazzolla italic, 0.9375rem): margin notes, in soft print. The About page's one quoted line uses the same face at 1.0625rem, in print.
 - **Tag** (0.75rem): the "story" tag and the code Copy button.
 - **Diagram labels** are in px on purpose: they are drawn into fixed boxes.
@@ -204,13 +207,13 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 
 ## Components
 
-- **Row:** a link the width of the column plus its hit padding: title, hairline, date, with a long title wrapping inside its own column and the hairline and date on its last line. Hover fills deep paper; the rest of the list fades to 45%. A story row carries a pill "story" tag and, under it, one line in soft meta type saying what came of the story.
+- **Row:** a link the width of the column plus its hit padding: title, hairline, date, with a long title wrapping inside its own column and the hairline and date on its last line. Hover fills deep paper and draws the hairline over in ink from the title to the date (0.35s), with the date turning to ink as the line reaches it; the rest of the list fades to 45%. With reduced motion the line is simply there. A story row carries a pill "story" tag in ink with an ink-line outline and, under it, one line in soft meta type saying what came of the story.
 - **Peek:** a story row's sketch in a small floating card that follows the pointer, just above and to its right, placed against the whole list, only where there is a fine pointer that can hover. Off with reduced motion.
 - **Theme change:** the page is captured as one picture (a view transition) and the new theme spreads over it in a circle from the switch, 0.65s on an ease-in-out curve (cubic-bezier(0.65, 0, 0.35, 1)), until it reaches the furthest corner. The switch's icon turns with it: the leaving one rotates a quarter away and shrinks, the arriving one rotates in. With reduced motion the new theme fades in over 0.45s instead and the icon just swaps. Nothing else on the page animates during the change.
 - **Comes apart:** the last two words of the home headline and its full stop, one span per letter, each with a fixed drift that also spreads them rightward so no letter runs into the next; the heading carries its sentence as its accessible name; on hover they separate over 0.6s and settle back; on a touch screen a tap separates them and they settle back after 1.5s. Off with reduced motion.
 - **Drawing you can play with:** written `![…](lab:name)` in Markdown, a figure that ships its still drawing (so it reads without scripts) and swaps in a working version once loaded (components/Labs, components/HashChainLab). The hash chain uses the real mechanics: SHA-256 links from 64 zeros and a P-256 ECDSA checkpoint signed by a key made in the browser. Boxes in print, what changed in ink (a wash for the edited event, kept after recompute; dashed for recomputed ones), hashes in mono, the instruction in print, actions as pill buttons (focus moves to the next useful control when the pressed one turns off), the verdicts in a deep-paper box that is a status region, and, under the chain, a soft line saying the cryptography is real. When a recompute or Start over changes hashes, each changed box sends out an ink ring (35% ink, 0 to 0.5rem, 600ms), one box after another down the chain at 90ms steps, and the seal's new verdict fades in once the cascade has passed; typing changes no hash and sets off nothing. With reduced motion the changed boxes flash a tint together, in place. Prints as the still drawing.
 - **How I know:** under a note's facts, one line on how the problem was found and the fix checked, with the label in print. Only facts the repositories show.
-- **Notes list (/notes):** title, date and read time in soft print, and the summary in print. The whole entry is the link; hover fills deep paper and the rest step back to 45%, as rows do.
+- **Notes list (/notes):** under the lede, a standalone link to the notes feed (RSS). Each entry: title, date and read time in soft print, and the summary in print. The whole entry is the link; hover fills deep paper, turns the title to ink, and the rest step back to 45%, as rows do.
 - **Side pages (/til, /uses, /shaped):** each opens with a back link to the page it belongs to (Notes, About, About), and the header marks that page as current.
 - **Today I learned (/til):** dated one- or two-sentence lessons, newest first, separated by hairlines, each with an optional small link to where it happened, named for its story. Linked from the Notes lede.
 - **Uses (/uses):** the machine and tools, grouped under quiet section titles in plain lists. Read off the machine, so only what is really in use. Linked from the Now section on About.
@@ -220,11 +223,16 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 - **Story head:** a back link, the title, a facts line (place · when · role · read time) that breaks only between whole facts, each line ending on its separator, and the in-short summary on deep paper.
 - **Closing:** a rule, a bold small heading, one line, and the address, at the end of every story, every note and the Work page. After it, a story links to the next story (the last links back to Work), and a note to the next note and to all notes.
 - **Not found:** the heading, one line saying the address may have a typo or have moved, the home page, Work and Notes as a short list, and "Or write to me".
-- **Header and menu:** the name at left, Work, Notes and About in soft print (current page in print), "Write to me" underlined. On phones a small pill button with a rule-strong hairline reading Menu (Close while open, the two words sharing one width) opens a card under it (0.2s, from 96% scale; it leaves in 0.15s on an ease-in curve, with the page coming back on the same curve): 15rem wide, 0.75rem radius, the pages as padded rows with the current one on deep paper, then a rule, "Write to me" and the address. The button is a thumb's height though the pill is smaller.
+- **Header and menu:** the name at left as a wordmark (Piazzolla semibold, 1.1875rem, at its display optical size of 30 so the letters sit close, with word gaps opened 0.06em), then Work, Notes and About as standalone links (see below: ink at rest, print with the line when pointed at or current), and nothing else: the ways to write and the résumé live on the pages. On phones a small pill button with a rule-strong hairline reading Menu (Close while open, the two words sharing one width) opens a card under it (0.2s, from 96% scale; it leaves in 0.15s on an ease-in curve, with the page coming back on the same curve): 15rem wide, 0.75rem radius, the pages as padded rows in mono, ink at rest and print on deep paper when pointed at or current, with no line. The button is a thumb's height though the pill is smaller.
+- **Name in the header:** pointed at, focused or pressed, "Shravan Kumar" lifts 0.2em and fades out (0.16s) while the GitHub handle, @shravan-7, rises 0.25em into the same cell in ink (0.2s, the site's ease-out); let go, they swap back. The two share one grid cell, so nothing beside them moves. The handle is hidden from assistive tech, which hears the name. With reduced motion they only crossfade. Taken from catala.dev's name, in this site's colours.
+- **Links that stand on their own** (the pages in the header, the footer, back and next links, and the links that read on: "Read the full story", "All notes", the notes feed, the proofs on About, the links on /til and /shaped, the résumé PDF): Fragment Mono at 0.75rem, letter-spaced 0.05em, no underline. Pointed at or focused, they turn to ink and a 1px ink line draws in under them from the left (0.22s, the site's ease-out), then leaves to the right; their arrows are in ink. The header's pages are the other way round: ink at rest, print with the line when pointed at, and the current page keeps its line. Taken from catala.dev's links, in this site's colours. With reduced motion only the colour changes.
+- **Links in a sentence:** print with an ink-line underline, all ink when pointed at. A link to another site (components/OutLink, and Markdown's links to http addresses) opens in a new tab, tells assistive tech so, carries no underline at rest, and ends in a small ↗ in ink that nudges further out when pointed at; links within the site always open in place.
+- **Footer:** a rule, then GitHub, LinkedIn and X as standalone links to other sites, with the theme switch at the right. No name or year. The notes feed is linked from the Notes page instead.
 - **Theme switch:** one round icon button, light or dark; its hairline pill shows only on hover and keyboard focus. It starts on the system's theme; a press overrides it and is remembered, and a press back to the system's own theme clears the override. Its icon is where a press goes (a moon on a light page, a sun on a dark one), picked by CSS; to assistive tech it's a "Dark theme" toggle that is pressed or not.
 - **Tab icon:** a serif "S" in a rounded tile, drawn as the theme's print with its paper cut out: a near-black tile with an ivory S in light, a near-white tile with a near-black S in dark, so it stands out on a tab bar of the same theme. Both are drawn in `lib/tab-icon.ts` and written into the page as data URLs, never served as files: the script that runs before the first paint adds the page's one icon tag for the theme on screen, and the theme switch changes it at the moment the theme does (at the press, not after the reveal, and on a change of the system theme), so the tab never waits on, or repeats, a download. There is deliberately no other icon tag for it to compete with. The .ico (used only without scripts) and the home-screen icon keep the light version.
 - **Code block:** deep paper, 0.5rem radius, quiet syntax in print and soft print, a Copy button that appears on hover. No ligatures in code, so it shows what a reader would type. Lines are kept within the column on a wide screen (about 63 characters); on a phone wide code scrolls, with a soft shade on whichever edge has more behind it.
-- **Diagram:** inline SVG in print and the one drawing colour; its coloured strokes draw in once as it scrolls into view.
+- **Margin note:** serif italic in ink, the owner's aside; beside its paragraph in the right gutter on a wide screen, under it with a 2px ink-line rule on a narrow one. A link in it keeps the ink and is marked by its underline.
+- **Diagram:** inline SVG in print and the hand's colour; its coloured strokes draw in once as it scrolls into view.
 
 ## Do's and Don'ts
 
@@ -236,6 +244,6 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 
 ### Don't:
 - **Don't** add cards, hero images, gradients or a second colour.
-- **Don't** use the drawing colour outside drawings.
+- **Don't** put ink on reading text, headings or large areas; it is the hand in the margin, not the page.
 - **Don't** make type larger to make it important; use weight and grey.
 - **Don't** animate text or layout into view on load.

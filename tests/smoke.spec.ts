@@ -44,7 +44,6 @@ for (const path of PAGES) {
       "Work",
       "Notes",
       "About",
-      "Write to me",
     ]);
     expect(await sideways(page), "page scrolls sideways").toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
@@ -57,6 +56,47 @@ test("the current page is marked in the header", async ({ page, isMobile }) => {
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(nav.getByRole("link", { name: "Notes", exact: true })).not.toHaveAttribute("aria-current");
+});
+
+test("the name gives way to the GitHub handle when pointed at, and still reads as the name", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "pointing needs a mouse");
+  await page.goto("/work");
+  const name = page.locator(".top-name");
+  await expect(name).toHaveAccessibleName("Shravan Kumar");
+  const shown = (part: string) => name.locator(part).evaluate((el) => getComputedStyle(el).opacity);
+  expect(await shown(".name-swap-alt")).toBe("0");
+  await name.hover();
+  await expect.poll(() => shown(".name-swap-alt")).toBe("1");
+  await expect.poll(() => shown(".name-swap-main")).toBe("0");
+  await expect(name.locator(".name-swap-alt")).toHaveText("@shravan-7");
+  await page.mouse.move(0, 400);
+  await expect.poll(() => shown(".name-swap-main")).toBe("1");
+});
+
+test("the footer links to GitHub, LinkedIn and X in new tabs, and Notes links to the feed", async ({ page }) => {
+  await page.goto("/notes");
+  const footer = page.locator("body > footer");
+  const links = footer.getByRole("link");
+  await expect(links).toHaveText([/^GitHub/, /^LinkedIn/, /^X/]);
+  for (const link of await links.all()) {
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+    await expect(link).toContainText("(opens in a new tab)");
+  }
+  await expect(footer).not.toContainText(/gmail|Shravan Kumar|\d{4}/);
+  await expect(page.locator(".page-head").getByRole("link", { name: /Notes feed/ })).toHaveAttribute("href", "/feed.xml");
+});
+
+test("About links to the résumé PDF, which is there", async ({ page, request }) => {
+  await page.goto("/about");
+  const link = page.locator(".resume-pdf a");
+  await expect(link).toHaveAttribute("href", "/resume.pdf");
+  const pdf = await request.get("/resume.pdf");
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
 });
 
 test("on a phone the header is one line, and the menu opens, closes and leads on", async ({ page, isMobile }) => {
@@ -81,7 +121,7 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
   expect(card.height).toBeLessThan(400);
   await expect.poll(() => page.locator("main").evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.5);
   // Tab stays in the menu rather than reaching the page it covers.
-  await nav.getByRole("link", { name: "Write to me" }).focus();
+  await nav.getByRole("link", { name: "About", exact: true }).focus();
   await page.keyboard.press("Tab");
   expect(await page.evaluate(() => !!document.activeElement?.closest("main, body > footer"))).toBe(false);
   await page.keyboard.press("Escape");
@@ -310,10 +350,9 @@ test("stories and notes end with a way to get in touch", async ({ page }) => {
   }
 });
 
-test("Write to me in the header leads to the address", async ({ page, isMobile }) => {
+test("Write to me on the home page leads to the address", async ({ page }) => {
   await page.goto("/");
-  await openMenu(page, isMobile);
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Write to me" }).click();
+  await page.locator(".status-line").getByRole("link", { name: "Write to me" }).click();
   await expect(page).toHaveURL(/\/about#work-with-me$/);
   await expect(page.locator("#work-with-me").getByRole("link", { name: /shravank120@gmail\.com/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /copy/i })).toHaveCount(0);
@@ -699,7 +738,7 @@ test("without scripts the pages and drawings are all there", async ({ browser })
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto("/work/agent-governance");
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveCount(4);
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveCount(3);
   expect(await page.locator("figure.diagram .ink").first().evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
   await context.close();
 });

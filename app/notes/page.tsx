@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getNotes } from "@/lib/notes";
+import { Arrow } from "@/components/Arrow";
 
 export const metadata: Metadata = {
   title: "Notes",
@@ -16,6 +17,12 @@ export default function NotesPage() {
         <p className="lede">
           How things actually work. Each note takes one thing apart. Shorter things go in{" "}
           <Link href="/til">Today I learned</Link>.
+        </p>
+        {/* A plain link: the feed is a file for a reader app, not a page. */}
+        <p className="feed-link">
+          <a className="more" href="/feed.xml">
+            Notes feed (RSS) <Arrow />
+          </a>
         </p>
       </header>
       {notes.length > 0 ? (

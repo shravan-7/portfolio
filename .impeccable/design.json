@@ -364,6 +364,11 @@
         "purpose": "The ease-out curve for transitions."
       },
       {
+        "name": "ease-arrive",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "A gentler-starting ease-out, for pages arriving and changing (catala.dev's)."
+      },
+      {
         "name": "state",
         "value": "0.15s–0.2s",
         "purpose": "Hover fills, colour and underline changes."
@@ -375,8 +380,8 @@
       },
       {
         "name": "arrive",
-        "value": "opacity and translate 1.2rem, 0.7s, 50ms apart",
-        "purpose": "On every page, its parts rise into place one after another."
+        "value": "opacity and translate 1.2rem, 0.7s, 50ms apart, the last by 350ms",
+        "purpose": "On every page, its parts rise into place one after another; on a page change the old page fades out (0.14s) as the new fades in (0.24s)."
       },
       {
         "name": "ink-in",

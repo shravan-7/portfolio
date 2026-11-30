@@ -29,6 +29,8 @@
   /* The full width, used by the reference designs in prototypes/. */
   --sheet: 74rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A gentler start, for pages arriving and changing (catala.dev's). */
+  --ease-arrive: cubic-bezier(0.22, 1, 0.36, 1);
 
   --fs-small: 0.875rem;
   --fs-lead: 1.0625rem;
@@ -2041,7 +2043,7 @@ a:hover > .arrow-back {
   overflow-wrap: anywhere;
   align-items: center;
   min-height: 1.75rem;
-  color: var(--print);
+  color: var(--ink);
 }
 
 /* Light or dark, one switch. It needs scripts, and a browser that can theme.
@@ -2131,9 +2133,10 @@ a:hover > .arrow-back {
 
 /* Links that stand on their own: the pages in the header, the footer, back
    and next, and the links that read on. Small mono, spaced a little, with no
-   underline; pointed at or focused, they turn to ink (the header's pages, ink
-   already, turn to print) and a 1px ink line draws in under them from the
-   left, then leaves to the right. The current page keeps its line. */
+   underline; pointed at or focused, they turn to ink (the header's pages and
+   the footer's, ink already, turn to print) and a 1px ink line draws in under
+   them from the left, then leaves to the right. The current page keeps its
+   line. */
 :is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a) {
   padding-bottom: 0.3em;
   background: linear-gradient(var(--ink), var(--ink)) no-repeat 100% 100% / 0 1px;
@@ -2147,8 +2150,12 @@ a:hover > .arrow-back {
     background-size 0.22s var(--ease);
 }
 
-:is(.foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a):is(:hover, :focus-visible) {
+:is(.back a, .next a, .more, .til-link, .proof a, .resume-pdf a):is(:hover, :focus-visible) {
   color: var(--ink);
+}
+
+.foot-links a:is(:hover, :focus-visible) {
+  color: var(--print);
 }
 
 :is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a):is(:hover, :focus-visible),
@@ -2281,16 +2288,17 @@ a.out:hover {
 /* Arrival: on every page, the first one included, its parts rise 1.2rem
    into place as they fade in, one after another, 50ms apart: the blocks of
    the page in order, and inside a section or a list each heading and entry
-   in turn, counting on from where its section sits. The header and footer
-   stay put. Only the start is held (backwards), so nothing is left
+   in turn, counting on from where its section sits, and anything past the
+   eighth step with the eighth, so the last starts by 350ms. The header and
+   footer stay put. Only the start is held (backwards), so nothing is left
    transformed once it has arrived. With reduced motion everything is simply
    there. */
 @media (prefers-reduced-motion: no-preference) {
   .page > :not(.section, .note-list, .til-list, .work-list),
   .page > .section > :not(.follow, .rows),
   :is(.rows, .note-list, .til-list, .work-list) > li {
-    animation: arrive 0.7s var(--ease) backwards;
-    animation-delay: calc((var(--b, 0) + var(--i, 0)) * 50ms);
+    animation: arrive 0.7s var(--ease-arrive) backwards;
+    animation-delay: calc(min(var(--b, 0) + var(--i, 0), 7) * 50ms);
   }
 
   .page > :nth-child(2) { --b: 1; }
@@ -2322,7 +2330,15 @@ a.out:hover {
   }
 }
 
-/* Page changes: the header stays put while the page underneath changes. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Page changes (app/template.tsx): the header stays put while the page
+   being left fades out quickly and the new one fades in, its parts rising
+   as they do on arrival. */
 
 ::view-transition {
   pointer-events: none;
@@ -2341,12 +2357,14 @@ a.out:hover {
   animation: none;
 }
 
-::view-transition-old(root) {
-  animation: page-out 0.15s var(--ease) both;
+::view-transition-old(root),
+::view-transition-old(.page-out) {
+  animation: page-out 0.14s ease both;
 }
 
-::view-transition-new(root) {
-  animation: none;
+::view-transition-new(root),
+::view-transition-new(.page-in) {
+  animation: page-in 0.24s var(--ease-arrive) both;
 }
 
 /* Changing theme: the whole page is one picture. The new theme spreads over

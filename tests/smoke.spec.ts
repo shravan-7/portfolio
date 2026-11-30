@@ -102,7 +102,7 @@ test("About links to the résumé PDF, which is there", async ({ page, request }
 test("on a phone the header is one line, and the menu opens, closes and leads on", async ({ page, isMobile }) => {
   test.skip(!isMobile, "the menu is for phones");
   await page.goto("/");
-  // The same button reads Menu, then Close.
+  // Three lines, heard as Menu, that turn into an × while it is open.
   const menu = page.locator(".nav-toggle");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeVisible();
@@ -114,7 +114,7 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
 
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("button", { name: "Close", exact: true })).toBeVisible();
+  await expect.poll(() => page.locator(".nav-burger path").first().evaluate((el) => getComputedStyle(el).rotate)).toBe("45deg");
   // A card under the button, not a page of its own; the page steps back.
   const card = (await page.locator("#nav-links").boundingBox())!;
   expect(card.width).toBeLessThanOrEqual(15 * 16 + 1);
@@ -131,7 +131,7 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
   await menu.click();
   await nav.getByRole("link", { name: "Notes", exact: true }).click();
   await expect(page).toHaveURL(/\/notes\/?$/);
-  await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("button", { name: "Menu", exact: true })).toHaveAttribute("aria-expanded", "false");
 });
 
 test("back links keep the arrow beside the word, and drawings keep clear of the gutters", async ({

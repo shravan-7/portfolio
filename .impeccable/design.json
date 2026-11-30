@@ -413,7 +413,7 @@
       {
         "name": "menu",
         "value": "40rem",
-        "purpose": "Below this the header folds its links behind a Menu button, and diagrams with a narrow version swap to it."
+        "purpose": "Below this the header folds its links behind a menu button, and diagrams with a narrow version swap to it."
       },
       {
         "name": "gutters",

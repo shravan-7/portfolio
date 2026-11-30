@@ -1,8 +1,10 @@
 /* Minimal. One narrow column of small, clear type, near-black on ivory, with
    nothing that isn't needed. The character is in the details and in how the
    page behaves: the last words of the headline come apart when you point at
-   them, and a story's drawing follows the pointer down the list. One drawing
-   colour, clay by day and blue by night, kept for the drawings alone. */
+   them, and a story's drawing follows the pointer down the list. One colour
+   besides print, clay by day and coral by night, is the owner's hand: the
+   drawings, the marks and notes in the margin, and every way onward (link
+   underlines, the action, where you are, focus). Reading text stays print. */
 
 :root {
   --paper: #faf9f5;
@@ -11,9 +13,12 @@
   --print-soft: #5f5d57;
   --rule: #e3e0d6;
   --rule-strong: #b1ada1;
+  /* The owner's hand: clay by day, coral by night. ink-line is a lighter
+     strength of it for underlines and outlines. */
   --ink: #a64a24;
+  --ink-line: rgb(166 74 36 / 0.45);
   --ink-wash: rgb(166 74 36 / 0.09);
-  --ink-select: rgb(20 20 19 / 0.12);
+  --ink-select: rgb(166 74 36 / 0.18);
 
   color-scheme: light;
 
@@ -44,9 +49,10 @@
     --print-soft: light-dark(#5f5d57, #8f8f8f);
     --rule: light-dark(#e3e0d6, #222222);
     --rule-strong: light-dark(#b1ada1, #4a4a4a);
-    --ink: light-dark(#a64a24, #93a8ff);
-    --ink-wash: light-dark(rgb(166 74 36 / 0.09), rgb(147 168 255 / 0.12));
-    --ink-select: light-dark(rgb(20 20 19 / 0.12), rgb(237 237 237 / 0.2));
+    --ink: light-dark(#a64a24, #f08b73);
+    --ink-line: light-dark(rgb(166 74 36 / 0.45), rgb(240 139 115 / 0.55));
+    --ink-wash: light-dark(rgb(166 74 36 / 0.09), rgb(240 139 115 / 0.12));
+    --ink-select: light-dark(rgb(166 74 36 / 0.18), rgb(240 139 115 / 0.3));
   }
 
   :root[data-theme="light"] {
@@ -109,7 +115,7 @@ main {
 }
 
 :focus-visible {
-  outline: 2px solid var(--print);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
   border-radius: 0.125rem;
 }
@@ -140,17 +146,23 @@ figcaption {
   text-wrap: pretty;
 }
 
+/* A link reads in print, underlined in ink; pointed at, it all turns ink.
+   Links that keep their own colour when pointed at (the menu, the rows, the
+   footer) say so after this. */
 a {
   color: var(--print);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
-  text-decoration-color: var(--rule-strong);
-  transition: text-decoration-color 0.2s var(--ease);
+  text-decoration-color: var(--ink-line);
+  transition:
+    color 0.2s var(--ease),
+    text-decoration-color 0.2s var(--ease);
 }
 
 a:hover {
-  text-decoration-color: var(--print);
+  color: var(--ink);
+  text-decoration-color: var(--ink);
 }
 
 strong {
@@ -179,8 +191,12 @@ svg {
   padding: 0.625rem 0.875rem;
   border-radius: 0.375rem;
   background: var(--print);
-  color: var(--paper);
   translate: 0 -200%;
+}
+
+.skip,
+.skip:hover {
+  color: var(--paper);
 }
 
 .skip:focus {
@@ -225,10 +241,57 @@ a:hover > .arrow-back {
   font-size: 0.9375rem;
 }
 
-.top-name {
+/* The name is a wordmark in the serif of the page titles, a size up from
+   the links beside it. Drawn at the serif's display optical size, whose
+   letters sit closer than its text size would set them at 19px. */
+.top-name,
+.top-name:hover {
   color: var(--print);
-  font-weight: 500;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.1875rem;
+  font-variation-settings: "opsz" 30;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  word-spacing: 0.06em;
+  line-height: 1.2;
   text-decoration: none;
+}
+
+/* Pointed at, focused or pressed, the name lifts away and the GitHub handle
+   rises into its place in ink; let go, they swap back. Both share one cell,
+   so nothing beside them moves. */
+.name-swap {
+  display: inline-grid;
+  white-space: nowrap;
+}
+
+.name-swap > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.16s ease-out,
+    translate 0.2s var(--ease);
+}
+
+.name-swap-alt {
+  color: var(--ink);
+  opacity: 0;
+  translate: 0 0.25em;
+}
+
+.top-name:is(:hover, :focus-visible, :active) .name-swap-main {
+  opacity: 0;
+  translate: 0 -0.2em;
+}
+
+.top-name:is(:hover, :focus-visible, :active) .name-swap-alt {
+  opacity: 1;
+  translate: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-swap > span {
+    translate: 0 !important;
+  }
 }
 
 .nav-links {
@@ -238,29 +301,18 @@ a:hover > .arrow-back {
   gap: 0.25rem 1.25rem;
 }
 
-.nav-toggle,
-.nav-email,
-.nav-write .arrow {
+.nav-toggle {
   display: none;
 }
 
 .nav a {
-  padding-block: 0.25rem;
-  color: var(--print-soft);
-  text-decoration-color: transparent;
+  padding-top: 0.25rem;
+  color: var(--ink);
 }
 
-.nav a:hover {
+/* Pointed at, and where you are: print, with the ink line under it. */
+.nav a:is(:hover, :focus-visible, [aria-current="page"]) {
   color: var(--print);
-}
-
-.nav a[aria-current="page"] {
-  color: var(--print);
-}
-
-.nav .nav-write {
-  color: var(--print);
-  text-decoration-color: var(--rule-strong);
 }
 
 /* On a phone the header is the name and a small Menu button. The menu opens
@@ -326,7 +378,7 @@ a:hover > .arrow-back {
   }
 
   .nav-toggle:focus-visible .nav-pill {
-    outline: 2px solid var(--print);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -370,44 +422,23 @@ a:hover > .arrow-back {
     transition: opacity 0.15s cubic-bezier(0.4, 0, 1, 1);
   }
 
-  [data-js] .nav[data-open] .nav-links a:not(.nav-write) {
-    padding: 0.625rem 0.75rem;
+  [data-js] .nav[data-open] .nav-links a {
+    padding: 0.75rem;
     border-radius: 0.5rem;
-    color: var(--print);
-    font-size: 1rem;
+    background: none;
+    color: var(--ink);
+    font-size: 0.875rem;
     line-height: 1.3;
   }
 
-  [data-js] .nav[data-open] .nav-links a:not(.nav-write):is(:hover, [aria-current="page"]) {
+  [data-js] .nav[data-open] .nav-links a:is(:hover, [aria-current="page"]) {
     background: var(--paper-deep);
+    color: var(--print);
   }
 
   /* Padded enough already; wider hit areas would overlap their neighbours. */
   [data-js] .nav[data-open] .nav-links a::after {
     content: none;
-  }
-
-  [data-js] .nav[data-open] .nav-write {
-    display: flex;
-    align-items: baseline;
-    gap: 0.375rem;
-    margin-top: 0.25rem;
-    padding: 0.875rem 0.75rem 0.125rem;
-    border-top: 1px solid var(--rule);
-    font-size: 0.9375rem;
-    font-weight: 500;
-  }
-
-  [data-js] .nav[data-open] .nav-write .arrow {
-    display: inline;
-  }
-
-  [data-js] .nav[data-open] .nav-email {
-    display: block;
-    padding: 0 0.75rem 0.5rem;
-    color: var(--print-soft);
-    font-size: 0.8125rem;
-    overflow-wrap: anywhere;
   }
 }
 
@@ -487,6 +518,13 @@ a:hover > .arrow-back {
   align-items: center;
   gap: 0.25rem;
   font-weight: 500;
+}
+
+/* Write to me, and the address wherever it is offered: the one action, in
+   ink. */
+.status-line a,
+.email {
+  color: var(--ink);
 }
 
 .meta-line {
@@ -569,14 +607,17 @@ a:hover > .arrow-back {
   column-gap: 0.75rem;
   padding: 0.4375rem 0.625rem;
   border-radius: 0.375rem;
+  color: var(--print);
   text-decoration: none;
   transition:
     background-color 0.15s ease-out,
     opacity 0.2s ease-out;
 }
 
+/* The title stays print; the hairline and the date take the ink. */
 .row:hover {
   background: var(--paper-deep);
+  color: var(--print);
 }
 
 .row-title {
@@ -593,8 +634,25 @@ a:hover > .arrow-back {
 }
 
 .row-rule {
+  position: relative;
   border-bottom: 1px solid var(--rule);
   translate: 0 -0.3em;
+}
+
+/* Pointed at, the hairline is drawn over in ink, from the title to the
+   date, and the date takes the colour as the line reaches it. */
+.row-rule::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  border-bottom: 1px solid var(--ink);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.35s var(--ease);
+}
+
+.row:hover .row-rule::after {
+  scale: 1;
 }
 
 .row-end {
@@ -602,14 +660,31 @@ a:hover > .arrow-back {
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  transition: color 0.2s var(--ease);
 }
 
+.row:hover .row-end {
+  color: var(--ink);
+  transition-delay: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-rule::after {
+    transition: none;
+  }
+
+  .row:hover .row-end {
+    transition-delay: 0s;
+  }
+}
+
+/* Marks the entries that have a full story. */
 .tag {
   margin-left: 0.5rem;
   padding: 0.0625rem 0.375rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--ink-line);
   border-radius: 999px;
-  color: var(--print-soft);
+  color: var(--ink);
   font-size: 0.75rem;
   vertical-align: 0.0625rem;
 }
@@ -703,7 +778,7 @@ a:hover > .arrow-back {
 
 .work-head h2 a:hover {
   text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
+  text-decoration-color: var(--ink);
 }
 
 .work-meta {
@@ -927,9 +1002,13 @@ a:hover > .arrow-back {
     transition: color 0.2s var(--ease);
   }
 
-  .contents a:hover,
-  .contents a[aria-current] {
+  .contents a:hover {
     color: var(--print);
+  }
+
+  /* The section being read, in ink. */
+  .contents a[aria-current] {
+    color: var(--ink);
   }
 
   .contents-fold {
@@ -1015,10 +1094,11 @@ a:hover > .arrow-back {
 
 /* A margin note: under the paragraph's lead-in on a narrow screen; beside
    it, in the right gutter, where there is room. */
+/* Written in the margin by hand, so in ink. */
 .prose .margin-note {
   padding-left: 1rem;
-  border-left: 2px solid var(--rule);
-  color: var(--print-soft);
+  border-left: 2px solid var(--ink-line);
+  color: var(--ink);
   font-family: var(--font-serif), Georgia, serif;
   font-size: 0.9375rem;
   font-style: italic;
@@ -1029,9 +1109,10 @@ a:hover > .arrow-back {
   margin-top: 0.5rem;
 }
 
-/* A link in a note is still something to act on. */
+/* A link in a note keeps the note's hand; its underline marks it. */
 .margin-note a {
-  color: var(--print);
+  color: inherit;
+  text-decoration-color: currentColor;
 }
 
 @media (min-width: 80rem) {
@@ -1327,7 +1408,7 @@ a:hover > .arrow-back {
 }
 
 .lab-edit input:focus-visible {
-  outline: 2px solid var(--print);
+  outline: 2px solid var(--ink);
   outline-offset: 1px;
 }
 
@@ -1413,7 +1494,7 @@ a:hover > .arrow-back {
 }
 
 /* Inside drawings: print strokes in the text colour, the hand's strokes in
-   the one drawing colour. Labels use the site's faces. */
+   the hand's ink. Labels use the site's faces. */
 
 .diagram text,
 .sketch text {
@@ -1673,7 +1754,7 @@ a:hover > .arrow-back {
 }
 
 .note-list h2 a:focus-visible::after {
-  outline: 2px solid var(--print);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -1757,8 +1838,10 @@ a:hover > .arrow-back {
 
 /* About. */
 
+/* A line in the owner's own hand. */
 .quote-line {
   margin-top: 1.5rem;
+  color: var(--ink);
   font-family: var(--font-serif), Georgia, serif;
   font-size: 1.0625rem;
   font-style: italic;
@@ -1795,7 +1878,7 @@ a:hover > .arrow-back {
 .resume-full > summary:hover,
 .contents-fold > summary:hover {
   text-decoration: underline;
-  text-decoration-color: var(--rule-strong);
+  text-decoration-color: var(--ink);
 }
 
 .resume-full > summary svg,
@@ -1911,9 +1994,9 @@ a:hover > .arrow-back {
 
 /* Footer. */
 
-/* The sign on its own line, then the links with the theme switch beside them.
-   When the links wrap on a narrow screen, the switch stays level with their
-   last line rather than dropping to a row of its own. */
+/* The links, with the theme switch beside them. When the links wrap on a
+   narrow screen, the switch stays level with their last line rather than
+   dropping to a row of its own. */
 .foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1925,14 +2008,10 @@ a:hover > .arrow-back {
   font-size: 0.8125rem;
 }
 
-.foot-sign {
-  grid-column: 1 / -1;
-}
-
 .foot-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0.125rem 1.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1943,18 +2022,8 @@ a:hover > .arrow-back {
   /* The address may break with very large text rather than run off. */
   overflow-wrap: anywhere;
   align-items: center;
-  gap: 0.375rem;
   min-height: 1.75rem;
-  color: var(--print-soft);
-  text-decoration-color: transparent;
-}
-
-.foot-links a:hover {
   color: var(--print);
-}
-
-.foot-links svg {
-  flex: none;
 }
 
 /* Light or dark, one switch. It needs scripts, and a browser that can theme.
@@ -2039,6 +2108,85 @@ a:hover > .arrow-back {
     transition:
       transform 0.65s cubic-bezier(0.65, 0, 0.35, 1),
       opacity 0.4s var(--ease) !important;
+  }
+}
+
+/* Links that stand on their own: the pages in the header, the footer, back
+   and next, and the links that read on. Small mono, spaced a little, with no
+   underline; pointed at or focused, they turn to ink (the header's pages, ink
+   already, turn to print) and a 1px ink line draws in under them from the
+   left, then leaves to the right. The current page keeps its line. */
+:is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a) {
+  padding-bottom: 0.3em;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 100% 100% / 0 1px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition:
+    color 0.18s ease-out,
+    background-size 0.22s var(--ease);
+}
+
+:is(.foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a):is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+:is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a):is(:hover, :focus-visible),
+.nav a[aria-current="page"] {
+  background-position: 0 100%;
+  background-size: 100% 1px;
+}
+
+/* Their arrows are in ink, at the size of the words. */
+:is(.foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a) svg:not(.out-arrow) {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a) {
+    transition: color 0.18s ease-out;
+  }
+}
+
+/* A link to another site (components/OutLink, and Markdown) ends in a small
+   arrow in ink, nudged further out when pointed at. In a sentence it needs
+   no underline at rest: the arrow marks it. */
+.out-arrow {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.2em;
+  color: var(--ink);
+  vertical-align: 0;
+}
+
+/* In the footer the links are small mono, so the arrow is drawn a size up
+   to hold its own beside them. */
+.foot-links .out-arrow {
+  width: 1em;
+  height: 1em;
+  margin-left: 0.25em;
+}
+
+a.out {
+  text-decoration-color: transparent;
+}
+
+a.out:hover {
+  text-decoration-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .out-arrow {
+    transition: translate 0.18s var(--ease);
+  }
+
+  a:is(:hover, :focus-visible) > .out-arrow {
+    translate: 0.12em -0.12em;
   }
 }
 
@@ -2240,6 +2388,7 @@ a:hover > .arrow-back {
     --rule: #ccc;
     --rule-strong: #999;
     --ink: #111;
+    --ink-line: #999;
 
     color-scheme: light;
   }

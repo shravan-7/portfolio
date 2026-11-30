@@ -7,7 +7,7 @@ import { Nav } from "@/components/Nav";
 import { InkIn } from "@/components/InkIn";
 import { JsonLd } from "@/components/JsonLd";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
-import { GithubIcon, ICON, LinkedinIcon, Mail, Rss } from "@/components/icons";
+import { OutLink } from "@/components/OutLink";
 import "./globals.css";
 
 // Page headings and margin notes.
@@ -19,8 +19,9 @@ const serif = Piazzolla({
 });
 // Everything else.
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
-// Code. Only stories and notes have any, so it isn't preloaded on every page.
-const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono", preload: false });
+// Code, and the links that stand on their own (the pages in the header among
+// them), so it's on every page.
+const mono = Fragment_Mono({ subsets: ["latin"], weight: "400", variable: "--font-mono" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -48,7 +49,6 @@ export const viewport: Viewport = {
 const BEFORE_PAINT = `(function(){var r=document.documentElement;r.dataset.js="";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")r.dataset.theme=t}catch(e){}var i=document.createElement("link");i.rel="icon";i.type="image/svg+xml";i.dataset.tabIcon="";i.href=${JSON.stringify(TAB_ICONS)}[r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")];document.head.appendChild(i);function m(){r.dataset.navigated=""}addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a[href^='/']"))m()},true);addEventListener("popstate",m);addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})})})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const year = new Date().getFullYear();
   return (
     <html
       lang="en"
@@ -64,8 +64,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <header className="top" style={{ viewTransitionName: "site-header" }}>
+          {/* The name, and the GitHub handle that swaps in when it is pointed
+              at. Assistive tech hears only the name. */}
           <Link className="top-name" href="/">
-            {site.name}
+            <span className="name-swap">
+              <span className="name-swap-main">{site.name}</span>
+              <span className="name-swap-alt" aria-hidden="true">
+                @{new URL(site.github).pathname.split("/")[1]}
+              </span>
+            </span>
           </Link>
           <Nav />
         </header>
@@ -73,33 +80,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
 
         <footer className="foot">
-          <p className="foot-sign">
-            {site.name} · {year}
-          </p>
-          <ul className="foot-links">
+          <ul className="foot-links" aria-label="Social profiles">
             <li>
-              <a href={`mailto:${site.email}`}>
-                <Mail {...ICON} />
-                {site.email}
-              </a>
-            </li>
-            <li>
-              <a href={site.github}>
-                <GithubIcon />
+              <OutLink href={site.github} rel="me noopener noreferrer">
                 GitHub
-              </a>
+              </OutLink>
             </li>
             <li>
-              <a href={site.linkedin}>
-                <LinkedinIcon />
+              <OutLink href={site.linkedin} rel="me noopener noreferrer">
                 LinkedIn
-              </a>
+              </OutLink>
             </li>
             <li>
-              <a href="/feed.xml">
-                <Rss {...ICON} />
-                Notes feed
-              </a>
+              <OutLink href={site.x} rel="me noopener noreferrer">
+                X
+              </OutLink>
             </li>
           </ul>
           <ThemeSwitch />
@@ -116,7 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             url: site.url,
             email: `mailto:${site.email}`,
             address: { "@type": "PostalAddress", addressLocality: "Udupi", addressCountry: "IN" },
-            sameAs: [site.github, site.linkedin],
+            sameAs: [site.github, site.linkedin, site.x],
           }}
         />
       </body>

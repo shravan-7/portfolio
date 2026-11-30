@@ -20,6 +20,7 @@ export const site = {
   email: "shravank120@gmail.com",
   github: "https://github.com/shravan-7",
   linkedin: "https://www.linkedin.com/in/csshravankumar",
+  x: "https://x.com/csshravankumar",
   // A PDF in public/, made from the résumé on the About page by
   // `npm run resume`.
   resumePdf: "/resume.pdf",

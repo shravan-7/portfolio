@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { shaped } from "@/content/shaped";
 import { Arrow } from "@/components/Arrow";
+import { Closing } from "@/components/Closing";
 import { isOutside, OutLink } from "@/components/OutLink";
 
 export const metadata: Metadata = {
@@ -44,6 +45,11 @@ export default function ShapedPage() {
           </li>
         ))}
       </ol>
+      {/* The way to write, as at the end of every note. */}
+      <Closing
+        heading="A question, or something I got wrong?"
+        text="Write to me. I read everything, and I reply within a day."
+      />
     </div>
   );
 }

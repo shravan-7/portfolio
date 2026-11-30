@@ -335,6 +335,14 @@
       "tag": {
         "displayName": "Tag",
         "purpose": "The \"story\" tag and the code Copy button."
+      },
+      "link-mono": {
+        "displayName": "Standalone link",
+        "purpose": "Links that stand on their own: the header's pages, the footer, back and next, the links that read on."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The name in the header."
       }
     },
     "shadows": [

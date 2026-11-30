@@ -80,6 +80,16 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.6
+  link-mono:
+    fontFamily: "Fragment Mono, ui-monospace, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    letterSpacing: "0.05em"
+  wordmark:
+    fontFamily: "Piazzolla, Georgia, serif"
+    fontSize: "1.1875rem"
+    fontWeight: 600
+    letterSpacing: "-0.005em"
 rounded:
   xs: "0.125rem"
   sm: "0.25rem"
@@ -180,8 +190,8 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one colo
 - **Body** (Schibsted 400, 1rem, 1.65): reading text, at the 38rem measure. Stories and notes are long reads and set it at 1.0625rem, 1.7.
 - **Smoothing:** greyscale smoothing (`-webkit-font-smoothing: antialiased`) in the dark theme only; it thins strokes, which suits light type on dark and starves dark type on light.
 - **List** (0.9375rem): rows, section headings (in soft print, weight 400), the header.
-- **Small and meta** (0.875rem and 0.8125rem): facts lines, dates. Standalone links are mono at 0.75rem.
-- **Note** (Piazzolla italic, 0.9375rem): margin notes, in soft print. The About page's one quoted line uses the same face at 1.0625rem, in print.
+- **Small and meta** (0.875rem and 0.8125rem): facts lines, dates. Standalone links are mono at 0.8125rem.
+- **Note** (Piazzolla italic, 0.9375rem): margin notes, in ink. The About page's one quoted line uses the same face at 1.0625rem, in ink.
 - **Tag** (0.75rem): the "story" tag and the code Copy button.
 - **Diagram labels** are in px on purpose: they are drawn into fixed boxes.
 
@@ -192,7 +202,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one colo
 
 Everything shares one column, min(100% − 2 × pad, 38rem), centred. Sections are 3.5rem apart, each led by a soft-print heading. Rows are flex lines (title, a 1px hairline that fills the gap, date) with 0.625rem hit padding that hangs outside the column.
 
-On stories and notes, drawings break out to min(52rem, the viewport less its padding). From 80rem the empty gutters work: the story's "On this page" list sits sticky in the left gutter, and margin notes sit in the right gutter beside the paragraph they comment on; drawings then widen only 2rem past the column on each side, so they stay clear of both. The section being read is marked in the list in print, the rest stay soft. The rail's label sits level with the back link. Narrower, a story with five sections or more folds the same list under its summary ("On this page", drawn like the résumé's fold, in print because it is something to press); shorter ones leave it out. Folds open and close at their own height over 0.25s, in step with the chevron, on screen only; with reduced motion they open at once. The rail's current section changes colour over 0.2s. Margin notes then sit inline with a 2px rule.
+On stories and notes, drawings break out to min(52rem, the viewport less its padding). From 80rem the empty gutters work: the story's "On this page" list sits sticky in the left gutter, and margin notes sit in the right gutter beside the paragraph they comment on; drawings then widen only 2rem past the column on each side, so they stay clear of both. The section being read is marked in the list in ink, the rest stay soft. The rail's label sits level with the back link. Narrower, a story with five sections or more folds the same list under its summary ("On this page", drawn like the résumé's fold, in print because it is something to press); shorter ones leave it out. Folds open and close at their own height over 0.25s, in step with the chevron, on screen only; with reduced motion they open at once. The rail's current section changes colour over 0.2s. Margin notes then sit inline with a 2px rule.
 
 ### Named Rules
 **The One Column Rule.** No page is wider than the column except drawings. Nothing sits side by side in the column.
@@ -214,6 +224,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 - **Comes apart:** the last two words of the home headline and its full stop, one span per letter, each with a fixed drift that also spreads them rightward so no letter runs into the next; the heading carries its sentence as its accessible name; on hover they separate over 0.6s and settle back; on a touch screen a tap separates them and they settle back after 1.5s. Off with reduced motion.
 - **Drawing you can play with:** written `![…](lab:name)` in Markdown, a figure that ships its still drawing (so it reads without scripts) and swaps in a working version once loaded (components/Labs, components/HashChainLab). The hash chain uses the real mechanics: SHA-256 links from 64 zeros and a P-256 ECDSA checkpoint signed by a key made in the browser. Boxes in print, what changed in ink (a wash for the edited event, kept after recompute; dashed for recomputed ones), hashes in mono, the instruction in print, actions as pill buttons (focus moves to the next useful control when the pressed one turns off), the verdicts in a deep-paper box that is a status region, and, under the chain, a soft line saying the cryptography is real. When a recompute or Start over changes hashes, each changed box sends out an ink ring (35% ink, 0 to 0.5rem, 600ms), one box after another down the chain at 90ms steps, and the seal's new verdict fades in once the cascade has passed; typing changes no hash and sets off nothing. With reduced motion the changed boxes flash a tint together, in place. Prints as the still drawing.
 - **How I know:** under a note's facts, one line on how the problem was found and the fix checked, with the label in print. Only facts the repositories show.
+- **Side pages and Notes end on the way to write:** /notes, /til and /shaped close as a note does ("A question, or something I got wrong?"), /uses as Work does ("Have something to build?").
 - **Notes list (/notes):** under the lede, a standalone link to the notes feed (RSS). Each entry: title, date and read time in soft print, and the summary in print. The whole entry is the link; hover fills deep paper, turns the title to ink, and the rest step back to 45%, as rows do. A hairline in rule sits between entries, halfway between them and inside the column, as between entries on Work.
 - **Side pages (/til, /uses, /shaped):** each opens with a back link to the page it belongs to (Notes, About, About), and the header marks that page as current.
 - **Today I learned (/til):** dated one- or two-sentence lessons, newest first, separated by hairlines, each with an optional small link to where it happened, named for its story. Linked from the Notes lede.
@@ -226,7 +237,7 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 - **Not found:** the heading, one line saying the address may have a typo or have moved, the home page, Work and Notes as a short list, and "Or write to me".
 - **Header and menu:** the name at left as a wordmark (Piazzolla semibold, 1.1875rem, at its display optical size of 30 so the letters sit close, with word gaps opened 0.06em), then Work, Notes and About as standalone links (see below: ink at rest, print with the line when pointed at or current), and nothing else: the ways to write and the résumé live on the pages. On phones a small pill button with a rule-strong hairline reading Menu (Close while open, the two words sharing one width) opens a card under it (0.2s, from 96% scale; it leaves in 0.15s on an ease-in curve, with the page coming back on the same curve): 15rem wide, 0.75rem radius, the pages as padded rows in mono, ink at rest and print on deep paper when pointed at or current, with no line. The button is a thumb's height though the pill is smaller.
 - **Name in the header:** pointed at, focused or pressed, "Shravan Kumar" lifts 0.2em and fades out (0.16s) while the GitHub handle, @shravan-7, rises 0.25em into the same cell in ink (0.2s, the site's ease-out); let go, they swap back. The two share one grid cell, so nothing beside them moves. The handle is hidden from assistive tech, which hears the name. With reduced motion they only crossfade. Taken from catala.dev's name, in this site's colours.
-- **Links that stand on their own** (the pages in the header, the footer, back and next links, and the links that read on: "Read the full story", "All notes", the notes feed, the proofs on About, the links on /til and /shaped, the résumé PDF): Fragment Mono at 0.75rem, letter-spaced 0.05em, no underline. Pointed at or focused, they turn to ink and a 1px ink line draws in under them from the left (0.22s, the site's ease-out), then leaves to the right; their arrows are in ink. The header's pages are the other way round: ink at rest, print with the line when pointed at, and the current page keeps its line. Taken from catala.dev's links, in this site's colours. With reduced motion only the colour changes.
+- **Links that stand on their own** (the pages in the header, the footer, back and next links, and the links that read on: "Read the full story", "All notes", the notes feed, the proofs on About, the links on /til and /shaped, the résumé PDF): Fragment Mono at 0.8125rem, letter-spaced 0.05em, no underline. Pointed at or focused, they turn to ink and a 1px ink line draws in under them from the left (0.22s, the site's ease-out), then leaves to the right; their arrows are in ink. The header's pages are the other way round: ink at rest, print with the line when pointed at, and the current page keeps its line. Taken from catala.dev's links, in this site's colours. With reduced motion only the colour changes.
 - **Links in a sentence:** print with an ink-line underline, all ink when pointed at. A link to another site (components/OutLink, and Markdown's links to http addresses) opens in a new tab, tells assistive tech so, carries no underline at rest, and ends in a small ↗ in ink that nudges further out when pointed at; links within the site always open in place.
 - **Footer:** a rule, then GitHub, LinkedIn and X as standalone links to other sites, with the theme switch at the right. No name or year. The notes feed is linked from the Notes page instead.
 - **Theme switch:** one round icon button, light or dark; its hairline pill shows only on hover and keyboard focus. It starts on the system's theme; a press overrides it and is remembered, and a press back to the system's own theme clears the override. Its icon is where a press goes (a moon on a light page, a sun on a dark one), picked by CSS; to assistive tech it's a "Dark theme" toggle that is pressed or not.

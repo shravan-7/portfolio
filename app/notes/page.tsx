@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getNotes } from "@/lib/notes";
 import { Arrow } from "@/components/Arrow";
+import { Closing } from "@/components/Closing";
 
 export const metadata: Metadata = {
   title: "Notes",
@@ -42,6 +43,11 @@ export default function NotesPage() {
       ) : (
         <p className="empty">The first note is on its way.</p>
       )}
+      {/* The same way to write that ends every note, so the list ends on it too. */}
+      <Closing
+        heading="A question, or something I got wrong?"
+        text="Write to me. I read everything, and I reply within a day."
+      />
     </div>
   );
 }

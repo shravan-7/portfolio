@@ -135,7 +135,8 @@ export default async function StoryPage({ params }: Props) {
       <p className="next">
         {next ? (
           <Link href={`/work/${next.slug}`}>
-            Next: {next.headline} <Arrow />
+            {/* The name the lists use, so it reads as the entry it is. */}
+            Next: {next.title} <Arrow />
           </Link>
         ) : (
           <Link href="/work">

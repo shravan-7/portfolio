@@ -12,10 +12,11 @@ const LINKS = [
 ];
 
 // Three pages. On a wide screen they sit in a row. On a phone they fold into
-// a small card under a Menu button, so the header stays one line; without
+// a small card under a menu button, so the header stays one line; without
 // scripts they show in a row there too.
 export function Nav() {
   const pathname = usePathname();
+  const current = LINKS.find((link) => [link.href, ...link.also].some((path) => pathname.startsWith(path)));
   // The menu is open on the page it was opened on, so moving to another page
   // closes it.
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -90,12 +91,14 @@ export function Nav() {
         aria-controls="nav-links"
         onClick={() => (open ? close() : setOpenOn(pathname))}
       >
-        {/* Both words share one cell, so the pill keeps its width. */}
-        <span className="nav-pill">
-          <span className="swap">
-            <span data-on={open ? undefined : ""}>Menu</span>
-            <span data-on={open ? "" : undefined}>Close</span>
-          </span>
+        {/* Three lines that fold into an × while the menu is open. */}
+        <span className="nav-tile">
+          <svg className="nav-burger" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 5.5h14" />
+            <path d="M3 10h14" />
+            <path d="M3 14.5h14" />
+          </svg>
+          <span className="visually-hidden">Menu</span>
         </span>
       </button>
       <div id="nav-links" className="nav-links">
@@ -103,7 +106,7 @@ export function Nav() {
           <Link
             key={link.href}
             href={link.href}
-            aria-current={[link.href, ...link.also].some((path) => pathname.startsWith(path)) ? "page" : undefined}
+            aria-current={link === current ? "page" : undefined}
             onClick={() => setOpenOn(null)}
           >
             {link.label}

@@ -492,14 +492,29 @@ test("pages carry the security headers, and hashed files are kept for a year", a
   expect((await request.get(asset)).headers()["cache-control"]).toContain("immutable");
 });
 
-test("the first page shows at once, and the next one fades in", async ({ page, isMobile }) => {
-  const fade = () => page.locator(".enter").evaluate((el) => getComputedStyle(el).animationName);
-  await page.goto("/");
-  expect(await fade()).toBe("none");
+test("a page's parts rise in one after another, on the first page and the next", async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // The animation and delay of each entry in a list, and of the header.
+  const arrival = (selector: string) =>
+    page.locator(selector).evaluateAll((els) =>
+      els.map((el) => `${getComputedStyle(el).animationName} ${getComputedStyle(el).animationDelay}`),
+    );
+  await page.goto("/notes");
+  const notes = await arrival(".note-list > li");
+  // The list is the page's second block, so its entries count on from one.
+  expect(notes[0]).toBe("arrive 0.05s");
+  expect(notes[1]).toBe("arrive 0.1s");
+  expect(await arrival(".page-head")).toEqual(["arrive 0s"]);
+  expect(await arrival("header.top")).toEqual(["none 0s"]);
+
   await openMenu(page, isMobile);
   await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
-  expect(await fade()).toBe("arrive");
+  expect((await arrival(".page-head"))[0]).toBe("arrive 0s");
+
+  // With reduced motion, nothing moves.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect((await arrival(".page-head"))[0]).toBe("none 0s");
 });
 
 // axe checks contrast, names, landmarks and ARIA on every page, in both themes.

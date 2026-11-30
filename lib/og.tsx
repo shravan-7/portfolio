@@ -53,7 +53,7 @@ export async function ogImage({ title, note }: { title: string; note?: string })
           {title}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: PRINT_SOFT }}>
-          <div style={{ fontFamily: "Piazzolla Italic" }}>{note}</div>
+          <div style={{ fontFamily: "Piazzolla", fontStyle: "italic" }}>{note}</div>
           <div>{site.url.replace(/^https?:\/\//, "")}</div>
         </div>
       </div>
@@ -62,7 +62,7 @@ export async function ogImage({ title, note }: { title: string; note?: string })
       ...ogSize,
       fonts: [
         { name: "Piazzolla", data: serif, weight: 500, style: "normal" },
-        { name: "Piazzolla Italic", data: italic, weight: 400, style: "normal" },
+        { name: "Piazzolla", data: italic, weight: 400, style: "italic" },
         { name: "Schibsted Grotesk", data: sans, weight: 400, style: "normal" },
       ],
     },

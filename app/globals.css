@@ -100,6 +100,12 @@ body {
   }
 }
 
+/* A part of a page reached by its address (an entry on Work, "Work with me"
+   on About) stops a little below the top of the window, not against it. */
+main [id] {
+  scroll-margin-top: 1.5rem;
+}
+
 main {
   flex: 1;
   container-type: inline-size;
@@ -352,7 +358,8 @@ a:hover > .arrow-back {
     border: 0;
     background: none;
     color: var(--print);
-    font: 400 0.875rem/1 var(--font-sans), system-ui, sans-serif;
+    font: 400 0.8125rem/1 var(--font-mono), ui-monospace, monospace;
+    letter-spacing: 0.05em;
     cursor: pointer;
   }
 
@@ -1099,7 +1106,7 @@ a:hover > .arrow-back {
   padding-left: 1rem;
   border-left: 2px solid var(--ink-line);
   color: var(--ink);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
   font-size: 0.9375rem;
   font-style: italic;
   line-height: 1.45;
@@ -1382,7 +1389,7 @@ a:hover > .arrow-back {
   align-items: center;
   gap: 0.25rem;
   color: var(--ink);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
   font-size: 0.9375rem;
   font-style: italic;
 }
@@ -1523,7 +1530,7 @@ a:hover > .arrow-back {
 
 .diagram text.note {
   fill: var(--ink);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
   font-size: 17px;
   font-style: italic;
 }
@@ -1853,7 +1860,7 @@ a:hover > .arrow-back {
 .quote-line {
   margin-top: 1.5rem;
   color: var(--ink);
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
   font-size: 1.0625rem;
   font-style: italic;
   line-height: 1.4;
@@ -2131,7 +2138,7 @@ a:hover > .arrow-back {
   padding-bottom: 0.3em;
   background: linear-gradient(var(--ink), var(--ink)) no-repeat 100% 100% / 0 1px;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0.05em;
   text-decoration: none;
@@ -2225,14 +2232,18 @@ a.out:hover {
   .status-line a,
   .more,
   .email,
-  .resume-pdf a {
+  .resume-pdf a,
+  .proof a,
+  .lost a {
     position: relative;
   }
 
   .status-line a::after,
   .more::after,
   .email::after,
-  .resume-pdf a::after {
+  .resume-pdf a::after,
+  .proof a::after,
+  .lost a::after {
     content: "";
     position: absolute;
     inset: -0.5625rem -0.25rem;

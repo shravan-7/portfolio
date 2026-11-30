@@ -138,6 +138,9 @@ test("back links keep the arrow beside the word, and drawings keep clear of the 
   page,
   isMobile,
 }) => {
+  // Layout only: with motion, the page is still rising in between the two
+  // measurements.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const path of ["/work/agent-governance", "/notes/umask-077"]) {
     await page.goto(path);
     const link = (await page.locator(".back a").boundingBox())!;

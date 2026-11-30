@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
+import { Closing } from "@/components/Closing";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Uses",
@@ -80,6 +82,8 @@ export default function UsesPage() {
           </ul>
         </section>
       ))}
+      {/* The way to write, as at the end of Work and every story. */}
+      <Closing heading="Have something to build?" text={site.offerClose} />
     </div>
   );
 }

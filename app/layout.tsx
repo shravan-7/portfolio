@@ -10,12 +10,16 @@ import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { OutLink } from "@/components/OutLink";
 import "./globals.css";
 
-// Page headings and margin notes.
-const serif = Piazzolla({
+// The name and page headings.
+const serif = Piazzolla({ subsets: ["latin"], axes: ["opsz"], variable: "--font-serif" });
+// Its italic, for margin notes, the line on About and notes inside drawings.
+// Only some pages have any, so it isn't preloaded on every page.
+const serifItalic = Piazzolla({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: "italic",
   axes: ["opsz"],
-  variable: "--font-serif",
+  variable: "--font-serif-italic",
+  preload: false,
 });
 // Everything else.
 const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
@@ -50,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+      className={`${serif.variable} ${serifItalic.variable} ${sans.variable} ${mono.variable}`}
       // The script below marks <html> before React loads.
       suppressHydrationWarning
     >

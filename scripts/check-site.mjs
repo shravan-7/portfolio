@@ -15,8 +15,9 @@ import zlib from "node:zlib";
 import { FINGERPRINT_FILE, resumeFingerprint } from "./resume-fingerprint.mjs";
 
 const OUT = path.resolve("out");
-// Compressed JavaScript per page, in kilobytes. Raise it on purpose, not by accident.
-const JS_BUDGET_KB = 200;
+// Compressed JavaScript per page, in kilobytes: its own files and the small
+// scripts written into it. Raise it on purpose, not by accident.
+const JS_BUDGET_KB = 25;
 
 const problems = [];
 const fail = (page, message) => problems.push(`${page}: ${message}`);
@@ -24,7 +25,7 @@ const fail = (page, message) => problems.push(`${page}: ${message}`);
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === "_next" ? [] : htmlFiles(full);
+    if (entry.isDirectory()) return entry.name === "_astro" ? [] : htmlFiles(full);
     return entry.name.endsWith(".html") ? [full] : [];
   });
 }
@@ -46,7 +47,7 @@ const gzipSize = (file) => {
 };
 
 if (!fs.existsSync(OUT)) {
-  console.error("check-site: out/ is missing. Run `next build` first.");
+  console.error("check-site: out/ is missing. Run `astro build` first.");
   process.exit(1);
 }
 
@@ -56,13 +57,8 @@ const pages = htmlFiles(OUT);
 for (const file of pages) {
   const page = "/" + path.relative(OUT, file);
   const html = fs.readFileSync(file, "utf8");
-  // The 404 page, the stand-in for no published notes and search engine
-  // verification files are not real pages.
-  const special =
-    page === "/404.html" ||
-    page.startsWith("/_not-found") ||
-    page === "/notes/none.html" ||
-    /^\/google[0-9a-f]+\.html$/.test(page);
+  // The 404 page and search engine verification files are not real pages.
+  const special = page === "/404.html" || /^\/google[0-9a-f]+\.html$/.test(page);
 
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   for (const tag of [...tags(html, "a"), ...tags(html, "link"), ...tags(html, "img"), ...tags(html, "script")]) {
@@ -92,8 +88,16 @@ for (const file of pages) {
     if (html.includes("example.com")) fail(page, "still mentions example.com; set site.url in content/site.ts");
   }
 
-  const scripts = new Set(tags(html, "script").map((tag) => attr(tag, "src")).filter((src) => src?.startsWith("/_next/")));
-  const kb = [...scripts].reduce((sum, src) => sum + gzipSize(path.join(OUT, src.split("?")[0])), 0) / 1024;
+  const scripts = new Set(tags(html, "script").map((tag) => attr(tag, "src")).filter((src) => src?.startsWith("/_astro/")));
+  // Scripts written into the page, but not data (structured data, the
+  // speculation rules).
+  const inline = [...html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)]
+    .filter(([, attributes]) => !/type="(application\/ld\+json|speculationrules)"/.test(attributes))
+    .map(([, , code]) => code)
+    .join("\n");
+  const kb =
+    ([...scripts].reduce((sum, src) => sum + gzipSize(path.join(OUT, src.split("?")[0])), 0) + zlib.gzipSync(inline).length) /
+    1024;
   if (kb > largest.kb) largest = { page, kb };
   if (kb > JS_BUDGET_KB) fail(page, `loads ${kb.toFixed(0)} kB of compressed JavaScript; the budget is ${JS_BUDGET_KB} kB`);
 }

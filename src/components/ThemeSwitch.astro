@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+
+// One switch in the footer between light and dark (src/scripts/theme.ts). Its
+// icon is the theme a press goes to, and CSS picks it, so it's right before
+// scripts load.
+---
+
+<button type="button" class="theme-switch" aria-label="Dark theme" aria-pressed="false" title="Switch to dark">
+  <Icon name="moon" class="to-dark" />
+  <Icon name="sun" class="to-light" />
+</button>
+
+<script>
+  import "../scripts/theme";
+</script>

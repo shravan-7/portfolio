@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Shravan Kumar's portfolio: a static Next.js 16 site (React 19.3, TypeScript)
-exported to `out/` and served by Cloudflare Pages at
+Shravan Kumar's portfolio: a static Astro 7 site (TypeScript, no framework in
+the browser) built into `out/` and served by Cloudflare Pages at
 <https://csshravankumar.pages.dev>. One narrow column of text; its character
 is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
 
@@ -15,8 +15,10 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
   entries are the design system. Its machine-readable sidecar is
   `.impeccable/design.json`, and `.impeccable/surfaces/app-page-tsx.md` is
   the brief for the pages.
-- `node_modules/next/dist/docs/`: before using any Next.js API. Next 16
-  differs from older versions; read the guide rather than recalling.
+- Astro's docs (<https://docs.astro.build>) before using an Astro API: Astro
+  7 differs from older versions, and the package ships no guide. Its config
+  types (`node_modules/astro/dist/types/public/config.d.ts`) carry the docs
+  for every option.
 
 ## Working with the owner
 
@@ -53,28 +55,37 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
 - **Content** lives in `content/` (`site.ts`, `work/*.md`, `notes/*.md`,
   `til.ts`, `shaped.ts`, `diagrams/*.svg`); `lib/work.ts` and `lib/notes.ts`
   read and validate it, `lib/markdown.ts` renders it.
-- **Styles** are plain CSS in one file, `app/globals.css`, with the tokens at
-  the top. Every colour is a `light-dark()` token; `--ink` is the accent
-  (clay `#a64a24` by day, coral `#f08b73` by night) and follows DESIGN.md's
-  "Ink Is The Hand" rule.
+- **Pages** are `.astro` files in `src/pages/`, all inside
+  `src/layouts/Base.astro` (head, header, footer). Components are in
+  `src/components/`; the few things that run in the browser are plain
+  TypeScript in `src/scripts/`, imported from a component's `<script>`, and
+  must keep working when every page is a fresh load.
+- **Styles** are plain CSS in one file, `src/styles/global.css`, with the
+  tokens at the top. Every colour is a `light-dark()` token; `--ink` is the
+  accent (clay `#a64a24` by day, coral `#f08b73` by night) and follows
+  DESIGN.md's "Ink Is The Hand" rule.
 - **Theme**: `<html data-theme>` holds a saved choice, set before paint by
-  `BEFORE_PAINT` in `app/layout.tsx` (which also sets `data-js` and the tab
-  icon); `components/ThemeSwitch.tsx` changes it with a view transition.
-- **Links**: internal ones use `next/link`. Links to other sites use
-  `components/OutLink.tsx` (or Markdown, through `lib/markdown.ts`), which
-  opens a new tab, adds the ↗ and the hidden "(opens in a new tab)".
+  `BEFORE_PAINT` in `lib/before-paint.ts` (which also sets `data-js` and the
+  tab icon); `src/scripts/theme.ts` changes it with a view transition.
+- **Links**: internal ones are plain `<a>`; pointing at one fetches the page
+  (the speculation rules in `Base.astro`). Links to other sites use
+  `src/components/OutLink.astro` (or Markdown, through `lib/markdown.ts`),
+  which opens a new tab, adds the ↗ and the hidden "(opens in a new tab)".
   Standalone links (small mono, an ink line drawing in underneath) share one
-  selector list in `globals.css`: add a new one's class there.
-- **Icons** are lucide, re-exported from `components/icons.tsx` and drawn
-  with its `ICON` props.
-- **Fonts** load through `next/font` in `app/layout.tsx`. The Piazzolla
-  italic is a separate face that is not preloaded; use
-  `var(--font-serif-italic)` for italics. Share images (`lib/og.tsx`) read
-  the TTFs in `assets/fonts/`.
+  selector list in `global.css`: add a new one's class there.
+- **Icons** are lucide, listed in `src/components/icons.ts` and drawn by
+  `src/components/Icon.astro` (or `src/scripts/icon.ts` in the browser).
+- **Fonts** are the Google Fonts files in `src/fonts/`, declared in
+  `src/styles/fonts.css` with size-matched fallbacks; `Base.astro` preloads
+  the Latin upright serif, sans and mono. The Piazzolla italic is not
+  preloaded; use `var(--font-serif-italic)` for italics. Share images
+  (`lib/og.ts`, served by the `opengraph-image` endpoints) read the TTFs in
+  `assets/fonts/`.
 - **Motion** always has a reduced-motion version. A page's blocks, and the
-  entries of its lists, rise in on arrival ("Arrival" in `globals.css`, keyed
-  to `.page` and its sections and lists), so a new block joins in on its own. A page change is a view
-  transition, started by React's `<ViewTransition>` in `app/template.tsx`.
+  entries of its lists, rise in on arrival ("Arrival" in `global.css`, keyed
+  to `.page` and its sections and lists), so a new block joins in on its own.
+  A page change is the browser's own view transition between pages
+  (`@view-transition` in `global.css`), only when motion is allowed.
 - `drafts/` (approved copy) and `prototypes/` (unchosen directions) are
   outside the build.
 
@@ -83,11 +94,14 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
 - `npm run lint`, then `npm run build`, then `npm test`. The tests serve
   `out/`, so build first or they test the old site. They run with reduced
   motion by default; a test about motion turns it back on for itself.
-- The build fails a page loading more than 200 kB of compressed JavaScript.
-  `/work/agent-governance` sits near 183 kB, so check the build's report
-  after adding client code.
+- `npm run lint` runs ESLint and `astro check`, which type-checks
+  everything, `.astro` files included.
+- The build fails a page loading more than 25 kB of compressed JavaScript
+  (its files and inline scripts). Pages sit at 4 to 6 kB; a new script
+  should be small and plain, with no framework.
 - `npm start` serves `out/` with the production headers; rebuild to see
-  changes there. `npm run dev` is the live preview.
+  changes there. `npm run dev` is the live preview, at
+  <http://localhost:4321>.
 - Changing the résumé in `content/site.ts` means remaking the PDF (README,
   "The résumé").
 - A visible change updates `DESIGN.md` and `.impeccable/design.json` in the

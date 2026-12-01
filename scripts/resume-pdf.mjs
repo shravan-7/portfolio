@@ -1,5 +1,5 @@
 // Makes public/resume.pdf from the résumé on the About page, using the print
-// styles in app/globals.css, and records the résumé's fingerprint so the
+// styles in src/styles/global.css, and records the résumé's fingerprint so the
 // build can tell when the PDF is out of date. Run it after `npm run build`
 // whenever the résumé in content/site.ts changes, then build again so out/
 // carries the new PDF:
@@ -30,7 +30,7 @@ await new Promise((resolve, reject) => {
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
-  await page.emulateMedia({ media: "print", colorScheme: "light" });
+  await page.emulateMedia({ media: "print", colorScheme: "light", reducedMotion: "reduce" });
   await page.goto(`http://localhost:${PORT}/about`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   // The full résumé is folded away on the page.

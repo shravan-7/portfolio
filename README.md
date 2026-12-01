@@ -2,8 +2,8 @@
 
 The portfolio of Shravan Kumar, product engineer: <https://csshravankumar.pages.dev>.
 
-A static site built with Next.js and exported to `out/`, which Cloudflare Pages
-serves. Everything on it comes from files in `content/`.
+A static site built with Astro into `out/`, which Cloudflare Pages serves.
+Everything on it comes from files in `content/`.
 
 ## Working on it
 
@@ -11,10 +11,10 @@ Needs the Node version in `.node-version`.
 
 ```sh
 npm install
-npm run dev       # live preview at http://localhost:3000
+npm run dev       # live preview at http://localhost:4321
 npm run build     # build to out/ and check it (see "Checks")
 npm start         # serve out/ the way Cloudflare does, headers included
-npm run lint
+npm run lint      # ESLint, then astro check for types
 npm test          # browser tests against out/; build first
 ```
 
@@ -69,7 +69,7 @@ a deploy, when:
 - a link, image or asset points at a file that doesn't exist
 - an image has no alt text
 - a page doesn't have exactly one h1, a title and a description
-- a page loads more than 200 kB of compressed JavaScript
+- a page loads more than 25 kB of compressed JavaScript
 - the résumé changed but `public/resume.pdf` wasn't made again
 
 `npm test` (in `tests/smoke.spec.ts`) checks every page on a desktop and a
@@ -97,6 +97,5 @@ tests.
 `PRODUCT.md` describes who the site is for and what it must do. `drafts/` holds
 the approved copy the pages were written from.
 
-TypeScript: `typescript` is aliased to the TypeScript 6 API, which
-typescript-eslint still needs, and `@typescript/native` provides TypeScript 7's
-`tsc`.
+TypeScript: `typescript` is aliased to TypeScript 6, which typescript-eslint
+and `astro check` need.

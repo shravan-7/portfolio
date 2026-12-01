@@ -367,7 +367,7 @@ test("an entry reached from the home page is marked, and the rows are easy to ta
   if (isMobile) expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await row.click();
   await expect(page).toHaveURL(/\/work#/);
-  const target = page.locator(".work-item:is(:target, [data-arrived])");
+  const target = page.locator(".work-item:target");
   await expect(target).toHaveCount(1);
   expect(await target.evaluate((el) => getComputedStyle(el, "::before").content)).not.toBe("none");
 });
@@ -491,7 +491,7 @@ test("pages carry the security headers, and hashed files are kept for a year", a
   const headers = response.headers();
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(headers["x-content-type-options"]).toBe("nosniff");
-  const asset = (await response.text()).match(/\/_next\/static\/[^"]+\.css/)![0];
+  const asset = (await response.text()).match(/\/_astro\/[^"]+\.css/)![0];
   expect((await request.get(asset)).headers()["cache-control"]).toContain("immutable");
 });
 

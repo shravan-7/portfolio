@@ -1,10 +1,17 @@
 import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import js from "@eslint/js";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+import astro from "eslint-plugin-astro";
 
-// Next.js's recommended rules, including React hooks and accessibility.
+// JavaScript's and TypeScript's recommended rules, and Astro's, with its
+// accessibility checks on the markup in .astro files. The scripts in
+// scripts/ run in Node, and hand some functions to the browser.
 export default defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  globalIgnores([".next/**", "out/**", "dist/**", ".astro/**", "next-env.d.ts", "test-results/**", "playwright-report/**", ".impeccable/**", "prototypes/**"]),
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  ...astro.configs.recommended,
+  ...astro.configs["jsx-a11y-recommended"],
+  { files: ["scripts/**", "*.config.*"], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
+  globalIgnores(["out/**", ".astro/**", "test-results/**", "playwright-report/**", ".impeccable/**", "prototypes/**"]),
 ]);

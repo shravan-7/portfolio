@@ -1,13 +1,13 @@
 ---
 version: 1
 slug: "app-page-tsx"
-primary_target: "app/page.tsx"
-related_targets: ["app/layout.tsx"]
+primary_target: "src/pages/index.astro"
+related_targets: ["src/layouts/Base.astro"]
 ---
 
 # Home page and site shell
 
-Scope: `app/page.tsx` and the shared shell in `app/layout.tsx`; inner pages (`/work`, `/work/[slug]`, `/notes`, `/notes/[slug]`, `/about`) inherit this world. Visitor mode: Persuade on the home page; Read on stories, notes and about.
+Scope: `src/pages/index.astro` and the shared shell in `src/layouts/Base.astro`; inner pages (`/work`, `/work/[slug]`, `/notes`, `/notes/[slug]`, `/about`) inherit this world. Visitor mode: Persuade on the home page; Read on stories, notes and about.
 
 Audience and job: startup founders first, then freelance clients and fellow engineers. Action: email the owner. Proof: two deep stories (AI agent governance platform, enterprise map and data tool) with a "what broke" part each, a dated work timeline, and notes on how things work. Constraints: work is under NDA, so descriptive titles only, no codenames, clients, business domains or real screenshots; every claim comes from the owner's commits and work logs. Copy was approved by the owner in `drafts/`.
 

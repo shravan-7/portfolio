@@ -1,0 +1,42 @@
+---
+// Three pages. On a wide screen they sit in a row. On a phone they fold into
+// a small card under a menu button (src/scripts/nav.ts), so the header stays
+// one line; without scripts they show in a row there too.
+
+// Each page and the paths that count as part of it.
+const LINKS = [
+  { href: "/work", label: "Work", also: [] },
+  { href: "/notes", label: "Notes", also: ["/til"] },
+  { href: "/about", label: "About", also: ["/uses", "/shaped"] },
+];
+
+const path = Astro.url.pathname;
+const current = LINKS.find((link) => [link.href, ...link.also].some((start) => path.startsWith(start)));
+---
+
+<nav aria-label="Main" class="nav">
+  <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+    {/* Three lines that fold into an × while the menu is open. */}
+    <span class="nav-tile">
+      <svg class="nav-burger" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M3 5.5h14"></path>
+        <path d="M3 10h14"></path>
+        <path d="M3 14.5h14"></path>
+      </svg>
+      <span class="visually-hidden">Menu</span>
+    </span>
+  </button>
+  <div id="nav-links" class="nav-links">
+    {
+      LINKS.map((link) => (
+        <a href={link.href} aria-current={link === current ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</nav>
+
+<script>
+  import "../scripts/nav";
+</script>

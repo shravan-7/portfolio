@@ -2366,10 +2366,13 @@ a.out:hover {
 
 /* Page changes (app/template.tsx): the header stays put while the page
    being left fades out quickly and the new one fades in, its parts rising
-   as they do on arrival. */
+   as they do on arrival. With reduced motion the new page simply replaces
+   the old. */
 
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 ::view-transition {

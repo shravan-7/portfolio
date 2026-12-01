@@ -1,4 +1,5 @@
-// Temporary: the home page and the shared frame, while the rest is ported.
+// Temporary: the pages ported so far and the shared frame, until the full
+// suite runs against the Astro build.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -41,12 +42,18 @@ test("the name gives way to the handle on the home page", async ({ page, isMobil
   await expect.poll(() => name.locator(".name-swap-alt").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
 });
 
+const PORTED = ["/", "/work", "/notes", "/work/agent-governance", "/work/map-tool", "/work/vaultly", "/notes/umask-077", "/notes/kms-4kb", "/notes/transform-fixed", "/notes/bind-mount-inode"];
+
 for (const theme of ["light", "dark"] as const) {
-  test(`axe finds nothing on the home page, ${theme}`, async ({ page }) => {
+  test(`axe finds nothing on the ported pages, ${theme}`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
-    await page.goto("/");
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+    const problems: string[] = [];
+    for (const path of PORTED) {
+      await page.goto(path);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      problems.push(...violations.map((v) => `${path} ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`));
+    }
+    expect(problems).toEqual([]);
   });
 }
 

@@ -14,17 +14,20 @@ import JsonLd from "../components/JsonLd.astro";
 
 // Every page: the head, the header with the name and the pages, the footer
 // with the profiles and the theme switch. A page passes its own title (or
-// none, on the home page), description and share image.
+// none, on the home page), description and share image; a note is an
+// article, with the day it was published.
 interface Props {
   title?: string;
   description?: string;
   image?: { src: string; alt: string };
+  published?: string;
 }
 
 const {
   title: pageTitle,
   description = `${site.name} is a ${site.role.toLowerCase()} in ${site.place}. ${site.headline}`,
   image = { src: "/opengraph-image", alt: `${site.name}, ${site.role.toLowerCase()}: ${site.headline}` },
+  published,
 } = Astro.props;
 
 const title = pageTitle ? `${pageTitle} | ${site.name}` : `${site.name}, ${site.role.toLowerCase()}`;
@@ -34,9 +37,13 @@ const canonical = `${site.url}${path}`;
 const imageUrl = new URL(image.src, site.url).href;
 const handle = new URL(site.github).pathname.split("/")[1];
 
-// Following a link fetches the next page the moment it's pointed at (or
-// pressed, on a touch screen), so it's usually there before the click.
-const SPECULATION = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+// A link to another page of the site fetches it the moment it's pointed at
+// (or pressed, on a touch screen), so it's usually there before the click.
+// Pages have no extension; files that do (the résumé PDF, the feed) wait for
+// the click.
+const SPECULATION = JSON.stringify({
+  prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*.*" } }] }, eagerness: "moderate" }],
+});
 ---
 
 <!doctype html>
@@ -62,7 +69,8 @@ const SPECULATION = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" },
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={image.alt} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    {published && <meta property="article:published_time" content={published} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

@@ -1,0 +1,43 @@
+---
+import type { Work } from "@/lib/work";
+import Arrow from "./Arrow.astro";
+import Sketch from "./Sketch.astro";
+
+// Every entry on the Work page, newest first, with its role, points and
+// stack, and its first three points; the rest are in the résumé on About. An
+// entry with a story links to it, with its drawing on every screen. An
+// address that names an entry (/work#vaultly) marks it, through :target.
+interface Props {
+  work: Work[];
+}
+---
+
+<ol class="work-list">
+  {
+    Astro.props.work.map((entry) => {
+      const href = entry.markdown ? `/work/${entry.slug}` : null;
+      return (
+        <li class="work-item" id={entry.slug}>
+          <div class="work-head">
+            <h2>{href ? <a href={href}>{entry.title}</a> : entry.title}</h2>
+            <span class="row-end">{entry.year}</span>
+          </div>
+          <p class="work-meta">{entry.place} · {entry.when} · {entry.role}</p>
+          {entry.sketch && <Sketch name={entry.sketch} />}
+          <p>{entry.summary}</p>
+          {entry.points.length > 0 && (
+            <ul class="points">
+              {entry.points.slice(0, 3).map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          )}
+          <p class="stack">{entry.stack.join(" · ")}</p>
+          {href && (
+            <a class="more" href={href} aria-label={`Read the full story: ${entry.headline}`}>Read the full story <Arrow /></a>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>

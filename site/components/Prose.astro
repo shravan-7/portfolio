@@ -1,0 +1,16 @@
+---
+// Rendered Markdown. The HTML comes from our own files in content/. Code
+// blocks get a working Copy button, announced in the status line after it,
+// and a drawing that can be played with gets its working version.
+interface Props {
+  html: string;
+}
+---
+
+<div class="prose" set:html={Astro.props.html} />
+<p class="visually-hidden" role="status" data-copy-status></p>
+
+<script>
+  import "../scripts/copy-code";
+  import "../scripts/labs";
+</script>

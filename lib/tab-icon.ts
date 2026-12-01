@@ -1,21 +1,23 @@
-// The tab's icon: a serif "S" in a rounded tile, drawn as the theme's print
-// with its paper cut out, so it stands out on a tab bar of the same theme.
+// The tab's icon: "SK" in the name's serif (Piazzolla at weight 650 and its
+// display optical size, set a little tight) in a rounded tile, drawn as the
+// theme's print with its paper cut out, so it stands out on a tab bar of the
+// same theme.
 // It is written into the page rather than served as a file, so a change of
 // theme never waits on, or repeats, a download.
 
 type Theme = "light" | "dark";
 
-const S =
-  "M287 -10Q237 -10 186.0 -2.5Q135 5 83 20L121 86Q167 73 217.5 66.0Q268 59 320 59Q350 59 381.0 61.5Q412 64 444 69L406 57Q424 66 439.0 81.0Q454 96 464.0 114.0Q474 132 474 151Q474 183 446.5 207.5Q419 232 376.0 253.0Q333 274 285.0 295.5Q237 317 194.0 344.0Q151 371 123.5 407.5Q96 444 96 494Q96 547 129.0 586.0Q162 625 222.0 646.0Q282 667 364 667Q409 667 454.0 661.0Q499 655 542 643L516 575Q470 586 423.0 592.0Q376 598 328 598Q296 598 265.5 595.0Q235 592 205 587L247 599Q221 584 205.0 561.0Q189 538 189 511Q189 476 216.0 450.0Q243 424 286.0 402.5Q329 381 377.5 359.5Q426 338 469.0 312.0Q512 286 539.5 251.0Q567 216 567 168Q567 114 532.0 74.0Q497 34 433.5 12.0Q370 -10 287 -10ZM178 19 83 20 87 216H125ZM498 454 447 644 542 643 536 454Z";
+const SK =
+  "M274 -11Q222 -11 168 -3Q113 5 60 21L118 110Q164 96 214 89Q264 82 315 82Q345 82 376 84Q406 87 437 92L387 77Q398 82 410 94Q422 106 430 121Q439 136 439 152Q439 180 412 201Q385 222 344 242Q302 261 254 282Q207 303 166 330Q124 357 97 394Q70 430 70 481Q70 537 105 578Q140 619 204 641Q268 663 355 663Q403 663 451 656Q499 650 545 637L506 543Q459 557 409 564Q359 571 307 571Q278 571 250 568Q221 566 192 562L250 577Q227 563 214 544Q201 525 201 505Q201 476 228 453Q254 430 296 410Q338 391 385 370Q432 349 474 323Q516 297 542 262Q569 226 569 177Q569 119 532 77Q495 35 428 12Q362 -11 274 -11ZM189 20 60 21 64 222H120ZM483 441 417 639 545 637 540 441ZM608 0V44Q633 54 656 60Q680 67 704 71L714 579L608 604V653H938V609Q917 600 893 594Q869 587 843 581V70L938 49V0ZM1003 0V43Q1048 64 1093 76Q1139 89 1186 94L1322 49V0ZM1153 559 1018 603V653H1303V610Q1267 590 1229 578Q1191 565 1153 559ZM975 312 979 402 1265 51V10H1113L864 326L1143 643H1241V607Z";
 
-// Tile, then the S.
+// Tile, then the letters.
 const COLOURS: Record<Theme, [string, string]> = {
   light: ["#141413", "#faf9f5"],
   dark: ["#ededed", "#0e0e0e"],
 };
 
 const svg = ([tile, mark]: [string, string]) =>
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='${tile}'/><path transform='translate(6.4 25.705) scale(0.029542 -0.029542)' fill='${mark}' d='${S}'/></svg>`;
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='${tile}'/><path transform='translate(4.255 21.542) scale(0.017000 -0.017000)' fill='${mark}' d='${SK}'/></svg>`;
 
 export const TAB_ICONS: Record<Theme, string> = {
   light: `data:image/svg+xml,${svg(COLOURS.light).replace(/[#<>]/g, encodeURIComponent)}`,

@@ -6,11 +6,8 @@ playwright-report
 package-lock.json
 .impeccable
 
-# Written by hand, not formatted: the owner's content and copy, and the
-# prototypes kept for reference.
+# Written by hand, not formatted: the owner's content.
 content
-drafts
-prototypes
 
 # Issued by Google to verify the site; it must stay as issued.
 public/google*.html

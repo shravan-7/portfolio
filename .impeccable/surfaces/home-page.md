@@ -1,6 +1,6 @@
 ---
 version: 1
-slug: "app-page-tsx"
+slug: "home-page"
 primary_target: "src/pages/index.astro"
 related_targets: ["src/layouts/Base.astro"]
 ---
@@ -9,9 +9,9 @@ related_targets: ["src/layouts/Base.astro"]
 
 Scope: `src/pages/index.astro` and the shared shell in `src/layouts/Base.astro`; inner pages (`/work`, `/work/[slug]`, `/notes`, `/notes/[slug]`, `/about`) inherit this world. Visitor mode: Persuade on the home page; Read on stories, notes and about.
 
-Audience and job: startup founders first, then freelance clients and fellow engineers. Action: email the owner. Proof: two deep stories (AI agent governance platform, enterprise map and data tool) with a "what broke" part each, a dated work timeline, and notes on how things work. Constraints: work is under NDA, so descriptive titles only, no codenames, clients, business domains or real screenshots; every claim comes from the owner's commits and work logs. Copy was approved by the owner in `drafts/`.
+Audience and job: startup founders first, then freelance clients and fellow engineers. Action: email the owner. Proof: two deep stories (AI agent governance platform, enterprise map and data tool) with a "what broke" part each, a dated work timeline, and notes on how things work. Constraints: work is under NDA, so descriptive titles only, no codenames, clients, business domains or real screenshots; every claim comes from the owner's commits and work logs. Copy was approved by the owner before it went on the site.
 
-History: the notebook world (2026) was replaced at the owner's request ("still feels like it lacks creative and looks generic and the light mode looks awful"). After eleven prototypes, the owner chose the minimal direction (Nov 2026); the product-manual and whiteboard prototypes are kept for reference in `prototypes/`, outside the build.
+History: the notebook world (2026) was replaced at the owner's request ("still feels like it lacks creative and looks generic and the light mode looks awful"). After eleven prototypes, the owner chose the minimal direction (Nov 2026); the product-manual and whiteboard prototypes were removed in December 2026 and are in the git history.
 
 Unresolved: custom domain; the résumé PDF carries no phone number until the owner asks for one.
 

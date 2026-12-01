@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "piazzolla fallback",
+        "createdAt": "2026-12-01T14:07:21.310Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "schibsted grotesk fallback",
+        "createdAt": "2026-12-01T14:07:21.317Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "fragment mono fallback",
+        "createdAt": "2026-12-01T14:07:21.324Z"
+      }
+    ]
+  }
+}

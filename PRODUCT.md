@@ -35,11 +35,11 @@ Visitors arrive from a profile, a message or a shared link. Founders skim the ho
 - Two deep stories (AI agent governance platform; enterprise map and data tool), each with a "What broke" part, plus a Vaultly page. Every other entry appears only in the timeline.
 - Notes are "how things actually work" pieces. The first, "umask 077 and the file nobody could read", was drafted from the owner's work log and approved by the owner.
 - The résumé PDF (`public/resume.pdf`) is made from the About page by `npm run resume`; it carries no phone number.
-- Deploys as a static export to Cloudflare Pages from the private GitHub repository `shravan-7/shravankumar`, at `csshravankumar.pages.dev` until the owner buys a domain.
+- Deploys as static files to Cloudflare Pages from the private GitHub repository `shravan-7/shravankumar`, at `csshravankumar.pages.dev` until the owner buys a domain.
 
 ## Evidence on Hand
 
-The owner's commits and work logs in six work repositories from Ardelis Technologies and Interas Labs, read with the owner's permission; the owner's answers in the planning rounds (hobbies: surfing at Mulki, chess online and over the board, poker with friends, cricket as an all-rounder, travelling India); the old résumé for education and the Ardelis internship; the Vaultly repository and screenshot. Copy was drafted in `drafts/` and approved by the owner.
+The owner's commits and work logs in six work repositories from Ardelis Technologies and Interas Labs, read with the owner's permission; the owner's answers in the planning rounds (hobbies: surfing at Mulki, chess online and over the board, poker with friends, cricket as an all-rounder, travelling India); the old résumé for education and the Ardelis internship; the Vaultly repository and screenshot. Copy was drafted for the redesign and approved by the owner before it went on the site.
 
 Future work must not fabricate any of these. Never add a plausible-looking invented project, employer, number, quote or outcome; claims come from the commits and logs, and team work says what the owner's own commits show.
 
@@ -52,4 +52,4 @@ Future work must not fabricate any of these. Never add a plausible-looking inven
 
 ## Brand Commitments
 
-- **Minimal, by the owner's choice (Nov 2026).** After comparing eleven prototype directions, the owner chose a minimal, text-first site in one narrow column, with Lee Robinson's and Rauno Freiberg's personal sites as the bar for restraint and craft, and asked that it keep a personal touch and stay unique. The personal touch lives in behaviour (the headline that comes apart, drawings that follow the pointer), not decoration. Two other directions, a 1960s product manual and a system-design whiteboard, are kept for reference in `prototypes/`, outside the build.
+- **Minimal, by the owner's choice (Nov 2026).** After comparing eleven prototype directions, the owner chose a minimal, text-first site in one narrow column, with Lee Robinson's and Rauno Freiberg's personal sites as the bar for restraint and craft, and asked that it keep a personal touch and stay unique. The personal touch lives in behaviour (the headline that comes apart, drawings that follow the pointer), not decoration. Two other directions, a 1960s product manual and a system-design whiteboard, were kept for reference until December 2026; they are in the git history, in `prototypes/` before commit d9be22a.

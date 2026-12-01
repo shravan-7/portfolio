@@ -13,7 +13,7 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
   for, the voice, the NDA rules, and the evidence every fact must come from.
 - `DESIGN.md`: before any visual change. Its tokens, named rules and component
   entries are the design system. Its machine-readable sidecar is
-  `.impeccable/design.json`, and `.impeccable/surfaces/app-page-tsx.md` is
+  `.impeccable/design.json`, and `.impeccable/surfaces/home-page.md` is
   the brief for the pages.
 - Astro's docs (<https://docs.astro.build>) before using an Astro API: Astro
   7 differs from older versions, and the package ships no guide. Its config
@@ -89,8 +89,6 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
   to `.page` and its sections and lists), so a new block joins in on its own.
   A page change is the browser's own view transition between pages
   (`@view-transition` in `global.css`), only when motion is allowed.
-- `drafts/` (approved copy) and `prototypes/` (unchosen directions) are
-  outside the build.
 
 ## Checking your work
 
@@ -99,11 +97,10 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
   old site. They run with reduced motion by default; a test about motion
   turns it back on for itself.
 - Prettier (`.prettierrc.json`, 120 columns) formats the code and docs;
-  `content/`, `drafts/` and `prototypes/` are left as written
-  (`.prettierignore`). It keeps whitespace in `.astro` files where it falls
-  (`htmlWhitespaceSensitivity: "strict"`), since a space between inline
-  elements shows on the page; after formatting, the built HTML should be
-  unchanged.
+  `content/` is left as written (`.prettierignore`). It keeps whitespace in
+  `.astro` files where it falls (`htmlWhitespaceSensitivity: "strict"`),
+  since a space between inline elements shows on the page; after
+  formatting, the built HTML should be unchanged.
 - `npm run check` is `astro check`, which type-checks everything, `.astro`
   files included. `npm run build` ends with the content checks in
   `scripts/check-site.mjs`.

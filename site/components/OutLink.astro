@@ -1,0 +1,16 @@
+---
+import Icon from "./Icon.astro";
+
+// A link that leaves the site: it opens in a new tab, says so to assistive
+// tech, and carries a small arrow in ink pointing out. lib/markdown.ts writes
+// the same link for Markdown.
+interface Props {
+  href: string;
+  class?: string;
+  rel?: string;
+}
+
+const { href, class: className, rel = "noopener noreferrer" } = Astro.props;
+---
+
+<a class:list={["out", className]} href={href} target="_blank" rel={rel}><slot /><Icon name="arrow-up-right" class="out-arrow" /><span class="visually-hidden"> (opens in a new tab)</span></a>

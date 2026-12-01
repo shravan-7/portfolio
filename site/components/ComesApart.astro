@@ -1,0 +1,38 @@
+---
+// The last words of the home page's headline, one span per letter, so
+// pointing at them takes them apart a little. On a touch screen a tap does
+// it, and they settle back on their own. Each letter's drift is fixed, not
+// random, so every visit looks the same. They spread rightward a little as
+// they drift, so none runs into its neighbour. The letters stay real text, so
+// the heading copies as the words it is; the heading carries its own name for
+// screen readers, which would read the letters one by one. A space is a
+// letter too, so it is a non-breaking one: a plain space alone in its span
+// would collapse to nothing.
+interface Props {
+  text: string;
+}
+
+const letters = [...Astro.props.text];
+const drift = (i: number) => {
+  const spread = (i / (letters.length - 1)) * 0.4;
+  const dx = ((i * 37) % 11) - 5;
+  const dy = ((i * 53) % 13) - 7;
+  const r = ((i * 71) % 17) - 8;
+  return `--dx:${spread + dx * 0.006}em;--dy:${dy * 0.035}em;--r:${r}deg`;
+};
+---
+
+<span class="apart">{letters.map((ch, i) => <span style={drift(i)}>{ch === " " ? "\u00a0" : ch}</span>)}</span>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".apart").forEach((el) => {
+    let timer: number | undefined;
+    el.addEventListener("pointerdown", (event) => {
+      // A mouse has hover for this.
+      if (event.pointerType === "mouse") return;
+      el.dataset.apart = "";
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => delete el.dataset.apart, 1500);
+    });
+  });
+</script>

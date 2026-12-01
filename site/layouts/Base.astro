@@ -1,0 +1,111 @@
+---
+import "@/app/globals.css";
+import "../styles/fonts.css";
+import serifLatin from "../fonts/piazzolla-latin.woff2?url";
+import sansLatin from "../fonts/schibsted-grotesk-latin.woff2?url";
+import monoLatin from "../fonts/fragment-mono-latin.woff2?url";
+import appleIcon from "@/app/apple-icon.png?url";
+import { site } from "@/content/site";
+import { BEFORE_PAINT } from "@/lib/before-paint";
+import Nav from "../components/Nav.astro";
+import OutLink from "../components/OutLink.astro";
+import ThemeSwitch from "../components/ThemeSwitch.astro";
+import JsonLd from "../components/JsonLd.astro";
+
+// Every page: the head, the header with the name and the pages, the footer
+// with the profiles and the theme switch. A page passes its own title (or
+// none, on the home page), description and share image.
+interface Props {
+  title?: string;
+  description?: string;
+  image?: { src: string; alt: string };
+}
+
+const {
+  title: pageTitle,
+  description = `${site.name} is a ${site.role.toLowerCase()} in ${site.place}. ${site.headline}`,
+  image = { src: "/opengraph-image", alt: `${site.name}, ${site.role.toLowerCase()}: ${site.headline}` },
+} = Astro.props;
+
+const title = pageTitle ? `${pageTitle} | ${site.name}` : `${site.name}, ${site.role.toLowerCase()}`;
+// The page's own address, without .html or a trailing slash.
+const path = Astro.url.pathname.replace(/(\/index)?(\.html)?$/, "").replace(/\/$/, "");
+const canonical = `${site.url}${path}`;
+const imageUrl = new URL(image.src, site.url).href;
+const handle = new URL(site.github).pathname.split("/")[1];
+
+// Following a link fetches the next page the moment it's pointed at (or
+// pressed, on a touch screen), so it's usually there before the click.
+const SPECULATION = JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" href={`${site.url}/feed.xml`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={image.alt} />
+    <link rel="apple-touch-icon" href={appleIcon} sizes="180x180" type="image/png" />
+    <script is:inline set:html={BEFORE_PAINT} />
+    <script is:inline type="speculationrules" set:html={SPECULATION} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top" style="view-transition-name: site-header">
+      {/* The name, and the GitHub handle that swaps in when it is pointed at. Assistive tech hears only the name. */}
+      <a class="top-name" href="/"><span class="name-swap"><span class="name-swap-main">{site.name}</span><span class="name-swap-alt" aria-hidden="true">@{handle}</span></span></a>
+      <Nav />
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="foot">
+      <ul class="foot-links" aria-label="Social profiles">
+        <li><OutLink href={site.github} rel="me noopener noreferrer">GitHub</OutLink></li>
+        <li><OutLink href={site.linkedin} rel="me noopener noreferrer">LinkedIn</OutLink></li>
+        <li><OutLink href={site.x} rel="me noopener noreferrer">X</OutLink></li>
+      </ul>
+      <ThemeSwitch />
+    </footer>
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: site.name,
+        alternateName: site.fullName,
+        jobTitle: site.role,
+        description: site.headline,
+        url: site.url,
+        email: `mailto:${site.email}`,
+        address: { "@type": "PostalAddress", addressLocality: "Udupi", addressCountry: "IN" },
+        sameAs: [site.github, site.linkedin, site.x],
+      }}
+    />
+    <script>
+      import "../scripts/ink-in";
+    </script>
+  </body>
+</html>

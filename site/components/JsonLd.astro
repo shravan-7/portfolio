@@ -1,0 +1,11 @@
+---
+// Structured data for search engines. The data is our own, and "<" is escaped
+// so that no value can close the script tag.
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const json = JSON.stringify(Astro.props.data).replace(/</g, "\\u003c");
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

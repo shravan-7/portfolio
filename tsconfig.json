@@ -37,6 +37,9 @@
   ],
   "exclude": [
     "node_modules",
-    "prototypes"
+    "prototypes",
+    "site",
+    "dist",
+    ".astro"
   ]
 }

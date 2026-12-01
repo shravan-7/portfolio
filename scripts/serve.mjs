@@ -7,7 +7,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 
-const OUT = path.resolve("out");
+const OUT = path.resolve(process.env.SITE_DIR ?? "out");
 const PORT = Number(process.env.PORT ?? 3000);
 
 const TYPES = {
@@ -63,9 +63,13 @@ http
     const file = resolve(urlPath);
     const status = file ? 200 : 404;
     const body = file ?? path.join(OUT, "404.html");
+    if (!fs.existsSync(body)) {
+      response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
+      return;
+    }
     // Link preview images are written without a file extension.
     const type = body.endsWith("opengraph-image") ? "image/png" : TYPES[path.extname(body)];
     response.writeHead(status, { "Content-Type": type ?? "application/octet-stream", ...headersFor(urlPath) });
     fs.createReadStream(body).pipe(response);
   })
-  .listen(PORT, () => console.log(`Serving out/ at http://localhost:${PORT}`));
+  .listen(PORT, () => console.log(`Serving ${path.relative(".", OUT)}/ at http://localhost:${PORT}`));

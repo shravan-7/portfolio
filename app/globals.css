@@ -2368,6 +2368,10 @@ a.out:hover {
    being left fades out quickly and the new one fades in, its parts rising
    as they do on arrival. */
 
+@view-transition {
+  navigation: auto;
+}
+
 ::view-transition {
   pointer-events: none;
 }

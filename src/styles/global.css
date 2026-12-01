@@ -2423,13 +2423,11 @@ a.out:hover {
   animation: none;
 }
 
-::view-transition-old(root),
-::view-transition-old(.page-out) {
+::view-transition-old(root) {
   animation: page-out 0.14s ease both;
 }
 
-::view-transition-new(root),
-::view-transition-new(.page-in) {
+::view-transition-new(root) {
   animation: page-in 0.24s var(--ease-arrive) both;
 }
 

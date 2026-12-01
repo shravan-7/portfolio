@@ -24,8 +24,8 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
 
 - **Commits and pushes happen when the owner asks.** Work on a branch off
   `main`. Pushing to `main` deploys to production, so changes reach `main`
-  through a pull request, merged with `gh pr merge --rebase` once the `check`
-  and Cloudflare Pages checks are green.
+  through a pull request, merged with a merge commit (`gh pr merge --merge`,
+  never a rebase) once the `check` and Cloudflare Pages checks are green.
 - **The owner reviews visuals first.** After a visible change, build, take
   screenshots at a phone width (390px) and desktop (1280px or more), in light
   and dark, look at them yourself, and report what changed before committing.

@@ -62,9 +62,10 @@ const SPECULATION = JSON.stringify({
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="alternate" type="application/rss+xml" href={`${site.url}/feed.xml`} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: notes`} href={`${site.url}/feed.xml`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:type" content="image/png" />

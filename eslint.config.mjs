@@ -13,5 +13,5 @@ export default defineConfig([
   ...astro.configs.recommended,
   ...astro.configs["jsx-a11y-recommended"],
   { files: ["scripts/**", "*.config.*"], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
-  globalIgnores(["dist/**", ".astro/**", "test-results/**", "playwright-report/**", ".impeccable/**", "prototypes/**"]),
+  globalIgnores(["dist/**", ".astro/**", "test-results/**", "playwright-report/**", ".impeccable/**"]),
 ]);

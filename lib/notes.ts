@@ -45,17 +45,6 @@ export function getNotes(): Note[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-// Addresses to build for /notes/[slug]. A static export must build at least
-// one, so with nothing published it builds a single "not found" page.
-export function noteParams() {
-  const notes = getNotes();
-  return notes.length > 0 ? notes.map((note) => ({ slug: note.slug })) : [{ slug: "none" }];
-}
-
-export function getNote(slug: string): Note | undefined {
-  return getNotes().find((note) => note.slug === slug);
-}
-
 export function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-GB", {
     year: "numeric",

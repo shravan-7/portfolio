@@ -120,8 +120,7 @@ the GitHub check runs lint, the build and the browser tests.
 ## Design
 
 `DESIGN.md` describes the visual system (minimal: one narrow column, small type, personality in behaviour), and
-`PRODUCT.md` describes who the site is for and what it must do. `drafts/` holds
-the approved copy the pages were written from.
+`PRODUCT.md` describes who the site is for and what it must do.
 
 TypeScript: `typescript` is aliased to TypeScript 6, which typescript-eslint
 and `astro check` need.

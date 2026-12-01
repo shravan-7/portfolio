@@ -13,7 +13,7 @@ const PAPER = "#faf9f5";
 const PRINT = "#141413";
 const PRINT_SOFT = "#5f5d57";
 
-// A box for the renderer, which reads elements as React would write them.
+// A box for the renderer, which reads elements as { type, props } objects.
 type Box = { type: "div"; props: { style: Record<string, unknown>; children?: unknown } };
 const box = (style: Record<string, unknown>, children?: unknown): Box => ({ type: "div", props: { style, children } });
 

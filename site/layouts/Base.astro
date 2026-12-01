@@ -15,12 +15,14 @@ import JsonLd from "../components/JsonLd.astro";
 // Every page: the head, the header with the name and the pages, the footer
 // with the profiles and the theme switch. A page passes its own title (or
 // none, on the home page), description and share image; a note is an
-// article, with the day it was published.
+// article, with the day it was published. A page that isn't a real address
+// (the 404 page) asks not to be indexed and claims no address of its own.
 interface Props {
   title?: string;
   description?: string;
   image?: { src: string; alt: string };
   published?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   description = `${site.name} is a ${site.role.toLowerCase()} in ${site.place}. ${site.headline}`,
   image = { src: "/opengraph-image", alt: `${site.name}, ${site.role.toLowerCase()}: ${site.headline}` },
   published,
+  noindex = false,
 } = Astro.props;
 
 const title = pageTitle ? `${pageTitle} | ${site.name}` : `${site.name}, ${site.role.toLowerCase()}`;
@@ -59,7 +62,7 @@ const SPECULATION = JSON.stringify({
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" href={`${site.url}/feed.xml`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

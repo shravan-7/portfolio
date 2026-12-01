@@ -1,0 +1,42 @@
+---
+import { shaped } from "@/content/shaped";
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+import Closing from "../components/Closing.astro";
+import OutLink from "../components/OutLink.astro";
+import { isOutside } from "../components/links";
+---
+
+<Base
+  title="What shaped how I build"
+  description="Books, papers, talks and bugs that changed how Shravan Kumar builds software, with a line on why."
+>
+  <div class="page">
+    <header class="page-head">
+      <p class="back">
+        <a href="/about"><Arrow back />About</a>
+      </p>
+      <h1>What shaped how I build</h1>
+      <p class="lede">Books, papers, talks and bugs that changed how I work, with a line on why each one mattered.</p>
+    </header>
+    <ol class="til-list">
+      {
+        shaped.map((item) => (
+          <li>
+            <p class="shaped-kind">{item.kind}{item.by && ` · ${item.by}`}</p>
+            <h2 class="shaped-title">{item.title}</h2>
+            <p>{item.why}</p>
+            {item.href &&
+              (isOutside(item.href) ? (
+                <OutLink class="til-link" href={item.href}>Read it</OutLink>
+              ) : (
+                <a class="til-link" href={item.href}>{item.href.startsWith("/notes/") ? "Read the note" : "Read it"} <Arrow /></a>
+              ))}
+          </li>
+        ))
+      }
+    </ol>
+    {/* The way to write, as at the end of every note. */}
+    <Closing heading="A question, or something I got wrong?" text="Write to me. I read everything, and I reply within a day." />
+  </div>
+</Base>

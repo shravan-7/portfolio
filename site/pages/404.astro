@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+---
+
+<Base title="Page not found" noindex>
+  <div class="page">
+    <header class="page-head">
+      <h1>Nothing written on this page</h1>
+      <p class="lede">That address doesn't match anything here. It may have a typo in it, or the page may have moved.</p>
+    </header>
+    <ul class="plain-list lost">
+      <li><a href="/">The home page</a></li>
+      <li><a href="/work">Work</a>, everything I've built</li>
+      <li><a href="/notes">Notes</a>, on how things actually work</li>
+    </ul>
+    <p class="lost-write">
+      <a class="more" href="/about#work-with-me">Or write to me <Arrow /></a>
+    </p>
+  </div>
+</Base>

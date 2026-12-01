@@ -537,6 +537,25 @@ test("pages carry the security headers, and hashed files are kept for a year", a
   expect((await request.get(asset)).headers()["cache-control"]).toContain("immutable");
 });
 
+test("only the site's own scripts run: its inline ones are listed by hash, and others are refused", async ({
+  page,
+}) => {
+  const response = await page.goto("/");
+  const scriptSrc = response!.headers()["content-security-policy"].match(/script-src ([^;]+)/)![1];
+  expect(scriptSrc).not.toContain("'unsafe-inline'");
+  expect(scriptSrc).toMatch(/'sha256-/);
+  // The theme script before the first paint ran.
+  await expect(page.locator("html")).toHaveAttribute("data-js", "");
+  // A script written into the page afterwards did not.
+  const ran = await page.evaluate(() => {
+    const script = document.createElement("script");
+    script.textContent = "window.injected = true";
+    document.body.append(script);
+    return "injected" in window;
+  });
+  expect(ran).toBe(false);
+});
+
 test("a page's parts rise in one after another, on the first page and the next", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   // The animation and delay of each entry in a list, and of the header.

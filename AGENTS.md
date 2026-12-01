@@ -59,7 +59,9 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
   `src/layouts/Base.astro` (head, header, footer). Components are in
   `src/components/`; the few things that run in the browser are plain
   TypeScript in `src/scripts/`, imported from a component's `<script>`, and
-  must keep working when every page is a fresh load.
+  must keep working when every page is a fresh load. The content security
+  policy runs only those files and the inline scripts the build hashes, so
+  write behaviour there, not in `onclick` attributes.
 - **Styles** are plain CSS in one file, `src/styles/global.css`, with the
   tokens at the top. Every colour is a `light-dark()` token; `--ink` is the
   accent (clay `#a64a24` by day, coral `#f08b73` by night) and follows
@@ -76,11 +78,12 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
 - **Icons** are lucide, listed in `src/components/icons.ts` and drawn by
   `src/components/Icon.astro` (or `src/scripts/icon.ts` in the browser).
 - **Fonts** are the Google Fonts files in `src/fonts/`, declared in
-  `src/styles/fonts.css` with size-matched fallbacks; `Base.astro` preloads
-  the Latin upright serif, sans and mono. The Piazzolla italic is not
-  preloaded; use `var(--font-serif-italic)` for italics. Share images
-  (`lib/og.ts`, served by the `opengraph-image` endpoints) read the TTFs in
-  `assets/fonts/`.
+  `src/styles/fonts.css` with size-matched fallbacks. Piazzolla and Schibsted
+  Grotesk hold only weights 400 to 600 (README, "Fonts"), so set weights in
+  that range. `Base.astro` preloads the Latin upright serif, sans and mono.
+  The Piazzolla italic is not preloaded; use `var(--font-serif-italic)` for
+  italics. Share images (`lib/og.ts`, served by the `opengraph-image`
+  endpoints) read the TTFs in `assets/fonts/`.
 - **Motion** always has a reduced-motion version. A page's blocks, and the
   entries of its lists, rise in on arrival ("Arrival" in `global.css`, keyed
   to `.page` and its sections and lists), so a new block joins in on its own.

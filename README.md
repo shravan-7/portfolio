@@ -71,11 +71,25 @@ Then commit the new PDF and `scripts/resume.fingerprint`. (The first build
 stops at the résumé check, but it has already written `dist/`, which is all
 `npm run resume` needs.)
 
+**Fonts** are Google Fonts' own files, in `src/fonts/`. Piazzolla and Schibsted
+Grotesk are trimmed to the weights the site sets, 400 to 600, which makes them
+about a seventh smaller. A new weight outside that range means trimming fresh
+copies from Google to the new range, with
+[fontTools](https://github.com/fonttools/fonttools)
+(`pip install fonttools brotli`), and widening `font-weight` in
+`src/styles/fonts.css` to match:
+
+```sh
+fonttools varLib.instancer piazzolla-latin.woff2 wght=400:700 -o src/fonts/piazzolla-latin.woff2
+```
+
 ## Checks
 
-Every `astro build` ends by running `scripts/check-site.mjs` on `dist/` (an
-integration in `astro.config.mjs`). It fails the build, and so stops a
-deploy, when:
+Every `astro build` ends with two steps on `dist/` (integrations in
+`astro.config.mjs`). First, `scripts/script-hashes.mjs` lists the hash of each
+script written into a page in the content security policy, in
+`dist/_headers`, so the browser runs those and refuses any other. Then
+`scripts/check-site.mjs` fails the build, and so stops a deploy, when:
 
 - a link, image or asset points at a file that doesn't exist
 - an image has no alt text
@@ -94,7 +108,8 @@ Pushing to `main` deploys. Cloudflare Pages builds the site with
 `npm run build` and serves `dist/` (its build output directory setting), and
 the GitHub check runs lint, the build and the browser tests.
 
-- `public/_headers` sets the security headers and caching. It allows
+- `public/_headers` sets the security headers and caching (the build fills
+  in the hashes of the pages' own scripts). It allows
   Cloudflare Web Analytics, so analytics can be switched on in the Pages
   dashboard without changing the code.
 - `public/_redirects` keeps the addresses of the old site working.

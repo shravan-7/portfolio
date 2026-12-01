@@ -23,4 +23,8 @@ const { name, class: className } = Astro.props;
   stroke-linejoin="round"
   class:list={["lucide", `lucide-${name}`, className]}
   aria-hidden="true"
->{ICONS[name].map(([Tag, attrs]) => <Tag {...attrs} />)}</svg>
+>
+  {ICONS[name].map(([Tag, attrs]) => (
+    <Tag {...attrs} />
+  ))}
+</svg>

@@ -32,11 +32,17 @@ if (nav && button && card) {
       return;
     }
     nav.dataset.closing = "";
-    closing = card.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.96 }], {
-      duration: 150,
-      easing: "cubic-bezier(0.4, 0, 1, 1)",
-      fill: "forwards",
-    });
+    closing = card.animate(
+      [
+        { opacity: 1, scale: 1 },
+        { opacity: 0, scale: 0.96 },
+      ],
+      {
+        duration: 150,
+        easing: "cubic-bezier(0.4, 0, 1, 1)",
+        fill: "forwards",
+      },
+    );
     closing.onfinish = () => setOpen(false);
   };
 

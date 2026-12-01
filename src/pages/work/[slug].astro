@@ -26,11 +26,58 @@ const html = await renderMarkdown(markdown);
   image={{ src: `/work/${story.slug}/opengraph-image`, alt: "The story's title, with what it is and when it happened" }}
 >
   <article class="page story">
-    {
-      contents.length > 2 && (
-        <div class="contents-rail">
-          <nav class="contents" aria-label="On this page">
-            <p class="contents-label">On this page</p>
+    {contents.length > 2 && (
+      <div class="contents-rail">
+        <nav class="contents" aria-label="On this page">
+          <p class="contents-label">On this page</p>
+          <ol>
+            {contents.map((section) => (
+              <li>
+                <a href={`#${section.id}`}>{section.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    )}
+    <header class="page-head">
+      <p class="back">
+        <a href={`/work#${story.slug}`}>
+          <Arrow back />
+          Work
+        </a>
+      </p>
+      <h1>{story.headline}</h1>
+      <p class="facts-line" aria-label="About this work">
+        <span>{story.place}</span> <span>{story.when}</span> <span>{story.role}</span>{" "}
+        <span>{readingMinutes(markdown)} min read</span>
+      </p>
+      {story.inShort ? (
+        <dl class="in-short">
+          <div>
+            <dt>What it is</dt>
+            <dd>{story.inShort.what}</dd>
+          </div>
+          <div>
+            <dt>What I did</dt>
+            <dd>{story.inShort.did}</dd>
+          </div>
+          <div>
+            <dt>What came of it</dt>
+            <dd>{story.inShort.result}</dd>
+          </div>
+        </dl>
+      ) : (
+        <p class="lede">{story.short}</p>
+      )}
+      {/* Narrower than the rail needs, a long story folds the same list away under its summary, so the sections are one tap from the top. */}
+      {contents.length >= 5 && (
+        <details class="contents-fold">
+          <summary>
+            On this page
+            <Icon name="chevron-down" />
+          </summary>
+          <nav aria-label="On this page">
             <ol>
               {contents.map((section) => (
                 <li>
@@ -39,72 +86,28 @@ const html = await renderMarkdown(markdown);
               ))}
             </ol>
           </nav>
-        </div>
-      )
-    }
-    <header class="page-head">
-      <p class="back">
-        <a href={`/work#${story.slug}`}><Arrow back />Work</a>
-      </p>
-      <h1>{story.headline}</h1>
-      <p class="facts-line" aria-label="About this work">
-        <span>{story.place}</span> <span>{story.when}</span> <span>{story.role}</span> <span>{readingMinutes(markdown)} min read</span>
-      </p>
-      {
-        story.inShort ? (
-          <dl class="in-short">
-            <div>
-              <dt>What it is</dt>
-              <dd>{story.inShort.what}</dd>
-            </div>
-            <div>
-              <dt>What I did</dt>
-              <dd>{story.inShort.did}</dd>
-            </div>
-            <div>
-              <dt>What came of it</dt>
-              <dd>{story.inShort.result}</dd>
-            </div>
-          </dl>
-        ) : (
-          <p class="lede">{story.short}</p>
-        )
-      }
-      {/* Narrower than the rail needs, a long story folds the same list away under its summary, so the sections are one tap from the top. */}
-      {
-        contents.length >= 5 && (
-          <details class="contents-fold">
-            <summary>On this page<Icon name="chevron-down" /></summary>
-            <nav aria-label="On this page">
-              <ol>
-                {contents.map((section) => (
-                  <li>
-                    <a href={`#${section.id}`}>{section.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </details>
-        )
-      }
+        </details>
+      )}
     </header>
 
-    {
-      story.image && (
-        <figure class="shot">
-          {/* Lazy, so pages that link here and fetch this page early don't also download the screenshot. The sizes are the reading column: 38rem at most, the full width less the page edges on a phone. */}
-          <img
-            src={story.image.src}
-            srcset={story.image.small ? `${story.image.small.src} ${story.image.small.width}w, ${story.image.src} ${story.image.width}w` : undefined}
-            sizes={story.image.small ? "(min-width: 44rem) 38rem, calc(100vw - 2.5rem)" : undefined}
-            alt={story.image.alt}
-            width={story.image.width}
-            height={story.image.height}
-            loading="lazy"
-          />
-        </figure>
-      )
-    }
+    {story.image && (
+      <figure class="shot">
+        {/* Lazy, so pages that link here and fetch this page early don't also download the screenshot. The sizes are the reading column: 38rem at most, the full width less the page edges on a phone. */}
+        <img
+          src={story.image.src}
+          srcset={
+            story.image.small
+              ? `${story.image.small.src} ${story.image.small.width}w, ${story.image.src} ${story.image.width}w`
+              : undefined
+          }
+          sizes={story.image.small ? "(min-width: 44rem) 38rem, calc(100vw - 2.5rem)" : undefined}
+          alt={story.image.alt}
+          width={story.image.width}
+          height={story.image.height}
+          loading="lazy"
+        />
+      </figure>
+    )}
 
     <Prose html={html} />
 
@@ -117,7 +120,15 @@ const html = await renderMarkdown(markdown);
 
     <p class="next">
       {/* The name the lists use, so it reads as the entry it is. */}
-      {next ? <a href={`/work/${next.slug}`}>Next: {next.title} <Arrow /></a> : <a href="/work">All work <Arrow /></a>}
+      {next ? (
+        <a href={`/work/${next.slug}`}>
+          Next: {next.title} <Arrow />
+        </a>
+      ) : (
+        <a href="/work">
+          All work <Arrow />
+        </a>
+      )}
     </p>
     <JsonLd
       data={{

@@ -1216,8 +1216,10 @@ a:hover > .arrow-back {
   background:
     linear-gradient(to right, var(--paper-deep) 40%, transparent) left / 2rem 100% no-repeat local,
     linear-gradient(to left, var(--paper-deep) 40%, transparent) right / 2rem 100% no-repeat local,
-    linear-gradient(to right, color-mix(in srgb, var(--print) 14%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
-    linear-gradient(to left, color-mix(in srgb, var(--print) 14%, transparent), transparent) right / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to right, color-mix(in srgb, var(--print) 14%, transparent), transparent) left / 0.75rem 100%
+      no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--print) 14%, transparent), transparent) right / 0.75rem 100%
+      no-repeat scroll,
     var(--paper-deep);
   line-height: 1.6;
   scrollbar-color: var(--rule-strong) var(--paper-deep);
@@ -1249,7 +1251,10 @@ a:hover > .arrow-back {
   border-radius: 0.375rem;
   background: var(--paper);
   color: var(--print-soft);
-  font: 400 0.75rem/1 var(--font-sans), system-ui, sans-serif;
+  font:
+    400 0.75rem/1 var(--font-sans),
+    system-ui,
+    sans-serif;
   cursor: pointer;
   opacity: 0;
   transition:
@@ -2329,20 +2334,46 @@ a.out:hover {
     animation-delay: calc(min(var(--b, 0) + var(--i, 0), 7) * 50ms);
   }
 
-  .page > :nth-child(2) { --b: 1; }
-  .page > :nth-child(3) { --b: 2; }
-  .page > :nth-child(4) { --b: 3; }
-  .page > :nth-child(5) { --b: 4; }
-  .page > :nth-child(n + 6) { --b: 5; }
+  .page > :nth-child(2) {
+    --b: 1;
+  }
+  .page > :nth-child(3) {
+    --b: 2;
+  }
+  .page > :nth-child(4) {
+    --b: 3;
+  }
+  .page > :nth-child(5) {
+    --b: 4;
+  }
+  .page > :nth-child(n + 6) {
+    --b: 5;
+  }
 
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(1) { --i: 0; }
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(2) { --i: 1; }
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(3) { --i: 2; }
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(4) { --i: 3; }
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(5) { --i: 4; }
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(6) { --i: 5; }
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(7) { --i: 6; }
-  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(n + 8) { --i: 7; }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(1) {
+    --i: 0;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(2) {
+    --i: 1;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(3) {
+    --i: 2;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(4) {
+    --i: 3;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(5) {
+    --i: 4;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(6) {
+    --i: 5;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(7) {
+    --i: 6;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(n + 8) {
+    --i: 7;
+  }
 }
 
 @keyframes arrive {

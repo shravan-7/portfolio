@@ -22,7 +22,11 @@ const drift = (i: number) => {
 };
 ---
 
-<span class="apart">{letters.map((ch, i) => <span style={drift(i)}>{ch === " " ? "\u00a0" : ch}</span>)}</span>
+<span class="apart">
+  {letters.map((ch, i) => (
+    <span style={drift(i)}>{ch === " " ? "\u00a0" : ch}</span>
+  ))}
+</span>
 
 <script>
   document.querySelectorAll<HTMLElement>(".apart").forEach((el) => {

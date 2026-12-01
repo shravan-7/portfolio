@@ -153,7 +153,9 @@ export async function hashChainLab(figure: HTMLElement) {
     shownHashes.forEach((hash, i) => {
       if (hash === before[i]) return;
       boxes[i].animate(
-        reduce ? [{ backgroundColor: ring, offset: 0 }] : { boxShadow: [`0 0 0 0 ${ring}`, "0 0 0 0.5rem transparent"] },
+        reduce
+          ? [{ backgroundColor: ring, offset: 0 }]
+          : { boxShadow: [`0 0 0 0 ${ring}`, "0 0 0 0.5rem transparent"] },
         { duration: reduce ? 400 : 600, delay: reduce ? 0 : step * STEP_MS, easing: EASE_OUT },
       );
       step++;

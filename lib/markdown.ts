@@ -15,11 +15,7 @@ const theme = createCssVariablesTheme({ name: "site", variablePrefix: "--code-",
 let highlighter: Promise<Highlighter> | undefined;
 
 const escape = (text: string) =>
-  text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 async function highlight(code: string, lang: string | undefined) {
   if (!lang || !(lang in bundledLanguages)) return `<pre><code>${escape(code)}</code></pre>`;

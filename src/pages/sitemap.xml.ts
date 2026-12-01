@@ -6,10 +6,21 @@ import { getStories } from "@/lib/work";
 // Other pages have no reliable date, and a wrong one is worse than none, so
 // they go without.
 export function GET() {
-  const pages = ["", "/work", "/notes", "/til", "/uses", "/shaped", "/about", ...getStories().map((story) => `/work/${story.slug}`)];
+  const pages = [
+    "",
+    "/work",
+    "/notes",
+    "/til",
+    "/uses",
+    "/shaped",
+    "/about",
+    ...getStories().map((story) => `/work/${story.slug}`),
+  ];
   const urls = [
     ...pages.map((path) => `<url>\n<loc>${site.url}${path}</loc>\n</url>`),
-    ...getNotes().map((note) => `<url>\n<loc>${site.url}/notes/${note.slug}</loc>\n<lastmod>${note.date}</lastmod>\n</url>`),
+    ...getNotes().map(
+      (note) => `<url>\n<loc>${site.url}/notes/${note.slug}</loc>\n<lastmod>${note.date}</lastmod>\n</url>`,
+    ),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml" } });

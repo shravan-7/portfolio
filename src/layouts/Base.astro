@@ -83,20 +83,43 @@ const SPECULATION = JSON.stringify({
     <script is:inline type="speculationrules" set:html={SPECULATION} />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <header class="top" style="view-transition-name: site-header">
       {/* The name, and the GitHub handle that swaps in when it is pointed at. Assistive tech hears only the name. */}
-      <a class="top-name" href="/"><span class="name-swap"><span class="name-swap-main">{site.name}</span><span class="name-swap-alt" aria-hidden="true">@{handle}</span></span></a>
+      <a class="top-name" href="/">
+        <span class="name-swap">
+          <span class="name-swap-main">{site.name}</span>
+          <span class="name-swap-alt" aria-hidden="true">
+            @{handle}
+          </span>
+        </span>
+      </a>
       <Nav />
     </header>
 
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
 
     <footer class="foot">
       <ul class="foot-links" aria-label="Social profiles">
-        <li><OutLink href={site.github} rel="me noopener noreferrer">GitHub</OutLink></li>
-        <li><OutLink href={site.linkedin} rel="me noopener noreferrer">LinkedIn</OutLink></li>
-        <li><OutLink href={site.x} rel="me noopener noreferrer">X</OutLink></li>
+        <li>
+          <OutLink href={site.github} rel="me noopener noreferrer">
+            GitHub
+          </OutLink>
+        </li>
+        <li>
+          <OutLink href={site.linkedin} rel="me noopener noreferrer">
+            LinkedIn
+          </OutLink>
+        </li>
+        <li>
+          <OutLink href={site.x} rel="me noopener noreferrer">
+            X
+          </OutLink>
+        </li>
       </ul>
       <ThemeSwitch />
     </footer>

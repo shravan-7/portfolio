@@ -148,6 +148,7 @@ The site is one narrow column of small, clear type, near-black on ivory, with no
 Print is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the ivory is a step down from white so it doesn't glare, and print sits at about 17.5:1 on it. One colour besides print, a terracotta clay by day and a coral by night, is the owner's hand: it draws the drawings, writes the margin notes, and shows every way onward (link underlines, the one action, where you are, focus). Reading text and headings stay in print, so the ink reads as a pen in the margin of a printed page, a few percent of any screen. Links in a sentence are print with an ink underline, and turn to ink when pointed at; links that stand on their own are small mono with an ink line that draws in under them.
 
 **Key Characteristics:**
+
 - One 38rem column for the header, every page and the footer; drawings may widen to 52rem.
 - Small type: 1rem reading text (1.0625rem in stories and notes), 0.9375rem lists, quiet grey section headings.
 - Lists of one-line rows (title, hairline, date) instead of cards.
@@ -160,11 +161,13 @@ Print is near-black on a soft ivory paper by day and near-white on near-black by
 Two strengths of print, two greys of rule, one tonal step of paper, and one colour of the hand: clay by day, coral by night. Every colour is declared through `light-dark()`, so day and night are the same tokens.
 
 ### Primary
+
 - **Hand Ink** (ink, clay; night-ink, coral): what the owner drew, marked or wrote in the margin, and what leads somewhere. Inside drawings and sketches: the strokes, notes and fills. Outside them: margin notes, the About pull line, the "story" tag, "Write to me" and the address, the name's handle when pointed at, the current page's underline, the current section in a story's list, a row's hairline and date when pointed at, link text when pointed at, and focus rings. Clay (#a64a24) sits at 5.5:1 on the paper and 4.9:1 on deep paper; coral (#f08b73, the coral of catala.dev) at 8:1 and 7.3:1 on the night papers, so everything in either reads as text.
 - **Hand Line** (ink-line): clay at 45% by day, coral at 55% by night. For link underlines, the tag's outline and the narrow margin note's rule.
 - **Selection** (ink-select): a wash of the ink (clay at 18%, coral at 30%) behind selected text, which stays print.
 
 ### Neutral
+
 - **Paper** (paper): the page.
 - **Deep Paper** (paper-deep): hovered rows, the story summary, code.
 - **Print** (print): headings, reading text, link text at rest.
@@ -173,6 +176,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one colo
 - **Strong Rule** (rule-strong): list strokes, hairline pills on controls, the scrollbar.
 
 ### Named Rules
+
 **The Ink Is The Hand Rule.** The ink marks what the owner drew, marked or wrote in the margin, and the ways onward. It never colours reading text or a heading, never fills an area larger than a wash, and never carries meaning alone: every inked state also has an underline, a stroke, a fill or a position.
 
 **The Grey Means Quieter Rule.** Soft print is for things that support the text (dates, labels, headings of sections), never a paragraph to be read, and never for something the reader must act on.
@@ -184,6 +188,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one colo
 **Mono Font:** Fragment Mono, for code and for the links that stand on their own
 
 ### Hierarchy
+
 - **Headline** (Piazzolla 500, 1.75rem, 1.2): inner page titles. The home headline is 1.625rem. Piazzolla is narrow, so titles keep its own letter spacing (never tightened) and open the word gaps by 0.04em.
 - **Subhead** (Schibsted 600, 1.1875rem): prose h2.
 - **Item title** (Schibsted 600, 1.0625rem): Work entries and note titles.
@@ -196,6 +201,7 @@ Two strengths of print, two greys of rule, one tonal step of paper, and one colo
 - **Diagram labels** are in px on purpose: they are drawn into fixed boxes.
 
 ### Named Rules
+
 **The Small Type Rule.** Hierarchy comes from weight and grey, not size. Nothing on an index page is larger than the page title.
 
 ## Layout
@@ -205,6 +211,7 @@ Everything shares one column, min(100% − 2 × pad, 38rem), centred. Sections a
 On stories and notes, drawings break out to min(52rem, the viewport less its padding). From 80rem the empty gutters work: the story's "On this page" list sits sticky in the left gutter, and margin notes sit in the right gutter beside the paragraph they comment on; drawings then widen only 2rem past the column on each side, so they stay clear of both. The section being read is marked in the list in ink, the rest stay soft. The rail's label sits level with the back link. Narrower, a story with five sections or more folds the same list under its summary ("On this page", drawn like the résumé's fold, in print because it is something to press); shorter ones leave it out. Folds open and close at their own height over 0.25s, in step with the chevron, on screen only; with reduced motion they open at once. The rail's current section changes colour over 0.2s. Margin notes then sit inline with a 2px rule.
 
 ### Named Rules
+
 **The One Column Rule.** No page is wider than the column except drawings. Nothing sits side by side in the column.
 
 ## Elevation & Depth
@@ -249,12 +256,14 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 ## Do's and Don'ts
 
 ### Do:
+
 - **Do** keep every page in the one 38rem column, with only drawings breaking out.
 - **Do** put personality into behaviour (hover, pointer, time), and keep each behaviour small and optional.
 - **Do** list things as one-line rows before reaching for anything larger.
 - **Do** keep everything readable and complete without scripts and with reduced motion.
 
 ### Don't:
+
 - **Don't** add cards, hero images, gradients or a second colour.
 - **Don't** put ink on reading text, headings or large areas; it is the hand in the margin, not the page.
 - **Don't** make type larger to make it important; use weight and grey.

@@ -53,23 +53,30 @@ const slug = (area: string) => `uses-${area.toLowerCase().replace(/\W+/g, "-")}`
   <div class="page">
     <header class="page-head">
       <p class="back">
-        <a href="/about"><Arrow back />About</a>
+        <a href="/about">
+          <Arrow back />
+          About
+        </a>
       </p>
       <h1>Uses</h1>
       <p class="lede">The machine, the editor and the tools I build with every day.</p>
     </header>
-    {
-      uses.map((group) => (
-        <section class="section" aria-labelledby={slug(group.area)}>
-          <h2 id={slug(group.area)} class="section-title">{group.area}</h2>
-          <ul class="plain-list">
-            {group.items.map((item) => (
-              <li><strong>{item.title}</strong>{item.text.startsWith(",") ? "" : " "}{item.text}</li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+    {uses.map((group) => (
+      <section class="section" aria-labelledby={slug(group.area)}>
+        <h2 id={slug(group.area)} class="section-title">
+          {group.area}
+        </h2>
+        <ul class="plain-list">
+          {group.items.map((item) => (
+            <li>
+              <strong>{item.title}</strong>
+              {item.text.startsWith(",") ? "" : " "}
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
     {/* The way to write, as at the end of Work and every story. */}
     <Closing heading="Have something to build?" text={site.offerClose} />
   </div>

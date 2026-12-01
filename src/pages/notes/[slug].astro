@@ -29,25 +29,35 @@ const html = await renderMarkdown(note.markdown);
   <article class="page">
     <header class="page-head">
       <p class="back">
-        <a href="/notes"><Arrow back />Notes</a>
+        <a href="/notes">
+          <Arrow back />
+          Notes
+        </a>
       </p>
       <h1>{note.title}</h1>
       <p class="facts-line">
         <time datetime={note.date}>{formatDate(note.date)}</time> <span>{note.minutes} min read</span>
       </p>
-      {
-        note.evidence && (
-          <p class="evidence">
-            <span>How I know:</span> {note.evidence}
-          </p>
-        )
-      }
+      {note.evidence && (
+        <p class="evidence">
+          <span>How I know:</span> {note.evidence}
+        </p>
+      )}
     </header>
     <Prose html={html} />
-    <Closing heading="A question, or something I got wrong?" text="Write to me. I read everything, and I reply within a day." />
+    <Closing
+      heading="A question, or something I got wrong?"
+      text="Write to me. I read everything, and I reply within a day."
+    />
     <p class="next next-pair">
-      {next.slug !== note.slug && <a href={`/notes/${next.slug}`}>Next: {next.title} <Arrow /></a>}
-      <a href="/notes">All notes <Arrow /></a>
+      {next.slug !== note.slug && (
+        <a href={`/notes/${next.slug}`}>
+          Next: {next.title} <Arrow />
+        </a>
+      )}
+      <a href="/notes">
+        All notes <Arrow />
+      </a>
     </p>
     <JsonLd
       data={{

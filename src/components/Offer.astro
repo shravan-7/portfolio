@@ -13,21 +13,23 @@ const { id, heading, intro = "I take on a few projects alongside my job:" } = As
 ---
 
 <section class="section offer" id={id} aria-labelledby={`${id}-title`}>
-  <h2 id={`${id}-title`} class="section-title">{heading}</h2>
+  <h2 id={`${id}-title`} class="section-title">
+    {heading}
+  </h2>
   <div class="offer-body">
     <p>{intro}</p>
     <ul class="plain-list">
-      {
-        site.offer.map((item) => (
-          <li>
-            <strong>{item.title}</strong> {item.text}
-          </li>
-        ))
-      }
+      {site.offer.map((item) => (
+        <li>
+          <strong>{item.title}</strong> {item.text}
+        </li>
+      ))}
     </ul>
     <p>{site.offerClose}</p>
     <p class="offer-actions">
-      <a class="email" href={`mailto:${site.email}`}>{site.email} <Arrow /></a>
+      <a class="email" href={`mailto:${site.email}`}>
+        {site.email} <Arrow />
+      </a>
     </p>
   </div>
 </section>

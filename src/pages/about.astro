@@ -16,38 +16,50 @@ const { about, resume } = site;
   <div class="page about">
     <header class="page-head">
       <h1>About</h1>
-      {about.intro.map((paragraph) => <p>{paragraph}</p>)}
+      {about.intro.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
       <p class="quote-line">{about.margin}</p>
     </header>
 
     {/* Work first, for the founders and clients who come here deciding; life off the clock last. */}
     <section class="section" aria-labelledby="now">
-      <h2 id="now" class="section-title">Now</h2>
+      <h2 id="now" class="section-title">
+        Now
+      </h2>
       <ul class="plain-list">
-        {
-          about.now.items.map((item) => (
-            <li>
-              <strong>{item.title}</strong> {item.link && <a href={item.link.href}>{item.link.text}</a>}{item.text}
-            </li>
-          ))
-        }
+        {about.now.items.map((item) => (
+          <li>
+            <strong>{item.title}</strong> {item.link && <a href={item.link.href}>{item.link.text}</a>}
+            {item.text}
+          </li>
+        ))}
       </ul>
-      <p class="now-updated">Updated {about.now.updated} · <a href="/uses">What I use</a></p>
+      <p class="now-updated">
+        Updated {about.now.updated} · <a href="/uses">What I use</a>
+      </p>
     </section>
 
     <section class="section" aria-labelledby="how-i-work">
-      <h2 id="how-i-work" class="section-title">How I work</h2>
+      <h2 id="how-i-work" class="section-title">
+        How I work
+      </h2>
       <ul class="plain-list">
-        {
-          about.principles.map((item) => (
-            <li>
-              {/* Where it happened, so the principle can be checked. */}
-              <strong>{item.title}</strong> {item.text}<span class="proof"><a href={item.proof.href}>{item.proof.text} <Arrow /></a></span>
-            </li>
-          ))
-        }
+        {about.principles.map((item) => (
+          <li>
+            {/* Where it happened, so the principle can be checked. */}
+            <strong>{item.title}</strong> {item.text}
+            <span class="proof">
+              <a href={item.proof.href}>
+                {item.proof.text} <Arrow />
+              </a>
+            </span>
+          </li>
+        ))}
       </ul>
-      <a class="more" href="/shaped">What shaped how I build <Arrow /></a>
+      <a class="more" href="/shaped">
+        What shaped how I build <Arrow />
+      </a>
     </section>
 
     <Offer
@@ -57,38 +69,50 @@ const { about, resume } = site;
     />
 
     <section class="section resume" id="resume" aria-labelledby="resume-heading">
-      <h2 id="resume-heading" class="section-title">Résumé</h2>
+      <h2 id="resume-heading" class="section-title">
+        Résumé
+      </h2>
       <p class="resume-pdf">
-        <a href={site.resumePdf} download="Shravan-Kumar-resume.pdf"><Icon name="download" />Download it as a PDF</a>
+        <a href={site.resumePdf} download="Shravan-Kumar-resume.pdf">
+          <Icon name="download" />
+          Download it as a PDF
+        </a>
       </p>
 
       {/* Folded away: the Work page already tells most of it. Printing opens it (see lib/before-paint.ts), so the PDF and a printed page carry all of it. */}
       <details class="resume-full">
-        <summary><span class="when-closed">Show the full résumé</span><span class="when-open">Hide the full résumé</span><Icon name="chevron-down" /></summary>
+        <summary>
+          <span class="when-closed">Show the full résumé</span>
+          <span class="when-open">Hide the full résumé</span>
+          <Icon name="chevron-down" />
+        </summary>
 
         <div class="resume-card">
-          <p class="resume-name">{site.name} <span>({site.fullName})</span></p>
+          <p class="resume-name">
+            {site.name} <span>({site.fullName})</span>
+          </p>
           <p class="resume-line">{site.role} · Udupi, Karnataka, India · open to remote work and relocating</p>
           <p class="resume-line">{site.email} · github.com/shravan-7 · linkedin.com/in/csshravankumar</p>
         </div>
 
         <h3>Experience</h3>
         <ol class="entries">
-          {
-            resume.experience.map((job) => (
-              <li class="entry">
-                <p class="entry-date">{job.period}</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">{job.company}<span>, {job.title}</span></h4>
-                  <ul class="points">
-                    {job.points.map((point) => (
-                      <li>{point}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))
-          }
+          {resume.experience.map((job) => (
+            <li class="entry">
+              <p class="entry-date">{job.period}</p>
+              <div class="entry-main">
+                <h4 class="entry-title">
+                  {job.company}
+                  <span>, {job.title}</span>
+                </h4>
+                <ul class="points">
+                  {job.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
         </ol>
 
         <h3>Side project</h3>
@@ -96,45 +120,49 @@ const { about, resume } = site;
           <li class="entry">
             <p class="entry-date">{resume.side.period}</p>
             <div class="entry-main">
-              <p><strong>{resume.side.name}:</strong> {resume.side.text}</p>
+              <p>
+                <strong>{resume.side.name}:</strong> {resume.side.text}
+              </p>
             </div>
           </li>
         </ol>
 
         <h3>Skills</h3>
         <dl class="entries skills">
-          {
-            resume.skills.map((skill) => (
-              <div class="entry">
-                <dt class="entry-date">{skill.area}</dt>
-                <dd class="entry-main">{skill.items}</dd>
-              </div>
-            ))
-          }
+          {resume.skills.map((skill) => (
+            <div class="entry">
+              <dt class="entry-date">{skill.area}</dt>
+              <dd class="entry-main">{skill.items}</dd>
+            </div>
+          ))}
         </dl>
 
         <h3>Education</h3>
         <ol class="entries">
-          {
-            resume.education.map((item) => (
-              <li class="entry">
-                <p class="entry-date">{item.period}</p>
-                <div class="entry-main">
-                  <h4 class="entry-title">{item.school}</h4>
-                  <p>{item.degree}</p>
-                </div>
-              </li>
-            ))
-          }
+          {resume.education.map((item) => (
+            <li class="entry">
+              <p class="entry-date">{item.period}</p>
+              <div class="entry-main">
+                <h4 class="entry-title">{item.school}</h4>
+                <p>{item.degree}</p>
+              </div>
+            </li>
+          ))}
         </ol>
       </details>
     </section>
 
     <section class="section" aria-labelledby="off-the-clock">
-      <h2 id="off-the-clock" class="section-title">Off the clock</h2>
+      <h2 id="off-the-clock" class="section-title">
+        Off the clock
+      </h2>
       <OffClockSketch />
       <ul class="plain-list">
-        {about.offClock.map((item) => <li>{item.thing} {item.rest}</li>)}
+        {about.offClock.map((item) => (
+          <li>
+            {item.thing} {item.rest}
+          </li>
+        ))}
       </ul>
       <p>{about.offClockClose}</p>
     </section>

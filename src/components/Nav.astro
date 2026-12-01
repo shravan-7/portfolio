@@ -27,13 +27,11 @@ const current = LINKS.find((link) => [link.href, ...link.also].some((start) => p
     </span>
   </button>
   <div id="nav-links" class="nav-links">
-    {
-      LINKS.map((link) => (
-        <a href={link.href} aria-current={link === current ? "page" : undefined}>
-          {link.label}
-        </a>
-      ))
-    }
+    {LINKS.map((link) => (
+      <a href={link.href} aria-current={link === current ? "page" : undefined}>
+        {link.label}
+      </a>
+    ))}
   </div>
 </nav>
 

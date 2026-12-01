@@ -224,7 +224,9 @@ function toggle(this: HTMLButtonElement) {
   changeTo(choice, this);
 }
 
-document.querySelectorAll<HTMLButtonElement>(".theme-switch").forEach((button) => button.addEventListener("click", toggle));
+document
+  .querySelectorAll<HTMLButtonElement>(".theme-switch")
+  .forEach((button) => button.addEventListener("click", toggle));
 
 // The system can change under us (an evening schedule, say), and a choice
 // made in another tab applies here too.

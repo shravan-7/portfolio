@@ -7,38 +7,45 @@ import Closing from "../components/Closing.astro";
 const notes = getNotes();
 ---
 
-<Base title="Notes" description="Short notes by Shravan Kumar on how things actually work, each taking one system apart.">
+<Base
+  title="Notes"
+  description="Short notes by Shravan Kumar on how things actually work, each taking one system apart."
+>
   <div class="page">
     <header class="page-head">
       <h1>Notes</h1>
       <p class="lede">
-        How things actually work. Each note takes one thing apart. Shorter things go in <a href="/til">Today I learned</a>.
+        How things actually work. Each note takes one thing apart. Shorter things go in{" "}
+        <a href="/til">Today I learned</a>.
       </p>
       {/* A plain link: the feed is a file for a reader app, not a page. */}
       <p class="feed-link">
-        <a class="more" href="/feed.xml">Notes feed (RSS) <Arrow /></a>
+        <a class="more" href="/feed.xml">
+          Notes feed (RSS) <Arrow />
+        </a>
       </p>
     </header>
-    {
-      notes.length > 0 ? (
-        <ol class="note-list">
-          {notes.map((note) => (
-            <li>
-              <h2>
-                <a href={`/notes/${note.slug}`}>{note.title}</a>
-              </h2>
-              <p class="facts-line">
-                <time datetime={note.date}>{formatDate(note.date)}</time> <span>{note.minutes} min read</span>
-              </p>
-              <p>{note.summary}</p>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p class="empty">The first note is on its way.</p>
-      )
-    }
+    {notes.length > 0 ? (
+      <ol class="note-list">
+        {notes.map((note) => (
+          <li>
+            <h2>
+              <a href={`/notes/${note.slug}`}>{note.title}</a>
+            </h2>
+            <p class="facts-line">
+              <time datetime={note.date}>{formatDate(note.date)}</time> <span>{note.minutes} min read</span>
+            </p>
+            <p>{note.summary}</p>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="empty">The first note is on its way.</p>
+    )}
     {/* The same way to write that ends every note, so the list ends on it too. */}
-    <Closing heading="A question, or something I got wrong?" text="Write to me. I read everything, and I reply within a day." />
+    <Closing
+      heading="A question, or something I got wrong?"
+      text="Write to me. I read everything, and I reply within a day."
+    />
   </div>
 </Base>

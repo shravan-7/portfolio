@@ -1,12 +1,12 @@
 // Makes public/resume.pdf from the résumé on the About page, using the print
-// styles in app/globals.css, and records the résumé's fingerprint so the
+// styles in src/styles/global.css, and records the résumé's fingerprint so the
 // build can tell when the PDF is out of date. Run it after `npm run build`
-// whenever the résumé in content/site.ts changes, then build again so out/
+// whenever the résumé in content/site.ts changes, then build again so dist/
 // carries the new PDF:
 //
 //   npm run build; npm run resume && npm run build
 //
-// (The first build stops at the check that the PDF is current, but out/ is
+// (The first build stops at the check that the PDF is current, but dist/ is
 // already written by then, which is all this script needs.)
 
 import { spawn } from "node:child_process";
@@ -24,19 +24,19 @@ const server = spawn(process.execPath, ["scripts/serve.mjs"], {
 });
 await new Promise((resolve, reject) => {
   server.stdout.once("data", resolve);
-  server.once("exit", () => reject(new Error("The local server stopped. Is out/ built?")));
+  server.once("exit", () => reject(new Error("The local server stopped. Is dist/ built?")));
 });
 
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
-  await page.emulateMedia({ media: "print", colorScheme: "light" });
+  await page.emulateMedia({ media: "print", colorScheme: "light", reducedMotion: "reduce" });
   await page.goto(`http://localhost:${PORT}/about`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   // The full résumé is folded away on the page.
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   await page.pdf({ path: OUT, format: "A4", printBackground: true, preferCSSPageSize: true });
-  fs.writeFileSync(FINGERPRINT_FILE, `${resumeFingerprint(path.resolve("out"))}\n`);
+  fs.writeFileSync(FINGERPRINT_FILE, `${resumeFingerprint(path.resolve("dist"))}\n`);
   console.log(`resume-pdf: wrote ${path.relative(process.cwd(), OUT)}`);
 } finally {
   await browser.close();

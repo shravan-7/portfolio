@@ -1,0 +1,56 @@
+---
+import { til } from "@/content/til";
+import { renderInline } from "@/lib/markdown";
+import { formatDate } from "@/lib/notes";
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+import Closing from "../components/Closing.astro";
+import OutLink from "../components/OutLink.astro";
+import { isOutside } from "../components/links";
+
+const entries = [...til].sort((a, b) => b.date.localeCompare(a.date));
+const html = await Promise.all(entries.map((entry) => renderInline(entry.text)));
+---
+
+<Base
+  title="Today I learned"
+  description="Short things Shravan Kumar learned the hard way, about AWS, Linux, Postgres and the web."
+>
+  <div class="page">
+    <header class="page-head">
+      <p class="back">
+        <a href="/notes">
+          <Arrow back />
+          Notes
+        </a>
+      </p>
+      <h1>Today I learned</h1>
+      <p class="lede">
+        Short things I learned the hard way, newest first. The longer ones become <a href="/notes">notes</a>.
+      </p>
+    </header>
+    <ol class="til-list">
+      {entries.map((entry, i) => (
+        <li>
+          <time datetime={entry.date}>{formatDate(entry.date)}</time>
+          <p set:html={html[i]} />
+          {entry.link &&
+            (isOutside(entry.link.href) ? (
+              <OutLink class="til-link" href={entry.link.href}>
+                {entry.link.text}
+              </OutLink>
+            ) : (
+              <a class="til-link" href={entry.link.href}>
+                {entry.link.text} <Arrow />
+              </a>
+            ))}
+        </li>
+      ))}
+    </ol>
+    {/* The way to write, as at the end of every note. */}
+    <Closing
+      heading="A question, or something I got wrong?"
+      text="Write to me. I read everything, and I reply within a day."
+    />
+  </div>
+</Base>

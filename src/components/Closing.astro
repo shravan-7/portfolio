@@ -1,0 +1,23 @@
+---
+import { site } from "@/content/site";
+import Arrow from "./Arrow.astro";
+
+// The way to get in touch, where a reader finishes a story or a note, so
+// nobody has to scroll back up to find it.
+interface Props {
+  heading: string;
+  text: string;
+}
+
+const { heading, text } = Astro.props;
+---
+
+<section class="closing" aria-labelledby="closing">
+  <h2 id="closing">{heading}</h2>
+  <p>{text}</p>
+  <p class="offer-actions">
+    <a class="email" href={`mailto:${site.email}`}>
+      {site.email} <Arrow />
+    </a>
+  </p>
+</section>

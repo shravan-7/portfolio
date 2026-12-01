@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js App Router (chosen by the owner). Every page is statically generated. Work entries are Markdown files in `content/work/`, notes are Markdown files in `content/notes/`, drawings are SVG files in `content/diagrams/`, and everything else a visitor reads is in `content/site.ts`.
+Astro (chosen by the owner, moved from Next.js in December 2026). Every page is statically generated, with a few small scripts and no framework in the browser. Work entries are Markdown files in `content/work/`, notes are Markdown files in `content/notes/`, drawings are SVG files in `content/diagrams/`, and everything else a visitor reads is in `content/site.ts`.
 
 ## Users
 

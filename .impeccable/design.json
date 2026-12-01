@@ -18,7 +18,7 @@
           "#d1d1cf",
           "#f2f2f1"
         ],
-        "source": "light-dark() light value of --paper (app/globals.css)",
+        "source": "light-dark() light value of --paper (src/styles/global.css)",
         "pairedWith": "night-paper"
       },
       "paper-deep": {
@@ -35,7 +35,7 @@
           "#d2d1cd",
           "#f2f2f0"
         ],
-        "source": "light-dark() light value of --paper-deep (app/globals.css)",
+        "source": "light-dark() light value of --paper-deep (src/styles/global.css)",
         "pairedWith": "night-paper-deep"
       },
       "print": {
@@ -52,7 +52,7 @@
           "#d1d1d0",
           "#f2f2f1"
         ],
-        "source": "light-dark() light value of --print (app/globals.css)",
+        "source": "light-dark() light value of --print (src/styles/global.css)",
         "pairedWith": "night-print"
       },
       "print-soft": {
@@ -69,7 +69,7 @@
           "#d2d1cd",
           "#f2f2f0"
         ],
-        "source": "light-dark() light value of --print-soft (app/globals.css)",
+        "source": "light-dark() light value of --print-soft (src/styles/global.css)",
         "pairedWith": "night-print-soft"
       },
       "rule": {
@@ -86,7 +86,7 @@
           "#d2d1cc",
           "#f2f2f0"
         ],
-        "source": "light-dark() light value of --rule (app/globals.css)",
+        "source": "light-dark() light value of --rule (src/styles/global.css)",
         "pairedWith": "night-rule"
       },
       "rule-strong": {
@@ -103,7 +103,7 @@
           "#d3d1ca",
           "#f2f2ef"
         ],
-        "source": "light-dark() light value of --rule-strong (app/globals.css)",
+        "source": "light-dark() light value of --rule-strong (src/styles/global.css)",
         "pairedWith": "night-rule-strong"
       },
       "ink": {
@@ -120,7 +120,7 @@
           "#fac3ae",
           "#ffeee8"
         ],
-        "source": "light-dark() light value of --ink (app/globals.css)",
+        "source": "light-dark() light value of --ink (src/styles/global.css)",
         "pairedWith": "night-ink"
       },
       "night-paper": {
@@ -137,7 +137,7 @@
           "#d1d1d1",
           "#f2f2f2"
         ],
-        "source": "light-dark() dark value of --paper (app/globals.css)",
+        "source": "light-dark() dark value of --paper (src/styles/global.css)",
         "pairedWith": "paper"
       },
       "night-paper-deep": {
@@ -154,7 +154,7 @@
           "#d1d1d1",
           "#f2f2f2"
         ],
-        "source": "light-dark() dark value of --paper-deep (app/globals.css)",
+        "source": "light-dark() dark value of --paper-deep (src/styles/global.css)",
         "pairedWith": "paper-deep"
       },
       "night-print": {
@@ -171,7 +171,7 @@
           "#d1d1d1",
           "#f2f2f2"
         ],
-        "source": "light-dark() dark value of --print (app/globals.css)",
+        "source": "light-dark() dark value of --print (src/styles/global.css)",
         "pairedWith": "print"
       },
       "night-print-soft": {
@@ -188,7 +188,7 @@
           "#d1d1d1",
           "#f2f2f2"
         ],
-        "source": "light-dark() dark value of --print-soft (app/globals.css)",
+        "source": "light-dark() dark value of --print-soft (src/styles/global.css)",
         "pairedWith": "print-soft"
       },
       "night-rule": {
@@ -205,7 +205,7 @@
           "#d1d1d1",
           "#f2f2f2"
         ],
-        "source": "light-dark() dark value of --rule (app/globals.css)",
+        "source": "light-dark() dark value of --rule (src/styles/global.css)",
         "pairedWith": "rule"
       },
       "night-rule-strong": {
@@ -222,7 +222,7 @@
           "#d1d1d1",
           "#f2f2f2"
         ],
-        "source": "light-dark() dark value of --rule-strong (app/globals.css)",
+        "source": "light-dark() dark value of --rule-strong (src/styles/global.css)",
         "pairedWith": "rule-strong"
       },
       "night-ink": {
@@ -239,7 +239,7 @@
           "#fac2b4",
           "#ffede9"
         ],
-        "source": "light-dark() dark value of --ink (app/globals.css)",
+        "source": "light-dark() dark value of --ink (src/styles/global.css)",
         "pairedWith": "ink"
       },
       "ink-wash": {
@@ -256,7 +256,7 @@
           "#fac3ae",
           "#ffeee8"
         ],
-        "source": "light-dark() light value of --ink-wash (app/globals.css)"
+        "source": "light-dark() light value of --ink-wash (src/styles/global.css)"
       },
       "ink-select": {
         "role": "primary",
@@ -272,7 +272,7 @@
           "#fac3ae",
           "#ffeee8"
         ],
-        "source": "light-dark() light value of --ink-select (app/globals.css)"
+        "source": "light-dark() light value of --ink-select (src/styles/global.css)"
       },
       "ink-line": {
         "role": "primary",
@@ -288,7 +288,7 @@
           "#fac3ae",
           "#ffeee8"
         ],
-        "source": "light-dark() light value of --ink-line (app/globals.css)"
+        "source": "light-dark() light value of --ink-line (src/styles/global.css)"
       }
     },
     "typographyMeta": {

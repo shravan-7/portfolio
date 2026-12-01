@@ -9,17 +9,13 @@ import {
   type Highlighter,
 } from "shiki";
 
-// Token colours come from the --code-* variables in app/globals.css.
+// Token colours come from the --code-* variables in src/styles/global.css.
 const theme = createCssVariablesTheme({ name: "site", variablePrefix: "--code-", fontStyle: false });
 
 let highlighter: Promise<Highlighter> | undefined;
 
 const escape = (text: string) =>
-  text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 async function highlight(code: string, lang: string | undefined) {
   if (!lang || !(lang in bundledLanguages)) return `<pre><code>${escape(code)}</code></pre>`;
@@ -39,7 +35,8 @@ export const anchor = (text: string) =>
 
 type CodeToken = Tokens.Code & { highlighted?: string };
 
-// The arrow that marks a link to another site, as components/OutLink draws it.
+// The arrow that marks a link to another site, as src/components/OutLink.astro
+// draws it.
 const OUT_ARROW =
   '<svg class="out-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
 
@@ -75,7 +72,7 @@ const marked = new Marked({
       if (only.href.startsWith("diagram:")) {
         return `<figure class="diagram" data-ink>${diagram(only.href.slice(8), only.text)}${caption}</figure>\n`;
       }
-      // "lab:name" is the same drawing, which components/Labs swaps for a
+      // "lab:name" is the same drawing, which src/scripts/labs.ts swaps for a
       // version you can play with once the page has loaded.
       if (only.href.startsWith("lab:")) {
         const name = only.href.slice(4);

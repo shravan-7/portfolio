@@ -1,8 +1,7 @@
 # Prototypes
 
 Two design directions for the home page that weren't chosen, kept for
-reference. They are outside `app/`, so Next.js gives them no route and they are
-never built or deployed. TypeScript and ESLint skip this folder too, so changes
+reference. They are outside `src/`, so they are never built or deployed. TypeScript and ESLint skip this folder too, so changes
 elsewhere in the site won't be held up by it.
 
 - `manual/`: the home page as the manual of a well-made 1960s appliance. A line
@@ -14,14 +13,15 @@ elsewhere in the site won't be held up by it.
 
 `LabSwitch.tsx` and `lab.css` are the bar that switched between them.
 
-To look at one again, copy this folder into the app for a moment and run the
-dev server, then delete the copy:
+They are React pages from when the site was built with Next.js. To look at
+one again, check out that version of the site in a separate folder, copy
+this folder into its app for a moment and run its dev server:
 
 ```sh
+git worktree add ../portfolio-next a96ede5
+cd ../portfolio-next && npm install
 cp -r prototypes app/lab
 npm run dev        # then open /lab/manual or /lab/board
-rm -r app/lab
 ```
 
-They were written against the site's code as of November 2026, so a copy may
-need small fixes if the components they import have changed since.
+Remove the folder afterwards with `git worktree remove ../portfolio-next`.

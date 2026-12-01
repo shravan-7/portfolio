@@ -1,0 +1,2623 @@
+/* Minimal. One narrow column of small, clear type, near-black on ivory, with
+   nothing that isn't needed. The character is in the details and in how the
+   page behaves: the last words of the headline come apart when you point at
+   them, and a story's drawing follows the pointer down the list. One colour
+   besides print, clay by day and coral by night, is the owner's hand: the
+   drawings, the marks and notes in the margin, and every way onward (link
+   underlines, the action, where you are, focus). Reading text stays print. */
+
+:root {
+  --paper: #faf9f5;
+  --paper-deep: #efede5;
+  --print: #141413;
+  --print-soft: #5f5d57;
+  --rule: #e3e0d6;
+  --rule-strong: #b1ada1;
+  /* The owner's hand: clay by day, coral by night. ink-line is a lighter
+     strength of it for underlines and outlines. */
+  --ink: #a64a24;
+  --ink-line: rgb(166 74 36 / 0.45);
+  --ink-wash: rgb(166 74 36 / 0.09);
+  --ink-select: rgb(166 74 36 / 0.18);
+
+  color-scheme: light;
+
+  --pad: clamp(1.25rem, 5vw, 3.5rem);
+  /* The column everything reads in, and the wider one drawings may use. */
+  --measure: 38rem;
+  --wide: 52rem;
+  /* The full width, used by the reference designs in prototypes/. */
+  --sheet: 74rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A gentler start, for pages arriving and changing (catala.dev's). */
+  --ease-arrive: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --fs-small: 0.875rem;
+  --fs-lead: 1.0625rem;
+  --fs-subtitle: 1.25rem;
+  --fs-subhead: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+  --fs-code: 0.875rem;
+}
+
+/* Light and dark follow the system. A choice made with the footer switch is
+   stored and set as data-theme on <html>. Browsers without light-dark() stay
+   light. */
+@supports (color: light-dark(white, black)) {
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#faf9f5, #0e0e0e);
+    --paper-deep: light-dark(#efede5, #181818);
+    --print: light-dark(#141413, #ededed);
+    --print-soft: light-dark(#5f5d57, #8f8f8f);
+    --rule: light-dark(#e3e0d6, #222222);
+    --rule-strong: light-dark(#b1ada1, #4a4a4a);
+    --ink: light-dark(#a64a24, #f08b73);
+    --ink-line: light-dark(rgb(166 74 36 / 0.45), rgb(240 139 115 / 0.55));
+    --ink-wash: light-dark(rgb(166 74 36 / 0.09), rgb(240 139 115 / 0.12));
+    --ink-select: light-dark(rgb(166 74 36 / 0.18), rgb(240 139 115 / 0.3));
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--print);
+  scrollbar-color: var(--rule-strong) var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-variant-numeric: lining-nums;
+}
+
+/* Greyscale smoothing thins strokes: right for light type on dark, too thin
+   for dark type on light, so only the dark theme gets it. */
+:root[data-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body {
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* A part of a page reached by its address (an entry on Work, "Work with me"
+   on About) stops a little below the top of the window, not against it. */
+main [id] {
+  scroll-margin-top: 1.5rem;
+}
+
+main {
+  flex: 1;
+  container-type: inline-size;
+  /* Nothing hidden at rest (a story row's sketch card, say) may make the
+     page scroll sideways. A clip, not a scroll container, so sticky parts
+     and the drawings' own scrolling still work. */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--ink-select);
+  color: var(--print);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 0.125rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 500;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+p,
+li,
+dd,
+figcaption {
+  text-wrap: pretty;
+}
+
+/* A link reads in print, underlined in ink; pointed at, it all turns ink.
+   Links that keep their own colour when pointed at (the menu, the rows, the
+   footer) say so after this. */
+a {
+  color: var(--print);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--ink-line);
+  transition:
+    color 0.2s var(--ease),
+    text-decoration-color 0.2s var(--ease);
+}
+
+a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+strong {
+  font-weight: 600;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.375rem;
+  background: var(--print);
+  translate: 0 -200%;
+}
+
+.skip,
+.skip:hover {
+  color: var(--paper);
+}
+
+.skip:focus {
+  translate: 0;
+}
+
+.arrow {
+  flex: none;
+  vertical-align: -0.15em;
+  transition: translate 0.25s var(--ease);
+}
+
+a:hover > .arrow {
+  translate: 0.15rem 0;
+}
+
+a:hover > .arrow-back {
+  translate: -0.15rem 0;
+}
+
+/* One column for everything: the header, every page and the footer. */
+.top,
+.page,
+.foot {
+  width: min(100% - 2 * var(--pad), var(--measure));
+  margin-inline: auto;
+}
+
+.page {
+  padding-block: clamp(2.5rem, 8vw, 5rem) clamp(4rem, 10vw, 6rem);
+}
+
+/* Header: the name, three pages and the one action. */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.75rem 0 0;
+  font-size: 0.9375rem;
+}
+
+/* The name is a wordmark in the serif of the page titles, a size up from
+   the links beside it. Drawn at the serif's display optical size, whose
+   letters sit closer than its text size would set them at 19px. */
+.top-name,
+.top-name:hover {
+  color: var(--print);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.1875rem;
+  font-variation-settings: "opsz" 30;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  word-spacing: 0.06em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+/* Pointed at, focused or pressed, the name lifts away and the GitHub handle
+   rises into its place in ink; let go, they swap back. Both share one cell,
+   so nothing beside them moves. */
+.name-swap {
+  display: inline-grid;
+  white-space: nowrap;
+}
+
+.name-swap > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.16s ease-out,
+    translate 0.2s var(--ease);
+}
+
+.name-swap-alt {
+  color: var(--ink);
+  opacity: 0;
+  translate: 0 0.25em;
+}
+
+.top-name:is(:hover, :focus-visible, :active) .name-swap-main {
+  opacity: 0;
+  translate: 0 -0.2em;
+}
+
+.top-name:is(:hover, :focus-visible, :active) .name-swap-alt {
+  opacity: 1;
+  translate: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-swap > span {
+    translate: 0 !important;
+  }
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav a {
+  padding-top: 0.25rem;
+  color: var(--ink);
+}
+
+/* Pointed at, and where you are: print, with the ink line under it. */
+.nav a:is(:hover, :focus-visible, [aria-current="page"]) {
+  color: var(--print);
+}
+
+/* On a phone the header is the name and a small menu button. The menu opens
+   as a card under the button, and the page steps back behind it. Without
+   scripts the links stay in a row. */
+@media (max-width: 39.999rem) {
+  .top {
+    position: relative;
+    z-index: 10;
+    align-items: center;
+    padding-top: 1rem;
+  }
+
+  html:not([data-js]) .nav {
+    flex: 1 0 100%;
+  }
+
+  html:not([data-js]) .nav-links {
+    justify-content: space-between;
+    gap: 0 0.75rem;
+  }
+
+  html:not([data-js]) .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: 0;
+    white-space: nowrap;
+  }
+
+  /* The button is a thumb's size; the tile drawn inside it is smaller. */
+  [data-js] .nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.1875rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* Three lines in ink on a soft tile of deep paper, with no line round it
+     (the transparent border shows in high contrast modes); open, or pointed
+     at, a hairline rings it. */
+  .nav-tile {
+    display: grid;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    background: var(--paper-deep);
+    color: var(--ink);
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .nav[data-open] .nav-tile {
+    border-color: var(--rule-strong);
+  }
+
+  @media (hover: hover) {
+    .nav-toggle:hover .nav-tile {
+      border-color: var(--rule-strong);
+    }
+  }
+
+  /* Open, the outer lines meet in the middle and turn into an ×, and the
+     middle one fades. */
+  .nav-burger {
+    width: 1.25rem;
+    height: 1.25rem;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+
+  .nav-burger path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      translate 0.25s var(--ease),
+      rotate 0.25s var(--ease),
+      opacity 0.15s var(--ease);
+  }
+
+  .nav[data-open] .nav-burger path:nth-child(1) {
+    translate: 0 4.5px;
+    rotate: 45deg;
+  }
+
+  .nav[data-open] .nav-burger path:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav[data-open] .nav-burger path:nth-child(3) {
+    translate: 0 -4.5px;
+    rotate: -45deg;
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 0;
+  }
+
+  .nav-toggle:focus-visible .nav-tile {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  [data-js] .nav-links {
+    display: none;
+  }
+
+  [data-js] .nav[data-open] .nav-links {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.125rem;
+    width: min(15rem, 100%);
+    padding: 0.375rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+    background: var(--paper);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.1);
+    transform-origin: top right;
+  }
+
+  html:has(.nav[data-open]) {
+    overflow: hidden;
+  }
+
+  /* The page steps back while the menu is open. */
+  :is(main, body > footer) {
+    transition: opacity 0.2s var(--ease);
+  }
+
+  html:has(.nav[data-open]:not([data-closing])) :is(main, body > footer) {
+    opacity: 0.35;
+  }
+
+  /* While the card fades out, the page comes back on the card's curve, so
+     the two never read at full strength over each other. */
+  html:has(.nav[data-closing]) :is(main, body > footer) {
+    transition: opacity 0.15s cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  [data-js] .nav[data-open] .nav-links a {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--ink);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  [data-js] .nav[data-open] .nav-links a:is(:hover, [aria-current="page"]) {
+    background: var(--paper-deep);
+    color: var(--print);
+  }
+
+  /* Padded enough already; wider hit areas would overlap their neighbours. */
+  [data-js] .nav[data-open] .nav-links a::after {
+    content: none;
+  }
+}
+
+@media (max-width: 39.999rem) and (prefers-reduced-motion: no-preference) {
+  [data-js] .nav[data-open] .nav-links {
+    animation: menu-open 0.2s var(--ease);
+  }
+}
+
+@keyframes menu-open {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* Page openings. */
+
+/* Piazzolla is narrow, so titles keep its own spacing and open the word
+   gaps a touch. */
+.page-head h1 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  word-spacing: 0.04em;
+}
+
+.lede {
+  margin-top: 1rem;
+}
+
+.page-head > h1 + p {
+  margin-top: 1rem;
+}
+
+.page-head > p + p {
+  margin-top: 0.875rem;
+}
+
+.back {
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-small);
+}
+
+.back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--print-soft);
+  text-decoration: none;
+}
+
+.back a:hover {
+  color: var(--print);
+}
+
+/* The home page. */
+
+.home-head h1 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  word-spacing: 0.04em;
+}
+
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 1rem;
+  color: var(--print-soft);
+}
+
+.status-line a,
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+/* Write to me, and the address wherever it is offered: the one action, in
+   ink. */
+.status-line a,
+.email {
+  color: var(--ink);
+}
+
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.375rem;
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+/* Taking the last part apart: each letter drifts a fixed little way. */
+
+.apart {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.apart > span {
+  display: inline-block;
+  transition: transform 0.6s var(--ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .apart:hover > span {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+}
+
+/* A tap does it on a touch screen; the letters settle back on their own. */
+@media (prefers-reduced-motion: no-preference) {
+  .apart[data-apart] > span {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+}
+
+/* Sections, each led by a quiet heading. */
+
+.section {
+  margin-top: 3.5rem;
+}
+
+.section-title {
+  margin-bottom: 0.75rem;
+  color: var(--print-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.section > p + p,
+.section > ul + p,
+.section > p + .offer-actions {
+  margin-top: 0.75rem;
+}
+
+/* Rows: a title, a hairline, and a date at the end. */
+
+.rows {
+  margin: 0 -0.625rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.rows li {
+  position: relative;
+}
+
+/* Where a drawing follows the pointer, it is placed against the whole list,
+   which is what the pointer is measured from. */
+.follow .rows li {
+  position: static;
+}
+
+/* Title, hairline, date; a long title wraps inside its own column. */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(1.5rem, 1fr) auto;
+  align-items: last baseline;
+  column-gap: 0.75rem;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 0.375rem;
+  color: var(--print);
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease-out,
+    opacity 0.2s ease-out;
+}
+
+/* The title stays print; the hairline and the date take the ink. */
+.row:hover {
+  background: var(--paper-deep);
+  color: var(--print);
+}
+
+.row-title {
+  min-width: 0;
+}
+
+/* What came of a story, on a line of its own under its row. */
+.row-note {
+  grid-column: 1 / -1;
+  margin-top: -0.125rem;
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.row-rule {
+  position: relative;
+  border-bottom: 1px solid var(--rule);
+  translate: 0 -0.3em;
+}
+
+/* Pointed at, the hairline is drawn over in ink, from the title to the
+   date, and the date takes the colour as the line reaches it. */
+.row-rule::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  border-bottom: 1px solid var(--ink);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.35s var(--ease);
+}
+
+.row:hover .row-rule::after {
+  scale: 1;
+}
+
+.row-end {
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+
+.row:hover .row-end {
+  color: var(--ink);
+  transition-delay: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-rule::after {
+    transition: none;
+  }
+
+  .row:hover .row-end {
+    transition-delay: 0s;
+  }
+}
+
+/* Marks the entries that have a full story. */
+.tag {
+  margin-left: 0.5rem;
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.75rem;
+  vertical-align: 0.0625rem;
+}
+
+/* While one row is pointed at, the rest step back. */
+@media (hover: hover) {
+  .rows:has(.row:hover) .row:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+/* A story's drawing follows the pointer. */
+
+.follow {
+  position: relative;
+}
+
+.peek {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  display: none;
+  width: 11rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  pointer-events: none;
+  translate: calc(var(--x, 0px) + 1.5rem) calc(var(--y, 0px) - 100% - 0.75rem);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 0.2s ease-out,
+    scale 0.2s ease-out;
+}
+
+.peek .sketch {
+  max-width: none;
+  margin: 0;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .peek {
+    display: block;
+  }
+
+  .rows li:has(.row:hover) .peek {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* The Work page. */
+
+.work-list {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.work-item {
+  position: relative;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.work-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.work-head h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.work-head h2 a {
+  text-decoration: none;
+}
+
+.work-head h2 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+}
+
+.work-meta {
+  margin-top: 0.125rem;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.work-item > p:not(.work-meta, .stack),
+.work-item > ul {
+  margin-top: 0.75rem;
+}
+
+.work-item > .sketch {
+  margin-top: 0.875rem;
+}
+
+.stack {
+  margin-top: 0.75rem;
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+.work-item .more {
+  margin-top: 0.75rem;
+}
+
+/* All notes, under the latest few on the home page. */
+.section > .more {
+  margin-top: 1rem;
+}
+
+/* Where you landed from a link like /work#vaultly: a wash that fades. */
+.work-item:target::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem -1rem;
+  z-index: -1;
+  border-radius: 0.5rem;
+  background: var(--paper-deep);
+  animation: found 2.5s 0.6s var(--ease) forwards;
+}
+
+.work-item:first-child:target::before {
+  top: -1rem;
+}
+
+@keyframes found {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Lists with points, here and in stories and notes: a short rule instead of
+   a bullet. */
+.points,
+.plain-list,
+.prose ul {
+  padding: 0;
+  list-style: none;
+}
+
+.points li,
+.plain-list li,
+.prose ul > li {
+  position: relative;
+  padding-left: 1.125rem;
+}
+
+.points li::before,
+.plain-list li::before,
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0.8em;
+  left: 0;
+  width: 0.5rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.points li + li,
+.plain-list li + li {
+  margin-top: 0.5rem;
+}
+
+/* Under Now on About: when it was last true. */
+.now-updated {
+  margin-top: 0.75rem;
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+.now-updated a {
+  color: var(--print);
+}
+
+/* Under a principle on About, the place it happened. */
+.proof {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: var(--fs-small);
+}
+
+.proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Stories and notes. */
+
+/* The facts under a title. Each fact stays whole, so a line breaks between
+   facts, and the separator ends the line rather than starting the next. A
+   fact longer than the line still wraps inside itself. */
+.facts-line {
+  margin-top: 0.75rem;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.facts-line > * {
+  display: inline-block;
+}
+
+.facts-line > :not(:last-child)::after {
+  content: "·";
+  margin-left: 0.35em;
+}
+
+/* Under a note's facts: how the problem was found and the fix checked. */
+.evidence {
+  margin-top: 0.5rem;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.evidence span {
+  color: var(--print);
+  font-weight: 500;
+}
+
+.in-short {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1.25rem 1.375rem;
+  border-radius: 0.5rem;
+  background: var(--paper-deep);
+}
+
+.in-short dt {
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+.in-short dd {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.shot {
+  margin-top: 2rem;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+
+/* The story's sections, in the left gutter on a wide screen. */
+.story {
+  position: relative;
+}
+
+.contents-rail {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .contents-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + 3.5rem);
+    display: block;
+    width: 11rem;
+    /* Level with the back link, past the page's top padding. */
+    padding-top: 5rem;
+  }
+
+  .contents {
+    position: sticky;
+    top: 2rem;
+    font-size: 0.8125rem;
+  }
+
+  .contents-label {
+    color: var(--print-soft);
+  }
+
+  .contents ol {
+    margin-top: 0.3125rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contents li {
+    line-height: 1.4;
+  }
+
+  /* Padding rather than gaps, so each link is a target of its own. */
+  .contents a {
+    display: inline-block;
+    padding-block: 0.1875rem;
+    color: var(--print-soft);
+    text-decoration: none;
+    line-height: 1.4;
+    transition: color 0.2s var(--ease);
+  }
+
+  .contents a:hover {
+    color: var(--print);
+  }
+
+  /* The section being read, in ink. */
+  .contents a[aria-current] {
+    color: var(--ink);
+  }
+
+  .contents-fold {
+    display: none;
+  }
+}
+
+/* The same list on a narrower screen, folded under the story's summary. */
+.contents-fold {
+  margin-top: 1rem;
+}
+
+.contents-fold ol {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.contents-fold a {
+  display: block;
+  padding-block: 0.375rem;
+  color: var(--print-soft);
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.contents-fold a:hover {
+  color: var(--print);
+}
+
+/* Prose. */
+
+/* Stories and notes are long reads, so a size up from the rest of the site. */
+.prose {
+  position: relative;
+  margin-top: 2.5rem;
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+}
+
+.prose > * + * {
+  margin-top: 1.125rem;
+}
+
+.prose h2 {
+  margin-top: 2.75rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  scroll-margin-top: 1.5rem;
+}
+
+.prose h2 + * {
+  margin-top: 0.75rem;
+}
+
+.prose h3 {
+  margin-top: 2rem;
+  font-size: var(--fs-lead);
+  font-weight: 600;
+}
+
+.prose ol {
+  padding-left: 1.25rem;
+}
+
+.prose li::marker {
+  color: var(--print-soft);
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--print-soft);
+}
+
+/* A margin note: under the paragraph's lead-in on a narrow screen; beside
+   it, in the right gutter, where there is room. */
+/* Written in the margin by hand, so in ink. */
+.prose .margin-note {
+  padding-left: 1rem;
+  border-left: 2px solid var(--ink-line);
+  color: var(--ink);
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.margin-note p + p {
+  margin-top: 0.5rem;
+}
+
+/* A link in a note keeps the note's hand; its underline marks it. */
+.margin-note a {
+  color: inherit;
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 80rem) {
+  .prose > .margin-note {
+    position: absolute;
+    left: calc(100% + 3.5rem);
+    width: 12rem;
+    margin-top: 0.25rem;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .prose > .margin-note + * {
+    margin-top: 1.125rem;
+  }
+}
+
+.prose code,
+.til-list code {
+  font-variant-ligatures: none;
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: var(--paper-deep);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: var(--fs-code);
+  overflow-wrap: normal;
+}
+
+.prose pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+}
+
+.prose .code {
+  position: relative;
+}
+
+.prose .code pre {
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  /* Covers that travel with the code hide each edge's shade once that edge
+     is reached, so a shade shows only where there is more to scroll. */
+  background:
+    linear-gradient(to right, var(--paper-deep) 40%, transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--paper-deep) 40%, transparent) right / 2rem 100% no-repeat local,
+    linear-gradient(to right, color-mix(in srgb, var(--print) 14%, transparent), transparent) left / 0.75rem 100%
+      no-repeat scroll,
+    linear-gradient(to left, color-mix(in srgb, var(--print) 14%, transparent), transparent) right / 0.75rem 100%
+      no-repeat scroll,
+    var(--paper-deep);
+  line-height: 1.6;
+  scrollbar-color: var(--rule-strong) var(--paper-deep);
+}
+
+/* Syntax colours stay quiet: one weight of print, softer punctuation and
+   comments. */
+.prose .shiki {
+  --code-background: var(--paper-deep);
+  --code-foreground: var(--print);
+  --code-token-keyword: var(--print);
+  --code-token-string: var(--print);
+  --code-token-string-expression: var(--print);
+  --code-token-constant: var(--print);
+  --code-token-function: var(--print);
+  --code-token-parameter: var(--print);
+  --code-token-punctuation: var(--print-soft);
+  --code-token-comment: var(--print-soft);
+  --code-token-link: var(--print);
+}
+
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  min-height: 1.875rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  background: var(--paper);
+  color: var(--print-soft);
+  font:
+    400 0.75rem/1 var(--font-sans),
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 0.15s ease-out,
+    color 0.15s ease-out;
+}
+
+.code:hover .copy,
+.copy:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .copy {
+    opacity: 1;
+  }
+}
+
+.copy:hover {
+  color: var(--print);
+}
+
+.prose figure:not(.diagram) img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+
+.prose figcaption {
+  margin-top: 0.75rem;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+/* Drawings may use more width than the text, up to the wide column. */
+.prose > .diagram {
+  --breakout: min(var(--wide), 100cqw - 2 * var(--pad));
+  width: var(--breakout);
+  margin-inline: calc((100% - var(--breakout)) / 2);
+  margin-block: 2.5rem;
+}
+
+/* Where the story's contents and margin notes sit in the gutters, a drawing
+   widens only partway into the gap, so it stays clear of both. */
+@media (min-width: 80rem) {
+  .prose > .diagram {
+    --breakout: min(var(--wide), var(--measure) + 4rem);
+  }
+}
+
+.prose > .diagram figcaption {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.diagram-frame {
+  overflow-x: auto;
+  padding-block: 0.5rem;
+  scrollbar-color: var(--rule-strong) var(--paper);
+}
+
+.diagram-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.diagram-frame:not(.two-shapes) svg {
+  min-width: 34rem;
+}
+
+.two-shapes .narrow {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .two-shapes .wide {
+    display: none;
+  }
+
+  .two-shapes .narrow {
+    display: block;
+    max-width: 26rem;
+  }
+}
+
+/* A drawing you can play with (src/scripts/hash-chain-lab.ts): once it has
+   loaded, it takes the still drawing's place. */
+[data-lab-ready] > .diagram-frame {
+  display: none;
+}
+
+.lab {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-block: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.prose .lab-chain {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .lab-chain > li {
+  margin: 0;
+  padding: 0;
+}
+
+.prose .lab-chain > li::before {
+  content: none;
+}
+
+.prose .lab-chain > li:not(.lab-seal) {
+  position: relative;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--print);
+  border-radius: 0.25rem;
+  background: var(--paper);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+/* The link from each event to the one before it. */
+.prose .lab-chain > li:not(.lab-seal) + li:not(.lab-seal)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 1rem;
+  border-top: 1px solid var(--print);
+}
+
+.lab-event {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.prose .lab-chain code {
+  display: block;
+  padding: 0;
+  background: none;
+  color: var(--print-soft);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.prose .lab-chain > li:is([data-edited], [data-redone]) {
+  border-color: var(--ink);
+}
+
+.prose .lab-chain > li:is([data-edited], [data-redone]) code {
+  color: var(--ink);
+}
+
+.prose .lab-chain > li[data-edited] {
+  background: var(--ink-wash);
+}
+
+.prose .lab-chain > li[data-redone] {
+  border-style: dashed;
+}
+
+/* The checkpoint, pinned above the newest event. */
+.prose .lab-chain > .lab-seal {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.375rem);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink);
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.lab-edit {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1.5rem;
+  font-size: var(--fs-small);
+}
+
+.lab-edit input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.375rem;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.lab-edit input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.lab-actions button {
+  min-height: 2.5rem;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--print);
+  font: inherit;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.lab-actions button:hover:not(:disabled) {
+  border-color: var(--print);
+}
+
+.lab-actions button:disabled {
+  color: var(--print-soft);
+  border-color: var(--rule);
+  cursor: default;
+}
+
+.lab-status {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.125rem;
+  border-radius: 0.5rem;
+  background: var(--paper-deep);
+  font-size: var(--fs-small);
+}
+
+.lab-status dt {
+  font-weight: 500;
+}
+
+.lab-status [data-bad] dd {
+  color: var(--ink);
+}
+
+.lab-note {
+  margin-top: 0.5rem;
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 40rem) {
+  .prose .lab-chain {
+    gap: 0.5rem;
+  }
+
+  .prose .lab-chain > li:not(.lab-seal) {
+    padding: 0.375rem 0.25rem;
+    text-align: center;
+  }
+
+  .prose .lab-chain > li:not(.lab-seal) + li:not(.lab-seal)::before {
+    width: 0.5rem;
+  }
+
+  .lab-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .prose .lab-chain code {
+    font-size: 0.75rem;
+  }
+}
+
+/* Inside drawings: print strokes in the text colour, the hand's strokes in
+   the hand's ink. Labels use the site's faces. */
+
+.diagram text,
+.sketch text {
+  fill: var(--print);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 15px;
+}
+
+.diagram text.m {
+  fill: var(--print-soft);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+}
+
+.diagram text.s,
+.diagram tspan.s {
+  fill: var(--print-soft);
+  font-size: 14px;
+}
+
+.diagram tspan.m {
+  fill: var(--print-soft);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.diagram text.note {
+  fill: var(--ink);
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.diagram text.ink-m,
+.diagram text.ink-bit {
+  fill: var(--ink);
+}
+
+.diagram text.bit {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 17px;
+  text-anchor: middle;
+}
+
+.diagram text.off {
+  fill: var(--rule-strong);
+}
+
+.diagram .p,
+.diagram .i,
+.sketch .i {
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diagram .p {
+  stroke: var(--print);
+}
+
+.diagram .p.thin {
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.diagram .i,
+.sketch .i {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.diagram .f,
+.sketch .f {
+  fill: var(--paper);
+}
+
+.diagram .wash {
+  fill: var(--ink-wash);
+}
+
+.diagram .dash,
+.sketch .dash {
+  stroke-dasharray: 4 4;
+}
+
+.diagram .tip-p {
+  fill: var(--print);
+}
+
+.diagram .tip-i {
+  fill: var(--ink);
+}
+
+.sketch {
+  display: block;
+  width: 100%;
+  max-width: 11rem;
+  height: auto;
+  overflow: visible;
+}
+
+/* Off the clock on About: five things in a row, so a little wider. */
+.sketch-strip {
+  max-width: 17.5rem;
+  margin-block: 0.75rem 1rem;
+}
+
+/* The colour arrives last: once a drawing scrolls into view, its coloured
+   strokes draw in from left to right. Before scripts run, or with reduced
+   motion, they are simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-ink] .ink {
+    transition: clip-path 1.2s var(--ease) 0.15s;
+  }
+
+  :root[data-js] [data-ink]:not([data-inked]) .ink {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.built-with {
+  margin-top: 3rem;
+  font-size: var(--fs-small);
+}
+
+.built-with dt {
+  color: var(--print-soft);
+}
+
+.built-with dd {
+  margin-top: 0.125rem;
+}
+
+.next {
+  margin-top: 3rem;
+  font-size: var(--fs-small);
+}
+
+/* Inline, so a long title wraps with its arrow at the end of the words. */
+.next a {
+  display: inline;
+}
+
+.next-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+/* The way to get in touch, at the end of stories and notes, and the offer on
+   About. */
+
+.closing {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.closing h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* In print, not grey: this is what the reader acts on. */
+.closing > p,
+.offer-body > p {
+  margin-top: 0.5rem;
+}
+
+.offer-body > ul {
+  margin-top: 0.75rem;
+}
+
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* Notes. */
+
+.note-list {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.note-list li {
+  position: relative;
+  margin-inline: -0.625rem;
+  padding: 0.625rem;
+  border-radius: 0.375rem;
+  transition:
+    background-color 0.15s ease-out,
+    opacity 0.2s ease-out;
+}
+
+/* A hairline between notes, as between entries on Work, inside the column
+   and halfway between them. */
+.note-list li + li {
+  margin-top: 1.25rem;
+}
+
+.note-list li + li::before {
+  content: "";
+  position: absolute;
+  top: -0.625rem;
+  right: 0.625rem;
+  left: 0.625rem;
+  border-top: 1px solid var(--rule);
+}
+
+.note-list li:hover {
+  background: var(--paper-deep);
+}
+
+@media (hover: hover) {
+  .note-list:has(li:hover) li:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+.note-list h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.note-list h2 a {
+  text-decoration: none;
+}
+
+/* The title's link covers the whole entry. */
+.note-list h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.note-list h2 a:focus-visible {
+  outline: 0;
+}
+
+.note-list h2 a:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.note-list p {
+  margin-top: 0.25rem;
+}
+
+.note-list .facts-line {
+  margin-top: 0.25rem;
+  color: var(--print-soft);
+}
+
+/* Today I learned: a date, a sentence or two, and where it happened. */
+.til-list {
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.til-list li + li {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.til-list time {
+  display: block;
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.til-list p {
+  margin-top: 0.25rem;
+}
+
+/* What shaped how I build: what kind of thing and whose, then its name. */
+.shaped-kind {
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+}
+
+.til-list .shaped-title {
+  margin-top: 0.125rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.til-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+  font-size: var(--fs-small);
+}
+
+.til-link::after {
+  content: "";
+  position: absolute;
+  inset: -0.6875rem -0.375rem;
+}
+
+.empty {
+  margin-top: 2rem;
+  color: var(--print-soft);
+}
+
+/* The way on from a missing page. */
+.lost {
+  margin-top: 2rem;
+}
+
+.lost li + li {
+  margin-top: 0.5rem;
+}
+
+.lost-write {
+  margin-top: 1.5rem;
+}
+
+/* About. */
+
+/* A line in the owner's own hand. */
+.quote-line {
+  margin-top: 1.5rem;
+  color: var(--ink);
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.resume-pdf a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+/* The full résumé, folded away under its PDF link. */
+.resume-full {
+  margin-top: 0.75rem;
+}
+
+.resume-full > summary,
+.contents-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.resume-full > summary::-webkit-details-marker,
+.contents-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.resume-full > summary:hover,
+.contents-fold > summary:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+}
+
+.resume-full > summary svg,
+.contents-fold > summary svg {
+  transition: rotate 0.25s var(--ease);
+}
+
+.resume-full[open] > summary svg,
+.contents-fold[open] > summary svg {
+  rotate: 180deg;
+}
+
+/* What a fold holds opens and closes at its own height, in step with the
+   chevron. On screen only: printing opens every fold at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .resume-full,
+  .contents-fold {
+    interpolate-size: allow-keywords;
+  }
+
+  .resume-full::details-content,
+  .contents-fold::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 0.25rem;
+    transition:
+      block-size 0.25s var(--ease),
+      content-visibility 0.25s allow-discrete;
+  }
+
+  .resume-full[open]::details-content,
+  .contents-fold[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.resume-full[open] .when-closed,
+.resume-full:not([open]) .when-open {
+  display: none;
+}
+
+.resume-card {
+  margin-top: 1.25rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.resume-name {
+  font-weight: 600;
+}
+
+.resume-name span {
+  color: var(--print-soft);
+  font-weight: 400;
+}
+
+.resume-line {
+  color: var(--print-soft);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.resume h3 {
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.entries {
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entries > .entry:last-child {
+  border-bottom: 0;
+}
+
+.entry-date {
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+.entry-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.entry-title span {
+  font-weight: 400;
+}
+
+.entry-main {
+  font-size: 0.9375rem;
+}
+
+.entry-main > * + * {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .entry {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* Footer. */
+
+/* The links, with the theme switch beside them. When the links wrap on a
+   narrow screen, the switch stays level with their last line rather than
+   dropping to a row of its own. */
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem 1.5rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--print-soft);
+  font-size: 0.8125rem;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot-links a {
+  display: inline-flex;
+  /* The address may break with very large text rather than run off. */
+  overflow-wrap: anywhere;
+  align-items: center;
+  min-height: 1.75rem;
+  color: var(--ink);
+}
+
+/* Light or dark, one switch. It needs scripts, and a browser that can theme.
+   Its icon is the theme a press goes to: a moon on a light page, a sun on a
+   dark one, picked here so it's right before scripts load. */
+.theme-switch {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  /* Level with the last line of footer links (1.75rem tall), centre to centre. */
+  margin-bottom: calc((1.75rem - 2rem) / 2);
+  padding: 0;
+  /* The outline shows only when it's pointed at or focused; transparent at
+     rest, so nothing shifts when it appears. */
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--print-soft);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root[data-js] .theme-switch {
+    display: inline-flex;
+  }
+}
+
+.theme-switch:hover,
+.theme-switch:focus-visible {
+  border-color: var(--rule-strong);
+  color: var(--print);
+}
+
+/* Both icons sit in the same spot. The one that isn't showing is turned a
+   quarter away and shrunk to nothing; on a switch, one turns out as the
+   other turns in, in step with the new theme spreading over the page. */
+.theme-switch {
+  position: relative;
+}
+
+.theme-switch svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.theme-switch .to-light,
+:root[data-theme="dark"] .theme-switch .to-dark {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+:root[data-theme="dark"] .theme-switch .to-dark {
+  transform: rotate(90deg) scale(0.4);
+}
+
+:root[data-theme="dark"] .theme-switch .to-light {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-switch .to-dark {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
+  }
+
+  :root:not([data-theme="light"]) .theme-switch .to-light {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switch svg,
+  :root[data-theme-changing] .theme-switch svg {
+    transition:
+      transform 0.65s cubic-bezier(0.65, 0, 0.35, 1),
+      opacity 0.4s var(--ease) !important;
+  }
+}
+
+/* Links that stand on their own: the pages in the header, the footer, back
+   and next, and the links that read on. Small mono, spaced a little, with no
+   underline; pointed at or focused, they turn to ink (the header's pages and
+   the footer's, ink already, turn to print) and a 1px ink line draws in under
+   them from the left, then leaves to the right. The current page keeps its
+   line. */
+:is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a) {
+  padding-bottom: 0.3em;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat 100% 100% / 0 1px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition:
+    color 0.18s ease-out,
+    background-size 0.22s var(--ease);
+}
+
+:is(.back a, .next a, .more, .til-link, .proof a, .resume-pdf a):is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+.foot-links a:is(:hover, :focus-visible) {
+  color: var(--print);
+}
+
+:is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a):is(:hover, :focus-visible),
+.nav a[aria-current="page"] {
+  background-position: 0 100%;
+  background-size: 100% 1px;
+}
+
+/* Their arrows are in ink, at the size of the words. */
+:is(.foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a) svg:not(.out-arrow) {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.nav a, .foot-links a, .back a, .next a, .more, .til-link, .proof a, .resume-pdf a) {
+    transition: color 0.18s ease-out;
+  }
+}
+
+/* A link to another site (src/components/OutLink.astro, and Markdown) ends
+   in a small arrow in ink, nudged further out when pointed at. In a sentence
+   it needs no underline at rest: the arrow marks it. */
+.out-arrow {
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.2em;
+  color: var(--ink);
+  vertical-align: 0;
+}
+
+/* In the footer the links are small mono, so the arrow is drawn a size up
+   to hold its own beside them. */
+.foot-links .out-arrow {
+  width: 1em;
+  height: 1em;
+  margin-left: 0.25em;
+}
+
+a.out {
+  text-decoration-color: transparent;
+}
+
+a.out:hover {
+  text-decoration-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .out-arrow {
+    transition: translate 0.18s var(--ease);
+  }
+
+  a:is(:hover, :focus-visible) > .out-arrow {
+    translate: 0.12em -0.12em;
+  }
+}
+
+/* Small links get a hit area a finger can find; on touch screens buttons
+   grow to a thumb's size. */
+.top-name,
+.nav a,
+.foot-links a,
+.back a,
+.next a {
+  position: relative;
+}
+
+.top-name::after,
+.nav a::after,
+.foot-links a::after,
+.back a::after,
+.next a::after {
+  content: "";
+  position: absolute;
+  inset: -0.6875rem -0.375rem;
+}
+
+@media (pointer: coarse) {
+  .status-line a,
+  .more,
+  .email,
+  .resume-pdf a,
+  .proof a,
+  .lost a {
+    position: relative;
+  }
+
+  .status-line a::after,
+  .more::after,
+  .email::after,
+  .resume-pdf a::after,
+  .proof a::after,
+  .lost a::after {
+    content: "";
+    position: absolute;
+    inset: -0.5625rem -0.25rem;
+  }
+
+  .work-head h2 a {
+    position: relative;
+  }
+
+  .work-head h2 a::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
+
+  .theme-switch {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: calc((1.75rem - 2.75rem) / 2);
+  }
+
+  .copy {
+    min-height: 2.75rem;
+  }
+
+  .row {
+    padding-block: 0.6875rem;
+  }
+
+  .foot-links {
+    row-gap: 1.25rem;
+  }
+}
+
+/* Arrival: on every page, the first one included, its parts rise 1.2rem
+   into place as they fade in, one after another, 50ms apart: the blocks of
+   the page in order, and inside a section or a list each heading and entry
+   in turn, counting on from where its section sits, and anything past the
+   eighth step with the eighth, so the last starts by 350ms. The header and
+   footer stay put. Only the start is held (backwards), so nothing is left
+   transformed once it has arrived. With reduced motion everything is simply
+   there. */
+@media (prefers-reduced-motion: no-preference) {
+  .page > :not(.section, .note-list, .til-list, .work-list),
+  .page > .section > :not(.follow, .rows),
+  :is(.rows, .note-list, .til-list, .work-list) > li {
+    animation: arrive 0.7s var(--ease-arrive) backwards;
+    animation-delay: calc(min(var(--b, 0) + var(--i, 0), 7) * 50ms);
+  }
+
+  .page > :nth-child(2) {
+    --b: 1;
+  }
+  .page > :nth-child(3) {
+    --b: 2;
+  }
+  .page > :nth-child(4) {
+    --b: 3;
+  }
+  .page > :nth-child(5) {
+    --b: 4;
+  }
+  .page > :nth-child(n + 6) {
+    --b: 5;
+  }
+
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(1) {
+    --i: 0;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(2) {
+    --i: 1;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(3) {
+    --i: 2;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(4) {
+    --i: 3;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(5) {
+    --i: 4;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(6) {
+    --i: 5;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(7) {
+    --i: 6;
+  }
+  :is(.section, .rows, .note-list, .til-list, .work-list) > :nth-child(n + 8) {
+    --i: 7;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 1.2rem;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Page changes: the browser crossfades from one page to the next. The
+   header stays put while the page being left fades out quickly and the new
+   one fades in, its parts rising as they do on arrival. With reduced motion
+   the new page simply replaces the old. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(.page-out) {
+  animation: page-out 0.14s ease both;
+}
+
+::view-transition-new(root),
+::view-transition-new(.page-in) {
+  animation: page-in 0.24s var(--ease-arrive) both;
+}
+
+/* Changing theme: the whole page is one picture. The new theme spreads over
+   the old from the switch (the circle is drawn by src/scripts/theme.ts),
+   or fades in over it with reduced motion. */
+:root[data-theme-changing] .top {
+  view-transition-name: none !important;
+}
+
+:root[data-theme-changing] *,
+:root[data-theme-changing] *::before,
+:root[data-theme-changing] *::after {
+  transition: none !important;
+}
+
+:root[data-theme-changing]::view-transition-old(root),
+:root[data-theme-changing]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-changing]::view-transition-old(root) {
+  animation: none;
+}
+
+:root[data-theme-changing="fade"]::view-transition-new(root) {
+  animation: arrive 0.45s ease-in-out both;
+}
+
+:root[data-theme-changing="reveal"]::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  :root[data-theme-changing="fade"]::view-transition-new(root) {
+    animation-duration: 0.45s !important;
+  }
+}
+
+/* High contrast modes paint their own colours, so marked states are restated
+   in system colours. */
+@media (forced-colors: active) {
+  .points li::before,
+  .plain-list li::before,
+  .prose ul > li::before {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  .diagram,
+  .sketch {
+    forced-color-adjust: none;
+    --print: CanvasText;
+    --print-soft: CanvasText;
+    --rule-strong: GrayText;
+    --ink: LinkText;
+    --paper: Canvas;
+    --ink-wash: Canvas;
+  }
+}
+
+/* Printing, and the résumé PDF: only the résumé, in black on white, and
+   whole however soon after the page arrives it is printed. */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  [data-lab-ready] > .diagram-frame {
+    display: block;
+  }
+
+  :root {
+    --paper: #fff;
+    --paper-deep: #fff;
+    --print: #111;
+    --print-soft: #444;
+    --rule: #ccc;
+    --rule-strong: #999;
+    --ink: #111;
+    --ink-line: #999;
+
+    color-scheme: light;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm 15mm;
+  }
+
+  body {
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  .top,
+  .foot,
+  .skip,
+  .about .page-head,
+  .about .section:not(.resume),
+  .resume > h2,
+  .resume-pdf,
+  .resume-full > summary,
+  .contents-fold,
+  .lab-mount {
+    display: none;
+  }
+
+  .page {
+    width: 100%;
+    padding: 0;
+  }
+
+  .about .resume {
+    margin-top: 0;
+  }
+
+  .resume-full {
+    margin-top: 0;
+  }
+
+  .resume-card {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 0.6rem;
+    border-top: 0;
+  }
+
+  .resume-name {
+    font-size: 18pt;
+    font-weight: 500;
+  }
+
+  .resume h3 {
+    margin-top: 0.75rem;
+    margin-bottom: 0.1rem;
+    font-size: 12pt;
+    break-after: avoid;
+  }
+
+  .resume .entry {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0 1.25rem;
+    padding-block: 0.4rem;
+    break-inside: avoid;
+  }
+
+  .resume .entry-date {
+    margin: 0;
+    padding-top: 0.1rem;
+    font-size: 8pt;
+  }
+
+  .resume .entry-main {
+    font-size: 9.5pt;
+  }
+
+  .resume .entry-main > * + * {
+    margin-top: 0.2rem;
+  }
+
+  .resume .entry-title {
+    font-size: 11pt;
+  }
+
+  .points li + li {
+    margin-top: 0.15rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

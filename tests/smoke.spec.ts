@@ -87,7 +87,10 @@ test("the footer links to GitHub, LinkedIn and X in new tabs, and Notes links to
     await expect(link).toContainText("(opens in a new tab)");
   }
   await expect(footer).not.toContainText(/gmail|Shravan Kumar|\d{4}/);
-  await expect(page.locator(".page-head").getByRole("link", { name: /Notes feed/ })).toHaveAttribute("href", "/feed.xml");
+  await expect(page.locator(".page-head").getByRole("link", { name: /Notes feed/ })).toHaveAttribute(
+    "href",
+    "/feed.xml",
+  );
 });
 
 test("About links to the résumé PDF, which is there", async ({ page, request }) => {
@@ -114,12 +117,21 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
 
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await expect.poll(() => page.locator(".nav-burger path").first().evaluate((el) => getComputedStyle(el).rotate)).toBe("45deg");
+  await expect
+    .poll(() =>
+      page
+        .locator(".nav-burger path")
+        .first()
+        .evaluate((el) => getComputedStyle(el).rotate),
+    )
+    .toBe("45deg");
   // A card under the button, not a page of its own; the page steps back.
   const card = (await page.locator("#nav-links").boundingBox())!;
   expect(card.width).toBeLessThanOrEqual(15 * 16 + 1);
   expect(card.height).toBeLessThan(400);
-  await expect.poll(() => page.locator("main").evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.5);
+  await expect
+    .poll(() => page.locator("main").evaluate((el) => Number(getComputedStyle(el).opacity)))
+    .toBeLessThan(0.5);
   // Tab stays in the menu rather than reaching the page it covers.
   await nav.getByRole("link", { name: "About", exact: true }).focus();
   await page.keyboard.press("Tab");
@@ -176,9 +188,12 @@ test("a story's facts sit under its heading, ending with its length", async ({ p
   // Lists in a story use the same ruled strokes as every other list.
   const list = page.locator(".prose ul").first();
   expect(await list.evaluate((el) => getComputedStyle(el).listStyleType)).toBe("none");
-  expect(await list.locator("li").first().evaluate((el) => getComputedStyle(el, "::before").borderTopStyle)).toBe(
-    "solid",
-  );
+  expect(
+    await list
+      .locator("li")
+      .first()
+      .evaluate((el) => getComputedStyle(el, "::before").borderTopStyle),
+  ).toBe("solid");
   // Stories describe themselves to search engines as articles.
   const data = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(data.some((json) => JSON.parse(json)["@type"] === "Article")).toBe(true);
@@ -216,9 +231,20 @@ test("on a touch screen a tap takes the headline apart, and it settles back", as
   const apart = page.locator(".apart");
   await apart.tap();
   await expect(apart).toHaveAttribute("data-apart", "");
-  await expect.poll(() => apart.locator("span").nth(1).evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+  await expect
+    .poll(() =>
+      apart
+        .locator("span")
+        .nth(1)
+        .evaluate((el) => getComputedStyle(el).transform),
+    )
+    .not.toBe("none");
   await expect(apart).not.toHaveAttribute("data-apart", "", { timeout: 3000 });
-  const transform = () => apart.locator("span").nth(1).evaluate((el) => getComputedStyle(el).transform);
+  const transform = () =>
+    apart
+      .locator("span")
+      .nth(1)
+      .evaluate((el) => getComputedStyle(el).transform);
   await expect.poll(transform).toBe("none");
 
   // With reduced motion a tap leaves the letters where they are.
@@ -252,7 +278,9 @@ test("the list marks the section being read", async ({ page, isMobile }) => {
   test.skip(isMobile, "narrow screens fold the list away");
   await page.goto("/work/agent-governance");
   const contents = page.getByRole("navigation", { name: "On this page" });
-  await page.locator("#the-deployment-setup").evaluate((h) => scrollTo(0, h.getBoundingClientRect().top + scrollY - 100));
+  await page
+    .locator("#the-deployment-setup")
+    .evaluate((h) => scrollTo(0, h.getBoundingClientRect().top + scrollY - 100));
   await expect(contents.locator("[aria-current=location]")).toHaveText("The deployment setup");
   await expect(contents.locator("[aria-current]")).toHaveCount(1);
 });
@@ -327,7 +355,10 @@ test("About links to what shaped how I build, and each entry says why", async ({
 test("About says what I'm on now, and links to both projects", async ({ page }) => {
   await page.goto("/about");
   const now = page.getByRole("region", { name: "Now" });
-  await expect(now.getByRole("link", { name: "the AI agent governance platform" })).toHaveAttribute("href", "/work/agent-governance");
+  await expect(now.getByRole("link", { name: "the AI agent governance platform" })).toHaveAttribute(
+    "href",
+    "/work/agent-governance",
+  );
   await expect(now.getByRole("link", { name: "Vaultly" })).toHaveAttribute("href", "/work/vaultly");
   await expect(now.getByText(/^Updated \w+ \d{4}/)).toBeVisible();
 });
@@ -349,7 +380,10 @@ test("stories and notes end with a way to get in touch", async ({ page }) => {
     await page.goto(path);
     const closing = page.locator(".closing");
     await expect(closing, path).toBeVisible();
-    await expect(closing.getByRole("link", { name: /shravank120@gmail\.com/ }), path).toHaveAttribute("href", /^mailto:/);
+    await expect(closing.getByRole("link", { name: /shravank120@gmail\.com/ }), path).toHaveAttribute(
+      "href",
+      /^mailto:/,
+    );
   }
 });
 
@@ -367,7 +401,7 @@ test("an entry reached from the home page is marked, and the rows are easy to ta
   if (isMobile) expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await row.click();
   await expect(page).toHaveURL(/\/work#/);
-  const target = page.locator(".work-item:is(:target, [data-arrived])");
+  const target = page.locator(".work-item:target");
   await expect(target).toHaveCount(1);
   expect(await target.evaluate((el) => getComputedStyle(el, "::before").content)).not.toBe("none");
 });
@@ -401,7 +435,15 @@ test("the home page lists all the work in one line each, the stories marked", as
 
 test("every page reads in one narrow column", async ({ page, isMobile }) => {
   test.skip(isMobile, "a phone is narrower than the column");
-  for (const path of ["/", "/work", "/work/agent-governance", "/notes", "/notes/umask-077", "/about", "/nothing-here"]) {
+  for (const path of [
+    "/",
+    "/work",
+    "/work/agent-governance",
+    "/notes",
+    "/notes/umask-077",
+    "/about",
+    "/nothing-here",
+  ]) {
     await page.goto(path);
     const width = await page.locator(".page").evaluate((el) => el.getBoundingClientRect().width);
     expect(width, path).toBeLessThanOrEqual(38 * 16);
@@ -491,7 +533,7 @@ test("pages carry the security headers, and hashed files are kept for a year", a
   const headers = response.headers();
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(headers["x-content-type-options"]).toBe("nosniff");
-  const asset = (await response.text()).match(/\/_next\/static\/[^"]+\.css/)![0];
+  const asset = (await response.text()).match(/\/_astro\/[^"]+\.css/)![0];
   expect((await request.get(asset)).headers()["cache-control"]).toContain("immutable");
 });
 
@@ -499,9 +541,11 @@ test("a page's parts rise in one after another, on the first page and the next",
   await page.emulateMedia({ reducedMotion: "no-preference" });
   // The animation and delay of each entry in a list, and of the header.
   const arrival = (selector: string) =>
-    page.locator(selector).evaluateAll((els) =>
-      els.map((el) => `${getComputedStyle(el).animationName} ${getComputedStyle(el).animationDelay}`),
-    );
+    page
+      .locator(selector)
+      .evaluateAll((els) =>
+        els.map((el) => `${getComputedStyle(el).animationName} ${getComputedStyle(el).animationDelay}`),
+      );
   await page.goto("/notes");
   const notes = await arrival(".note-list > li");
   // The list is the page's second block, so its entries count on from one.
@@ -597,7 +641,9 @@ test.describe("colour theme", () => {
 
   test("one switch, whose icon is the theme a press goes to", async ({ page }) => {
     const opacity = (icon: string) =>
-      toggle(page).locator(icon).evaluate((el) => getComputedStyle(el).opacity);
+      toggle(page)
+        .locator(icon)
+        .evaluate((el) => getComputedStyle(el).opacity);
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/");
     await expect(toggle(page)).toHaveCount(1);
@@ -757,6 +803,11 @@ test("without scripts the pages and drawings are all there", async ({ browser })
   const page = await context.newPage();
   await page.goto("/work/agent-governance");
   await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link")).toHaveCount(3);
-  expect(await page.locator("figure.diagram .ink").first().evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
+  expect(
+    await page
+      .locator("figure.diagram .ink")
+      .first()
+      .evaluate((el) => getComputedStyle(el).clipPath),
+  ).toBe("none");
   await context.close();
 });

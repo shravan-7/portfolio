@@ -1,0 +1,11 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  back?: boolean;
+}
+
+const { back = false } = Astro.props;
+---
+
+<Icon name={back ? "arrow-left" : "arrow-right"} class={back ? "arrow arrow-back" : "arrow"} />

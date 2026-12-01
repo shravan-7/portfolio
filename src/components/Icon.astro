@@ -1,0 +1,30 @@
+---
+import { ICONS, type IconName } from "./icons";
+
+// Every icon on the site is a lucide icon drawn at this size and weight,
+// hidden from screen readers: the words beside it say what it means.
+interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={["lucide", `lucide-${name}`, className]}
+  aria-hidden="true"
+>
+  {ICONS[name].map(([Tag, attrs]) => (
+    <Tag {...attrs} />
+  ))}
+</svg>

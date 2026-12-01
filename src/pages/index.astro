@@ -1,0 +1,109 @@
+---
+import { site } from "@/content/site";
+import { formatDate, getNotes } from "@/lib/notes";
+import { getWork } from "@/lib/work";
+import Base from "../layouts/Base.astro";
+import Arrow from "../components/Arrow.astro";
+import ComesApart from "../components/ComesApart.astro";
+import Follow from "../components/Follow.astro";
+import Sketch from "../components/Sketch.astro";
+
+const work = getWork();
+const notes = getNotes();
+// "…, down to the last part." The last two words come apart.
+const words = site.headline.split(" ");
+const tail = words.splice(-2).join(" ");
+---
+
+<Base>
+  <div class="page">
+    <section class="home-head" aria-labelledby="headline">
+      <h1 id="headline" aria-label={site.headline}>
+        {words.join(" ")} <ComesApart text={tail} />
+      </h1>
+      <p class="lede">{site.intro}</p>
+      <p class="status-line">
+        <span>{site.status}</span>
+        {/* The same place as Write to me in the header. */}
+        <a href="/about#work-with-me">
+          Write to me <Arrow />
+        </a>
+      </p>
+      <p class="meta-line">
+        <span>
+          {site.role} · {site.reach}
+        </span>
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="work">
+      <h2 id="work" class="section-title">
+        Work
+      </h2>
+      <Follow>
+        <ol class="rows">
+          {work.map((entry) => (
+            <li>
+              <a class="row" href={entry.markdown ? `/work/${entry.slug}` : `/work#${entry.slug}`}>
+                <span class="row-title">
+                  {entry.title}
+                  {entry.markdown && <span class="tag">story</span>}
+                </span>
+                <span class="row-rule" aria-hidden="true" />
+                <span class="row-end">{entry.year}</span>
+                {entry.outcome && <span class="row-note">{entry.outcome}</span>}
+              </a>
+              {entry.sketch && (
+                <span class="peek" aria-hidden="true">
+                  <Sketch name={entry.sketch} />
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </Follow>
+    </section>
+
+    {/* One note on its own reads as a section left unfinished, so the home page lists them once there are a few, and the latest four once there are more, with the rest on Notes. */}
+    {notes.length >= 2 && (
+      <section class="section" aria-labelledby="writing">
+        <h2 id="writing" class="section-title">
+          Notes
+        </h2>
+        <ol class="rows">
+          {notes.slice(0, 4).map((note) => (
+            <li>
+              <a class="row" href={`/notes/${note.slug}`}>
+                <span class="row-title">{note.title}</span>
+                <span class="row-rule" aria-hidden="true" />
+                <time class="row-end" datetime={note.date}>
+                  {formatDate(note.date)}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ol>
+        {notes.length > 4 && (
+          <a class="more" href="/notes">
+            All {notes.length} notes <Arrow />
+          </a>
+        )}
+      </section>
+    )}
+
+    <section class="section" aria-labelledby="build">
+      <h2 id="build" class="section-title">
+        Have something to build?
+      </h2>
+      <p>
+        Alongside my job I take on a few projects: first versions of products, backends and APIs, and getting to
+        production safely.
+      </p>
+      <p class="offer-actions">
+        <a class="email" href={`mailto:${site.email}`}>
+          {site.email} <Arrow />
+        </a>
+      </p>
+    </section>
+  </div>
+</Base>

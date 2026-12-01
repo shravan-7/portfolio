@@ -15,16 +15,9 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
-      # eslint-config-next's plugins (import, jsx-a11y, react) support ESLint
-      # up to 9. Remove this once they support 10.
-      - dependency-name: eslint
-        update-types: [version-update:semver-major]
-      # typescript is an alias for the TypeScript 6 API, which
-      # typescript-eslint needs; @typescript/native is TypeScript 7. See the
-      # README. Change these by hand.
+      # typescript is an alias for TypeScript 6, which typescript-eslint and
+      # astro check need. See the README. Change it by hand.
       - dependency-name: typescript
-        update-types: [version-update:semver-major]
-      - dependency-name: "@typescript/native"
         update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions

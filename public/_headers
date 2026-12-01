@@ -2,13 +2,16 @@
 # the browser tests run under the same rules as the live site.
 
 # Every page: what it may load, and who may frame it.
-# - Scripts are this site's own plus the small ones written into each page
-#   (the theme script before the first paint, and others Astro inlines).
+# - Scripts are this site's own files, plus the small ones written into each
+#   page (the theme script before the first paint, the speculation rules),
+#   each listed by the hash of its text. The build puts the hashes in place
+#   of 'inline-script-hashes' (scripts/script-hashes.mjs), so any other
+#   script written into a page is refused.
 # - Styles allow inline style attributes, which the pages and code blocks use.
 # - The Cloudflare Insights entries let Cloudflare Web Analytics work if it is
 #   switched on in the Pages dashboard; without them it would be blocked.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'inline-script-hashes' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=63072000; includeSubDomains
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

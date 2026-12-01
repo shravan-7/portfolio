@@ -1,7 +1,9 @@
 /* The three typefaces, as Google Fonts serves them: Piazzolla (upright and
    italic, with weight and optical size axes), Schibsted Grotesk and Fragment
    Mono, each cut into the same alphabets Google cuts them into, so a page
-   downloads only the ones it uses. Each has a local fallback stretched to its
+   downloads only the ones it uses. Piazzolla and Schibsted Grotesk keep only
+   the weights the site sets, 400 to 600 (README, "Fonts"), which makes them
+   about a seventh smaller. Each has a local fallback stretched to its
    measurements, so text doesn't shift when the font arrives. Only the Latin
    cuts of the upright serif, the sans and the mono are preloaded (in
    src/layouts/Base.astro); the italic waits until a page uses it. */
@@ -16,7 +18,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-cyrillic-ext.woff2) format("woff2");
   unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
@@ -25,7 +27,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-cyrillic.woff2) format("woff2");
   unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
@@ -34,7 +36,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-greek-ext.woff2) format("woff2");
   unicode-range: U+1F??;
@@ -43,7 +45,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-greek.woff2) format("woff2");
   unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF;
@@ -52,7 +54,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-vietnamese.woff2) format("woff2");
   unicode-range:
@@ -63,7 +65,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-latin-ext.woff2) format("woff2");
   unicode-range:
@@ -74,7 +76,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-latin.woff2) format("woff2");
   unicode-range:
@@ -94,7 +96,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-italic-cyrillic-ext.woff2) format("woff2");
   unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
@@ -103,7 +105,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-italic-cyrillic.woff2) format("woff2");
   unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116;
@@ -112,7 +114,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-italic-greek-ext.woff2) format("woff2");
   unicode-range: U+1F??;
@@ -121,7 +123,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-italic-greek.woff2) format("woff2");
   unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF;
@@ -130,7 +132,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-italic-vietnamese.woff2) format("woff2");
   unicode-range:
@@ -141,7 +143,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-italic-latin-ext.woff2) format("woff2");
   unicode-range:
@@ -152,7 +154,7 @@
 @font-face {
   font-family: "Piazzolla";
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/piazzolla-italic-latin.woff2) format("woff2");
   unicode-range:
@@ -163,7 +165,7 @@
 @font-face {
   font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/schibsted-grotesk-latin-ext.woff2) format("woff2");
   unicode-range:
@@ -174,7 +176,7 @@
 @font-face {
   font-family: "Schibsted Grotesk";
   font-style: normal;
-  font-weight: 400 900;
+  font-weight: 400 600;
   font-display: swap;
   src: url(../fonts/schibsted-grotesk-latin.woff2) format("woff2");
   unicode-range:

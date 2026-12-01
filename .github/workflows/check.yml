@@ -1,4 +1,5 @@
-# Lints, builds the site, runs the content checks, then the browser tests.
+# Checks formatting, lints, checks types, builds the site (which runs the
+# content checks), then the browser tests.
 # Cloudflare Pages deploys on its own; its build runs the same content
 # checks, so a broken link or missing alt text stops the deploy there too.
 name: Check
@@ -12,6 +13,10 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
+# Astro sends no anonymous usage data from here.
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -23,8 +28,12 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - name: Check formatting
+        run: npm run format:check
       - name: Lint
         run: npm run lint
+      - name: Check types
+        run: npm run check
       - name: Build and check content
         run: npm run build
       - name: Install Chromium

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // Browser tests against the built site. Run `npm run build` first, then
-// `npm test`. The server serves out/ the way Cloudflare Pages does.
+// `npm test`. The server serves dist/ the way Cloudflare Pages does.
 const PORT = 3211;
 
 export default defineConfig({

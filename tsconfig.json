@@ -9,5 +9,5 @@
     }
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["node_modules", "out", "prototypes", "test-results", "playwright-report"]
+  "exclude": ["node_modules", "dist", "prototypes", "test-results", "playwright-report"]
 }

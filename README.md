@@ -2,7 +2,7 @@
 
 The portfolio of Shravan Kumar, product engineer: <https://csshravankumar.pages.dev>.
 
-A static site built with Astro into `out/`, which Cloudflare Pages serves.
+A static site built with Astro into `dist/`, which Cloudflare Pages serves.
 Everything on it comes from files in `content/`.
 
 ## Working on it
@@ -12,13 +12,23 @@ Needs the Node version in `.node-version`.
 ```sh
 npm install
 npm run dev       # live preview at http://localhost:4321
-npm run build     # build to out/ and check it (see "Checks")
-npm start         # serve out/ the way Cloudflare does, headers included
-npm run lint      # ESLint, then astro check for types
-npm test          # browser tests against out/; build first
+npm run build     # build to dist/ and check it (see "Checks")
+npm run preview   # serve dist/ at http://localhost:4321
+npm run check     # astro check: types, .astro files included
+npm run lint      # ESLint
+npm run format    # Prettier; the GitHub check fails on unformatted files
+npm test          # browser tests against dist/; build first
 ```
 
 The first `npm test` may ask you to run `npx playwright install chromium`.
+
+`npm run preview` is Astro's own server, without the response headers in
+`public/_headers`. The browser tests serve `dist/` with `scripts/serve.mjs`
+instead, which applies them as Cloudflare does.
+
+Astro's anonymous usage data is off: on a new machine run
+`npx astro telemetry disable` once; the GitHub check and Cloudflare's build
+set `ASTRO_TELEMETRY_DISABLED=1`.
 
 ## Adding things
 
@@ -58,13 +68,14 @@ npm run build; npm run resume && npm run build
 ```
 
 Then commit the new PDF and `scripts/resume.fingerprint`. (The first build
-stops at the résumé check, but it has already written `out/`, which is all
+stops at the résumé check, but it has already written `dist/`, which is all
 `npm run resume` needs.)
 
 ## Checks
 
-`npm run build` runs `scripts/check-site.mjs` on `out/`. It fails, and so stops
-a deploy, when:
+Every `astro build` ends by running `scripts/check-site.mjs` on `dist/` (an
+integration in `astro.config.mjs`). It fails the build, and so stops a
+deploy, when:
 
 - a link, image or asset points at a file that doesn't exist
 - an image has no alt text
@@ -80,8 +91,8 @@ axe accessibility scan of every page in both themes.
 ## Deploying
 
 Pushing to `main` deploys. Cloudflare Pages builds the site with
-`npm run build`, and the GitHub check runs lint, the build and the browser
-tests.
+`npm run build` and serves `dist/` (its build output directory setting), and
+the GitHub check runs lint, the build and the browser tests.
 
 - `public/_headers` sets the security headers and caching. It allows
   Cloudflare Web Analytics, so analytics can be switched on in the Pages

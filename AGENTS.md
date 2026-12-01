@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Shravan Kumar's portfolio: a static Astro 7 site (TypeScript, no framework in
-the browser) built into `out/` and served by Cloudflare Pages at
+the browser) built into `dist/` and served by Cloudflare Pages at
 <https://csshravankumar.pages.dev>. One narrow column of text; its character
 is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
 
@@ -91,17 +91,25 @@ is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
 
 ## Checking your work
 
-- `npm run lint`, then `npm run build`, then `npm test`. The tests serve
-  `out/`, so build first or they test the old site. They run with reduced
-  motion by default; a test about motion turns it back on for itself.
-- `npm run lint` runs ESLint and `astro check`, which type-checks
-  everything, `.astro` files included.
+- `npm run format`, `npm run lint`, `npm run check`, then `npm run build`,
+  then `npm test`. The tests serve `dist/`, so build first or they test the
+  old site. They run with reduced motion by default; a test about motion
+  turns it back on for itself.
+- Prettier (`.prettierrc.json`, 120 columns) formats the code and docs;
+  `content/`, `drafts/` and `prototypes/` are left as written
+  (`.prettierignore`). It keeps whitespace in `.astro` files where it falls
+  (`htmlWhitespaceSensitivity: "strict"`), since a space between inline
+  elements shows on the page; after formatting, the built HTML should be
+  unchanged.
+- `npm run check` is `astro check`, which type-checks everything, `.astro`
+  files included. `npm run build` ends with the content checks in
+  `scripts/check-site.mjs`.
 - The build fails a page loading more than 25 kB of compressed JavaScript
   (its files and inline scripts). Pages sit at 4 to 6 kB; a new script
   should be small and plain, with no framework.
-- `npm start` serves `out/` with the production headers; rebuild to see
-  changes there. `npm run dev` is the live preview, at
-  <http://localhost:4321>.
+- `npm run preview` serves `dist/` (without the production headers, which
+  only the tests' server applies); rebuild to see changes there.
+  `npm run dev` is the live preview, at <http://localhost:4321>.
 - Changing the résumé in `content/site.ts` means remaking the PDF (README,
   "The résumé").
 - A visible change updates `DESIGN.md` and `.impeccable/design.json` in the

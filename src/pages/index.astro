@@ -5,8 +5,6 @@ import { getWork } from "@/lib/work";
 import Base from "../layouts/Base.astro";
 import Arrow from "../components/Arrow.astro";
 import ComesApart from "../components/ComesApart.astro";
-import Follow from "../components/Follow.astro";
-import Sketch from "../components/Sketch.astro";
 
 const work = getWork();
 const notes = getNotes();
@@ -40,28 +38,21 @@ const tail = words.splice(-2).join(" ");
       <h2 id="work" class="section-title">
         Work
       </h2>
-      <Follow>
-        <ol class="rows">
-          {work.map((entry) => (
-            <li>
-              <a class="row" href={entry.markdown ? `/work/${entry.slug}` : `/work#${entry.slug}`}>
-                <span class="row-title">
-                  {entry.title}
-                  {entry.markdown && <span class="tag">story</span>}
-                </span>
-                <span class="row-rule" aria-hidden="true" />
-                <span class="row-end">{entry.year}</span>
-                {entry.outcome && <span class="row-note">{entry.outcome}</span>}
-              </a>
-              {entry.sketch && (
-                <span class="peek" aria-hidden="true">
-                  <Sketch name={entry.sketch} />
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </Follow>
+      <ol class="rows">
+        {work.map((entry) => (
+          <li>
+            <a class="row" href={entry.markdown ? `/work/${entry.slug}` : `/work#${entry.slug}`}>
+              <span class="row-title">
+                {entry.title}
+                {entry.markdown && <span class="tag">story</span>}
+              </span>
+              <span class="row-rule" aria-hidden="true" />
+              <span class="row-end">{entry.year}</span>
+              {entry.outcome && <span class="row-note">{entry.outcome}</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
     </section>
 
     {/* One note on its own reads as a section left unfinished, so the home page lists them once there are a few, and the latest four once there are more, with the rest on Notes. */}

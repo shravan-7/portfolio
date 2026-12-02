@@ -7,3 +7,6 @@
 /blog/* /notes 301
 /resume /about#resume 301
 /contact /about#work-with-me 301
+
+# A note taken down in December 2026.
+/notes/transform-fixed /notes 301

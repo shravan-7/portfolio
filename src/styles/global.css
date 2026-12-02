@@ -1,7 +1,7 @@
 /* Minimal. One narrow column of small, clear type, near-black on ivory, with
    nothing that isn't needed. The character is in the details and in how the
    page behaves: the last words of the headline come apart when you point at
-   them, and a story's drawing follows the pointer down the list. One colour
+   them, and the rest of a list steps back from the row you point at. One colour
    besides print, clay by day and coral by night, is the owner's hand: the
    drawings, the marks and notes in the margin, and every way onward (link
    underlines, the action, where you are, focus). Reading text stays print. */
@@ -107,8 +107,8 @@ main [id] {
 main {
   flex: 1;
   container-type: inline-size;
-  /* Nothing hidden at rest (a story row's sketch card, say) may make the
-     page scroll sideways. A clip, not a scroll container, so sticky parts
+  /* Nothing that moves out of the column (the headline's letters, say) may
+     make the page scroll sideways. A clip, not a scroll container, so sticky parts
      and the drawings' own scrolling still work. */
   overflow-x: clip;
 }
@@ -640,12 +640,6 @@ a:hover > .arrow-back {
   position: relative;
 }
 
-/* Where a drawing follows the pointer, it is placed against the whole list,
-   which is what the pointer is measured from. */
-.follow .rows li {
-  position: static;
-}
-
 /* Title, hairline, date; a long title wraps inside its own column. */
 .row {
   display: grid;
@@ -740,49 +734,6 @@ a:hover > .arrow-back {
 @media (hover: hover) {
   .rows:has(.row:hover) .row:not(:hover) {
     opacity: 0.45;
-  }
-}
-
-/* A story's drawing follows the pointer. */
-
-.follow {
-  position: relative;
-}
-
-.peek {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  display: none;
-  width: 11rem;
-  padding: 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.5rem;
-  background: var(--paper);
-  pointer-events: none;
-  translate: calc(var(--x, 0px) + 1.5rem) calc(var(--y, 0px) - 100% - 0.75rem);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
-  opacity: 0;
-  scale: 0.96;
-  transition:
-    opacity 0.2s ease-out,
-    scale 0.2s ease-out;
-}
-
-.peek .sketch {
-  max-width: none;
-  margin: 0;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .peek {
-    display: block;
-  }
-
-  .rows li:has(.row:hover) .peek {
-    opacity: 1;
-    scale: 1;
   }
 }
 
@@ -2444,7 +2395,7 @@ a.out:hover {
    there. */
 @media (prefers-reduced-motion: no-preference) {
   .page > :not(.section, .note-list, .til-list, .work-list),
-  .page > .section > :not(.follow, .rows),
+  .page > .section > :not(.rows),
   :is(.rows, .note-list, .til-list, .work-list) > li {
     animation: arrive 0.7s var(--ease-arrive) backwards;
     animation-delay: calc(min(var(--b, 0) + var(--i, 0), 7) * 50ms);

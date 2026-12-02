@@ -347,11 +347,6 @@
     },
     "shadows": [
       {
-        "name": "peek",
-        "value": "0 8px 24px rgb(0 0 0 / 0.08)",
-        "purpose": "The drawing card that follows the pointer over the work list; the only lifted surface."
-      },
-      {
         "name": "menu",
         "value": "0 12px 32px rgb(0 0 0 / 0.1)",
         "purpose": "The phone menu card, which floats over the page while the page steps back to 35%."
@@ -389,11 +384,6 @@
         "purpose": "A drawing's coloured strokes draw in once on scroll."
       },
       {
-        "name": "follow",
-        "value": "opacity and scale 0.2s; position at most once a frame",
-        "purpose": "A story's drawing follows the pointer along its row, only with a fine pointer that can hover and no request for reduced motion."
-      },
-      {
         "name": "menu-open",
         "value": "opacity and scale from 0.96, 0.2s, from the top right",
         "purpose": "The phone menu card opening under its button."
@@ -406,7 +396,7 @@
       {
         "name": "reduced",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Comes apart, the follow drawing, the ink draw-in and the menu rise are off; state changes still happen, instantly."
+        "purpose": "Comes apart, the ink draw-in and the menu rise are off; state changes still happen, instantly."
       }
     ],
     "breakpoints": [
@@ -474,13 +464,13 @@
   ],
   "narrative": {
     "northStar": "Quiet Until You Touch It",
-    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nPrint is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. One colour besides print, a terracotta clay by day and a coral by night, is the owner's hand: it draws the drawings, writes the margin notes, and shows every way onward (link underlines, the one action, where you are, focus). Reading text and headings stay in print. Links in a sentence are print with an ink underline, and turn to ink when pointed at; links that stand on their own are small mono with an ink line that draws in under them.",
+    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Point at a row in a list and the rest of the list steps back. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nPrint is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. One colour besides print, a terracotta clay by day and a coral by night, is the owner's hand: it draws the drawings, writes the margin notes, and shows every way onward (link underlines, the one action, where you are, focus). Reading text and headings stay in print. Links in a sentence are print with an ink underline, and turn to ink when pointed at; links that stand on their own are small mono with an ink line that draws in under them.",
     "keyCharacteristics": [
       "One 38rem column for the header, every page and the footer; drawings may widen to 52rem.",
       "Small type: 1rem reading text, 0.9375rem lists, quiet grey section headings.",
       "Lists of one-line rows (title, hairline, date) instead of cards.",
       "A serif (Piazzolla) only for the name in the header, page titles and margin notes; everything else in Schibsted Grotesk.",
-      "Behaviour as the signature: the headline comes apart, drawings follow the pointer, the rest of a list steps back while one row is pointed at.",
+      "Behaviour as the signature: the headline comes apart, and the rest of a list steps back while one row is pointed at.",
       "On a wide screen, a story's sections sit in the left gutter and its margin notes in the right, beside the text."
     ],
     "rules": [

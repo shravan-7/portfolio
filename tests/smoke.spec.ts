@@ -10,7 +10,6 @@ const PAGES = [
   "/notes",
   "/notes/umask-077",
   "/notes/kms-4kb",
-  "/notes/transform-fixed",
   "/notes/bind-mount-inode",
   "/til",
   "/uses",
@@ -554,21 +553,13 @@ test("with reduced motion the ink is there from the start", async ({ page }) => 
   expect(await ink.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
 });
 
-test("every story is drawn, not photographed, and each has its drawing on the home page", async ({
-  page,
-  isMobile,
-}) => {
+test("every story is drawn, not photographed, and the home page lists them in words", async ({ page }) => {
   for (const path of ["/work/agent-governance", "/work/map-tool", "/work/vaultly"]) {
     await page.goto(path);
     await expect(page.locator(".shot"), path).toHaveCount(0);
   }
-  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  // With a mouse, a story's drawing follows the pointer along its row; phones,
-  // and anyone who asks for reduced motion, go without.
-  await expect(page.locator(".peek .sketch:visible")).toHaveCount(isMobile ? 0 : 3);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".peek .sketch:visible")).toHaveCount(0);
+  await expect(page.locator(".sketch")).toHaveCount(0);
 });
 
 test("pages carry the security headers, and hashed files are kept for a year", async ({ request }) => {

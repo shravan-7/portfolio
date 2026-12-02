@@ -143,7 +143,7 @@ components:
 
 **Creative North Star: "Quiet Until You Touch It"**
 
-The site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Move along the work list and a story's drawing follows the pointer. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
+The site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Point at a row in a list and the rest of the list steps back. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.
 
 Print is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. Day is tuned for long reading: the ivory is a step down from white so it doesn't glare, and print sits at about 17.5:1 on it. One colour besides print, a terracotta clay by day and a coral by night, is the owner's hand: it draws the drawings, writes the margin notes, and shows every way onward (link underlines, the one action, where you are, focus). Reading text and headings stay in print, so the ink reads as a pen in the margin of a printed page, a few percent of any screen. Links in a sentence are print with an ink underline, and turn to ink when pointed at; links that stand on their own are small mono with an ink line that draws in under them.
 
@@ -153,7 +153,7 @@ Print is near-black on a soft ivory paper by day and near-white on near-black by
 - Small type: 1rem reading text (1.0625rem in stories and notes), 0.9375rem lists, quiet grey section headings.
 - Lists of one-line rows (title, hairline, date) instead of cards.
 - A serif (Piazzolla) only for the name in the header, page titles and margin notes; everything else in Schibsted Grotesk.
-- Behaviour as the signature: the headline comes apart, drawings follow the pointer, the rest of a list steps back while one row is pointed at.
+- Behaviour as the signature: the headline comes apart, and the rest of a list steps back while one row is pointed at.
 - On a wide screen, a story's sections sit in the left gutter and its margin notes in the right, beside the text.
 
 ## Colors
@@ -216,7 +216,7 @@ On stories and notes, drawings break out to min(52rem, the viewport less its pad
 
 ## Elevation & Depth
 
-Flat, with two exceptions, both things that really do float over the page: the drawing that follows the pointer, a small card with a soft shadow (0 8px 24px at 8% black), and the phone menu card (0 12px 32px at 10% black), behind which the page steps back to 35%. Everything else is separated by space, hairlines or the one tonal step.
+Flat, with one exception, which really does float over the page: the phone menu card, with a soft shadow (0 12px 32px at 10% black), behind which the page steps back to 35%. Everything else is separated by space, hairlines or the one tonal step.
 
 ## Shapes
 
@@ -225,7 +225,6 @@ Gentle: 0.125rem on focus outlines, 0.375rem on rows and the code Copy button, 0
 ## Components
 
 - **Row:** a link the width of the column plus its hit padding: title, hairline, date, with a long title wrapping inside its own column and the hairline and date on its last line. Hover fills deep paper and draws the hairline over in ink from the title to the date (0.35s), with the date turning to ink as the line reaches it; the rest of the list fades to 45%. With reduced motion the line is simply there. A story row carries a pill "story" tag in ink with an ink-line outline and, under it, one line in soft meta type saying what came of the story.
-- **Peek:** a story row's sketch in a small floating card that follows the pointer, just above and to its right, placed against the whole list, only where there is a fine pointer that can hover. Off with reduced motion.
 - **Theme change:** the page is captured as one picture (a view transition) and the new theme spreads over it in a circle from the switch, 0.65s on an ease-in-out curve (cubic-bezier(0.65, 0, 0.35, 1)), until it reaches the furthest corner. The switch's icon turns with it: the leaving one rotates a quarter away and shrinks, the arriving one rotates in. With reduced motion the new theme fades in over 0.45s instead and the icon just swaps. Nothing else on the page animates during the change.
 - **Arrival:** on every page, the first one included, its parts rise 1.2rem into place as they fade in (0.7s, on catala.dev's gentler ease-out, cubic-bezier(0.22, 1, 0.36, 1)), one after another 50ms apart: the page's blocks in order, and inside a section or a list (home rows, notes, Work entries, /til and /shaped) each heading and entry in turn, counting on from where its section sits, eight steps at most in all, so the last part starts by 350ms. The header and footer stay put. A page change is the browser's own view transition between pages: the page being left fades out in 0.14s while the new one fades in over 0.24s, its parts rising as above. Only the start is held, so nothing stays transformed once it has arrived. With reduced motion everything is simply there, and the new page replaces the old without a crossfade. A page printed straight after it arrives is printed whole, with no part caught mid-rise. Taken from catala.dev's page entrance.
 - **Comes apart:** the last two words of the home headline and its full stop, one span per letter, each with a fixed drift that also spreads them rightward so no letter runs into the next; the heading carries its sentence as its accessible name; on hover they separate over 0.6s and settle back; on a touch screen a tap separates them and they settle back after 1.5s. Off with reduced motion.

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 340 376" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="trn-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-p" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+    <marker id="trn-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="tip-i" d="M0 1 L9 5 L0 9 z" />
+    </marker>
+  </defs>
+
+  <g class="print">
+    <text x="10" y="22">Each refresh swaps the token</text>
+
+    <rect class="p f" x="10" y="40" width="130" height="44" rx="3" />
+    <text x="22" y="59">token 1</text><text class="m" x="22" y="76">used</text>
+    <rect class="p f" x="10" y="104" width="130" height="44" rx="3" />
+    <text x="22" y="123">token 2</text><text class="m" x="22" y="140">used</text>
+    <rect class="p f" x="10" y="168" width="130" height="44" rx="3" />
+    <text x="22" y="187">token 3</text><text class="m" x="22" y="204">live</text>
+    <line class="p" x1="75" y1="84" x2="75" y2="102" marker-end="url(#trn-p)" />
+    <line class="p" x1="75" y1="148" x2="75" y2="166" marker-end="url(#trn-p)" />
+
+    <line class="p" x1="75" y1="212" x2="75" y2="232" />
+    <rect class="p f" x="10" y="232" width="130" height="44" rx="3" />
+    <text x="22" y="251">this browser</text><text class="m" x="22" y="268">holds token 3</text>
+  </g>
+
+  <g class="ink">
+    <!-- A copy of an old token comes back. -->
+    <rect class="i dash" x="196" y="40" width="130" height="44" rx="3" />
+    <text class="m ink-m" x="208" y="59">a copy of</text>
+    <text class="m ink-m" x="208" y="76">token 1</text>
+    <line class="i" x1="196" y1="62" x2="144" y2="62" marker-end="url(#trn-i)" />
+    <text class="note" x="196" y="118">already used,</text>
+    <text class="note" x="196" y="140">so someone</text>
+    <text class="note" x="196" y="162">has a copy:</text>
+    <text class="note" x="196" y="190">every session</text>
+    <text class="note" x="196" y="212">is ended</text>
+
+    <!-- And this browser is signed out with everyone else. -->
+    <line class="i" x1="75" y1="276" x2="75" y2="296" />
+    <circle class="i f" cx="75" cy="312" r="15" />
+    <path class="i" d="M69 306 l12 12 M81 306 l-12 12" />
+    <text class="note" x="100" y="317">signed out</text>
+  </g>
+</svg>

@@ -1114,6 +1114,61 @@ a:hover > .arrow-back {
   margin-top: 0.75rem;
 }
 
+/* A section's link: with a pointer, a small link in the margin before the
+   heading, which comes up in soft print when the heading is pointed at and
+   turns to ink under the pointer. Pressed, it copies the section's address
+   and shows a tick in ink for a moment. Phones, and windows too narrow for
+   the margin, go without; the heading's address still works. */
+.section-link {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 36rem) {
+  .prose h2 {
+    position: relative;
+  }
+
+  .section-link {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    display: flex;
+    align-items: center;
+    height: 1.3em;
+    padding-right: 0.5rem;
+    color: var(--print-soft);
+    opacity: 0;
+    transition:
+      opacity 0.15s ease-out,
+      color 0.15s ease-out;
+  }
+
+  .section-link svg {
+    flex: none;
+    width: 0.85em;
+    height: 0.85em;
+  }
+
+  .prose h2:hover .section-link,
+  .section-link[data-done] {
+    opacity: 1;
+  }
+
+  .section-link:hover,
+  .section-link[data-done] {
+    color: var(--ink);
+  }
+
+  .section-link-done,
+  .section-link[data-done] .section-link-icon {
+    display: none;
+  }
+
+  .section-link[data-done] .section-link-done {
+    display: block;
+  }
+}
+
 .prose h3 {
   margin-top: 2rem;
   font-size: var(--fs-lead);
@@ -1471,7 +1526,7 @@ a:hover > .arrow-back {
   margin-top: 0.75rem;
 }
 
-.lab-actions button {
+:is(.lab-actions, .lab-foot) button {
   min-height: 2.5rem;
   padding: 0.375rem 1rem;
   border: 1px solid var(--rule-strong);
@@ -1483,11 +1538,11 @@ a:hover > .arrow-back {
   cursor: pointer;
 }
 
-.lab-actions button:hover:not(:disabled) {
+:is(.lab-actions, .lab-foot) button:hover:not(:disabled) {
   border-color: var(--print);
 }
 
-.lab-actions button:disabled {
+:is(.lab-actions, .lab-foot) button:disabled {
   color: var(--print-soft);
   border-color: var(--rule);
   cursor: default;
@@ -1543,6 +1598,71 @@ a:hover > .arrow-back {
   .prose .lab-chain code {
     font-size: 0.75rem;
   }
+}
+
+/* The refresh tokens' lab: each token in its box, live in print, used in
+   soft print, and ended in ink, dashed. Above each, who holds it, and
+   whether the server has refused them. */
+.lab-holder {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.25rem);
+  left: 0;
+  color: var(--print-soft);
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.lab-state {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--print-soft);
+  font-size: 0.75rem;
+}
+
+.prose .lab-tokens > li[data-state="used"] {
+  border-color: var(--rule-strong);
+  color: var(--print-soft);
+}
+
+.prose .lab-tokens > li[data-state="ended"] {
+  border-color: var(--ink);
+  border-style: dashed;
+}
+
+.prose .lab-tokens > li[data-state="ended"] :is(code, .lab-state) {
+  color: var(--ink);
+}
+
+/* The switch, and Start over at the end of its line. */
+.lab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.lab-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.lab-switch input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.lab-switch input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* Inside drawings: print strokes in the text colour, the hand's strokes in
@@ -2544,7 +2664,8 @@ a.out:hover {
   .resume-pdf,
   .resume-full > summary,
   .contents-fold,
-  .lab-mount {
+  .lab-mount,
+  .section-link {
     display: none;
   }
 

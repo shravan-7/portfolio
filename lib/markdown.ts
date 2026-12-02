@@ -8,6 +8,8 @@ import {
   type BundledLanguage,
   type Highlighter,
 } from "shiki";
+import { site } from "@/content/site";
+import { iconMarkup } from "@/src/components/icons";
 
 // Token colours come from the --code-* variables in src/styles/global.css.
 const theme = createCssVariablesTheme({ name: "site", variablePrefix: "--code-", fontStyle: false });
@@ -37,10 +39,25 @@ type CodeToken = Tokens.Code & { highlighted?: string };
 
 // The arrow that marks a link to another site, as src/components/OutLink.astro
 // draws it.
-const OUT_ARROW =
-  '<svg class="out-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+const OUT_ARROW = iconMarkup("arrow-up-right", "out-arrow");
 
-const marked = new Marked({
+// The link beside a section's heading, which src/scripts/section-links.ts
+// copies when it's pressed, showing the tick for a moment. It is for the
+// pointer: hidden from assistive tech and the tab order, where the heading
+// and the page's own address already serve.
+const sectionLink = (id: string) =>
+  `<a class="section-link" href="#${id}" aria-hidden="true" tabindex="-1">${iconMarkup("link", "section-link-icon")}${iconMarkup("check", "section-link-done")}</a>`;
+
+// A drawing named in Markdown: "diagram:name", or "lab:name" for one that can
+// be played with.
+const drawingName = (href: string) => /^(diagram|lab):(.+)$/.exec(href)?.slice(1) as [string, string] | undefined;
+
+// The start of a margin note, "margin:", which the note itself doesn't show.
+const MARGIN = /<p>\s*margin:\s*/i;
+
+// The page's own HTML: code highlighted with a Copy button, drawings inlined,
+// links to other sites marked, and a link beside each section's heading.
+const page = new Marked({
   async: true,
   async walkTokens(token) {
     if (token.type === "code") {
@@ -49,7 +66,9 @@ const marked = new Marked({
   },
   renderer: {
     heading({ tokens, depth, text }) {
-      return `<h${depth} id="${anchor(text)}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+      const id = anchor(text);
+      const link = depth === 2 ? sectionLink(id) : "";
+      return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}${link}</h${depth}>\n`;
     },
     // A link to another site opens in a new tab, says so, and carries the
     // arrow; links within the site are left as they are.
@@ -63,20 +82,18 @@ const marked = new Marked({
       return `<div class="code"><button type="button" class="copy">Copy</button>${pre}</div>\n`;
     },
     // An image on its own line becomes a figure; its "title" is the caption.
-    // An image whose address is "diagram:name" is the drawing in
-    // content/diagrams/name.svg, inlined so it can follow the theme.
+    // A drawing is the file in content/diagrams/name.svg, inlined so it can
+    // follow the theme. A lab is the same drawing, which src/scripts/labs.ts
+    // swaps for a version you can play with once the page has loaded.
     paragraph({ tokens }) {
       const [only] = tokens;
       if (tokens.length !== 1 || only.type !== "image") return false;
       const caption = only.title ? `<figcaption>${escape(only.title)}</figcaption>` : "";
-      if (only.href.startsWith("diagram:")) {
-        return `<figure class="diagram" data-ink>${diagram(only.href.slice(8), only.text)}${caption}</figure>\n`;
-      }
-      // "lab:name" is the same drawing, which src/scripts/labs.ts swaps for a
-      // version you can play with once the page has loaded.
-      if (only.href.startsWith("lab:")) {
-        const name = only.href.slice(4);
-        return `<figure class="diagram" data-ink data-lab="${escape(name)}">${diagram(name, only.text)}${caption}</figure>\n`;
+      const drawing = drawingName(only.href);
+      if (drawing) {
+        const [kind, name] = drawing;
+        const lab = kind === "lab" ? ` data-lab="${escape(name)}"` : "";
+        return `<figure class="diagram" data-ink${lab}>${diagram(name, only.text)}${caption}</figure>\n`;
       }
       return `<figure><img src="${escape(only.href)}" alt="${escape(only.text)}" loading="lazy">${caption}</figure>\n`;
     },
@@ -85,10 +102,43 @@ const marked = new Marked({
     blockquote({ tokens, text }) {
       const html = this.parser.parse(tokens);
       if (!/^margin:/i.test(text.trim())) return `<blockquote>${html}</blockquote>\n`;
-      return `<aside class="margin-note">${html.replace(/<p>\s*margin:\s*/i, "<p>")}</aside>\n`;
+      return `<aside class="margin-note">${html.replace(MARGIN, "<p>")}</aside>\n`;
     },
   },
 });
+
+// The same text for a feed reader, which has none of the site's styles or
+// scripts: plain code, links that work from anywhere, a margin note as a
+// quote, and each drawing as its description, with a link to see it on the
+// page at address.
+function forFeed(address: string) {
+  return new Marked({
+    renderer: {
+      heading({ tokens, depth }) {
+        return `<h${depth}>${this.parser.parseInline(tokens)}</h${depth}>\n`;
+      },
+      link({ href, title, tokens }) {
+        const titled = title ? ` title="${escape(title)}"` : "";
+        return `<a href="${escape(new URL(href, site.url).href)}"${titled}>${this.parser.parseInline(tokens)}</a>`;
+      },
+      code(token) {
+        return `<pre><code>${escape(token.text)}</code></pre>\n`;
+      },
+      paragraph({ tokens }) {
+        const [only] = tokens;
+        if (tokens.length !== 1 || only.type !== "image") return false;
+        if (drawingName(only.href)) {
+          return `<p><em>A drawing: ${escape(only.text)}</em> <a href="${escape(address)}">See it on the site.</a></p>\n`;
+        }
+        const caption = only.title ? `<figcaption>${escape(only.title)}</figcaption>` : "";
+        return `<figure><img src="${escape(new URL(only.href, site.url).href)}" alt="${escape(only.text)}">${caption}</figure>\n`;
+      },
+      blockquote({ tokens }) {
+        return `<blockquote>${this.parser.parse(tokens).replace(MARGIN, "<p>")}</blockquote>\n`;
+      },
+    },
+  });
+}
 
 // The drawing is described once, by the image's alt text; the labels inside
 // it are part of the picture. A drawing can come in two shapes: name.svg, and
@@ -109,12 +159,17 @@ function diagram(name: string, label: string) {
 }
 
 export function renderMarkdown(markdown: string) {
-  return marked.parse(markdown) as Promise<string>;
+  return page.parse(markdown) as Promise<string>;
+}
+
+// The same, for a feed reader: address is the page the text appears on.
+export function renderForFeed(markdown: string, address: string) {
+  return forFeed(address).parse(markdown) as string;
 }
 
 // One line of Markdown, without a paragraph around it.
 export function renderInline(markdown: string) {
-  return marked.parseInline(markdown) as Promise<string>;
+  return page.parseInline(markdown) as Promise<string>;
 }
 
 // The ## sections of a page, with the ids their headings get, for a list of

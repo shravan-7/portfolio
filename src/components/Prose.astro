@@ -1,7 +1,8 @@
 ---
 // Rendered Markdown. The HTML comes from our own files in content/. Code
 // blocks get a working Copy button, announced in the status line after it,
-// and a drawing that can be played with gets its working version.
+// each section's link copies its address, and a drawing that can be played
+// with gets its working version.
 interface Props {
   html: string;
 }
@@ -12,5 +13,6 @@ interface Props {
 
 <script>
   import "../scripts/copy-code";
+  import "../scripts/section-links";
   import "../scripts/labs";
 </script>

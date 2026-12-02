@@ -319,6 +319,49 @@ test("the audit chain in the story can be broken by hand, and the signature catc
   await expect(status).toContainText("Verifies.");
 });
 
+test("Vaultly's refresh tokens can be copied and replayed by hand, and the replay ends every session", async ({
+  page,
+}) => {
+  await page.goto("/work/vaultly");
+  const lab = page.locator("figure[data-lab='token-rotation']");
+  const status = lab.getByRole("status");
+  const press = (name: string) => lab.getByRole("button", { name }).click();
+  await expect(lab.locator(".diagram-frame")).toBeHidden();
+  await expect(status).toContainText("This browser and your phone.");
+  await press("Copy the cookie");
+  await press("Refresh in this browser");
+  await expect(status).toContainText("this browser gets token 2");
+  await press("Refresh with the copy");
+  await expect(status).toContainText("someone has a copy");
+  await expect(status).toContainText("Nobody.");
+  await expect(lab.locator("li[data-state='ended']")).toHaveCount(2);
+
+  // With the old lookup, a copy that refreshes first keeps its session.
+  await press("Start over");
+  await lab.getByLabel("Use the old lookup, which skipped used tokens").check();
+  await press("Copy the cookie");
+  await press("Refresh with the copy");
+  await press("Refresh in this browser");
+  await expect(status).toContainText("nobody is told");
+  await expect(status).toContainText("The copy and your phone.");
+});
+
+test("each section of a note or story has a link that copies its address", async ({ page, context, isMobile }) => {
+  test.skip(isMobile, "the links are for a pointer");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/notes/umask-077");
+  const heading = page.locator(".prose h2").nth(1);
+  const link = heading.locator(".section-link");
+  await expect(link).toHaveCSS("opacity", "0");
+  await heading.hover();
+  await expect(link).toHaveCSS("opacity", "1");
+  await link.click();
+  const id = await heading.getAttribute("id");
+  await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  await expect(link).toHaveAttribute("data-done", "");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+});
+
 test("notes say how I know, and short lessons have a page of their own", async ({ page }) => {
   await page.goto("/notes/kms-4kb");
   await expect(page.locator(".evidence")).toContainText("real AWS account");
@@ -624,6 +667,16 @@ test("the notes feed lists the published note", async ({ request }) => {
   const feed = await (await request.get("/feed.xml")).text();
   expect(feed).toContain("<title>umask 077 and the file nobody could read</title>");
   expect(feed).toContain("/notes/umask-077");
+});
+
+test("the feed carries each note in full, readable without the site's styles", async ({ request }) => {
+  const feed = await (await request.get("/feed.xml")).text();
+  const items = feed.split("<item>").slice(1);
+  expect(items.length).toBeGreaterThan(0);
+  for (const item of items) expect(item).toMatch(/<content:encoded><!\[CDATA\[<p>[\s\S]+<\/p>/);
+  // Drawings become their description and a link; links work from anywhere.
+  expect(feed).toContain("<em>A drawing: ");
+  expect(feed).not.toMatch(/<svg|class="copy"|section-link|href="\//);
 });
 
 for (const width of [320, 768, 1024, 1280]) {

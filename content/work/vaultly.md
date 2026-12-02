@@ -57,6 +57,8 @@ Sign-in is the part a secrets manager can least afford to get wrong, so it came 
 - **A password reset that ends every session**, all in one transaction.
 - **About 145 Go tests**, including integration tests against a real PostgreSQL in a container, which check, among other things, that a replayed token signs that person out everywhere and that expired tokens are refused.
 
+![Each refresh swaps this browser's refresh token for a new one: token 1 for token 2, token 2 for token 3, and the old ones are marked used. Then a copy of token 1 comes back. It was already used, so someone has a copy, and every session this person has is ended.](lab:token-rotation "Copy the cookie, then refresh in either order: whoever comes second gives the copy away.")
+
 ## Devlog
 
 Newest first. A line goes here whenever something lands.

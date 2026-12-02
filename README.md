@@ -47,7 +47,7 @@ matter: `src`, `alt`, `width`, `height`, and optionally `small` (`src`,
 `width`) for a narrower copy that phones download instead.
 
 **A note.** Add `content/notes/<slug>.md` with `title`, `date` (YYYY-MM-DD) and
-`summary`. Notes are listed newest first and appear in the feed.
+`summary`. Notes are listed newest first and appear in the feed, in full.
 
 **In stories and notes:**
 
@@ -59,6 +59,10 @@ matter: `src`, `alt`, `width`, `height`, and optionally `small` (`src`,
   description for screen readers and is required. Copy the classes an existing
   drawing uses: the `.print` group is drawn at once, the `.ink` group draws in
   as it scrolls into view.
+- `![…](lab:name "Caption")` is the same drawing, swapped for a version you
+  can play with once the page loads. The working version is code: add it in
+  `src/scripts/` and list it in `src/scripts/labs.ts`.
+- Each `##` heading gets a link beside it that copies the section's address.
 
 **The résumé** is the `resume` part of `content/site.ts`, shown on the About
 page. `public/resume.pdf` is printed from that page. After changing it:

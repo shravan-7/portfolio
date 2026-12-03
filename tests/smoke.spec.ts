@@ -50,10 +50,14 @@ for (const path of PAGES) {
 }
 
 test("the current page is marked in the header", async ({ page, isMobile }) => {
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await page.goto("/work");
+  await openMenu(page, isMobile);
+  await expect(nav.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "page");
+  // A story belongs to Work, but isn't the page the link leads to.
   await page.goto("/work/map-tool");
   await openMenu(page, isMobile);
-  const nav = page.getByRole("navigation", { name: "Main" });
-  await expect(nav.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link", { name: "Work", exact: true })).toHaveAttribute("aria-current", "true");
   await expect(nav.getByRole("link", { name: "Notes", exact: true })).not.toHaveAttribute("aria-current");
 });
 
@@ -73,6 +77,12 @@ test("the name gives way to the GitHub handle when pointed at, and still reads a
   await expect(name.locator(".name-swap-alt")).toHaveText("@shravan-7");
   await page.mouse.move(0, 400);
   await expect.poll(() => shown(".name-swap-main")).toBe("1");
+  // Reached from the keyboard it stays the name.
+  await page.locator(".skip").focus();
+  await page.keyboard.press("Tab");
+  await expect(name).toBeFocused();
+  await page.waitForTimeout(300);
+  expect(await shown(".name-swap-main")).toBe("1");
 });
 
 test("the footer links to GitHub, LinkedIn and X in new tabs, and Notes links to the feed", async ({ page }) => {
@@ -135,6 +145,7 @@ test("on a phone the header is one line, and the menu opens, closes and leads on
   await nav.getByRole("link", { name: "About", exact: true }).focus();
   await page.keyboard.press("Tab");
   expect(await page.evaluate(() => !!document.activeElement?.closest("main, body > footer"))).toBe(false);
+  await expect(page.locator(".skip")).toHaveJSProperty("inert", true);
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute("aria-expanded", "false");
@@ -313,7 +324,7 @@ test("the audit chain in the story can be broken by hand, and the signature catc
   await expect(status).toContainText("Broken at event 3");
   await lab.getByRole("button", { name: "Recompute every hash after it" }).click();
   await expect(status).toContainText("the chain agrees with itself");
-  await expect(status).toContainText("Doesn't verify.");
+  await expect(status).toContainText("Doesn’t verify.");
   await lab.getByRole("button", { name: "Start over" }).click();
   await expect(status).toContainText("Verifies.");
 });
@@ -343,6 +354,58 @@ test("Vaultly's refresh tokens can be copied and replayed by hand, and the repla
   await press("Refresh in this browser");
   await expect(status).toContainText("nobody is told");
   await expect(status).toContainText("The copy and your phone.");
+  // The button pressed turned itself off, so focus moved on.
+  await expect(lab.getByRole("button", { name: "Start over" })).toBeFocused();
+});
+
+test("a lab takes its drawing's place without moving the text below", async ({ page }) => {
+  await page.route(/-lab\..*\.js$/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    await route.continue();
+  });
+  for (const path of ["/work/vaultly", "/work/agent-governance"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    const figure = page.locator("figure[data-lab]");
+    const before = await figure.evaluate((el) => (el as HTMLElement).offsetHeight);
+    await expect(figure.locator(".lab")).toBeVisible();
+    expect(Math.abs((await figure.evaluate((el) => (el as HTMLElement).offsetHeight)) - before), path).toBeLessThan(48);
+  }
+});
+
+test("the Copy button copies, and on a touch screen sits clear of the code", async ({ page, context, isMobile }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/notes/kms-4kb");
+  const block = page.locator(".code").first();
+  const button = block.getByRole("button", { name: "Copy code" });
+  if (isMobile) {
+    const [copy, pre] = [(await button.boundingBox())!, (await block.locator("pre").boundingBox())!];
+    expect(copy.y + copy.height).toBeLessThanOrEqual(pre.y);
+  }
+  await block.hover();
+  await button.click();
+  await expect(block.locator(".copy-label")).toHaveText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("createHash");
+});
+
+test("a drawing not yet scrolled to prints whole", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/notes/kms-4kb");
+  const figure = page.locator("figure[data-ink]").first();
+  await expect(figure).not.toHaveAttribute("data-inked");
+  await page.emulateMedia({ media: "print" });
+  for (const ink of await figure.locator(".ink").all()) await expect(ink).toHaveCSS("clip-path", "none");
+});
+
+test("copy is set with curly quotes", async ({ page }) => {
+  for (const path of ["/", "/work", "/about", "/til", "/notes/umask-077", "/work/agent-governance", "/work/vaultly"]) {
+    await page.goto(path);
+    const straight = await page.evaluate(() => {
+      const copy = document.body.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("script, style, pre, code").forEach((el) => el.remove());
+      return copy.textContent!.match(/.{0,20}["'].{0,20}/g) ?? [];
+    });
+    expect(straight, path).toEqual([]);
+  }
 });
 
 test("each section of a note or story has a link that copies its address", async ({ page, context, isMobile }) => {
@@ -834,6 +897,15 @@ test.describe("colour theme", () => {
     await page.waitForLoadState("networkidle");
     const animations = await changing(page);
     expect(animations).toContainEqual({ pseudo: "::view-transition-new(root)", duration: 450, clip: false });
+    // It only fades: nothing slides.
+    await page.evaluate(() => document.querySelector<HTMLButtonElement>(".theme-switch")!.click());
+    await page.waitForTimeout(100);
+    const name = await page.evaluate(
+      () => getComputedStyle(document.documentElement, "::view-transition-new(root)").animationName,
+    );
+    expect(name).toBe("page-in");
+    await page.waitForTimeout(700);
+    await page.evaluate(() => document.querySelector<HTMLButtonElement>(".theme-switch")!.click());
     expect(animations.some(({ clip }) => clip)).toBe(false);
     await expect.poll(() => ground(page)).toBe(DARK);
   });

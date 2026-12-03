@@ -77,13 +77,18 @@ async function begin() {
 
 const LAB = `<div class="lab">
   <ol class="lab-chain" aria-label="The audit chain">${EVENTS.map(
-    (_, i) => `<li><span class="lab-event"><span class="lab-word">event </span>${i + 1}</span><code></code></li>`,
+    (_, i) =>
+      `<li><span class="lab-event"><span class="lab-word">event </span>${i + 1}</span><code translate="no"></code></li>`,
   ).join("")}<li class="lab-seal" aria-hidden="true"></li></ol>
   <p class="lab-note">The hashes are real SHA-256, and the signature a real P-256 one, made in your browser.</p>
   <label class="lab-edit"><span>What event ${EDITABLE} records. You own the table, so change it: try <em>allowed</em> to <em>denied</em>.</span><input type="text" spellcheck="false" autocomplete="off"></label>
   <p class="lab-actions"><button type="button">Recompute every hash after it</button><button type="button">Start over</button></p>
-  <div role="status"><dl class="lab-status"><div><dt>The chain</dt><dd></dd></div><div><dt>The signed checkpoint</dt><dd></dd></div></dl></div>
+  <dl class="lab-status"><div><dt>The chain</dt><dd></dd></div><div><dt>The signed checkpoint</dt><dd></dd></div></dl>
+  <p class="visually-hidden" role="status"></p>
 </div>`;
+// How long the verdicts stay put before they are announced, so a screen reader
+// isn't talked over while someone types.
+const ANNOUNCE_MS = 600;
 
 // Builds the working figure after the still drawing in a figure, and keeps it
 // in step with the chain as it is edited, recomputed and started over.
@@ -109,6 +114,8 @@ export async function hashChainLab(figure: HTMLElement) {
   const input = mount.querySelector<HTMLInputElement>("input")!;
   const [recomputeButton, againButton] = mount.querySelectorAll<HTMLButtonElement>(".lab-actions button");
   const [chainStatus, sealStatus] = mount.querySelectorAll<HTMLElement>(".lab-status > div");
+  const spoken = mount.querySelector<HTMLElement>("[role=status]")!;
+  let announcing: number | undefined;
 
   function render() {
     const edited = rows[EDITABLE - 1].text !== signed[EDITABLE - 1].text;
@@ -132,12 +139,21 @@ export async function hashChainLab(figure: HTMLElement) {
       ? `Broken at event ${broken.at}: its fields no longer match its hash.`
       : recomputed
         ? "Intact. Every hash after the edit was recomputed, so the chain agrees with itself."
-        : "Intact. Every event still hashes to what's stored, and points at the one before.";
+        : "Intact. Every event still hashes to what’s stored, and points at the one before.";
     const last = rows[rows.length - 1];
     sealStatus.toggleAttribute("data-bad", !sealHolds);
     sealStatus.querySelector("dd")!.textContent = sealHolds
-      ? `Verifies. Event ${rows.length}'s hash is still ${seal.signedHash.slice(0, 6)}, the one that was signed.`
-      : `Doesn't verify. The signature was over ${seal.signedHash.slice(0, 6)}, and event ${rows.length} now hashes to ${last.hash.slice(0, 6)}: something at or before it changed. The key that could re-sign it isn't in the table.`;
+      ? `Verifies. Event ${rows.length}’s hash is still ${seal.signedHash.slice(0, 6)}, the one that was signed.`
+      : `Doesn’t verify. The signature was over ${seal.signedHash.slice(0, 6)}, and event ${rows.length} now hashes to ${last.hash.slice(0, 6)}: something at or before it changed. The key that could re-sign it isn’t in the table.`;
+    window.clearTimeout(announcing);
+    announcing = window.setTimeout(announce, ANNOUNCE_MS);
+  }
+
+  function announce() {
+    const verdicts = [chainStatus, sealStatus]
+      .map((each) => `${each.querySelector("dt")!.textContent}: ${each.querySelector("dd")!.textContent}`)
+      .join(" ");
+    if (spoken.textContent !== verdicts) spoken.textContent = verdicts;
   }
 
   // Every box whose hash just changed lights up in turn, so the cascade a

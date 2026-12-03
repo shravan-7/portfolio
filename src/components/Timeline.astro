@@ -33,7 +33,9 @@ interface Props {
             ))}
           </ul>
         )}
-        <p class="stack">{entry.stack.join(" · ")}</p>
+        <p class="stack" translate="no">
+          {entry.stack.join(" · ")}
+        </p>
         {href && (
           <a class="more" href={href} aria-label={`Read the full story: ${entry.headline}`}>
             Read the full story <Arrow />

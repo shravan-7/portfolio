@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { imageMetadata } from "astro/assets/utils";
 import { Marked, type Tokens } from "marked";
 import {
   bundledLanguages,
@@ -36,6 +37,16 @@ export const anchor = (text: string) =>
     .replace(/^-|-$/g, "");
 
 type CodeToken = Tokens.Code & { highlighted?: string };
+type ImageToken = Tokens.Image & { size?: { width: number; height: number } };
+
+// How big one of the site's own pictures is, so its space is kept while it
+// loads.
+async function pictureSize(href: string) {
+  const file = path.join(process.cwd(), "public", href);
+  if (!fs.existsSync(file)) throw new Error(`public${href} does not exist.`);
+  const { width, height } = await imageMetadata(fs.readFileSync(file), file);
+  return { width, height };
+}
 
 // The arrow that marks a link to another site, as src/components/OutLink.astro
 // draws it.
@@ -63,6 +74,9 @@ const page = new Marked({
     if (token.type === "code") {
       (token as CodeToken).highlighted = await highlight(token.text, token.lang?.split(/\s/)[0]);
     }
+    if (token.type === "image" && token.href.startsWith("/")) {
+      (token as ImageToken).size = await pictureSize(token.href);
+    }
   },
   renderer: {
     heading({ tokens, depth, text }) {
@@ -79,7 +93,11 @@ const page = new Marked({
     },
     code(token) {
       const pre = (token as CodeToken).highlighted ?? `<pre><code>${escape(token.text)}</code></pre>`;
-      return `<div class="code"><button type="button" class="copy">Copy</button>${pre}</div>\n`;
+      return `<div class="code"><button type="button" class="copy"><span class="copy-label">Copy</span><span class="visually-hidden"> code</span></button>${pre.replace("<pre", '<pre translate="no"')}</div>\n`;
+    },
+    // Names and commands stay as written when a browser translates the page.
+    codespan({ text }) {
+      return `<code translate="no">${escape(text)}</code>`;
     },
     // An image on its own line becomes a figure; its "title" is the caption.
     // A drawing is the file in content/diagrams/name.svg, inlined so it can
@@ -95,7 +113,9 @@ const page = new Marked({
         const lab = kind === "lab" ? ` data-lab="${escape(name)}"` : "";
         return `<figure class="diagram" data-ink${lab}>${diagram(name, only.text)}${caption}</figure>\n`;
       }
-      return `<figure><img src="${escape(only.href)}" alt="${escape(only.text)}" loading="lazy">${caption}</figure>\n`;
+      const size = (only as ImageToken).size;
+      const space = size ? ` width="${size.width}" height="${size.height}"` : "";
+      return `<figure><img src="${escape(only.href)}" alt="${escape(only.text)}"${space} loading="lazy">${caption}</figure>\n`;
     },
     // A quote that starts with "margin:" is a note in the margin beside the
     // paragraph that follows it.

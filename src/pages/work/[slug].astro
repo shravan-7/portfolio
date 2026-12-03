@@ -23,7 +23,7 @@ const html = await renderMarkdown(markdown);
 <Base
   title={story.headline}
   description={story.summary}
-  image={{ src: `/work/${story.slug}/opengraph-image`, alt: "The story's title, with what it is and when it happened" }}
+  image={{ src: `/work/${story.slug}/opengraph-image`, alt: "The story’s title, with what it is and when it happened" }}
 >
   <article class="page story">
     {contents.length > 2 && (
@@ -48,7 +48,7 @@ const html = await renderMarkdown(markdown);
         </a>
       </p>
       <h1>{story.headline}</h1>
-      <p class="facts-line" aria-label="About this work">
+      <p class="facts-line">
         <span>{story.place}</span> <span>{story.when}</span> <span>{story.role}</span>{" "}
         <span>{readingMinutes(markdown)} min read</span>
       </p>
@@ -113,7 +113,9 @@ const html = await renderMarkdown(markdown);
 
     <dl class="built-with">
       <dt>Built with</dt>
-      <dd class="stack">{story.stack.join(" · ")}</dd>
+      <dd class="stack" translate="no">
+        {story.stack.join(" · ")}
+      </dd>
     </dl>
 
     <Closing heading="Have something like this to build?" text={site.offerClose} />

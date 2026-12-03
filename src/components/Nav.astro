@@ -10,8 +10,11 @@ const LINKS = [
   { href: "/about", label: "About", also: ["/uses", "/shaped"] },
 ];
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
 const current = LINKS.find((link) => [link.href, ...link.also].some((start) => path.startsWith(start)));
+// The page itself, or a page that belongs to it (a story, say), which is
+// marked the same but isn't the page the link leads to.
+const currentValue = current?.href === path ? "page" : "true";
 ---
 
 <nav aria-label="Main" class="nav">
@@ -28,7 +31,7 @@ const current = LINKS.find((link) => [link.href, ...link.also].some((start) => p
   </button>
   <div id="nav-links" class="nav-links">
     {LINKS.map((link) => (
-      <a href={link.href} aria-current={link === current ? "page" : undefined}>
+      <a href={link.href} aria-current={link === current ? currentValue : undefined}>
         {link.label}
       </a>
     ))}

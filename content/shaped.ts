@@ -16,9 +16,9 @@ export type Shaped = {
 export const shaped: Shaped[] = [
   {
     kind: "Bug",
-    title: "KMS won't sign more than 4 KB",
+    title: "KMS won’t sign more than 4\u00a0KB",
     by: "my own, on a live AWS run",
     href: "/notes/kms-4kb",
-    why: "Every mocked test passed, and the first real run made an audit pack nobody had signed. It's why I don't call a change done until it has run against the real thing.",
+    why: "Every mocked test passed, and the first real run made an audit pack nobody had signed. It’s why I don’t call a change done until it has run against the real thing.",
   },
 ];

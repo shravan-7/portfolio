@@ -7,7 +7,7 @@ when: Oct 2024 to Feb 2025
 place: Ardelis Technologies
 role: Intern, and the main developer
 short: My first production app, built almost entirely by me during my internship.
-summary: A web platform where record labels and artist managers keep their artists, releases, contracts, tasks and files. I wrote 173 of its 195 commits, and almost all of the code that's still there.
+summary: A web platform where record labels and artist managers keep their artists, releases, contracts, tasks and files. I wrote 173 of its 195 commits, and almost all of the code that’s still there.
 points:
   - "Company accounts with email invitations, and every record kept inside its own company."
   - "Contracts generated as PDFs, a task system with dependencies and templates, and spreadsheet import that checks every row before saving."

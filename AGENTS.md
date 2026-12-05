@@ -3,7 +3,7 @@
 Shravan Kumar's portfolio: a static Astro 7 site (TypeScript, no framework in
 the browser) built into `dist/` and served by Cloudflare Pages at
 <https://csshravankumar.pages.dev>. One narrow column of text; its character
-is in behaviour, not decoration. The repo is `shravan-7/shravankumar`.
+is in behaviour, not decoration. The repo is `shravan-7/portfolio`.
 
 ## Read before you start
 

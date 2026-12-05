@@ -35,7 +35,7 @@ Visitors arrive from a profile, a message or a shared link. Founders skim the ho
 - Two deep stories (AI agent governance platform; enterprise map and data tool), each with a "What broke" part, plus a Vaultly page. Every other entry appears only in the timeline.
 - Notes are "how things actually work" pieces. The first, "umask 077 and the file nobody could read", was drafted from the owner's work log and approved by the owner.
 - The résumé PDF (`public/resume.pdf`) is made from the About page by `npm run resume`; it carries no phone number.
-- Deploys as static files to Cloudflare Pages from the private GitHub repository `shravan-7/shravankumar`, at `csshravankumar.pages.dev` until the owner buys a domain.
+- Deploys as static files to Cloudflare Pages from the private GitHub repository `shravan-7/portfolio`, at `csshravankumar.pages.dev` until the owner buys a domain.
 
 ## Evidence on Hand
 

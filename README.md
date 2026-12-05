@@ -1,4 +1,4 @@
-# shravankumar
+# portfolio
 
 The portfolio of Shravan Kumar, product engineer: <https://csshravankumar.pages.dev>.
 

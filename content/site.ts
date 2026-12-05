@@ -27,18 +27,18 @@ export const site = {
 
   headline: "Curious how it all works, down to the last part.",
   intro:
-    "I'm a software engineer at Interas Labs. Lately that means deciding which tools an AI agent may call, and keeping a record of what it did that no one can quietly rewrite.",
+    "I’m a software engineer at Interas Labs. Lately that means deciding which tools an AI agent may call, and keeping a record of what it did that no one can quietly rewrite.",
   // The ink note on the link preview image. Change it as your work changes.
   currently: "currently teaching AI agents to ask permission.",
   status: "Employed, and open to the right role or project.",
 
   about: {
     intro: [
-      "I'm Shravan Kumar, a product engineer from Udupi, on the coast of Karnataka.",
-      "I'm a simple guy who gets bored easily, which is probably why I keep taking things apart. It doesn't matter much what the thing is. If it works, I want to know why it works that way and not some other way. Then I want to build it again from the ground up, to check that I really understood it.",
-      "At work that has taken me from the screens people use all day down to Linux hosts, TLS certificates and signing keys. I like new tools, but I like knowing what they're doing underneath even more.",
+      "I’m Shravan Kumar, a product engineer from Udupi, on the coast of Karnataka.",
+      "I’m a simple guy who gets bored easily, which is probably why I keep taking things apart. It doesn’t matter much what the thing is. If it works, I want to know why it works that way and not some other way. Then I want to build it again from the ground up, to check that I really understood it.",
+      "At work that has taken me from the screens people use all day down to Linux hosts, TLS certificates and signing keys. I like new tools, but I like knowing what they’re doing underneath even more.",
     ],
-    margin: "I'd rather be great at a few things than average at many.",
+    margin: "I’d rather be great at a few things than average at many.",
     // What I'm on right now. Change the month whenever you change a line.
     now: {
       updated: "November 2026",
@@ -51,7 +51,7 @@ export const site = {
         {
           title: "In my own time:",
           link: { text: "Vaultly", href: "/work/vaultly" },
-          text: ", a secrets manager I'm building from scratch.",
+          text: ", a secrets manager I’m building from scratch.",
         },
         {
           title: "Learning:",
@@ -64,7 +64,7 @@ export const site = {
       { thing: "Chess,", rest: "online and over the board with friends." },
       {
         thing: "Poker",
-        rest: "with friends. I like it more than I probably should: it's probability, patience and reading people at the same table.",
+        rest: "with friends. I like it more than I probably should: it’s probability, patience and reading people at the same table.",
       },
       {
         thing: "Cricket,",
@@ -72,29 +72,29 @@ export const site = {
       },
       {
         thing: "Travel.",
-        rest: "The plan is to see most of India first. The next place isn't decided yet, which is half the fun.",
+        rest: "The plan is to see most of India first. The next place isn’t decided yet, which is half the fun.",
       },
     ],
-    offClockClose: "I'm a bit of an introvert who still wants to meet everyone.",
+    offClockClose: "I’m a bit of an introvert who still wants to meet everyone.",
     principles: [
       {
         title: "Check it against the real thing.",
-        text: "A test that only talks to mocks hasn't tested much. I'm not finished until it has run somewhere real.",
+        text: "A test that only talks to mocks hasn’t tested much. I’m not finished until it has run somewhere real.",
         proof: { text: "A limit only real AWS found", href: "/notes/kms-4kb" },
       },
       {
         title: "Write down what broke.",
-        text: "My work logs keep a list of mistakes and of what wasn't tested. That list is how the next person avoids them.",
+        text: "My work logs keep a list of mistakes and of what wasn’t tested. That list is how the next person avoids them.",
         proof: { text: "How that works on my current team", href: "/work/agent-governance#how-i-work-on-this" },
       },
       {
         title: "Fail loudly.",
-        text: "A bug that looks like success is the worst kind, so I'd rather an app stop with a clear error than carry on wrong.",
+        text: "A bug that looks like success is the worst kind, so I’d rather an app stop with a clear error than carry on wrong.",
         proof: { text: "A config that failed politely", href: "/work/map-tool#what-broke" },
       },
       {
         title: "Own the whole path.",
-        text: "I want to know how a feature works from the database to the screen, even the parts that aren't mine.",
+        text: "I want to know how a feature works from the database to the screen, even the parts that aren’t mine.",
         proof: { text: "Screens, APIs and deploys on one app", href: "/work/map-tool" },
       },
     ],
@@ -109,7 +109,7 @@ export const site = {
       text: "CI, TLS, secrets, backups, and cloud access no wider than it needs to be.",
     },
   ],
-  offerClose: "Tell me what you're building and when you need it. I reply within a day.",
+  offerClose: "Tell me what you’re building and when you need it. I reply within a day.",
 
   resume: {
     experience: [
@@ -120,8 +120,8 @@ export const site = {
         points: [
           "Built the tamper-proof audit trail for an AI agent governance platform: checkpoints signed with KMS over a hash chain, and signed audit packs that can be verified offline.",
           "Governed AI agent sandboxes on our servers and on customer-owned hosts, including outside AWS: signed policy bundles, signed commands, IAM Roles Anywhere and key rotation without a gap.",
-          "Built the checks that connect a customer's AWS account, and measured how long a revoked permission takes to stop an agent: a median of 8 to 11 seconds.",
-          "Built the deployment setup almost alone: nginx and Let's Encrypt, SSM secrets split by environment, GitHub-to-AWS deploys over OIDC, Postgres over TLS, off-site backups and an incident log.",
+          "Built the checks that connect a customer’s AWS account, and measured how long a revoked permission takes to stop an agent: a median of 8 to 11 seconds.",
+          "Built the deployment setup almost alone: nginx and Let’s Encrypt, SSM secrets split by environment, GitHub-to-AWS deploys over OIDC, Postgres over TLS, off-site backups and an incident log.",
           "Top frontend contributor on two enterprise Angular apps: nested regions up to twenty levels deep in trees, charts and very large tables; composite audiences; permissions per client; shared components and keyboard support.",
           "Wrote Java APIs (JAX-RS, Hibernate) with schema changes, bulk import and change history, and GitHub Actions deploys to EC2.",
           "Wrote most of a to-scale canvas renderer for shelf layouts: the viewport, hit-testing at any zoom, and image caching.",

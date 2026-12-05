@@ -338,11 +338,11 @@
       },
       "link-mono": {
         "displayName": "Standalone link",
-        "purpose": "Links that stand on their own: the header's pages, the footer, back and next, the links that read on."
+        "purpose": "Links that stand on their own: the header's pages, the footer, back and next, the links that read on. Their ink line draws in by scale (0.22s)."
       },
       "wordmark": {
         "displayName": "Wordmark",
-        "purpose": "The name in the header."
+        "purpose": "The name in the header. Pointed at or pressed it gives way to the GitHub handle; from the keyboard it stays the name."
       }
     },
     "shadows": [
@@ -381,7 +381,7 @@
       {
         "name": "ink-in",
         "value": "clip-path 1.2s, 0.15s delay",
-        "purpose": "A drawing's coloured strokes draw in once on scroll."
+        "purpose": "A drawing's coloured strokes draw in once on scroll. Printed, they are all there."
       },
       {
         "name": "menu-open",

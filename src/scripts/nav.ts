@@ -1,6 +1,6 @@
 // The phone menu. Escape, a tap anywhere else, or a screen grown past phone
-// width closes it. While it is open, the page it covers is out of reach, so
-// Tab stays in the menu.
+// width closes it. While it is open, the page it covers is out of reach, and
+// so is the skip link into it, so Tab stays in the header.
 const nav = document.querySelector<HTMLElement>(".nav");
 const button = nav?.querySelector<HTMLButtonElement>(".nav-toggle");
 const card = nav?.querySelector<HTMLElement>(".nav-links");
@@ -15,7 +15,7 @@ if (nav && button && card) {
     if (open) nav.dataset.open = "";
     else delete nav.dataset.open;
     button.setAttribute("aria-expanded", String(open));
-    document.querySelectorAll<HTMLElement>("main, body > footer").forEach((el) => (el.inert = open));
+    document.querySelectorAll<HTMLElement>(".skip, main, body > footer").forEach((el) => (el.inert = open));
     // Once closed, the fade's hold is let go, ready for the next opening.
     if (!open) {
       closing?.cancel();

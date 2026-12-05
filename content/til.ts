@@ -11,16 +11,16 @@ export type Til = {
 export const til: Til[] = [
   {
     date: "2026-11-16",
-    text: "Folding case and spaces isn't enough to stop two names looking the same. A Cyrillic `о`, full-width letters or a zero-width space make `prod` a different string, so new environment names now have to match a plain-letters pattern.",
+    text: "Folding case and spaces isn’t enough to stop two names looking the same. A Cyrillic `о`, full-width letters or a zero-width space make `prod` a different string, so new environment names now have to match a plain-letters pattern.",
     link: { text: "Security fixes on the agent platform", href: "/work/agent-governance#smaller-pieces" },
   },
   {
     date: "2026-11-11",
-    text: "A CSV cell that starts with `=`, `+`, `-` or `@` is a formula to Excel and Google Sheets. Text that came from somewhere you don't control gets a leading apostrophe, so it's shown, never run.",
+    text: "A CSV cell that starts with `=`, `+`, `-` or `@` is a formula to Excel and Google Sheets. Text that came from somewhere you don’t control gets a leading apostrophe, so it’s shown, never run.",
   },
   {
     date: "2026-09-20",
-    text: "Docker's `restart: unless-stopped` can lose a container across a reboot. Postgres shut down cleanly in under 100 ms, Docker recorded it as stopped on purpose, and it stayed down for 31 hours. Long-running services now use `restart: always`.",
+    text: "Docker’s `restart: unless-stopped` can lose a container across a reboot. Postgres shut down cleanly in under 100\u00a0ms, Docker recorded it as stopped on purpose, and it stayed down for 31 hours. Long-running services now use `restart: always`.",
     link: { text: "What broke on the agent platform", href: "/work/agent-governance#what-broke" },
   },
   {
@@ -29,15 +29,15 @@ export const til: Til[] = [
   },
   {
     date: "2026-09-18",
-    text: "Making a certificate's key file readable isn't enough. Certbot creates its `live/` and `archive/` folders readable only by root, so Postgres couldn't even reach the key, while nginx, whose master process runs as root, never noticed.",
+    text: "Making a certificate’s key file readable isn’t enough. Certbot creates its `live/` and `archive/` folders readable only by root, so Postgres couldn’t even reach the key, while nginx, whose master process runs as root, never noticed.",
   },
   {
     date: "2026-09-18",
-    text: "Turn HSTS on only after a forced renewal has proved the certificates renew. Once browsers remember it, a lapsed certificate can't be clicked past.",
+    text: "Turn HSTS on only after a forced renewal has proved the certificates renew. Once browsers remember it, a lapsed certificate can’t be clicked past.",
   },
   {
     date: "2026-09-10",
-    text: "In an IAM trust policy, `sts:TagSession` in the same statement as an `sts:ExternalId` condition gets refused when session tags are passed, and AWS doesn't say why. Give it a statement of its own.",
+    text: "In an IAM trust policy, `sts:TagSession` in the same statement as an `sts:ExternalId` condition gets refused when session tags are passed, and AWS doesn’t say why. Give it a statement of its own.",
     link: { text: "What broke on the agent platform", href: "/work/agent-governance#what-broke" },
   },
   {

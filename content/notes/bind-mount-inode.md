@@ -9,7 +9,7 @@ We rotated a signing key, updated the file that lists which keys to trust, and t
 
 ## The setup
 
-Part of a platform I work on runs a small agent on someone else's Linux server, in a container. The agent only runs commands the platform has signed, and it learns which signing keys to trust from a file on the host, mounted into the container on its own.
+Part of a platform I work on runs a small agent on someone else’s Linux server, in a container. The agent only runs commands the platform has signed, and it learns which signing keys to trust from a file on the host, mounted into the container on its own.
 
 Rotating a key without downtime works by trusting both keys for a while. The installer rewrites the trusted-key file with the old key and the new one, and the agent picks it up.
 
@@ -21,16 +21,16 @@ On Linux, a file and its name are separate things. The file is an **inode**: the
 
 > margin: the container never had the name. It had the file the name pointed to when it started.
 
-When you mount a single file into a container, Docker binds that inode to the path inside the container. It doesn't keep looking the name up on the host. It holds on to the file the name pointed at when the mount was made.
+When you mount a single file into a container, Docker binds that inode to the path inside the container. It doesn’t keep looking the name up on the host. It holds on to the file the name pointed at when the mount was made.
 
 There are two ways to change what a file says:
 
 - **Write in place.** Open the existing file, truncate it, write the new content. Same inode, so everything holding it sees the change.
 - **Replace it.** Write a new file next to it, then rename it over the old name. This is what many tools do, because the rename is atomic and nobody ever reads a half-written file. But the new content lives in a new inode. The name now points at it, and anything still holding the old inode keeps the old content.
 
-![Before: the name trusted-keys on the host and the path inside the container both point at the same file, holding the old key. After the file is replaced, the host's name points at a new file with both keys, while the container still holds the old file with only the old key.](diagram:bind-inode "Replacing a file moves the name to a new file. The container is still holding the old one.")
+![Before: the name trusted-keys on the host and the path inside the container both point at the same file, holding the old key. After the file is replaced, the host’s name points at a new file with both keys, while the container still holds the old file with only the old key.](diagram:bind-inode "Replacing a file moves the name to a new file. The container is still holding the old one.")
 
-The installer replaced the file. The host's name moved on to the new inode, with both keys. The running container was still bound to the old inode, which stays alive as long as something holds it, with only the old key.
+The installer replaced the file. The host’s name moved on to the new inode, with both keys. The running container was still bound to the old inode, which stays alive as long as something holds it, with only the old key.
 
 ## Seeing it for yourself
 
@@ -60,7 +60,7 @@ Writing in place gives up one thing: a reader could catch the file half-written.
 ## What I took from it
 
 - A path is a name, not a file. Anything that holds a file open, or has it mounted, holds the file, not the name.
-- "Atomic replace" and "mounted on its own" don't mix. Pick one.
+- “Atomic replace” and “mounted on its own” don’t mix. Pick one.
 - When the host and the container disagree about a file, compare inode numbers before anything else.
 
 This came from the [AI agent governance platform](/work/agent-governance). The same installer also gave me [umask 077 and the file nobody could read](/notes/umask-077).

@@ -16,26 +16,26 @@
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
-    "astro": "^7.4.13",
+    "astro": "^7.5.0",
     "gray-matter": "^4.0.3",
-    "lucide": "^1.85.0",
-    "marked": "^18.2.0",
-    "satori": "^0.64.2",
-    "shiki": "^4.6.0"
+    "lucide": "^1.89.0",
+    "marked": "^18.4.1",
+    "satori": "^0.64.3",
+    "shiki": "^4.6.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
-    "eslint-plugin-jsx-a11y-x": "^0.2.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.75.0"
   }
 }

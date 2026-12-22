@@ -1,7 +1,9 @@
 // Refresh-token rotation from the Vaultly story, small enough to break by
 // hand. The rules are the API's: a live refresh token is swapped for a new
 // one, and the old one is marked used. If a used token ever comes back,
-// someone has a copy, so every session that person has is ended. The switch
+// someone has a copy, so every session that person has is ended. The API lets
+// one come back within ten seconds of its swap, for two tabs refreshing at
+// once; that is left out here, where every press is seconds apart. The switch
 // brings back the bug the story tells of: a lookup that skipped used tokens,
 // so a replayed one looked unknown and the check never ran. The tokens are
 // random, made in this browser.
@@ -20,7 +22,7 @@ const randomId = () =>
 
 const LAB = `<div class="lab">
   <ol class="lab-chain lab-tokens" aria-label="This person’s refresh tokens, oldest first"></ol>
-  <p class="lab-note">The tokens are random, made in your browser. The rules are the ones Vaultly’s API follows.</p>
+  <p class="lab-note">Random tokens, made in your browser. Vaultly’s rules, less its ten seconds of grace for two tabs.</p>
   <p class="lab-actions"><button type="button">Refresh in this browser</button><button type="button">Copy the cookie</button><button type="button">Refresh with the copy</button></p>
   <div class="lab-foot"><label class="lab-switch"><input type="checkbox"><span>Use the old lookup, which skipped used tokens</span></label><button type="button">Start over</button></div>
   <div role="status"><dl class="lab-status"><div><dt>What the server did</dt><dd></dd></div><div><dt>Signed in</dt><dd></dd></div></dl></div>

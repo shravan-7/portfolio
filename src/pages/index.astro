@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { formatDate, getNotes } from "@/lib/notes";
 import { getWork } from "@/lib/work";
 import Base from "../layouts/Base.astro";
+import Address from "../components/Address.astro";
 import Arrow from "../components/Arrow.astro";
 import ComesApart from "../components/ComesApart.astro";
 
@@ -19,18 +20,16 @@ const tail = words.splice(-2).join(" ");
       <h1 id="headline" aria-label={site.headline}>
         {words.join(" ")} <ComesApart text={tail} />
       </h1>
+      {/* What I am comes straight after the headline, which doesn't say. */}
+      <p class="role-line">
+        {site.role} · {site.reach}
+      </p>
       <p class="lede">{site.intro}</p>
       <p class="status-line">
         <span>{site.status}</span>
-        {/* The same place as Write to me in the header. */}
-        <a href="/about#work-with-me">
+        <a href={`mailto:${site.email}`}>
           Write to me <Arrow />
         </a>
-      </p>
-      <p class="meta-line">
-        <span>
-          {site.role} · {site.reach}
-        </span>
       </p>
     </section>
 
@@ -90,11 +89,7 @@ const tail = words.splice(-2).join(" ");
         Alongside my job I take on a few projects: first versions of products, backends and APIs, and getting to
         production safely.
       </p>
-      <p class="offer-actions">
-        <a class="email" href={`mailto:${site.email}`}>
-          {site.email} <Arrow />
-        </a>
-      </p>
+      <Address />
     </section>
   </div>
 </Base>

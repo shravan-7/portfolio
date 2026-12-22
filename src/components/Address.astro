@@ -1,0 +1,25 @@
+---
+import { site } from "@/content/site";
+import Arrow from "./Arrow.astro";
+import Icon from "./Icon.astro";
+
+// The address, wherever it is offered. A mailto link does nothing for someone
+// whose email opens in a browser tab, so a small button copies it instead
+// (src/scripts/copy-address.ts). It needs scripts, so CSS hides it without.
+---
+
+<p class="offer-actions">
+  <a class="email" href={`mailto:${site.email}`}>
+    {site.email} <Arrow />
+  </a>
+  <button type="button" class="copy-address" data-address={site.email}>
+    <Icon name="copy" />
+    <span class="copy-address-label">Copy</span>
+    <span class="visually-hidden"> the address</span>
+  </button>
+  <span class="visually-hidden" role="status"></span>
+</p>
+
+<script>
+  import "../scripts/copy-address";
+</script>

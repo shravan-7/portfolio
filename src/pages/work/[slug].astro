@@ -7,6 +7,7 @@ import Arrow from "../../components/Arrow.astro";
 import Closing from "../../components/Closing.astro";
 import Icon from "../../components/Icon.astro";
 import JsonLd from "../../components/JsonLd.astro";
+import OutLink from "../../components/OutLink.astro";
 import Prose from "../../components/Prose.astro";
 
 export function getStaticPaths() {
@@ -69,6 +70,13 @@ const html = await renderMarkdown(markdown);
         </dl>
       ) : (
         <p class="lede">{story.short}</p>
+      )}
+      {story.repo && (
+        <p class="code-link">
+          <OutLink class="more" href={story.repo}>
+            Read the code
+          </OutLink>
+        </p>
       )}
       {/* Narrower than the rail needs, a long story folds the same list away under its summary, so the sections are one tap from the top. */}
       {contents.length >= 5 && (

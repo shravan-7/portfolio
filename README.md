@@ -34,8 +34,10 @@ set `ASTRO_TELEMETRY_DISABLED=1`.
 
 **A work entry.** Add `content/work/<slug>.md`. The front matter holds the
 timeline entry: `title`, `year`, `when`, `place`, `role`, `short` (one line for
-the home page), `summary`, and optionally `points`, `stack`, `margin` (a note
-in the margin), `sketch` (`chain` or `tree`) and `order` (lower comes first).
+a story without `inShort`), `summary`, and optionally `points`, `stack`,
+`outcome` (what came of it, under its row on the home page), `repo` (where its
+code is, if anyone can read it), `sketch` (`chain`, `tree` or `vault`) and
+`order` (lower comes first).
 Put text under the front matter and the entry gets its own story page, with
 `headline` as its heading. `lib/work.ts` lists every field and checks them.
 
@@ -63,6 +65,9 @@ matter: `src`, `alt`, `width`, `height`, and optionally `small` (`src`,
   can play with once the page loads. The working version is code: add it in
   `src/scripts/` and list it in `src/scripts/labs.ts`.
 - Each `##` heading gets a link beside it that copies the section's address.
+- `<details class="fold">` with a `<summary>` folds a long part away, such as
+  the older half of a devlog. Leave a blank line after the summary, so what
+  follows is still read as Markdown.
 
 **The résumé** is the `resume` part of `content/site.ts`, shown on the About
 page. `public/resume.pdf` is printed from that page. After changing it:
@@ -75,7 +80,8 @@ Then commit the new PDF and `scripts/resume.fingerprint`. (The first build
 stops at the résumé check, but it has already written `dist/`, which is all
 `npm run resume` needs.)
 
-**Fonts** are Google Fonts' own files, in `src/fonts/`. Piazzolla and Schibsted
+**Fonts** are Google Fonts' own files, in `src/fonts/`, each under the SIL Open
+Font License, whose text is kept beside them (`OFL-*.txt`). Piazzolla and Schibsted
 Grotesk are trimmed to the weights the site sets, 400 to 600, which makes them
 about a seventh smaller. A new weight outside that range means trimming fresh
 copies from Google to the new range, with

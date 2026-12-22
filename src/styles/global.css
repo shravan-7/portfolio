@@ -587,13 +587,10 @@ a:hover > .arrow-back {
   color: var(--ink);
 }
 
-.meta-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin-top: 0.375rem;
-  color: var(--print-soft);
-  font-size: 0.8125rem;
+/* What I am, straight after the headline. */
+.role-line {
+  margin-top: 0.5rem;
+  font-weight: 500;
 }
 
 /* Taking the last part apart: each letter drifts a fixed little way. */
@@ -742,6 +739,14 @@ a:hover > .arrow-back {
   }
 }
 
+/* On a phone most titles wrap or nearly fill the line, which leaves a stub of
+   the hairline before the date, so there the rows go without it. */
+@media (max-width: 30rem) {
+  .row-rule {
+    visibility: hidden;
+  }
+}
+
 /* Marks the entries that have a full story. */
 .tag {
   margin-left: 0.5rem;
@@ -825,6 +830,10 @@ a:hover > .arrow-back {
 
 .work-item .more {
   margin-top: 0.75rem;
+}
+
+.work-item .more:not(:last-child) {
+  margin-right: 1.5rem;
 }
 
 /* All notes, under the latest few on the home page. */
@@ -1059,6 +1068,11 @@ a:hover > .arrow-back {
 
 .contents-fold a:hover {
   color: var(--print);
+}
+
+/* A story whose code anyone can read. */
+.code-link {
+  margin-top: 1rem;
 }
 
 /* Prose. */
@@ -1905,6 +1919,43 @@ a:hover > .arrow-back {
   overflow-wrap: anywhere;
 }
 
+/* Copies the address, for someone whose email opens in a browser tab. In the
+   hand of the links that stand on their own. */
+.copy-address {
+  display: none;
+  position: relative;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--print-soft);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color 0.18s ease-out;
+}
+
+:root[data-js] .copy-address {
+  display: inline-flex;
+}
+
+.copy-address:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+
+.copy-address svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.copy-address::after {
+  content: "";
+  position: absolute;
+  inset: -0.8125rem -0.5rem;
+}
+
 /* Notes. */
 
 .note-list {
@@ -2077,7 +2128,8 @@ a:hover > .arrow-back {
 }
 
 .resume-full > summary,
-.contents-fold > summary {
+.contents-fold > summary,
+.fold > summary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -2087,14 +2139,33 @@ a:hover > .arrow-back {
 }
 
 .resume-full > summary::-webkit-details-marker,
-.contents-fold > summary::-webkit-details-marker {
+.contents-fold > summary::-webkit-details-marker,
+.fold > summary::-webkit-details-marker {
   display: none;
 }
 
 .resume-full > summary:hover,
-.contents-fold > summary:hover {
+.contents-fold > summary:hover,
+.fold > summary:hover {
   text-decoration: underline;
   text-decoration-color: var(--ink);
+}
+
+/* A fold written in Markdown has no icon, so its chevron is drawn here. */
+.fold > summary::after {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin: 0 0.25rem 0.25rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.25s var(--ease);
+}
+
+.fold[open] > summary::after {
+  margin-bottom: -0.125rem;
+  rotate: 225deg;
 }
 
 .resume-full > summary svg,
@@ -2111,12 +2182,14 @@ a:hover > .arrow-back {
    chevron. On screen only: printing opens every fold at once. */
 @media screen and (prefers-reduced-motion: no-preference) {
   .resume-full,
-  .contents-fold {
+  .contents-fold,
+  .fold {
     interpolate-size: allow-keywords;
   }
 
   .resume-full::details-content,
-  .contents-fold::details-content {
+  .contents-fold::details-content,
+  .fold::details-content {
     block-size: 0;
     overflow: clip;
     overflow-clip-margin: 0.25rem;
@@ -2126,7 +2199,8 @@ a:hover > .arrow-back {
   }
 
   .resume-full[open]::details-content,
-  .contents-fold[open]::details-content {
+  .contents-fold[open]::details-content,
+  .fold[open]::details-content {
     block-size: auto;
   }
 }
@@ -2396,9 +2470,10 @@ a:hover > .arrow-back {
   vertical-align: 0;
 }
 
-/* In the footer the links are small mono, so the arrow is drawn a size up
-   to hold its own beside them. */
-.foot-links .out-arrow {
+/* In the footer, and on a link that stands on its own, the words are small
+   mono, so the arrow is drawn a size up to hold its own beside them. */
+.foot-links .out-arrow,
+.more .out-arrow {
   width: 1em;
   height: 1em;
   margin-left: 0.25em;
@@ -2732,6 +2807,8 @@ a.out:hover {
   .resume-pdf,
   .resume-full > summary,
   .contents-fold,
+  .fold > summary,
+  .copy-address,
   .lab-mount,
   .section-link {
     display: none;

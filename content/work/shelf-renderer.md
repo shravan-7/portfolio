@@ -14,4 +14,6 @@ points:
   - "Kept small products easy to click at any zoom, with box selection, double-click to zoom in, keyboard control, and measuring in inches, centimetres or pixels."
   - "Stopped busy shelves flickering by caching product images, and replaced an early canvas library and state store with plain Canvas 2D, removing about 3,000 lines."
 stack: [Angular 19, TypeScript, HTML Canvas, RxJS, Docker, nginx]
+# What came of it, in one line under the row on the home page.
+outcome: "Shelves drawn to scale, with small products still easy to click at any zoom."
 ---

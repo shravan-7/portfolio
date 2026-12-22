@@ -1,4 +1,5 @@
 ---
+import { shapedIsReady } from "@/content/shaped";
 import { site } from "@/content/site";
 import Base from "../layouts/Base.astro";
 import Arrow from "../components/Arrow.astro";
@@ -57,9 +58,11 @@ const { about, resume } = site;
           </li>
         ))}
       </ul>
-      <a class="more" href="/shaped">
-        What shaped how I build <Arrow />
-      </a>
+      {shapedIsReady && (
+        <a class="more" href="/shaped">
+          What shaped how I build <Arrow />
+        </a>
+      )}
     </section>
 
     <Offer

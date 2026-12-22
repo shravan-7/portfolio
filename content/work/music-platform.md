@@ -15,4 +15,6 @@ points:
   - "Moved the Vue frontend to Vite, Pinia and the Composition API, and pushed notifications to each company live over WebSockets."
   - "Docker, nginx, certificates that renew themselves, encrypted backups, and sign-out through Redis."
 stack: [Python, Flask, FastAPI, Vue 3, Pinia, Vite, PostgreSQL, Redis, Google Drive API, Docker, nginx]
+# What came of it, in one line under the row on the home page.
+outcome: "My first production app: I wrote 173 of its 195 commits."
 ---

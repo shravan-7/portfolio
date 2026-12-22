@@ -32,10 +32,10 @@ Visitors arrive from a profile, a message or a shared link. Founders skim the ho
 - Display name "Shravan Kumar" (full name "C S Shravan Kumar" on the résumé), title "Product engineer", headline "Curious how it all works, down to the last part.", all confirmed by the owner.
 - Voice: plainspoken and a little wry, first person, short sentences. Work leads, with real personality. No photo.
 - NDA: most work is under NDA. Titles are descriptions, never codenames; no client names, business domains, account IDs or real screenshots. Drawings stand in for screenshots, Vaultly's included, so every story looks the same. The owner's employer agreed to the work being described in general terms.
-- Two deep stories (AI agent governance platform; enterprise map and data tool), each with a "What broke" part, plus a Vaultly page. Every other entry appears only in the timeline.
+- Two deep stories (AI agent governance platform; enterprise map and data tool), each with a "What broke" part, plus a Vaultly page, which links to its code: it is open source, and the one project a visitor can read. Every other entry appears only in the timeline.
 - Notes are "how things actually work" pieces. The first, "umask 077 and the file nobody could read", was drafted from the owner's work log and approved by the owner.
 - The résumé PDF (`public/resume.pdf`) is made from the About page by `npm run resume`; it carries no phone number.
-- Deploys as static files to Cloudflare Pages from the private GitHub repository `shravan-7/portfolio`, at `csshravankumar.pages.dev` until the owner buys a domain.
+- Deploys as static files to Cloudflare Pages from the public GitHub repository `shravan-7/portfolio`, at `csshravankumar.pages.dev` until the owner buys a domain.
 
 ## Evidence on Hand
 

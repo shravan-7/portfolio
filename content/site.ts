@@ -130,7 +130,7 @@ export const site = {
       {
         company: "Ardelis Technologies",
         title: "Intern",
-        period: "Sep 2024 to Jan 2025",
+        period: "Sep 2024 to Feb 2025",
         points: [
           "Main developer of a platform for record labels and artists (173 of 195 commits): a Flask API, a Vue 3 frontend and a FastAPI storage service.",
           "Built company accounts with invitations, contract PDFs, spreadsheet import, live notifications, a separate file-storage service, token revocation through Redis, Docker, nginx and automatic SSL setup.",

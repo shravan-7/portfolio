@@ -134,3 +134,9 @@ the GitHub check runs lint, the build and the browser tests.
 
 TypeScript: `typescript` is aliased to TypeScript 6, which typescript-eslint
 and `astro check` need.
+
+## Licence
+
+The code is under the MIT licence (`LICENSE`). The writing, the drawings and
+the résumé are not: all rights reserved (`content/LICENSE`). The fonts are
+under the SIL Open Font License, kept beside them.

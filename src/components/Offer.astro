@@ -1,6 +1,6 @@
 ---
 import { site } from "@/content/site";
-import Arrow from "./Arrow.astro";
+import Address from "./Address.astro";
 
 // What I take on alongside my job, and how to start.
 interface Props {
@@ -26,10 +26,6 @@ const { id, heading, intro = "I take on a few projects alongside my job:" } = As
       ))}
     </ul>
     <p>{site.offerClose}</p>
-    <p class="offer-actions">
-      <a class="email" href={`mailto:${site.email}`}>
-        {site.email} <Arrow />
-      </a>
-    </p>
+    <Address />
   </div>
 </section>

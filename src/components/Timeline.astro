@@ -1,6 +1,7 @@
 ---
 import type { Work } from "@/lib/work";
 import Arrow from "./Arrow.astro";
+import OutLink from "./OutLink.astro";
 import Sketch from "./Sketch.astro";
 
 // Every entry on the Work page, newest first, with its role, points and
@@ -40,6 +41,11 @@ interface Props {
           <a class="more" href={href} aria-label={`Read the full story: ${entry.headline}`}>
             Read the full story <Arrow />
           </a>
+        )}
+        {entry.repo && (
+          <OutLink class="more" href={entry.repo}>
+            Read the code
+          </OutLink>
         )}
       </li>
     );

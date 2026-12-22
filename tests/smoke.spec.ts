@@ -220,12 +220,14 @@ test("About puts the work first and life off the clock last", async ({ page }) =
   ]);
 });
 
-test("each story says what came of it under its row, and shows its drawing on the Work page", async ({ page }) => {
+test("each entry says what came of it under its row, and stories show their drawing on the Work page", async ({
+  page,
+}) => {
   await page.goto("/");
-  const stories = page.locator(".rows .row:has(.tag)");
-  await expect(stories.locator(".row-note")).toHaveCount(3);
+  const work = page.getByRole("region", { name: "Work", exact: true }).locator(".row");
+  await expect(work.locator(".row-note")).toHaveCount(await work.count());
   // The title, hairline and year still share the first line.
-  for (const row of await stories.all()) {
+  for (const row of await work.all()) {
     const title = (await row.locator(".row-title").boundingBox())!;
     const year = (await row.locator(".row-end").boundingBox())!;
     expect(Math.abs(title.y + title.height - (year.y + year.height))).toBeLessThan(6);
@@ -445,16 +447,18 @@ test("Vaultly keeps a devlog, and About links to what I build with", async ({ pa
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Uses");
 });
 
-test("About links to what shaped how I build, and each entry says why", async ({ page }) => {
-  await page.goto("/about");
-  await page.getByRole("link", { name: "What shaped how I build" }).click();
-  await expect(page).toHaveURL(/\/shaped$/);
+test("what shaped how I build is linked once it has a few entries, and each says why", async ({ page, request }) => {
+  await page.goto("/shaped");
   const entries = page.locator(".til-list > li");
-  expect(await entries.count()).toBeGreaterThan(0);
+  const ready = (await entries.count()) >= 3;
+  await expect(page.locator("meta[name=robots][content=noindex]")).toHaveCount(ready ? 0 : 1);
+  expect((await (await request.get("/sitemap.xml")).text()).includes("/shaped<")).toBe(ready);
   for (const entry of await entries.all()) {
     await expect(entry.locator(".shaped-title")).not.toBeEmpty();
     await expect(entry.locator("p").last()).not.toBeEmpty();
   }
+  await page.goto("/about");
+  await expect(page.getByRole("link", { name: "What shaped how I build" })).toHaveCount(ready ? 1 : 0);
 });
 
 test("About says what I'm on now, and links to both projects", async ({ page }) => {
@@ -492,12 +496,31 @@ test("stories and notes end with a way to get in touch", async ({ page }) => {
   }
 });
 
-test("Write to me on the home page leads to the address", async ({ page }) => {
+test("Write to me on the home page starts an email, and the address can be copied", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.locator(".status-line").getByRole("link", { name: "Write to me" }).click();
-  await expect(page).toHaveURL(/\/about#work-with-me$/);
-  await expect(page.locator("#work-with-me").getByRole("link", { name: /shravank120@gmail\.com/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: /copy/i })).toHaveCount(0);
+  await expect(page.locator(".status-line").getByRole("link", { name: "Write to me" })).toHaveAttribute(
+    "href",
+    "mailto:shravank120@gmail.com",
+  );
+  await page.getByRole("button", { name: "Copy the address" }).click();
+  await expect(page.locator(".copy-address")).toContainText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("shravank120@gmail.com");
+  await expect(page.locator(".copy-address")).toContainText("Copy the address");
+});
+
+test("Vaultly links to its code, and folds the older part of its devlog", async ({ page }) => {
+  for (const path of ["/work", "/work/vaultly"]) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name: /^Read the code/ }), path).toHaveAttribute(
+      "href",
+      "https://github.com/shravan-7/vaultly",
+    );
+  }
+  const older = page.locator(".fold li").last();
+  await expect(older).toBeHidden();
+  await page.getByText("Before the first release").click();
+  await expect(older).toBeVisible();
 });
 
 test("an entry reached from the home page is marked, and the rows are easy to tap", async ({ page, isMobile }) => {

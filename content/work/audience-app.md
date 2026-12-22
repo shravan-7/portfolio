@@ -15,4 +15,6 @@ points:
   - "Wrote most of the shared components and a list library that all seven list screens use, and added keyboard navigation and screen reader support."
   - "Made one build serve every environment, and set up Docker, CI with rollback, a job that keeps two copies of the code in sync, and the end-to-end test pipeline."
 stack: [Angular 19, TypeScript, RxJS, Signals, Docker, nginx, GitHub Actions, Playwright]
+# What came of it, in one line under the row on the home page.
+outcome: "Audiences built from other audiences, with a guard against deleting one still in use."
 ---

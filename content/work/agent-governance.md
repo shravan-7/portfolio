@@ -19,13 +19,11 @@ points:
   - "Built the checks that connect someone’s AWS account, and measured how long it takes for a revoked permission to stop an agent."
   - "Built the deployment setup almost alone: TLS edge, secrets split by environment, CI/CD with no long-lived keys, backups and an incident log."
 stack: [TypeScript, NestJS, PostgreSQL, AWS KMS, IAM, Bedrock AgentCore, Cedar, Docker, GitHub Actions]
-# A note in the margin beside this entry.
-margin: the audit trail survives someone who owns the database.
-# A small drawing beside the entry on the home page.
+# A small drawing beside the entry on the Work page.
 sketch: chain
-# The story in three lines, at the top of its page.
 # What came of it, in one line under the row on the home page.
 outcome: "A rewritten audit event is caught, even by the database’s owner."
+# The story in three lines, at the top of its page.
 inShort:
   what: A control plane that deploys AI agents on AWS, decides which tools each one may call, and records what they did.
   did: Made the audit trail tamper-proof, governed agent sandboxes on our servers and on machines we don’t own, and built almost all of the deployment setup.

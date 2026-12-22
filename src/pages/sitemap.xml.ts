@@ -1,3 +1,4 @@
+import { shapedIsReady } from "@/content/shaped";
 import { site } from "@/content/site";
 import { getNotes } from "@/lib/notes";
 import { getStories } from "@/lib/work";
@@ -12,7 +13,7 @@ export function GET() {
     "/notes",
     "/til",
     "/uses",
-    "/shaped",
+    ...(shapedIsReady ? ["/shaped"] : []),
     "/about",
     ...getStories().map((story) => `/work/${story.slug}`),
   ];

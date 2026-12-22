@@ -16,7 +16,6 @@ points:
   - "Split a 3,000-line admin screen into seven tabs and a shared table, and wrote the Java APIs behind it."
   - "Replaced five builds, one per environment, with one that reads its settings when it starts."
 stack: [Angular 19, TypeScript, RxJS, PrimeNG, AG Grid, Bootstrap, D3, Mapbox GL, Java, JAX-RS, Hibernate, PostgreSQL, Docker, GitHub Actions]
-margin: the most dangerous bugs are the ones that look like success.
 sketch: tree
 # What came of it, in one line under the row on the home page.
 outcome: "Six levels of regions to twenty, without changing any existing data."

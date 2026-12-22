@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Download, Link, Moon, Sun, X } from "lucide";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Download, Link, Moon, Sun, X } from "lucide";
 
 // The icons the site draws, by the class name lucide gives each.
 export const ICONS = {
@@ -7,6 +7,7 @@ export const ICONS = {
   "arrow-up-right": ArrowUpRight,
   check: Check,
   "chevron-down": ChevronDown,
+  copy: Copy,
   download: Download,
   link: Link,
   moon: Moon,

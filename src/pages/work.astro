@@ -8,14 +8,15 @@ import Timeline from "../components/Timeline.astro";
 
 <Base
   title="Work"
-  description="Everything Shravan Kumar has built, newest first: AI agent governance, enterprise maps and data, internal platforms and a side project."
+  description="Everything Shravan Kumar has built, newest first: AI agent governance, enterprise maps and data, internal platforms and an open-source secrets manager."
 >
   <div class="page">
     <header class="page-head">
       <h1>Work</h1>
       <p class="lede">
-        Everything since my first production app, newest first, with my side project at the end. Most of it is under
-        NDA, so the titles describe the work instead of naming it, and the pictures are diagrams instead of screenshots.
+        Everything since my first production app, newest first. Most of it is under NDA, so the titles describe the work
+        instead of naming it, and the pictures are diagrams instead of screenshots. Vaultly is my own, and its code is
+        open to read.
       </p>
     </header>
     <Timeline work={getWork()} />

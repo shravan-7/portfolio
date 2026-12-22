@@ -41,7 +41,7 @@ export const site = {
     margin: "I’d rather be great at a few things than average at many.",
     // What I'm on right now. Change the month whenever you change a line.
     now: {
-      updated: "November 2026",
+      updated: "December 2026",
       items: [
         {
           title: "At work:",
@@ -51,7 +51,7 @@ export const site = {
         {
           title: "In my own time:",
           link: { text: "Vaultly", href: "/work/vaultly" },
-          text: ", a secrets manager I’m building from scratch.",
+          text: ", an open-source secrets manager I’m building from scratch.",
         },
         {
           title: "Learning:",
@@ -140,7 +140,7 @@ export const site = {
     side: {
       name: "Vaultly",
       period: "2026",
-      text: "a secrets manager for teams, in Go and Next.js, built from scratch.",
+      text: "open-source secrets manager in Go and Next.js, github.com/shravan-7/vaultly",
     },
     skills: [
       { area: "Interface", items: "TypeScript, Angular, React, Next.js, Vue, Tailwind" },

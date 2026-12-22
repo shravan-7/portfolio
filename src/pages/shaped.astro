@@ -1,5 +1,5 @@
 ---
-import { shaped } from "@/content/shaped";
+import { shaped, shapedIsReady } from "@/content/shaped";
 import Base from "../layouts/Base.astro";
 import Arrow from "../components/Arrow.astro";
 import Closing from "../components/Closing.astro";
@@ -10,6 +10,7 @@ import { isOutside } from "../components/links";
 <Base
   title="What shaped how I build"
   description="Books, papers, talks and bugs that changed how Shravan Kumar builds software, with a line on why."
+  noindex={!shapedIsReady}
 >
   <div class="page">
     <header class="page-head">

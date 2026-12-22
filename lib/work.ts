@@ -19,7 +19,8 @@ export type Work = {
   summary: string;
   points: string[];
   stack: string[];
-  margin: string | null;
+  // Where the code is, for an entry anyone can read.
+  repo: string | null;
   sketch: Sketch | null;
   image: {
     src: string;
@@ -69,7 +70,7 @@ function readWork(file: string): Work {
     summary: String(data.summary),
     points: Array.isArray(data.points) ? data.points.map(String) : [],
     stack: Array.isArray(data.stack) ? data.stack.map(String) : [],
-    margin: text(data.margin),
+    repo: text(data.repo),
     sketch: data.sketch ?? null,
     image: data.image?.src
       ? {

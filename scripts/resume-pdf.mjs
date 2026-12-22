@@ -18,6 +18,9 @@ import { FINGERPRINT_FILE, resumeFingerprint } from "./resume-fingerprint.mjs";
 const PORT = 3297;
 const OUT = path.resolve("public", "resume.pdf");
 
+// The browser comes first: if it is missing, the script stops here, before
+// there is a server to leave running.
+const browser = await chromium.launch();
 const server = spawn(process.execPath, ["scripts/serve.mjs"], {
   env: { ...process.env, PORT: String(PORT) },
   stdio: ["ignore", "pipe", "inherit"],
@@ -27,7 +30,6 @@ await new Promise((resolve, reject) => {
   server.once("exit", () => reject(new Error("The local server stopped. Is dist/ built?")));
 });
 
-const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   await page.emulateMedia({ media: "print", colorScheme: "light", reducedMotion: "reduce" });

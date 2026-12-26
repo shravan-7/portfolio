@@ -6,20 +6,29 @@ import Base from "../layouts/Base.astro";
 import Address from "../components/Address.astro";
 import Arrow from "../components/Arrow.astro";
 import ComesApart from "../components/ComesApart.astro";
+import PartNote from "../components/PartNote.astro";
 
 const work = getWork();
 const notes = getNotes();
 // "…, down to the last part." The last two words come apart.
 const words = site.headline.split(" ");
 const tail = words.splice(-2).join(" ");
+// Counts in the part notes come from the content, so they can't go stale.
+const spell = (n: number) =>
+  ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] ?? String(n);
+const pieces = tail.replaceAll(" ", "").length;
 ---
 
 <Base>
-  <div class="page">
+  <div class="page home">
     <section class="home-head" aria-labelledby="headline">
       <h1 id="headline" aria-label={site.headline}>
         {words.join(" ")} <ComesApart text={tail} />
       </h1>
+      <PartNote n={1}>
+        {spell(pieces)} loose pieces at the end. Where each one drifts is written down, not random, so it always comes
+        apart the same way.
+      </PartNote>
       {/* What I am comes straight after the headline, which doesn't say. */}
       <p class="role-line">
         {site.role} · {site.reach}
@@ -31,6 +40,14 @@ const tail = words.splice(-2).join(" ");
           Write to me <Arrow />
         </a>
       </p>
+      <PartNote n={2}>
+        Anything in this colour is a way onward, or me writing in the margin. Everything else is print.
+      </PartNote>
+      {/* Needs scripts, so CSS hides it without. */}
+      <button type="button" class="more take-apart">
+        <span class="take-apart-label">Take this page apart</span>
+      </button>
+      <span class="visually-hidden take-apart-status" role="status" />
     </section>
 
     <section class="section" aria-labelledby="work">
@@ -52,6 +69,9 @@ const tail = words.splice(-2).join(" ");
           </li>
         ))}
       </ol>
+      <PartNote n={3}>
+        {spell(work.length)} text files. Most of the real names are under NDA, so the titles say what each thing is.
+      </PartNote>
     </section>
 
     {/* One note on its own reads as a section left unfinished, so the home page lists them once there are a few, and the latest four once there are more, with the rest on Notes. */}
@@ -78,6 +98,7 @@ const tail = words.splice(-2).join(" ");
             All {notes.length} notes <Arrow />
           </a>
         )}
+        <PartNote n={4}>Each of these started with something that broke.</PartNote>
       </section>
     )}
 
@@ -90,6 +111,16 @@ const tail = words.splice(-2).join(" ");
         production safely.
       </p>
       <Address />
+      <PartNote n={notes.length >= 2 ? 5 : 4}>
+        The last part, and the only one that needs you. <span class="page-cost" />
+        <button type="button" class="more put-back">
+          Put it back together
+        </button>
+      </PartNote>
     </section>
   </div>
 </Base>
+
+<script>
+  import "../scripts/take-apart";
+</script>

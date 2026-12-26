@@ -1,0 +1,19 @@
+---
+// A note on one part of the home page, in the margin's hand, with the part's
+// number on the line that runs down the page. It takes no room, and isn't
+// read out, until the page is taken apart (src/scripts/take-apart.ts).
+interface Props {
+  n: number;
+}
+---
+
+<div class="part-note">
+  <div>
+    <p>
+      <span class="part-number" aria-hidden="true">
+        {Astro.props.n}
+      </span>
+      <slot />
+    </p>
+  </div>
+</div>

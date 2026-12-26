@@ -38,7 +38,7 @@ export const site = {
       "I’m a simple guy who gets bored easily, which is probably why I keep taking things apart. It doesn’t matter much what the thing is. If it works, I want to know why it works that way and not some other way. Then I want to build it again from the ground up, to check that I really understood it.",
       "At work that has taken me from the screens people use all day down to Linux hosts, TLS certificates and signing keys. I like new tools, but I like knowing what they’re doing underneath even more.",
     ],
-    margin: "I’d rather be great at a few things than average at many.",
+    margin: "I’m a bit of an introvert who still wants to meet everyone.",
     // What I'm on right now. Change the month whenever you change a line.
     now: {
       updated: "December 2026",
@@ -55,7 +55,7 @@ export const site = {
         },
         {
           title: "Learning:",
-          text: "AWS services in depth, AI agents and the harness that runs them, and how systems work from first principles.",
+          text: "AWS services in depth, and AI agents and the harness that runs them.",
         },
       ] as { title: string; link?: { text: string; href: string }; text: string }[],
     },
@@ -64,7 +64,7 @@ export const site = {
       { thing: "Chess,", rest: "online and over the board with friends." },
       {
         thing: "Poker",
-        rest: "with friends. I like it more than I probably should: it’s probability, patience and reading people at the same table.",
+        rest: "with friends. I like it more than I probably should.",
       },
       {
         thing: "Cricket,",
@@ -72,10 +72,9 @@ export const site = {
       },
       {
         thing: "Travel.",
-        rest: "The plan is to see most of India first. The next place isn’t decided yet, which is half the fun.",
+        rest: "The plan is to see most of India first. The next place isn’t decided yet.",
       },
     ],
-    offClockClose: "I’m a bit of an introvert who still wants to meet everyone.",
     principles: [
       {
         title: "Check it against the real thing.",
@@ -93,8 +92,8 @@ export const site = {
         proof: { text: "A config that failed politely", href: "/work/map-tool#what-broke" },
       },
       {
-        title: "Own the whole path.",
-        text: "I want to know how a feature works from the database to the screen, even the parts that aren’t mine.",
+        title: "Know the parts that aren’t mine.",
+        text: "I want to know how a feature works from the database to the screen, whoever wrote each piece.",
         proof: { text: "Screens, APIs and deploys on one app", href: "/work/map-tool" },
       },
     ],

@@ -25,11 +25,11 @@ inShort:
   result: The hierarchy went from six levels to twenty without changing how any existing data behaved.
 ---
 
-## The problem
+## A tool people sit in all day
 
 Areas roll up into districts, districts into larger regions, and so on. Analysts check the result on a map and in very large tables, take it through review, and send it off for processing.
 
-That makes it a tool people sit in all day, with deep trees, wide tables and many steps. A small bug in a tool like that costs someone an afternoon.
+The trees are deep, the tables are wide and there are many steps. A small bug here costs someone an afternoon.
 
 I made more frontend commits than anyone else, about a third of them, and wrote some of the Java APIs and the deploy pipelines: about 540 commits in all, from the first month to the handover.
 
@@ -53,7 +53,7 @@ The app assumed six levels everywhere: hard-coded arrays, comparisons chained fi
 
 ## What broke
 
-> margin: the most dangerous bugs are the ones that look like success.
+> margin: two of these three looked like success.
 
 - **A modal trapped by an animation.** After a refactor, dialog backdrops covered only part of the screen and were cut off at the table’s edge. The cause was an entrance animation that left `transform: translateY(0)` on the element. It looks like it does nothing, but any transform makes the element the containing block for `position: fixed` children, so the backdrop measured itself against that box instead of the window. Setting the transform back to nothing fixed both symptoms at once, along with the same hidden trap in fourteen other places that used the animation.
 - **An import that said yes and saved nothing.** The bulk import API returned `200 OK` when a required field was blank, but the row was never saved. The database rejected it after the response had already gone out. Now missing fields are checked up front and come back as `400` with the reason, and seven regression tests keep it that way.

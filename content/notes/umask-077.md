@@ -7,7 +7,7 @@ evidence: "Found on a fresh test server set up with umask 077."
 
 The installer worked on every machine I tried, until it met one that had been set up carefully.
 
-## The setup
+## An agent on someone else’s server
 
 Part of a platform I work on runs a small agent on someone else’s Linux server. An install script, run as root, creates the agent’s folders and config files. The agent itself runs in a container as an ordinary user, uid 1000.
 
@@ -41,7 +41,7 @@ The script ran as root under `077`, and did two ordinary things:
 
 So the agent, running as uid 1000, couldn’t get through a folder only root could enter, to reach a file only root could read. On every machine I’d tested before, the umask was `022`, so the same steps happened to produce readable files.
 
-## The fix
+## One line, and a catch
 
 One line at the top of the script:
 
@@ -51,11 +51,11 @@ umask 022
 
 Files that really must be private, like keys, already set their own mode explicitly, so they stayed private. Everything else became readable by the agent, whatever the host’s settings.
 
-There’s a catch. Re-running the fixed script doesn’t repair a machine installed with the old one, because creating a folder that already exists leaves its permissions alone. Those hosts need the old folders removed and the install run again.
+The catch: re-running the fixed script doesn’t repair a machine installed with the old one, because creating a folder that already exists leaves its permissions alone. Those hosts need the old folders removed and the install run again.
 
-## What I took from it
+## Inputs nobody wrote down
 
-> margin: the bug wasn’t on the hardened server. It was on every machine where it didn’t show up.
+> margin: every other machine had the bug too. It just didn’t show.
 
 - A script inherits more than its arguments. umask, locale, `PATH` and the working directory are all inputs you didn’t write down.
 - If a permission matters, set it explicitly. Don’t rely on whatever the machine’s defaults happen to be.

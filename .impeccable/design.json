@@ -468,17 +468,25 @@
       "description": "The last words of the home headline: one span per letter, each drifting a fixed little way on hover, or on a tap on touch screens, and settling back. Off with reduced motion.",
       "html": "<h1 class=\"ds-head\">Curious how it all works, down to the <span class=\"ds-apart\"><span style=\"--dx:-2px;--dy:-4px;--r:-3deg\">l</span><span style=\"--dx:3px;--dy:2px;--r:4deg\">a</span><span style=\"--dx:-1px;--dy:5px;--r:-6deg\">s</span><span style=\"--dx:4px;--dy:-3px;--r:2deg\">t</span> <span style=\"--dx:-3px;--dy:3px;--r:5deg\">p</span><span style=\"--dx:2px;--dy:-5px;--r:-2deg\">a</span><span style=\"--dx:-4px;--dy:1px;--r:7deg\">r</span><span style=\"--dx:1px;--dy:4px;--r:-5deg\">t</span></span>.</h1>",
       "css": ".ds-head{margin:0;font-family:Piazzolla,Georgia,serif;font-size:1.625rem;font-weight:500;line-height:1.2;word-spacing:.04em;color:#141413} .ds-apart{display:inline-block;white-space:nowrap} .ds-apart>span{display:inline-block;transition:transform .6s cubic-bezier(.16,1,.3,1)} @media (hover:hover) and (prefers-reduced-motion:no-preference){.ds-apart:hover>span{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}"
+    },
+    {
+      "name": "Taken Apart",
+      "kind": "custom",
+      "refersTo": "taken-apart",
+      "description": "The home page as an exploded drawing of itself: a dashed ink line, each part outlined and slid off it, and a numbered note in the margin's hand under each. A button takes it apart and puts it back.",
+      "html": "<div class=\"ds-parts\"><p class=\"ds-part\">Product engineer</p><p class=\"ds-part-note\"><span>1</span>Six text files.</p></div>",
+      "css": ".ds-parts{position:relative;padding-left:1.5rem;border-left:1px dashed rgb(166 74 36 / .45);font-family:'Schibsted Grotesk',system-ui,sans-serif;color:#141413} .ds-part{width:fit-content;margin:0 0 0 2rem;padding:.375rem;outline:1px dashed rgb(166 74 36 / .45)} .ds-part-note{position:relative;margin:1.25rem 0;color:#a64a24;font:italic 1.0625rem/1.4 Piazzolla,Georgia,serif} .ds-part-note span{position:absolute;left:-2.25rem;display:grid;place-items:center;width:1.5rem;height:1.5rem;border:1px solid #a64a24;border-radius:999px;background:#faf9f5;font:normal .75rem 'Fragment Mono',monospace}"
     }
   ],
   "narrative": {
     "northStar": "Quiet Until You Touch It",
-    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Point at a row in a list and the rest of the list steps back. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nPrint is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. One colour besides print, a terracotta clay by day and a coral by night, is the owner's hand: it draws the drawings, writes the margin notes, and shows every way onward (link underlines, the one action, where you are, focus). Reading text and headings stay in print. Links in a sentence are print with an ink underline, and turn to ink when pointed at; links that stand on their own are small mono with an ink line that draws in under them.",
+    "overview": "Creative North Star: \"Quiet Until You Touch It\"\n\nThe site is one narrow column of small, clear type, near-black on ivory, with nothing that isn't needed. It sits in the tradition of the best personal sites engineers keep (text first, lists instead of cards, generous air), and its character is in how it behaves, not in how it is dressed. Point at the last words of the headline, or tap them, and they come apart. Press \"Take this page apart\" and the whole home page does the same, with a note on each part. Point at a row in a list and the rest of the list steps back. The owner chose this direction from a field of prototypes, with Lee Robinson's and Rauno Freiberg's sites as the bar for restraint and craft, and asked for it to carry a personal touch of its own.\n\nPrint is near-black on a soft ivory paper by day and near-white on near-black by night, in two strengths. One colour besides print, a terracotta clay by day and a coral by night, is the owner's hand: it draws the drawings, writes the margin notes, and shows every way onward (link underlines, the one action, where you are, focus). Reading text and headings stay in print. Links in a sentence are print with an ink underline, and turn to ink when pointed at; links that stand on their own are small mono with an ink line that draws in under them.",
     "keyCharacteristics": [
       "One 38rem column for the header, every page and the footer; drawings may widen to 52rem.",
       "Small type: 1rem reading text, 0.9375rem lists, quiet grey section headings.",
       "Lists of one-line rows (title, hairline, date) instead of cards.",
       "A serif (Piazzolla) only for the name in the header, page titles and margin notes; everything else in Schibsted Grotesk.",
-      "Behaviour as the signature: the headline comes apart, and the rest of a list steps back while one row is pointed at.",
+      "Behaviour as the signature: the headline comes apart, the whole home page can be taken apart, and the rest of a list steps back while one row is pointed at.",
       "On a wide screen, a story's sections sit in the left gutter and its margin notes in the right, beside the text."
     ],
     "rules": [
@@ -499,7 +507,7 @@
       },
       {
         "name": "The One Column Rule",
-        "body": "No page is wider than the column except drawings. Nothing sits side by side in the column.",
+        "body": "No page is wider than the column except drawings, and the home page while it is taken apart. Nothing sits side by side in the column.",
         "section": "layout"
       }
     ],
@@ -513,7 +521,7 @@
       "Don't add cards, hero images, gradients or a second colour.",
       "Don't put ink on reading text, headings or large areas; it is the hand in the margin, not the page.",
       "Don't make type larger to make it important; use weight and grey.",
-      "Don't animate text or layout into view beyond the one arrival: no reveals on scroll, no second entrance."
+      "Don't animate text or layout into view beyond the one arrival (the headline's last words settling is part of it): no reveals on scroll, no second entrance."
     ]
   }
 }

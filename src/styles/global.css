@@ -618,6 +618,235 @@ a:hover > .arrow-back {
   }
 }
 
+/* On arrival the letters are already apart, and settle into the word. */
+@media (prefers-reduced-motion: no-preference) {
+  .apart > span {
+    animation: settle 0.9s var(--ease) 0.45s backwards;
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translate(calc(var(--dx) * 2), calc(var(--dy) * 2)) rotate(calc(var(--r) * 2));
+  }
+}
+
+/* The home page, taken apart (src/scripts/take-apart.ts), as a drawing of a
+   machine is: the parts slide off a dashed line, each further along than the
+   last, with a dashed outline round it and a numbered note under it. */
+.home {
+  --far: clamp(0rem, (100vw - 48rem) / 4, 9rem);
+  /* Where a screen has no room to slide them, the parts step in instead. */
+  --step: 0rem;
+  --number: 1.5rem;
+  --line: -0.75rem;
+
+  position: relative;
+}
+
+button.more {
+  border: 0;
+  padding: 0 0 0.3em;
+  background: none;
+  color: var(--print);
+  cursor: pointer;
+}
+
+/* Dashed, like the outlines it brings up. */
+button.take-apart {
+  margin-top: 1.25rem;
+  border-bottom: 1px dashed var(--ink-line);
+  color: var(--ink);
+}
+
+html:not([data-js]) .take-apart {
+  display: none;
+}
+
+/* The line. */
+.home::before {
+  content: "";
+  position: absolute;
+  inset: clamp(2.5rem, 8vw, 5rem) auto clamp(4rem, 10vw, 6rem) var(--line);
+  border-left: 1px dashed var(--ink-line);
+  clip-path: inset(0 0 100%);
+}
+
+.home[data-taken-apart]::before {
+  clip-path: inset(0 -1px);
+}
+
+/* The notes take no room until then. */
+.part-note {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.part-note > div {
+  min-height: 0;
+  margin-left: calc(var(--line) - var(--number) / 2);
+  overflow: hidden;
+}
+
+.home[data-taken-apart] .part-note {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.part-note p {
+  position: relative;
+  padding: 1.25rem 0 1.5rem calc(var(--number) + 1.75rem);
+  color: var(--ink);
+  font-family: var(--font-serif-italic), var(--font-serif), Georgia, serif;
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* From the number on the line to the note. */
+.part-note p::before {
+  content: "";
+  position: absolute;
+  top: calc(1.25rem + 0.7em);
+  left: var(--number);
+  width: 1.25rem;
+  border-top: 1px dashed var(--ink-line);
+}
+
+.part-number {
+  position: absolute;
+  /* Its own type is smaller, so the note's first line is given in rem. */
+  top: calc(1.25rem + 0.74375rem - var(--number) / 2);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--number);
+  height: var(--number);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-style: normal;
+}
+
+.put-back {
+  display: flex;
+  margin-top: 0.875rem;
+  font-style: normal;
+}
+
+/* The parts, and how far along each one slides. */
+.home :is(h1, .role-line, .lede, .status-line, .rows > li, .section > p) {
+  outline: 1px dashed transparent;
+  outline-offset: 0.375rem;
+}
+
+.home :is(.role-line, .status-line, .offer-actions) {
+  width: fit-content;
+}
+
+.home[data-taken-apart] {
+  :is(h1, .role-line, .lede, .status-line, .rows > li, .section > p) {
+    outline-color: var(--ink-line);
+    margin-left: calc(var(--step) * var(--along, 0));
+    translate: calc(var(--far) * var(--along, 0));
+  }
+
+  :is(.role-line, .lede, .status-line) {
+    margin-top: 1.75rem;
+  }
+
+  .role-line {
+    --along: 0.3;
+  }
+
+  .lede {
+    --along: 0.6;
+  }
+
+  .status-line {
+    --along: 0.9;
+  }
+
+  .rows {
+    margin-inline: 0;
+  }
+
+  .rows > li {
+    outline-offset: 0;
+  }
+
+  .rows > li + li {
+    margin-top: 0.875rem;
+  }
+
+  .rows > li:nth-child(2) {
+    --along: 0.2;
+  }
+
+  .rows > li:nth-child(3) {
+    --along: 0.4;
+  }
+
+  .rows > li:nth-child(4) {
+    --along: 0.6;
+  }
+
+  .rows > li:nth-child(5) {
+    --along: 0.8;
+  }
+
+  .rows > li:nth-child(n + 6) {
+    --along: 1;
+  }
+
+  .section > .offer-actions {
+    --along: 0.5;
+
+    margin-top: 1.75rem;
+  }
+
+  .apart > span {
+    transform: translate(calc(var(--dx) * 1.8), calc(var(--dy) * 1.8)) rotate(calc(var(--r) * 1.8));
+  }
+}
+
+@media (max-width: 48rem) {
+  .home {
+    --step: 1.5rem;
+    --number: 1.125rem;
+    --line: -0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home[data-taken-apart] .apart > span {
+    transform: none;
+  }
+}
+
+/* Only once it has been asked for, so nothing here moves as the page loads. */
+@media (prefers-reduced-motion: no-preference) {
+  .home[data-moves]::before {
+    transition: clip-path 1s var(--ease-arrive);
+  }
+
+  .home[data-moves] .part-note {
+    transition:
+      grid-template-rows 0.7s var(--ease-arrive),
+      visibility 0.7s;
+  }
+
+  .home[data-moves] :is(h1, .role-line, .lede, .status-line, .rows, .rows > li, .section > p) {
+    transition:
+      translate 0.7s var(--ease-arrive),
+      margin 0.7s var(--ease-arrive),
+      outline-color 0.4s ease-out;
+  }
+}
+
 /* Sections, each led by a quiet heading. */
 
 .section {

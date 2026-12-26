@@ -266,6 +266,36 @@ test("on a touch screen a tap takes the headline apart, and it settles back", as
   expect(await transform()).toBe("none");
 });
 
+test("the home page can be taken apart, says what each part is, and goes back together", async ({ page }) => {
+  await page.goto("/");
+  const notes = page.locator(".part-note");
+  const height = () => page.locator(".home").evaluate((el) => el.getBoundingClientRect().height);
+  const whole = await height();
+  await expect(notes.first()).toBeHidden();
+
+  await page.getByRole("button", { name: "Take this page apart" }).click();
+  await expect(notes).toHaveCount(5);
+  for (const note of await notes.all()) await expect(note).toBeVisible();
+  // Measured in this browser, not written down.
+  await expect(page.locator(".page-cost")).toHaveText(/^The whole page is \d+ files and \d+\skB/);
+  // The numbers sit on the screen, and nothing that slides makes it scroll.
+  expect((await page.locator(".part-number").first().boundingBox())!.x).toBeGreaterThanOrEqual(0);
+  expect(await sideways(page)).toBeLessThanOrEqual(0);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+
+  // The button at the end leads back to the one at the top.
+  await notes.last().getByRole("button", { name: "Put it back together" }).click();
+  await expect(notes.first()).toBeHidden();
+  await expect(page.getByRole("button", { name: "Take this page apart" })).toBeFocused();
+  expect(await height()).toBeCloseTo(whole, 0);
+
+  await page.keyboard.press("Enter");
+  await expect(notes.first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(notes.first()).toBeHidden();
+});
+
 test("the home page lists notes once there are a few, and repeats no links", async ({ page }) => {
   await page.goto("/notes");
   const notes = await page.locator(".note-list > li").count();

@@ -48,6 +48,8 @@ export async function ogImage({ title, note }: { title: string; note?: string })
           display: "flex",
           maxWidth: 940,
           fontFamily: "Piazzolla",
+          // Named, or the renderer takes the italic, whose weight is nearer 400.
+          fontWeight: 500,
           fontSize: title.length > 60 ? 60 : title.length > 36 ? 72 : 84,
           lineHeight: 1.08,
         },

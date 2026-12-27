@@ -30,11 +30,11 @@ inShort:
   result: A rewritten audit event is caught even by someone who owns the database, and forged, expired or replayed commands are refused on a live host outside AWS.
 ---
 
-## The problem
+## Three questions
 
-Getting an AI agent to call a real tool is easy now. The hard part is everything around it. Which tools is this agent allowed to touch? Who said so? And when something goes wrong, can you prove what it actually did?
+Which tools is this agent allowed to touch? Who said so? And when something goes wrong, can you prove what it did?
 
-The platform answers those three questions, through written policies and a record of every decision.
+The platform answers all three, through written policies and a record of every decision.
 
 ## A record nobody can quietly rewrite
 
@@ -112,6 +112,6 @@ I built the setup that runs the platform, almost entirely on my own: all but two
 
 ## How I work on this
 
-> margin: the mistakes section is usually the longest. That’s the point.
+> margin: the mistakes section is usually the longest.
 
 The team’s rule is that real AWS is the bar: a change that touches AWS isn’t done until it has run against a real account. Each of us keeps a written log of our changes, including what wasn’t tested live and the mistakes made along the way. It’s the most useful file in the repository.

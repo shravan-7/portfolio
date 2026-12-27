@@ -7,7 +7,7 @@ evidence: "Found during a live key rotation on a real host. The fix was checked 
 
 We rotated a signing key, updated the file that lists which keys to trust, and the host went on trusting only the old one. The file on disk was right. The container reading it disagreed.
 
-## The setup
+## Two keys at once
 
 Part of a platform I work on runs a small agent on someone else’s Linux server, in a container. The agent only runs commands the platform has signed, and it learns which signing keys to trust from a file on the host, mounted into the container on its own.
 
@@ -32,7 +32,7 @@ There are two ways to change what a file says:
 
 The installer replaced the file. The host’s name moved on to the new inode, with both keys. The running container was still bound to the old inode, which stays alive as long as something holds it, with only the old key.
 
-## Seeing it for yourself
+## Try it
 
 On a Linux machine with Docker:
 
@@ -51,15 +51,14 @@ cat key.pem                                # three
 
 `ls -i key.pem` before and after the `mv` shows the inode number change.
 
-## The fix
+## Write in place, or mount the folder
 
 Any file mounted into a container on its own is now written in place, never replaced. The container sees every change, and a rotation takes effect as it should.
 
 Writing in place gives up one thing: a reader could catch the file half-written. Another way out is to mount the directory instead of the file. A directory mount follows renames inside it, so atomic replacement works again.
 
-## What I took from it
+## Next time, compare the inodes
 
-- A path is a name, not a file. Anything that holds a file open, or has it mounted, holds the file, not the name.
 - “Atomic replace” and “mounted on its own” don’t mix. Pick one.
 - When the host and the container disagree about a file, compare inode numbers before anything else.
 

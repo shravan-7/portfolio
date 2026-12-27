@@ -28,7 +28,7 @@ inShort:
 
 ## Why I’m building it
 
-Teams pass API keys, passwords, SSH keys and environment files around in chat, email and spreadsheets. It works until it doesn’t, and it leaves no record of who saw what. The tools that fix this are often too heavy or too expensive for a small team.
+Teams pass API keys, passwords, SSH keys and environment files around in chat, email and spreadsheets. Afterwards nobody can tell who saw what. The tools that fix this are often too heavy or too expensive for a small team.
 
 I wanted to build one myself, from the ground up, to understand every layer of it.
 
